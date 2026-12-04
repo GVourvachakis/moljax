@@ -39,4 +39,4 @@ Decision: if H1, H3 and H6 hold and H2 holds on at least two systems, the next s
 CPU only (laptop CPU (AMD Ryzen 7 5800H)). Iteration counts are the primary evidence; wall-clock times are secondary. No change to moljax core in this study.
 
 ## Change log
-- (none yet)
+- 2026-12-04: Amendment A1 (PC_MF_AMENDMENT_A1.md), registered before the registered GMRES, FoV and apply-cost measurements; preliminary pilot and harness-check data are disclosed there and excluded.
