@@ -1,0 +1,406 @@
+{
+  "stage": "states",
+  "seed": 42,
+  "configurations": [
+    {
+      "id": "hopf_64_periodic_cn_0.0001",
+      "system": "hopf",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "hopf_64_periodic_cn_1e-06",
+      "system": "hopf",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "hopf_64_periodic_bdf2_0.0001",
+      "system": "hopf",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "hopf_64_periodic_bdf2_1e-06",
+      "system": "hopf",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "hopf_128_periodic_cn_0.0001",
+      "system": "hopf",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "hopf_128_periodic_cn_1e-06",
+      "system": "hopf",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "hopf_128_periodic_bdf2_0.0001",
+      "system": "hopf",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "hopf_128_periodic_bdf2_1e-06",
+      "system": "hopf",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "turing_64_periodic_cn_0.0001",
+      "system": "turing",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "turing_64_periodic_cn_1e-06",
+      "system": "turing",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "turing_64_periodic_bdf2_0.0001",
+      "system": "turing",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "turing_64_periodic_bdf2_1e-06",
+      "system": "turing",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "turing_128_periodic_cn_0.0001",
+      "system": "turing",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "turing_128_periodic_cn_1e-06",
+      "system": "turing",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "turing_128_periodic_bdf2_0.0001",
+      "system": "turing",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "turing_128_periodic_bdf2_1e-06",
+      "system": "turing",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "schnakenberg_64_periodic_cn_0.0001",
+      "system": "schnakenberg",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "schnakenberg_64_periodic_cn_1e-06",
+      "system": "schnakenberg",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "schnakenberg_64_periodic_bdf2_0.0001",
+      "system": "schnakenberg",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "schnakenberg_64_periodic_bdf2_1e-06",
+      "system": "schnakenberg",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "schnakenberg_128_periodic_cn_0.0001",
+      "system": "schnakenberg",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "schnakenberg_128_periodic_cn_1e-06",
+      "system": "schnakenberg",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "schnakenberg_128_periodic_bdf2_0.0001",
+      "system": "schnakenberg",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "schnakenberg_128_periodic_bdf2_1e-06",
+      "system": "schnakenberg",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "gray_scott_64_periodic_cn_0.0001",
+      "system": "gray_scott",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "gray_scott_64_periodic_cn_1e-06",
+      "system": "gray_scott",
+      "N": 64,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "gray_scott_64_periodic_bdf2_0.0001",
+      "system": "gray_scott",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "gray_scott_64_periodic_bdf2_1e-06",
+      "system": "gray_scott",
+      "N": 64,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "gray_scott_128_periodic_cn_0.0001",
+      "system": "gray_scott",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "gray_scott_128_periodic_cn_1e-06",
+      "system": "gray_scott",
+      "N": 128,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "gray_scott_128_periodic_bdf2_0.0001",
+      "system": "gray_scott",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "gray_scott_128_periodic_bdf2_1e-06",
+      "system": "gray_scott",
+      "N": 128,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "schnakenberg_256_periodic_cn_0.0001",
+      "system": "schnakenberg",
+      "N": 256,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "schnakenberg_256_periodic_cn_1e-06",
+      "system": "schnakenberg",
+      "N": 256,
+      "basis": "periodic",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "schnakenberg_256_periodic_bdf2_0.0001",
+      "system": "schnakenberg",
+      "N": 256,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "schnakenberg_256_periodic_bdf2_1e-06",
+      "system": "schnakenberg",
+      "N": 256,
+      "basis": "periodic",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "turing_64_dct_cn_0.0001",
+      "system": "turing",
+      "N": 64,
+      "basis": "dct",
+      "method": "cn",
+      "rtol": 0.0001
+    },
+    {
+      "id": "turing_64_dct_cn_1e-06",
+      "system": "turing",
+      "N": 64,
+      "basis": "dct",
+      "method": "cn",
+      "rtol": 1e-06
+    },
+    {
+      "id": "turing_64_dct_bdf2_0.0001",
+      "system": "turing",
+      "N": 64,
+      "basis": "dct",
+      "method": "bdf2",
+      "rtol": 0.0001
+    },
+    {
+      "id": "turing_64_dct_bdf2_1e-06",
+      "system": "turing",
+      "N": 64,
+      "basis": "dct",
+      "method": "bdf2",
+      "rtol": 1e-06
+    },
+    {
+      "id": "hopf_64_periodic_homogeneous_0",
+      "system": "hopf",
+      "N": 64,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "hopf_128_periodic_homogeneous_0",
+      "system": "hopf",
+      "N": 128,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "turing_64_periodic_homogeneous_0",
+      "system": "turing",
+      "N": 64,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "turing_128_periodic_homogeneous_0",
+      "system": "turing",
+      "N": 128,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "schnakenberg_64_periodic_homogeneous_0",
+      "system": "schnakenberg",
+      "N": 64,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "schnakenberg_128_periodic_homogeneous_0",
+      "system": "schnakenberg",
+      "N": 128,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "gray_scott_64_periodic_homogeneous_0",
+      "system": "gray_scott",
+      "N": 64,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "gray_scott_128_periodic_homogeneous_0",
+      "system": "gray_scott",
+      "N": 128,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "schnakenberg_256_periodic_homogeneous_0",
+      "system": "schnakenberg",
+      "N": 256,
+      "basis": "periodic",
+      "method": "homogeneous",
+      "rtol": 0.0
+    },
+    {
+      "id": "turing_64_dct_homogeneous_0",
+      "system": "turing",
+      "N": 64,
+      "basis": "dct",
+      "method": "homogeneous",
+      "rtol": 0.0
+    }
+  ]
+}

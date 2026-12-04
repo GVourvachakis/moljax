@@ -1,0 +1,205 @@
+name: PC-M1 states
+
+on:
+  push:
+    branches: [run/pc-m1]
+
+permissions:
+  contents: read
+
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  PYTHONPATH: .
+  PYTHONDONTWRITEBYTECODE: '1'
+  MALLOC_ARENA_MAX: '4'
+  TMPDIR: ${{ github.workspace }}/.pc-tmp
+  MPLCONFIGDIR: ${{ github.workspace }}/.pc-tmp/matplotlib
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    outputs:
+      matrix: ${{ steps.request.outputs.matrix }}
+    steps:
+      - name: Fetch the public run commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Validate the request and expose the matrix
+        id: request
+        run: |
+          python3 - <<'PY'
+          import itertools, json, os
+          from pathlib import Path
+          request = json.loads(Path("benchmarks/results/pc_mf_run_request.json").read_text())
+          if request["stage"] != "states":
+              raise SystemExit("Registered measurement is on HOLD")
+          if request["seed"] != 42:
+              raise SystemExit("Unregistered seed")
+          cases = [(p,n,"periodic") for p in ("hopf","turing","schnakenberg","gray_scott")
+                   for n in (64,128)] + [("schnakenberg",256,"periodic"),("turing",64,"dct")]
+          expected = [(p,n,b,m,t) for (p,n,b),m,t in itertools.product(cases, ("cn","bdf2"), (1e-4,1e-6))]
+          expected += [(p,n,b,"homogeneous",0.0) for p,n,b in cases]
+          configs = request["configurations"]
+          actual = [(c["system"],c["N"],c["basis"],c["method"],c["rtol"]) for c in configs]
+          assert actual == expected
+          for c, (p,n,b,m,t) in zip(configs, expected, strict=True):
+              assert c["id"] == f"{p}_{n}_{b}_{m}_{t:g}"
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print("matrix=" + json.dumps({"include": configs}, separators=(",",":")), file=out)
+          PY
+
+  states:
+    needs: plan
+    name: states ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      CONFIG: ${{ toJSON(matrix) }}
+    steps:
+      - name: Fetch the public run commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$TMPDIR" archive
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: |
+          python -m pip --disable-pip-version-check install             jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Generate this archive with one integration process
+        run: |
+          python - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          request = json.loads(Path("benchmarks/results/pc_mf_run_request.json").read_text())
+          if request["stage"] != "states":
+              raise SystemExit("Registered measurement is on HOLD")
+          c = json.loads(os.environ["CONFIG"])
+          args = [str(c[k]) for k in ("system","N","basis","method","rtol")]
+          with open("archive/integration.log", "w") as log:
+              finished = subprocess.run(
+                  ["/usr/bin/time","-v","-o","archive/resources.txt",sys.executable,
+                   "-u","-m","benchmarks.pc_mean_field_study","archive","_runner",*args],
+                  stdout=log, stderr=subprocess.STDOUT, check=False,
+              )
+          for name in ("integration.log","resources.txt"):
+              p=Path("archive")/name
+              p.write_text(p.read_text().replace(os.environ["GITHUB_WORKSPACE"], ".")
+                           .replace(os.environ["HOME"], "~"))
+          Path("archive/exit_code").write_text(str(finished.returncode)+"\n")
+          PY
+      - name: Record status, CPU model and resource measurements
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import hashlib, json, os, re
+          from pathlib import Path
+          c=json.loads(os.environ["CONFIG"])
+          out=Path("archive")
+          out.mkdir(exist_ok=True)
+          record=out/(c["id"]+".json")
+          resources=out/"resources.txt"
+          text=resources.read_text() if resources.exists() else ""
+          cpu=next(row.split(":",1)[1].strip() for row in Path("/proc/cpuinfo").read_text().splitlines()
+                   if row.startswith("model name"))
+          match=re.search(r"Maximum resident set size \(kbytes\):\s*(\d+)",text)
+          phase=out/(c["id"]+".pass.json")
+          marker=json.loads(phase.read_text()) if phase.exists() else {}
+          exit_code=out/"exit_code"
+          code=int(exit_code.read_text()) if exit_code.exists() else None
+          row=json.loads(record.read_text()) if record.exists() else {
+              **c, "states":0, "accepted":None, "rejected":None, "status":None,
+          }
+          if row.get("status")==0 and row["states"]:
+              status="done"
+              reason=None
+              assert hashlib.sha256((out/row["file"]).read_bytes()).hexdigest()==row["sha256"]
+          elif code in (142,-14):
+              status="skipped"
+              reason="120-minute elapsed-time limit in " + marker.get("phase","unknown pass")
+          else:
+              status="failed"
+              reason=f"integrator status={row.get('status')}, worker exit={code}"
+          def field(prefix):
+              for line in text.splitlines():
+                  if line.lstrip().startswith(prefix):
+                      return line.rsplit(": ",1)[-1].strip()
+              return None
+          user, system=field("User time (seconds):"), field("System time (seconds):")
+          elapsed=field("Elapsed (wall clock) time")
+          row.update(outcome=status, reason=reason, cpu_model=cpu, run_id=os.environ["GITHUB_RUN_ID"],
+                     host="GitHub-hosted runner", peak_rss_kib=int(match[1]) if match else None,
+                     elapsed_wall=elapsed, cpu_seconds=float(user)+float(system)
+                     if user is not None and system is not None else None)
+          record.write_text(json.dumps(row,indent=2,allow_nan=False)+"\n")
+          files=sorted(p for p in out.iterdir() if p.is_file() and p.name!="SHA256SUMS")
+          (out/"SHA256SUMS").write_text("".join(
+              f"{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.name}\n" for p in files))
+          print(c["id"], status, reason or "archive verified", flush=True)
+          PY
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-state-${{ matrix.id }}
+          path: archive/
+          if-no-files-found: error
+
+  triage:
+    needs: [plan, states]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+    steps:
+      - name: Fetch the public run commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$TMPDIR" archives triage
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install only NumPy
+        run: python -m pip --disable-pip-version-check install numpy==2.5.4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-state-*
+          path: archives/
+      - name: Verify the matrix inventory and triage archived states
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          request = json.loads(Path("benchmarks/results/pc_mf_run_request.json").read_text())
+          if request["stage"] != "states":
+              raise SystemExit("Registered measurement is on HOLD")
+          for c in request["configurations"]:
+              root = Path("archives") / ("pc-state-" + c["id"])
+              if not (root/"SHA256SUMS").is_file():
+                  raise SystemExit("Missing artifact for " + c["id"])
+              subprocess.run(["sha256sum","-c","SHA256SUMS"], cwd=root, check=True)
+          PY
+          python -m benchmarks.pc_mean_field_analysis triage archives triage
+          (cd triage && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-triage
+          path: triage/
+          if-no-files-found: error
