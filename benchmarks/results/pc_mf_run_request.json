@@ -1,5 +1,5 @@
 {
-  "stage": "measure-smoke",
+  "stage": "measure",
   "seed": 42,
-  "run_ids": [47427841567]
+  "run_ids": []
 }
