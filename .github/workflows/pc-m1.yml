@@ -1,4 +1,4 @@
-name: PC-M1 states
+name: PC-M1 study
 
 on:
   push:
@@ -17,7 +17,31 @@ env:
   MPLCONFIGDIR: ${{ github.workspace }}/.pc-tmp/matplotlib
 
 jobs:
+  route:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      stage: ${{ steps.read.outputs.stage }}
+    steps:
+      - name: Fetch the public request commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/"$GITHUB_REPOSITORY".git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Check the requested stage
+        id: read
+        run: |
+          stage="$(jq -er .stage benchmarks/results/pc_mf_run_request.json)"
+          case "$stage" in
+            states|measure-smoke|measure|summarize) ;;
+            *) exit 2 ;;
+          esac
+          printf 'stage=%s\n' "$stage" >>"$GITHUB_OUTPUT"
+
   plan:
+    needs: route
+    if: needs.route.outputs.stage == 'states'
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     outputs:
@@ -202,4 +226,256 @@ jobs:
         with:
           name: pc-triage
           path: triage/
+          if-no-files-found: error
+
+  plan-measure:
+    needs: route
+    if: needs.route.outputs.stage == 'measure' || needs.route.outputs.stage == 'measure-smoke'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      matrix: ${{ steps.enumerate.outputs.matrix }}
+      jobs: ${{ steps.enumerate.outputs.jobs }}
+    steps:
+      - name: Fetch the public run commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/"$GITHUB_REPOSITORY".git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$TMPDIR" "$MPLCONFIGDIR"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47361488409
+          path: archives/
+      - name: Fetch only explicitly requested earlier checkpoint runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+          from benchmarks.pc_mean_field_runner import load_request
+          request = load_request(Path("benchmarks/results/pc_mf_run_request.json"))
+          for run_id in request.get("run_ids", []):
+              subprocess.run(
+                  ["gh", "run", "download", str(run_id), "--repo", os.environ["GITHUB_REPOSITORY"], "--pattern", "pc-plan",
+                   "--pattern", "pc-job-*", "--dir", f"history/{run_id}"],
+                  check=True,
+              )
+          PY
+      - name: Verify the states and freeze or recover the enumeration
+        id: enumerate
+        run: |
+          matrix="$(python -m benchmarks.pc_mean_field_runner plan benchmarks/results/pc_mf_run_request.json archives history planned)"
+          printf 'matrix=%s\n' "$matrix" >>"$GITHUB_OUTPUT"
+          printf 'jobs=%s\n' "$(jq '.index|length' <<<"$matrix")" >>"$GITHUB_OUTPUT"
+          cat planned/planning.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-plan
+          path: planned/
+          if-no-files-found: error
+
+  measure:
+    needs: [route, plan-measure]
+    if: needs.plan-measure.outputs.jobs != '0'
+    name: checkpoint ${{ matrix.index }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan-measure.outputs.matrix) }}
+    steps:
+      - name: Start the wall-clock budget
+        run: printf 'PC_MF_JOB_T0=%s\n' "$(date +%s)" >>"$GITHUB_ENV"
+      - name: Fetch the public run commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/"$GITHUB_REPOSITORY".git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$TMPDIR" "$MPLCONFIGDIR"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 47361488409
+          path: archives/
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: pc-plan
+          path: planned/
+      - name: Start this job's solve process and wait for the canary
+        id: first
+        env:
+          MATRIX_INDEX: ${{ matrix.index }}
+        run: |
+          remaining="$((330 * 60 - ($(date +%s) - PC_MF_JOB_T0)))"
+          if (( remaining <= 0 )); then exit 78; fi
+          nohup bash -c '
+            status=0
+            timeout --kill-after=30s "$(($1 + 60))" \
+              python -m benchmarks.pc_mean_field_runner work archives planned checkpoint "$2" "$1" canary || status=$?
+            printf "%s\n" "$status" >worker.exit.next
+            mv worker.exit.next worker.exit
+          ' worker "$remaining" "$MATRIX_INDEX" >worker.log 2>&1 </dev/null &
+          while [[ ! -f canary.ready && ! -f worker.exit ]]; do
+            if (( $(date +%s) - PC_MF_JOB_T0 >= 333 * 60 )); then exit 78; fi
+            sleep 2
+          done
+          if [[ -f canary.ready ]]; then printf '%s\n' 'ready=true' >>"$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: steps.first.outputs.ready == 'true'
+        with:
+          name: pc-canary-${{ matrix.index }}
+          path: canary/
+          if-no-files-found: error
+      - name: Wait for the same solve process and seal the checkpoint
+        if: always() && steps.first.outcome != 'skipped' && steps.first.outcome != 'cancelled'
+        env:
+          MATRIX_INDEX: ${{ matrix.index }}
+        run: |
+          while [[ ! -f worker.exit ]]; do
+            if (( $(date +%s) - PC_MF_JOB_T0 >= 333 * 60 )); then
+              printf '%s\n' 137 >worker.exit
+              break
+            fi
+            sleep 2
+          done
+          status="$(cat worker.exit)"
+          cat worker.log
+          python -m benchmarks.pc_mean_field_runner recover-checkpoint planned checkpoint "$MATRIX_INDEX" "$status"
+          if (( status != 0 && status != 124 && status != 137 )); then exit "$status"; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-job-${{ matrix.index }}
+          path: checkpoint/
+          if-no-files-found: error
+
+  smoke-check:
+    needs: [route, plan-measure, measure]
+    if: always() && needs.route.outputs.stage == 'measure-smoke' && needs.plan-measure.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Fetch the public run commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/"$GITHUB_REPOSITORY".git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$TMPDIR" "$MPLCONFIGDIR"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install NumPy and plotting dependencies
+        run: python -m pip --disable-pip-version-check install numpy==2.5.4 matplotlib==3.10.8
+      - name: Fetch only explicitly requested earlier checkpoint runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+          from benchmarks.pc_mean_field_runner import load_request
+          request = load_request(Path("benchmarks/results/pc_mf_run_request.json"))
+          for run_id in request.get("run_ids", []):
+              subprocess.run(
+                  ["gh", "run", "download", str(run_id), "--repo", os.environ["GITHUB_REPOSITORY"], "--pattern", "pc-plan",
+                   "--pattern", "pc-job-*", "--dir", f"history/{run_id}"],
+                  check=True,
+              )
+          PY
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-*
+          path: history/${{ github.run_id }}/
+      - name: Verify checkpoints, force resume planning and render smoke summary
+        run: |
+          mapfile -t earlier < <(jq -r '.run_ids[]?' benchmarks/results/pc_mf_run_request.json)
+          flags=()
+          if (( ${#earlier[@]} == 0 )); then flags+=(--smoke-check); fi
+          python -m benchmarks.pc_mean_field_runner summary history summary "${earlier[@]}" "$GITHUB_RUN_ID" "${flags[@]}"
+          if (( ${#earlier[@]} )); then jq -e '.counts.missing == 0' summary/pc_mean_field_study.json; fi
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-summary
+          path: summary/
+          if-no-files-found: error
+
+  summarize:
+    needs: route
+    if: needs.route.outputs.stage == 'summarize'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Fetch the public run commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/"$GITHUB_REPOSITORY".git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$TMPDIR" "$MPLCONFIGDIR"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install NumPy and plotting dependencies
+        run: python -m pip --disable-pip-version-check install numpy==2.5.4 matplotlib==3.10.8
+      - name: Fetch only explicitly requested earlier checkpoint runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          from pathlib import Path
+          from benchmarks.pc_mean_field_runner import load_request
+          request = load_request(Path("benchmarks/results/pc_mf_run_request.json"))
+          for run_id in request.get("run_ids", []):
+              subprocess.run(
+                  ["gh", "run", "download", str(run_id), "--repo", os.environ["GITHUB_REPOSITORY"], "--pattern", "pc-plan",
+                   "--pattern", "pc-job-*", "--dir", f"history/{run_id}"],
+                  check=True,
+              )
+          PY
+      - name: Render hosted summary without H6 inputs
+        run: |
+          mapfile -t earlier < <(jq -r '.run_ids[]' benchmarks/results/pc_mf_run_request.json)
+          python -m benchmarks.pc_mean_field_runner summary history summary "${earlier[@]}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-summary
+          path: summary/
           if-no-files-found: error
