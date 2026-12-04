@@ -907,14 +907,13 @@ def json_safe(value):
 def archive_rows(root):
     """Read verified records only. Do not follow analysis or pilot JSON files."""
     rows = {}
-    for path in sorted(root.rglob("*.json")):
+    paths = sorted([*root.glob("*.json"), *root.glob("pc-state-*/*.json")])
+    for path in paths:
         if not re.fullmatch(
             r"(hopf|turing|schnakenberg|gray_scott)_\d+_(periodic|dct)_"
             r"(cn|bdf2|homogeneous)_(0\.0001|1e-06|0|None)\.json",
             path.name,
         ):
-            continue
-        if path.parent != root and not path.parent.name.startswith("pc-state-"):
             continue
         row = json.loads(path.read_text())
         if not isinstance(row, dict) or not {"id", "system", "states"} <= row.keys():
