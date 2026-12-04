@@ -1,0 +1,282 @@
+{
+  "seed": 42,
+  "N": 64,
+  "rhs": "gaussian",
+  "arms": [
+    "fft_diffusion",
+    "mean_field"
+  ],
+  "note": "Selectors refer to the regenerated archive ordinals. Missing selectors block a canary, never trigger reselection.",
+  "cases": [
+    {
+      "system": "hopf",
+      "basis": "periodic",
+      "homogeneous": [
+        {
+          "method": "cn",
+          "h_rho": 1
+        },
+        {
+          "method": "cn",
+          "h_rho": 10
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 1
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 10
+        }
+      ],
+      "visited": [
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 7,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 1,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 7,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 5,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 4,
+          "h": "visited"
+        }
+      ]
+    },
+    {
+      "system": "turing",
+      "basis": "periodic",
+      "homogeneous": [
+        {
+          "method": "cn",
+          "h_rho": 1
+        },
+        {
+          "method": "cn",
+          "h_rho": 10
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 1
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 10
+        }
+      ],
+      "visited": [
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 8,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 6,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 4,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 5,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 7,
+          "h": "visited"
+        }
+      ]
+    },
+    {
+      "system": "schnakenberg",
+      "basis": "periodic",
+      "homogeneous": [
+        {
+          "method": "cn",
+          "h_rho": 1
+        },
+        {
+          "method": "cn",
+          "h_rho": 10
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 1
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 10
+        }
+      ],
+      "visited": [
+        {
+          "method": "bdf2",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 7,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 2,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 1,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 5,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 3,
+          "h": "visited"
+        }
+      ]
+    },
+    {
+      "system": "gray_scott",
+      "basis": "periodic",
+      "homogeneous": [
+        {
+          "method": "cn",
+          "h_rho": 1
+        },
+        {
+          "method": "cn",
+          "h_rho": 10
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 1
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 10
+        }
+      ],
+      "visited": [
+        {
+          "method": "cn",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 4,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 2,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 8,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 1,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 5,
+          "h": "visited"
+        }
+      ]
+    },
+    {
+      "system": "turing",
+      "basis": "dct",
+      "homogeneous": [
+        {
+          "method": "cn",
+          "h_rho": 1
+        },
+        {
+          "method": "cn",
+          "h_rho": 10
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 1
+        },
+        {
+          "method": "bdf2",
+          "h_rho": 10
+        }
+      ],
+      "visited": [
+        {
+          "method": "cn",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 2,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 4,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 6,
+          "h": "visited"
+        },
+        {
+          "method": "cn",
+          "rtol": 1e-06,
+          "snapshot_ordinal": 4,
+          "h": "visited"
+        },
+        {
+          "method": "bdf2",
+          "rtol": 0.0001,
+          "snapshot_ordinal": 8,
+          "h": "visited"
+        }
+      ]
+    }
+  ]
+}

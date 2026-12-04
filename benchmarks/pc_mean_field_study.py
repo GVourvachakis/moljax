@@ -9,12 +9,15 @@ import hashlib
 import itertools
 import json
 import math
+import os
+import signal
 import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from functools import partial
+from importlib.metadata import version
 from pathlib import Path
 from unittest.mock import patch
 
@@ -23,7 +26,15 @@ import jax.numpy as jnp
 import numpy as np
 
 import moljax
-from moljax.conditioning import numerical_range
+from benchmarks.pc_mean_field_analysis import (
+    APPLY_SAMPLES,
+    FORCED,
+    classification,
+    covariates,
+    descriptors,
+    is_laptop_environment,
+    spatial_terms,
+)
 from moljax.core import stepping
 from moljax.core.bc import BCType
 from moljax.core.dt_policy import PIDParams
@@ -65,9 +76,9 @@ CASES = (
 )
 TOLS = (1e-4, 1e-6)
 DRIVERS = ("cn", "bdf2")
-FORCED = (0.1, 0.3, 1.0, 3.0, 10.0)
 SEED = 42
 RUN_LIMIT = 20 * 60
+RUNNER_PASS_LIMIT = 120 * 60
 MEASURE_LIMIT = 6 * 3600
 HISTORY_BUDGET = 1_000_000_000
 
@@ -83,6 +94,11 @@ def sha(path):
 
 
 def log(path, values):
+    # JSON's non-finite sentinel is local to derived covariates, not residuals.
+    cov = values.get("covariates", {})
+    for k in ("r_infinity", "delta_mf"):
+        if k in cov and cov[k] is not None and not math.isfinite(cov[k]):
+            cov[k] = "Infinity"
     with path.open("a") as out:
         out.write(json.dumps(values, allow_nan=False) + "\n")
 
@@ -93,23 +109,39 @@ def read_log(path):
     return [json.loads(row) for row in path.read_text().splitlines()]
 
 
+def cpu_model():
+    with Path("/proc/cpuinfo").open() as stream:
+        return next(
+            line.split(":", 1)[1].strip() for line in stream if line.startswith("model name")
+        )
+
+
 def environment():
     if not Path(moljax.__file__).resolve().is_relative_to(ROOT / "moljax"):
         raise RuntimeError("moljax imported from the wrong tree")
     if jax.default_backend() != "cpu" or not jax.config.jax_enable_x64:
         raise RuntimeError("Enable CPU and x64 for this study")
     return {
-        "host": "laptop CPU (AMD Ryzen 7 5800H)",
+        "host": "GitHub-hosted runner"
+        if os.environ.get("GITHUB_ACTIONS") == "true"
+        else "laptop CPU (AMD Ryzen 7 5800H)",
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "matrix_index": int(os.environ["PC_MF_MATRIX_INDEX"])
+        if "PC_MF_MATRIX_INDEX" in os.environ
+        else None,
+        "cpu_model": cpu_model(),
         "python": sys.version.split()[0],
         "jax": jax.__version__,
         "jaxlib": jax.lib.__version__,
         "numpy": np.__version__,
+        "scipy": version("scipy"),
         "backend": "cpu",
         "x64": True,
         "commit": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
         ).strip(),
         "protocol_sha256": sha(ROOT / "benchmarks" / "results" / "PC_MF_PROTOCOL.md"),
+        "amendment_sha256": sha(ROOT / "benchmarks" / "results" / "PC_MF_AMENDMENT_A1.md"),
     }
 
 
@@ -292,16 +324,18 @@ class AcceptedSamples:
         )
 
 
-def state_worker(work, system, n, kind, method, tol):
+def state_worker(work, system, n, kind, method, tol, *, runner=False):
     tag = key(system, n, kind, method, tol)
     p = Problem(system, n, kind)
-    t0 = time.perf_counter()
+    t0, cpu0 = time.perf_counter(), time.process_time()
     # Full history when it fits. Sparse recording preserves the adaptive
     # controller, end time, step index and BDF2 predecessor.
     capacity = HISTORY_BUDGET // (8 * math.prod(p.shape)) - 2
     params = PIDParams(rtol=tol, atol=tol * 0.01, dt_max=5.0 if system == "gray_scott" else 1.0)
 
-    def run(max_steps, save_every):
+    passes = []
+
+    def integrate(max_steps, save_every):
         return jax.block_until_ready(
             adaptive_integrate(
                 p.model,
@@ -317,11 +351,37 @@ def state_worker(work, system, n, kind, method, tol):
             )
         )
 
-    result = run(capacity, 1)
-    replay = int(result.status) == StatusCode.MAX_STEPS_REACHED
-    if replay:
-        del result
-        result = run(2_000_000, 2_000_000)
+    def run(max_steps, save_every, phase):
+        start, cpu = time.perf_counter(), time.process_time()
+        if runner:
+            # SIGALRM's default disposition also stops a process blocked in XLA.
+            dump(work / (tag + ".pass.json"), {"phase": phase, "completed_passes": passes})
+            signal.signal(signal.SIGALRM, signal.SIG_DFL)
+            signal.alarm(RUNNER_PASS_LIMIT)
+        try:
+            answer = integrate(max_steps, save_every)
+        finally:
+            if runner:
+                signal.alarm(0)
+        passes.append(
+            {
+                "phase": phase,
+                "elapsed_seconds": time.perf_counter() - start,
+                "cpu_seconds": time.process_time() - cpu,
+            }
+        )
+        return answer
+
+    if runner:
+        # Count-only first, so that the job never runs a third integration pass.
+        result = run(2_000_000, 2_000_000, "count")
+        replay = True
+    else:
+        result = run(capacity, 1, "dense")
+        replay = int(result.status) == StatusCode.MAX_STEPS_REACHED
+        if replay:
+            del result
+            result = run(2_000_000, 2_000_000, "count")
     n_steps = int(result.n_accepted)
     info = {
         "id": tag,
@@ -343,9 +403,11 @@ def state_worker(work, system, n, kind, method, tol):
         if replay:
             # Re-run the same trajectory, capturing only selected transitions.
             # A different save_every keeps the ordinary cached executable apart.
+            if runner:
+                dump(work / (tag + ".json"), info | {"t_final": float(result.t_final)})
             endpoint = np.asarray(p.stack(result.y_final))
             with patch.object(stepping, "lax", AcceptedSamples(p, indices)):
-                sampled = run(2_000_000, 2_000_000 // 20)
+                sampled = run(2_000_000, 2_000_000 // 20, "replay")
             if (
                 int(sampled.status) != int(result.status)
                 or int(sampled.n_accepted) != n_steps
@@ -376,6 +438,13 @@ def state_worker(work, system, n, kind, method, tol):
         )
         info.update(file=path.name, sha256=sha(path), states=len(indices))
     info["seconds"] = time.perf_counter() - t0
+    if runner:
+        info |= {
+            "cpu_seconds": time.process_time() - cpu0,
+            "passes": passes,
+            "provenance": environment(),
+            "t_final": float(result.t_final),
+        }
     dump(work / (tag + ".json"), info)
 
 
@@ -447,7 +516,7 @@ def states(work, workers=1):
 
 def input_rows(work, *, dropped=()):
     for row in json.loads((work / "states.json").read_text()):
-        if not row["states"] or is_dropped(row, dropped):
+        if not row["states"] or row["rtol"] is None or is_dropped(row, dropped):
             continue
         path = work / row["file"]
         if sha(path) != row["sha256"]:
@@ -463,28 +532,16 @@ def input_rows(work, *, dropped=()):
                     "t": float(arrays["times"][i]),
                     "h": float(arrays["h"][i]),
                     "h_prev": float(arrays["h_prev"][i]),
+                    "archive": {
+                        "sha256": row["sha256"],
+                        "host": row.get("provenance", {}).get("host"),
+                        "run_id": row.get("provenance", {}).get("run_id"),
+                    },
                 }
 
 
-def descriptors(blocks):
-    flat = np.asarray(blocks).reshape(-1, 2, 2)
-    mean = flat.mean(axis=0)
-    fluct = flat - mean
-    spectral = np.linalg.eigvals
-
-    def symmetry(m):
-        return (m + np.swapaxes(m, -1, -2)) / 2
-
-    return {
-        "rho_mean": float(abs(spectral(mean)).max()),
-        "rho_fluct_max": float(abs(spectral(fluct)).max()),
-        "symmetric_mean_max": float(np.linalg.eigvalsh(symmetry(mean)).max()),
-        "symmetric_local_max": float(np.linalg.eigvalsh(symmetry(flat)).max()),
-        "relative_fluctuation": float(np.linalg.norm(fluct) / np.linalg.norm(flat)),
-    }
-
-
-def seconds(action, x, samples=50):
+def seconds(action, x, samples=APPLY_SAMPLES):
+    action = jax.jit(action)
     jax.block_until_ready(action(x))
     times = []
     for _ in range(samples):
@@ -492,10 +549,12 @@ def seconds(action, x, samples=50):
         jax.block_until_ready(action(x))
         times.append(time.perf_counter() - tick)
     q25, q75 = np.quantile(times, [0.25, 0.75])
-    return {"median": float(np.median(times)), "iqr": float(q75 - q25)}
+    return {"median": float(np.median(times)), "iqr": float(q75 - q25), "samples": samples}
 
 
 def fov(p, blocks, gh, data, method):
+    from moljax.conditioning import numerical_range
+
     action = partial(p.applied, blocks=blocks, gh=gh, data=data, method=method)
     zero = jnp.zeros(math.prod(p.shape))
     _, vjp = jax.vjp(action, zero)
@@ -548,50 +607,90 @@ def directions(p):
     return {"gaussian": jnp.asarray(z.ravel()), "smooth": jnp.asarray(smooth.ravel())}
 
 
+def measurement_methods(n, basis):
+    return [
+        m
+        for m in mf.METHODS
+        if not (n != 64 and m in ("identity", "pointwise_block_jacobi"))
+        and not (basis != "periodic" and m == "mean_field_midrange")
+    ]
+
+
+def laptop_apply_cost(system, n, basis):
+    """Time one representative prepared operator per (system, N, basis, arm)."""
+    env = environment()
+    if not is_laptop_environment(env):
+        raise RuntimeError("The separate H6 stage needs the pinned laptop environment")
+    p = Problem(system, n, basis)
+    blocks = p.blocks(p.steady)
+    gh = 0.01
+    data = mf.prepare(blocks, p.symbol, p.diffusion, gh, kind=p.kind)
+    vector = directions(p)["gaussian"].reshape(p.shape)
+    matvec = seconds(partial(p.assemble, blocks=blocks, gh=gh), vector)
+    records = [
+        {
+            "system": system,
+            "N": n,
+            "basis": basis,
+            "method": arm,
+            "apply": seconds(partial(mf.apply, data=data, method=arm, kind=basis), vector),
+            "matvec": matvec,
+        }
+        for arm in measurement_methods(n, basis)
+    ]
+    return {"stage": "laptop_apply_cost", "provenance": env, "records": records}
+
+
+def solve_with_status(action, inverse, preconditioned_action, b):
+    if bool(jnp.all(jnp.isfinite(preconditioned_action(b)))):
+        stats = mf.right_gmres(action, inverse, b, right_action=preconditioned_action)
+    else:
+        stats = {
+            "iterations": 0,
+            "converged": False,
+            "breakdown": False,
+            "physical_converged": False,
+            "physical_relative_residual": None,
+            "status": "non-finite preconditioned action",
+        }
+    for field in ("physical_relative_residual", "final_relative_residual"):
+        if stats.get(field) is not None and not math.isfinite(stats[field]):
+            stats[field] = None
+    stats["classification"] = classification(stats)
+    stats["rhs_zero"] = bool(jnp.linalg.norm(b) == 0)
+    return stats
+
+
 def run_cell(p, row, blocks, gh, h, ratio, method, probe=False):
     data = mf.prepare(blocks, p.symbol, p.diffusion, gh, kind=p.kind)
     matvec = partial(p.assemble, blocks=blocks, gh=gh)
-    timing_x = jnp.asarray(row["state"])
-    mv_time = seconds(matvec, timing_x)
     rhs = directions(p)
     rhs["newton"] = p.newton_rhs(row["state"], row["prev"], row["t"], h, ratio, method=method)
-    methods = (
-        mf.METHODS
-        if p.shape[0] == 64
-        else tuple(m for m in mf.METHODS if m not in ("identity", "pointwise_block_jacobi"))
-    )
-    solves, applies = {}, {}
-    for name in methods:
+    solves = {}
+    for name in measurement_methods(p.shape[0], p.kind):
         inverse = partial(mf.apply, data=data, method=name, kind=p.kind)
         act = partial(p.applied, blocks=blocks, gh=gh, data=data, method=name)
-        applies[name] = seconds(inverse, timing_x)
-
-        def inv_vec(y):
-            return inverse(y.reshape(p.shape)).reshape(-1)
-
-        results = {}
-        for label, b in rhs.items():
-            start = time.perf_counter()
-            if bool(jnp.all(jnp.isfinite(act(b)))):
-                stats = mf.right_gmres(
-                    lambda x: matvec(x.reshape(p.shape)).reshape(-1), inv_vec, b, right_action=act
-                )
-            else:
-                stats = {
-                    "iterations": 0,
-                    "converged": False,
-                    "breakdown": False,
-                    "physical_converged": False,
-                    "physical_relative_residual": None,
-                    "status": "non-finite preconditioned action",
-                }
-            for field in ("physical_relative_residual", "final_relative_residual"):
-                if stats.get(field) is not None and not math.isfinite(stats[field]):
-                    stats[field] = None
-            stats["seconds"] = time.perf_counter() - start
-            results[label] = stats
+        results = {
+            label: solve_with_status(
+                lambda x: matvec(x.reshape(p.shape)).reshape(-1),
+                lambda y: inverse(y.reshape(p.shape)).reshape(-1),
+                act,
+                b,
+            )
+            for label, b in rhs.items()
+        }
         solves[name] = results
-    result = {"solves": solves, "apply_seconds": applies, "matvec_seconds": mv_time}
+    spatial = spatial_terms(np.asarray(blocks), p.grid.dx, np.asarray(p.diffusion), p.kind)
+    inputs = covariates(spatial, gh, p.kind)
+    fallback = {"mean_field": int(data[4])}
+    if p.kind == "periodic":
+        fallback["mean_field_midrange"] = int(data[5])
+    result = {
+        "solves": solves,
+        "fallback_modes": fallback,
+        "covariates": inputs,
+        "provenance": environment(),
+    }
     if row["rtol"] is None:
         # Only the reaction blocks differ between A and P_MF. The diagonal
         # and squared norm of the FD Laplacian come from the spectral trace.
@@ -602,7 +701,10 @@ def run_cell(p, row, blocks, gh, h, ratio, method, probe=False):
         modal = np.eye(2)[None, None, :, :] - gh * (
             diag[..., None, None] * np.diag(p.diffusion) + np.asarray(mean)
         )
-        fluct = gh * np.linalg.norm(np.asarray(blocks - mean))
+        fluct = gh * math.sqrt(
+            np.linalg.norm(np.asarray(blocks - mean)) ** 2
+            + fallback["mean_field"] * np.linalg.norm(np.asarray(mean)) ** 2
+        )
         result["relative_frobenius_defect"] = float(
             fluct / math.hypot(np.linalg.norm(modal), fluct)
         )
@@ -813,10 +915,49 @@ def measure(work):
     dump(work / "plan.json", {**plan, "status": "complete"})
 
 
+def homogeneous_archive(work, system, n, kind):
+    p = Problem(system, n, kind)
+    tag = key(system, n, kind, "homogeneous", 0.0)
+    path = work / (tag + ".npz")
+    np.savez_compressed(
+        path,
+        states=np.asarray(p.steady)[None, ...],
+        indices=[0],
+        times=[0.0],
+        h=[0.0],
+        h_prev=[0.0],
+    )
+    dump(
+        work / (tag + ".json"),
+        {
+            "id": tag,
+            "system": system,
+            "N": n,
+            "basis": kind,
+            "rtol": None,
+            "method": "homogeneous",
+            "states": 1,
+            "status": int(StatusCode.SUCCESS),
+            "accepted": 0,
+            "rejected": 0,
+            "file": path.name,
+            "sha256": sha(path),
+            "seconds": 0.0,
+            "cpu_seconds": 0.0,
+            "passes": [],
+            "t_final": 0.0,
+            "provenance": environment(),
+        },
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work_dir", type=Path)
-    parser.add_argument("command", choices=("states", "measure", "summarize", "_state"))
+    parser.add_argument(
+        "command",
+        choices=("states", "measure", "summarize", "_state", "_runner", "laptop-apply-cost"),
+    )
     parser.add_argument("cell", nargs="*")
     parser.add_argument(
         "--workers", type=int, default=1, help="parallel trajectory workers (states only)"
@@ -828,14 +969,29 @@ def main():
 
         summarize(args.work_dir, ROOT / "benchmarks" / "results")
     elif args.command == "states":
-        states(args.work_dir, args.workers)
+        parser.error("local trajectory production is on HOLD; use the authorised runner stage")
+    elif args.command == "laptop-apply-cost":
+        system, n, basis = args.cell
+        if int(n) != 8:
+            parser.error("production laptop apply-cost timing is on HOLD")
+        dump(
+            args.work_dir / "laptop_apply_cost_smoke.json", laptop_apply_cost(system, int(n), basis)
+        )
+    elif args.command == "_runner":
+        if os.environ.get("GITHUB_ACTIONS") != "true":
+            parser.error("runner trajectories require GitHub Actions")
+        environment()
+        system, n, kind, method, tol = args.cell
+        if method == "homogeneous":
+            homogeneous_archive(args.work_dir, system, int(n), kind)
+        else:
+            state_worker(args.work_dir, system, int(n), kind, method, float(tol), runner=True)
     elif args.command == "_state":
         environment()
         system, n, kind, method, tol = args.cell
         state_worker(args.work_dir, system, int(n), kind, method, float(tol))
     else:
-        environment()
-        measure(args.work_dir)
+        parser.error("registered measurement is on HOLD; only state generation is authorised")
 
 
 if __name__ == "__main__":
