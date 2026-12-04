@@ -304,7 +304,7 @@ def laptop_timing_index(payload):
 def pairs(rows, left, right, *, laptop_timings=None):
     for row in rows:
         a, b = row["solves"][left], row["solves"][right]
-        for rhs in a:
+        for rhs in sorted(a.keys() & b.keys()):
             cls_x, cls_y = classification(a[rhs]), classification(b[rhs])
             if cls_x != "valid" or cls_y == "defective":
                 yield math.inf
@@ -446,6 +446,8 @@ def assess(rows, inventory, complete, *, laptop_costs=None):
             negative[system][order] = {
                 "median_iterations": counts,
                 "more_than_fft": not counts[FFT]["censored"]
+                and counts[order]["median"] is not None
+                and counts[FFT]["median"] is not None
                 and counts[order]["median"] > counts[FFT]["median"],
             }
 

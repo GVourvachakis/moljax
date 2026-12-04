@@ -661,39 +661,16 @@ def solve_with_status(action, inverse, preconditioned_action, b):
     return stats
 
 
-def run_cell(p, row, blocks, gh, h, ratio, method, probe=False):
+def prepare_cell(p, row, blocks, gh, h, ratio, method):
     data = mf.prepare(blocks, p.symbol, p.diffusion, gh, kind=p.kind)
-    matvec = partial(p.assemble, blocks=blocks, gh=gh)
     rhs = directions(p)
     rhs["newton"] = p.newton_rhs(row["state"], row["prev"], row["t"], h, ratio, method=method)
-    solves = {}
-    for name in measurement_methods(p.shape[0], p.kind):
-        inverse = partial(mf.apply, data=data, method=name, kind=p.kind)
-        act = partial(p.applied, blocks=blocks, gh=gh, data=data, method=name)
-        results = {
-            label: solve_with_status(
-                lambda x: matvec(x.reshape(p.shape)).reshape(-1),
-                lambda y: inverse(y.reshape(p.shape)).reshape(-1),
-                act,
-                b,
-            )
-            for label, b in rhs.items()
-        }
-        solves[name] = results
     spatial = spatial_terms(np.asarray(blocks), p.grid.dx, np.asarray(p.diffusion), p.kind)
-    inputs = covariates(spatial, gh, p.kind)
     fallback = {"mean_field": int(data[4])}
     if p.kind == "periodic":
         fallback["mean_field_midrange"] = int(data[5])
-    result = {
-        "solves": solves,
-        "fallback_modes": fallback,
-        "covariates": inputs,
-        "provenance": environment(),
-    }
+    result = {"fallback_modes": fallback, "covariates": covariates(spatial, gh, p.kind)}
     if row["rtol"] is None:
-        # Only the reaction blocks differ between A and P_MF. The diagonal
-        # and squared norm of the FD Laplacian come from the spectral trace.
         mean = jnp.mean(blocks, axis=(0, 1))
         diag = np.asarray(p.symbol)
         if p.kind == "periodic":
@@ -708,6 +685,25 @@ def run_cell(p, row, blocks, gh, h, ratio, method, probe=False):
         result["relative_frobenius_defect"] = float(
             fluct / math.hypot(np.linalg.norm(modal), fluct)
         )
+    return data, rhs, result
+
+
+def solve_cell(p, blocks, gh, data, name, b):
+    return solve_with_status(
+        lambda x: p.assemble(x.reshape(p.shape), blocks, gh).reshape(-1),
+        lambda y: mf.apply(y.reshape(p.shape), data, method=name, kind=p.kind).reshape(-1),
+        partial(p.applied, blocks=blocks, gh=gh, data=data, method=name),
+        b,
+    )
+
+
+def run_cell(p, row, blocks, gh, h, ratio, method, probe=False):
+    data, rhs, result = prepare_cell(p, row, blocks, gh, h, ratio, method)
+    result["solves"] = {
+        name: {label: solve_cell(p, blocks, gh, data, name, b) for label, b in rhs.items()}
+        for name in measurement_methods(p.shape[0], p.kind)
+    }
+    result["provenance"] = environment()
     if probe:
         result["fov"] = {
             name: fov(p, blocks, gh, data, name) for name in ("fft_diffusion", "mean_field")
@@ -862,7 +858,7 @@ def measure(work):
             sel = (row["system"], row["basis"])
             score = desc["relative_fluctuation"]
             if score > maxima.get(sel, (-1, ""))[0]:
-                maxima[sel] = (score, row["id"])
+                maxima[sel] = (score, row["id"], row["N"])
 
     for p, samples in group_states(work, dropped=dropped):
         for row in samples:
@@ -876,7 +872,7 @@ def measure(work):
             homogeneous_fov = (
                 row["rtol"] is None
                 and row["method"] == "cn"
-                and tag.split("_")[1] == maxima.get(sel, (None, "_0_"))[1].split("_")[1]
+                and row["N"] == maxima.get(sel, (None, None, None))[2]
             )
             chosen_fov = homogeneous_fov or tag == maxima.get(sel, (0, None))[1]
             for label, h, scaled_h in step_sizes(row, desc["rho_mean"]):
