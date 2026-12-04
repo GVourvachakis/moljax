@@ -304,7 +304,7 @@ def laptop_timing_index(payload):
 def pairs(rows, left, right, *, laptop_timings=None):
     for row in rows:
         a, b = row["solves"][left], row["solves"][right]
-        for rhs in a:
+        for rhs in sorted(a.keys() & b.keys()):
             cls_x, cls_y = classification(a[rhs]), classification(b[rhs])
             if cls_x != "valid" or cls_y == "defective":
                 yield math.inf
@@ -446,6 +446,8 @@ def assess(rows, inventory, complete, *, laptop_costs=None):
             negative[system][order] = {
                 "median_iterations": counts,
                 "more_than_fft": not counts[FFT]["censored"]
+                and counts[order]["median"] is not None
+                and counts[FFT]["median"] is not None
                 and counts[order]["median"] > counts[FFT]["median"],
             }
 
@@ -907,14 +909,13 @@ def json_safe(value):
 def archive_rows(root):
     """Read verified records only. Do not follow analysis or pilot JSON files."""
     rows = {}
-    for path in sorted(root.rglob("*.json")):
+    paths = sorted([*root.glob("*.json"), *root.glob("pc-state-*/*.json")])
+    for path in paths:
         if not re.fullmatch(
             r"(hopf|turing|schnakenberg|gray_scott)_\d+_(periodic|dct)_"
             r"(cn|bdf2|homogeneous)_(0\.0001|1e-06|0|None)\.json",
             path.name,
         ):
-            continue
-        if path.parent != root and not path.parent.name.startswith("pc-state-"):
             continue
         row = json.loads(path.read_text())
         if not isinstance(row, dict) or not {"id", "system", "states"} <= row.keys():

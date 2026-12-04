@@ -40,3 +40,4 @@ CPU only (laptop CPU (AMD Ryzen 7 5800H)). Iteration counts are the primary evid
 
 ## Change log
 - 2026-12-04: Amendment A1 (PC_MF_AMENDMENT_A1.md), registered before the registered GMRES, FoV and apply-cost measurements; preliminary pilot and harness-check data are disclosed there and excluded.
+- 2026-12-04: Amendment A2 (PC_MF_AMENDMENT_A2.md), registered after the runner states stage and before any registered GMRES, FoV or apply-cost measurement.

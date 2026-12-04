@@ -526,3 +526,21 @@ def test_a1_host_gate_uses_matrix_order_and_classification():
     reference = {"steady": h1, "visited": visited}
     jobs = {20: {"steady": h1, "visited": capped}, 3: reference, 5: reference}
     assert host_gate(jobs) == {"reference": 3, "pool": [3, 5], "separate": [20]}
+
+
+def test_archive_scan_does_not_read_nested_runs_or_pilots(tmp_path):
+    import json
+
+    from benchmarks.pc_mean_field_analysis import archive_rows
+
+    tag = "hopf_64_periodic_cn_0.0001"
+    name = tag + ".json"
+    remote = tmp_path / "runner" / "123"
+    artifact = remote / ("pc-state-" + tag)
+    artifact.mkdir(parents=True)
+    metadata = {"id": tag, "system": "hopf", "states": 0}
+    (tmp_path / name).write_text(json.dumps(metadata | {"accepted": 10}))
+    (artifact / name).write_text(json.dumps(metadata | {"accepted": 11}))
+    (tmp_path / "pilot_anchor.json").write_text("sealed, not an archive")
+    assert archive_rows(tmp_path)[tag][0]["accepted"] == 10
+    assert archive_rows(remote)[tag][0]["accepted"] == 11
