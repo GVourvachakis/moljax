@@ -933,6 +933,7 @@ def archive_rows(root):
 
 
 def write_rows(path, rows):
+    rows = list(rows)
     fields = list(dict.fromkeys(k for row in rows for k in row)) or ["id"]
     with path.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields)

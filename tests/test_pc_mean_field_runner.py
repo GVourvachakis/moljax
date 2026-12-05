@@ -1,5 +1,6 @@
 """A2 planner, checkpoint and hypothesis regressions on small fixtures."""
 
+import csv
 from collections import Counter
 
 import pytest
@@ -207,3 +208,89 @@ def test_published_canary_is_the_verified_prefix(tmp_path):
     meta, canary = runner.checkpoint_rows(out, "plan")
     assert meta["status"] == "canary complete"
     assert canary == [{"canary": True, "id": "fixed"}]
+
+
+def test_write_rows_keeps_generator_rows(tmp_path):
+    path = tmp_path / "table.csv"
+    runner.analysis.write_rows(path, ({"id": i, f"column{i}": i**2} for i in range(3)))
+    with path.open(newline="") as stream:
+        assert list(csv.reader(stream)) == [
+            ["id", "column0", "column1", "column2"],
+            ["0", "0", "", ""],
+            ["1", "", "1", ""],
+            ["2", "", "", "4"],
+        ]
+
+
+def test_summary_csvs_match_json_sources(tmp_path, monkeypatch):
+    plan = small_plan() | {"smoke": True, "inventory": [], "code_blobs": {}}
+    canaries = [record(item, canary=True) for item in plan["canaries"]]
+    solve = record(plan["items"][-1], canary=False, count=3) | {
+        "run_id": 1,
+        "matrix_index": 0,
+        "covariates": {"sigma_min": 0.125},
+    }
+    source = tmp_path / "checkpoint.jsonl"
+    source.write_text(runner.canonical(solve) + "\n")
+    h6 = tmp_path / "h6.json"
+    h6.write_text(
+        runner.canonical(
+            {
+                "session": 1,
+                "seed": 42,
+                "records": [
+                    {
+                        "system": "gray_scott",
+                        "N": 8,
+                        "basis": "periodic",
+                        "method": "mean_field",
+                        "apply": {"median": 1e-6},
+                        "matvec": {"median": 2e-6},
+                    }
+                ],
+            }
+        )
+    )
+    monkeypatch.setattr(runner, "existing_plan", lambda *_: (plan, "digest"))
+    monkeypatch.setattr(
+        runner,
+        "load_runs",
+        lambda *_: {(1, 0): ({"status": "complete"}, [*canaries, runner.load(source)])},
+    )
+    monkeypatch.setattr(reporting, "hypotheses", lambda *_: ({"H8a": {"by_solve": {}}}, {}, []))
+    monkeypatch.setattr(reporting, "render", lambda _: "")
+    monkeypatch.setattr(reporting, "diagnostic_figure", lambda *_: None)
+    monkeypatch.setattr(runner.analysis, "figures", lambda *_: [])
+
+    out = tmp_path / "summary"
+    reporting.summarize(tmp_path, [1], out, [h6])
+    result = runner.load(out / "pc_mean_field_study.json")
+    raw = runner.load(source)
+    session = result["apply_cost_sessions"][0]
+    cost = session["records"][0]
+
+    def rows(name):
+        with (out / name).open(newline="") as stream:
+            return list(csv.DictReader(stream))
+
+    def strings(row):
+        return {key: "" if value is None else str(value) for key, value in row.items()}
+
+    assert rows("g_host.csv") == [strings(row) for row in result["G_host"]["jobs"]]
+    assert rows("solve_counts.csv") == [
+        strings({"arm": arm, **counts}) for arm, counts in sorted(result["classifications"].items())
+    ]
+    assert rows("solves.csv") == [
+        strings(
+            {key: raw[key] for key in ("id", "run_id", "matrix_index", *reporting.SOLVE_FIELDS)}
+            | {"arm": raw["item"][2], "rhs": raw["item"][3]}
+            | raw["covariates"]
+        )
+    ]
+    assert rows("apply_costs.csv") == [
+        strings(
+            {key: session[key] for key in ("session", "seed")}
+            | {key: cost[key] for key in ("system", "N", "basis", "method")}
+            | {"apply_median": cost["apply"]["median"], "matvec_median": cost["matvec"]["median"]}
+        )
+    ]
