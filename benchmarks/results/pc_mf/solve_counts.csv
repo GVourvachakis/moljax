@@ -1,0 +1,8 @@
+arm,valid,censored,defective
+fft_after_point,5790,990,0
+fft_diffusion,6218,562,0
+identity,3008,742,0
+mean_field,6314,466,0
+mean_field_midrange,5526,504,0
+point_after_fft,5756,1024,0
+pointwise_block_jacobi,2436,1314,0

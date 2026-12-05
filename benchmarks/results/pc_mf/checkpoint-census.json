@@ -1,0 +1,35 @@
+{
+  "classification_rule": "A1.5",
+  "cpu_models": {
+    "AMD EPYC 7763 64-Core Processor": 10,
+    "AMD EPYC 9V45 96-Core Processor": 7,
+    "AMD EPYC 9V74 80-Core Processor": 7,
+    "INTEL(R) XEON(R) PLATINUM 8573C": 1,
+    "Intel(R) Xeon(R) 6975P-C": 22
+  },
+  "jobs": 47,
+  "plan_sha256": "0fe6d78f122d3a0876f2370656ded7c9f5a1144634b3a38db243a748733787f7",
+  "pooled_jobs": 47,
+  "pooled_missing": [],
+  "raw_missing": [],
+  "reference": [
+    47429103216,
+    0
+  ],
+  "runs": [
+    {
+      "artifact_expires": [
+        "2027-03-04T21:29:28Z"
+      ],
+      "artifacts": 95,
+      "commit": "31e6bceea05f30ee5cf653c58b3580a4efb85f08",
+      "files_verified": 192,
+      "jobs": 47,
+      "newly_pooled": 40690,
+      "pending": {},
+      "pooled_total": 40690,
+      "raw": 40690,
+      "run": 47429103216
+    }
+  ]
+}

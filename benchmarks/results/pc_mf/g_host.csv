@@ -1,0 +1,48 @@
+run_id,matrix_index,cpu_model,status,complete_canary,H1_identical,within,other,classifications_agree,pooled,checkpoints
+47429103216,0,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,861
+47429103216,1,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,861
+47429103216,2,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,861
+47429103216,3,AMD EPYC 9V45 96-Core Processor,complete,True,True,50,50,True,True,861
+47429103216,4,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,861
+47429103216,5,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,861
+47429103216,6,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,856
+47429103216,7,AMD EPYC 9V45 96-Core Processor,complete,True,True,50,50,True,True,856
+47429103216,8,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,856
+47429103216,9,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,856
+47429103216,10,AMD EPYC 9V45 96-Core Processor,complete,True,True,50,50,True,True,881
+47429103216,11,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,881
+47429103216,12,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,881
+47429103216,13,AMD EPYC 9V74 80-Core Processor,complete,True,True,50,50,True,True,881
+47429103216,14,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,881
+47429103216,15,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,881
+47429103216,16,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,881
+47429103216,17,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,881
+47429103216,18,AMD EPYC 9V45 96-Core Processor,complete,True,True,50,50,True,True,863
+47429103216,19,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,863
+47429103216,20,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,863
+47429103216,21,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,863
+47429103216,22,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,23,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,24,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,25,AMD EPYC 9V74 80-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,26,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,27,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,28,AMD EPYC 9V74 80-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,29,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,30,AMD EPYC 9V74 80-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,31,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,32,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,33,AMD EPYC 9V45 96-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,34,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,35,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,36,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,37,AMD EPYC 9V74 80-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,38,AMD EPYC 9V74 80-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,39,AMD EPYC 9V45 96-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,40,INTEL(R) XEON(R) PLATINUM 8573C,complete,True,True,50,50,True,True,864
+47429103216,41,AMD EPYC 7763 64-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,42,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,43,AMD EPYC 9V45 96-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,44,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
+47429103216,45,AMD EPYC 9V74 80-Core Processor,complete,True,True,50,50,True,True,864
+47429103216,46,Intel(R) Xeon(R) 6975P-C,complete,True,True,50,50,True,True,864
