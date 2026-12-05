@@ -1,6 +1,6 @@
 # PC-M1 Stage summary
 
-On the CPU states sampled by this study, mean-field preconditioning met the registered iteration-benefit test for Brusselator Turing only. The mesh criterion failed, so the design-note gate was not met. Under the registered rule, any follow-on integrator study would be restricted to Turing.
+On the visited states sampled by this study, mean-field preconditioning met the registered iteration-benefit test for Brusselator Turing only. The mesh criterion failed, so the design-note gate was not met. Under the registered rule, any follow-on integrator study would be restricted to Turing.
 
 Source: `pc_mean_field_study.json`, `/hypotheses/decision`.
 
@@ -10,7 +10,7 @@ The [protocol](../PC_MF_PROTOCOL.md), [Amendment A1](../PC_MF_AMENDMENT_A1.md) a
 
 Source: `pc_mean_field_study.json`, `/trajectory_inventory`.
 
-The tested steps were the visited step and the five forced values of h·ρ(J̄) 0.1, 0.3, 1, 3 and 10 (forced values only at homogeneous states). The right-hand sides were the Newton residual, a seeded Gaussian vector and a seeded low-pass field. The arms were FFT diffusion, mean-field, both multiplicative orders, identity and pointwise block-Jacobi (the last two at N = 64 only), and the descriptive midrange arm (periodic only). The DCT mean-field arm uses weighted per-mode blocks.
+The tested steps were the visited step and the five forced values of h·ρ(J̄) 0.1, 0.3, 1, 3 and 10 (homogeneous states have the forced values only). The right-hand sides were the Newton residual, a seeded Gaussian vector and a seeded low-pass field. The arms were FFT diffusion, mean-field, both multiplicative orders, identity and pointwise block-Jacobi (the last two at N = 64 only), and the descriptive midrange arm (periodic only). The DCT mean-field arm uses weighted per-mode blocks.
 
 Source: `enumeration.json`, `/items`.
 
@@ -74,6 +74,43 @@ Source: `pc_mean_field_study.json`, `/hypotheses/H2`.
 | Brusselator Turing (DCT) | Yes | 4/4 | 387/387 | 40 | 9 |
 
 Source: `pc_mean_field_study.json`, `/hypotheses/H2/by_system`.
+
+| System | N | Forced h·ρ or visited | Least-favourable median MF/FFT | n |
+| --- | ---: | --- | ---: | ---: |
+| Gray–Scott | 64 | 1.0 | 0.611 | 120 |
+| Gray–Scott | 64 | 3.0 | 0.436 | 120 |
+| Gray–Scott | 64 | 10.0 | 0.250 | 120 |
+| Gray–Scott | 128 | 1.0 | 0.750 | 120 |
+| Gray–Scott | 128 | 3.0 | 0.553 | 120 |
+| Gray–Scott | 128 | 10.0 | 0.290 | 120 |
+| Brusselator Hopf | 64 | 1.0 | 1.000 | 120 |
+| Brusselator Hopf | 64 | 3.0 | ∞ | 120 |
+| Brusselator Hopf | 64 | 10.0 | ∞ | 120 |
+| Brusselator Hopf | 128 | 1.0 | 1.018 | 120 |
+| Brusselator Hopf | 128 | 3.0 | ∞ | 120 |
+| Brusselator Hopf | 128 | 10.0 | ∞ | 120 |
+| Schnakenberg | 64 | 1.0 | 0.6875 | 120 |
+| Schnakenberg | 64 | 3.0 | 0.591 | 120 |
+| Schnakenberg | 64 | 10.0 | 0.538 | 120 |
+| Schnakenberg | 64 | visited | 0.537 | 87 |
+| Schnakenberg | 128 | 1.0 | 0.6875 | 120 |
+| Schnakenberg | 128 | 3.0 | 0.583 | 120 |
+| Schnakenberg | 128 | 10.0 | 0.544 | 120 |
+| Schnakenberg | 128 | visited | 0.540 | 87 |
+| Brusselator Turing | 64 | 1.0 | 0.595 | 120 |
+| Brusselator Turing | 64 | 3.0 | 0.422 | 120 |
+| Brusselator Turing | 64 | 10.0 | 0.367 | 120 |
+| Brusselator Turing | 64 | visited | 0.545 | 27 |
+| Brusselator Turing | 128 | 1.0 | 0.579 | 120 |
+| Brusselator Turing | 128 | 3.0 | 0.415 | 120 |
+| Brusselator Turing | 128 | 10.0 | 0.376 | 120 |
+| Brusselator Turing | 128 | visited | 0.308 | 15 |
+| Brusselator Turing (DCT) | 64 | 1.0 | 0.591 | 120 |
+| Brusselator Turing (DCT) | 64 | 3.0 | 0.404 | 120 |
+| Brusselator Turing (DCT) | 64 | 10.0 | 0.333 | 120 |
+| Brusselator Turing (DCT) | 64 | visited | 0.550 | 27 |
+
+Source: `pc_mean_field_study.json`, `/hypotheses/H2/by_cell`.
 
 **H3, mesh — not supported.** 14 of 20 periodic comparisons meet the rule. The grid pair is N = 64 to 128 throughout, including Schnakenberg. Counts in parentheses are censored and defective records entering the median. An indicated lower bound does not support H3.
 
@@ -185,9 +222,19 @@ Source: `pc_mean_field_study.json`, `/hypotheses/H7`.
 
 Source: `pc_mean_field_study.json`, `/hypotheses/H8a/counts`.
 
+Counting zero right-hand sides first, those passes comprise 50 zero right-hand sides (0 iterations), 60 other homogeneous solves with δ̂ = 0, and 2,143 remaining solves.
+
+(Descriptive, not registered) For the 2,143 remaining solves, iterations divided by k* = ⌈ln(1e-8)/ln δ̂⌉ had median 0.444 and maximum 1.000.
+
+Source: `pc_mean_field_study.json`, `/hypotheses/H8a/by_solve`. Derived using `pc_mf_solves.csv.gz` and the state keys in `enumeration.json`.
+
 **H8b, saturation — not assessable.** All eight periodic system/grid groups had 0 of 40 visited states satisfying both mean-field stability and r∞ < 1. No group met the minimum of five qualifying states.
 
 Source: `pc_mean_field_study.json`, `/hypotheses/H8b/eligible_states`.
+
+259 of 320 periodic visited states were mean-field-stable, but 0 of 320 had r∞ < 1. The minimum r∞ was 5.15 and the median was 44.3.
+
+Source: `enumeration.json`, `/steps`. The stability flags and r∞ values are from `pc_mf_solves.csv.gz` at each visited step.
 
 **Registered decision.** H1 and H6 pass, H3 fails, and only one of the four periodic systems supports H2 (Turing). The design-note gate is not met. Any follow-on integrator study under this protocol is restricted to Turing.
 
@@ -294,3 +341,18 @@ The small-σ records coincide with the Gray–Scott N = 128, h·ρ(J̄) = 3 H3 f
 Source: `pc_mean_field_study.json`, `/anomalies/small_sigma`.
 
 Source: `pc_mean_field_study.json`, `/hypotheses/H3/comparisons/gray_scott~13.0~164-128`.
+
+Hopf's H2 groups and the Hopf H3 comparisons at h·ρ ≥ 1 begin at about 22 times its largest visited h·ρ (0.046), and H4 starts at 3. H3 also compares the lower forced levels 0.1 and 0.3, which are still above the visited maximum.
+
+Source: `pc_mean_field_study.json`, `/hypotheses/H2/by_cell`.
+Source: `pc_mean_field_study.json`, `/hypotheses/H3/comparisons`.
+Source: `pc_mean_field_study.json`, `/hypotheses/H4/by_system/hopf`.
+Source: `pc_mean_field_study.json`, `/hypotheses/H5/by_trajectory`.
+
+Schnakenberg's visited-step groups meet the 0.6 threshold (0.537 and 0.540). It fails H2 only at forced h·ρ = 1 (0.6875 on both grids).
+
+Source: `pc_mean_field_study.json`, `/hypotheses/H2/by_cell`.
+
+All 4 small-σ states are mean-field-unstable. They are the first saved state of each Gray–Scott N = 128 trajectory.
+
+Source: `pc_mean_field_study.json`, `/anomalies/small_sigma`. State offsets are in `enumeration.json` and stability flags are in `pc_mf_solves.csv.gz`.
