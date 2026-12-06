@@ -92,10 +92,12 @@ def compare_replays(problem, sample, params):
 
 
 def measure_fixture(method, basis, estimator):
-    p, params, base, run, observer, rows = fixture(method, basis, sample_size=4)
+    p, params, base, run, observer, rows = fixture(method, basis)
     want, got = base(), run()
     if not bitwise(want, got):
         raise AssertionError(f"{method}/{basis} observer changed returned bits")
+    if int(got.status) != 0:
+        raise AssertionError(f"{method}/{basis} fixture did not reach its endpoint")
     header = {
         "method": method,
         "basis": basis,
@@ -109,7 +111,14 @@ def measure_fixture(method, basis, estimator):
     candidates = [s for s in observer.samples.values() if s["record"]["accepted"]]
     if not candidates:
         raise AssertionError("smoke requires at least one accepted sample")
-    saved = candidates[-1]
+    saved = max(
+        candidates,
+        key=lambda x: (
+            x["record"]["stage"] == "bdf2",
+            x["record"]["primary"]["newton_iters"],
+            x["record"]["id"],
+        ),
+    )
     result = compare_replays(p, saved, params)
     for replay_result in (result[k] for k in ("primary", "auxiliary")):
         if not replay_result["bitwise_result"] or not replay_result["bitwise_stats"]:
@@ -129,7 +138,7 @@ def measure_fixture(method, basis, estimator):
         at = perf_counter()
         base()
         timing["plain"].append(perf_counter() - at)
-        observer.__init__(lambda _: None, sample_size=4)
+        observer.__init__(lambda _: None)
         at = perf_counter()
         run()
         timing["observed"].append(perf_counter() - at)
@@ -139,6 +148,8 @@ def measure_fixture(method, basis, estimator):
         "work": rows,
         "replay": result,
         "oracle_more_iterations": oracle_more,
+        "probe_attempt": saved["record"]["id"],
+        "probe_stage": saved["record"]["stage"],
         "reservoir": observer.reservoir,
         "first_s": observer.first_s,
         "warm_elapsed_seconds": timing,

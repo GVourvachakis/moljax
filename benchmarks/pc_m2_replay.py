@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from functools import lru_cache
+
 import jax
 import jax.numpy as jnp
 import numpy as np
@@ -101,18 +103,9 @@ def first_system(problem, sample, method=None):
     return residual, x0, alpha, beta
 
 
-def replay(problem, system, sample, params, *, oracle=False):
-    """Recreate the same pair of step functions. No controller is rerun."""
-    p = problem
-    row = sample["record"]
-    stage = row["stage"]
+@lru_cache(maxsize=8)
+def _replayer(p, system, stage, params, oracle):
     comp = SparseNewton(p, system) if oracle else None
-    y = {k: jnp.asarray(v) for k, v in sample["start"].items()}
-    previous = (
-        {k: jnp.asarray(v) for k, v in sample["previous"].items()}
-        if sample["previous"] is not None
-        else y
-    )
 
     # Keep effective and previous step sizes dynamic, as in the trajectory.
     @jax.jit
@@ -146,6 +139,20 @@ def replay(problem, system, sample, params, *, oracle=False):
             auxiliary = be(p.model, y, t, h, p.preconditioner, params)
         return primary, auxiliary
 
+    return pair
+
+
+def replay(problem, system, sample, params, *, oracle=False):
+    """Recreate the same pair of step functions. No controller is rerun."""
+    p = problem
+    row = sample["record"]
+    y = {k: jnp.asarray(v) for k, v in sample["start"].items()}
+    previous = (
+        {k: jnp.asarray(v) for k, v in sample["previous"].items()}
+        if sample["previous"] is not None
+        else y
+    )
+    pair = _replayer(p, system, row["stage"], params, oracle)
     return jax.block_until_ready(
         pair(
             y,
@@ -160,8 +167,8 @@ def replay(problem, system, sample, params, *, oracle=False):
 def replay_check(sample, observed):
     checks = {}
     for kind, (y, stats, _) in zip(("primary", "auxiliary"), observed, strict=True):
-        expected = sample["record"][kind]
-        match = all(obs.number(v) == expected[k] for k, v in stats._asdict().items())
+        expected = sample["record"][f"{kind}_stats_sha256"]
+        match = obs.digest(stats._asdict()) == expected
         checks[kind] = {
             "bitwise_result": obs.digest(y) == sample[f"{kind}_sha256"],
             "bitwise_stats": match,

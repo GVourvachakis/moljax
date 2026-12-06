@@ -117,7 +117,7 @@ def newton_with_work(exact=False):
         (
             "        stagnated=jnp.array(False)\n",
             """        stagnated=jnp.array(False),
-        work=Work(*(jnp.array(0, jnp.int32) for _ in range(8)), jnp.array(False))
+        work=Work(jnp.array(1, jnp.int32), *(jnp.array(0, jnp.int32) for _ in range(7)), jnp.array(False))
 """,
         ),
         (
@@ -263,6 +263,9 @@ class Observer:
                     if old not in self.first_s:
                         self.samples.pop(old)
                     self.reservoir[slot] = idx
+        if retain:
+            self.pending["primary_stats_sha256"] = digest(p_stats._asdict())
+            self.pending["auxiliary_stats_sha256"] = digest(a_stats._asdict())
         return np.bool_(retain)
 
     def store(self, start, previous, primary, auxiliary):
