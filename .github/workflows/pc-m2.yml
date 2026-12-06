@@ -1,4 +1,4 @@
-name: PC-M2 unregistered smoke
+name: PC-M2 registered study
 
 on:
   push:
@@ -6,8 +6,10 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
+  TZ: Europe/Athens
   JAX_PLATFORMS: cpu
   JAX_ENABLE_X64: 'true'
   PYTHONPATH: .
@@ -18,9 +20,11 @@ env:
   MPLCONFIGDIR: ${{ github.workspace }}/.pc-tmp/matplotlib
 
 jobs:
-  smoke:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.request.outputs.matrix }}
     steps:
       - name: Fetch and verify the exact public commit without credentials
         run: |
@@ -28,8 +32,35 @@ jobs:
           git fetch -q --depth=1 --no-tags "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
           git checkout -q --detach FETCH_HEAD
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
-          jq -e '. == {"stage":"smoke","N":8,"seed":42}' benchmarks/results/pc_m2_run_request.json
-          mkdir -p "$TMPDIR" smoke
+      - name: Validate request and expose the matrix
+        id: request
+        run: |
+          matrix="$(python3 -m benchmarks.pc_m2_plan benchmarks/results/pc_m2_run_request.json)"
+          printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    name: ${{ matrix.kind }} ${{ matrix.id }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      KIND: ${{ matrix.kind }}
+      CONFIG: ${{ matrix.id }}
+      SOURCE_RUN: ${{ matrix.run }}
+    steps:
+      - name: Fetch and verify the exact public commit without credentials
+        run: |
+          git init -q
+          git fetch -q --depth=1 --no-tags "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$TMPDIR" output
+      - name: Retrieve and check the pinned PR 18 estimator
+        if: matrix.kind == 'probe' || matrix.kind == 'smoke'
+        run: |
           pr18=924a90e5b84504c07a7b48fa9257c7295c910329
           git fetch -q --depth=1 --no-tags https://github.com/gogipav14/moljax.git "$pr18"
           git show "$pr18:moljax/experimental/pseudospectral_criterion_matrix_free.py" > "$TMPDIR/estimator.py"
@@ -39,8 +70,40 @@ jobs:
           python-version: '3.12.3'
           token: ''
       - name: Install pinned CPU packages
+        if: matrix.kind != 'summary'
         run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1 pytest==8.4.2
-      - name: Check instruments, stop after one fixture, then resume and summarize
+      - name: Download the requested source artifacts
+        if: matrix.kind == 'replay' || matrix.kind == 'probe' || matrix.kind == 'summary'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$KIND" != summary ]]; then
+            gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --name "pc-m2-trajectory-$CONFIG" --dir source
+          else
+            python - <<'PY'
+          import json, os, subprocess
+          from pathlib import Path
+          request = json.loads(Path("benchmarks/results/pc_m2_run_request.json").read_text())
+          for run in request["runs"]:
+              command = ["gh", "api", "--paginate", f"repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{run}/artifacts"]
+              pages = subprocess.check_output(command, text=True)
+              names = [entry["name"] for line in pages.splitlines()
+                       for entry in json.loads(line)["artifacts"] if entry["name"].startswith("pc-m2-")]
+              if not names:
+                  continue
+              folder = Path("history", str(run))
+              subprocess.run(["gh", "run", "download", str(run), "--repo", os.environ["GITHUB_REPOSITORY"],
+                              "--pattern", "pc-m2-*", "--dir", str(folder)], check=True)
+              if (folder / "SHA256SUMS").is_file() and len(names) == 1:
+                  target = folder / names[0]
+                  target.mkdir()
+                  for p in list(folder.iterdir()):
+                      if p != target:
+                          p.rename(target / p.name)
+          PY
+          fi
+      - name: Exercise N=8 checkpoints, replay, predictors and resumption
+        if: matrix.kind == 'smoke'
         run: |
           python - <<'PY'
           import json, os, subprocess, sys
@@ -49,7 +112,7 @@ jobs:
           def run(name, cmd):
               proc = subprocess.run(cmd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
               text = proc.stdout.replace(os.environ["GITHUB_WORKSPACE"], ".").replace(os.environ["HOME"], "~")
-              Path(f"smoke/{name}.log").write_text(text)
+              Path(f"output/{name}.log").write_text(text)
               print(text, end="", flush=True)
               proc.check_returncode()
               return text
@@ -57,24 +120,48 @@ jobs:
           run("tests", [sys.executable, "-m", "pytest", "-q", "--tb=short", "tests/test_pc_m2_instruments.py"])
           command = [
               sys.executable, "-u", "-m", "benchmarks.pc_m2_smoke",
-              "benchmarks/results/pc_m2_run_request.json", "smoke", os.environ["TMPDIR"] + "/estimator.py",
+              "benchmarks/results/pc_m2_run_request.json", "output", os.environ["TMPDIR"] + "/estimator.py",
           ]
           stopped = json.loads(run("stopped", command + ["--limit", "1"]).splitlines()[-1])
           assert stopped["completed"] == ["cn-periodic"] and not stopped["reused"]
-          first_manifest = Path("smoke/cn-periodic/SHA256SUMS").read_bytes()
+          first_manifest = Path("output/cn-periodic/SHA256SUMS").read_bytes()
           resumed = json.loads(run("resumed", command).splitlines()[-1])
           assert resumed["completed"] == ["bdf2-dct"] and resumed["reused"] == ["cn-periodic"]
-          assert Path("smoke/cn-periodic/SHA256SUMS").read_bytes() == first_manifest
+          assert Path("output/cn-periodic/SHA256SUMS").read_bytes() == first_manifest
           run("summary", command + ["--summary"])
           PY
-      - name: Checksum every output
+      - name: Execute the requested registered work
+        if: matrix.kind != 'smoke'
+        run: |
+          request=benchmarks/results/pc_m2_run_request.json
+          code=0
+          if [[ "$KIND" = summary ]]; then
+            python -m benchmarks.pc_m2_summary "$request" history output >worker.log 2>&1 || code=$?
+          else
+            python -u -m benchmarks.pc_m2_worker "$KIND" "$CONFIG" output \
+              --input source --estimator "$TMPDIR/estimator.py" >worker.log 2>&1 || code=$?
+          fi
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          text = Path("worker.log").read_text()
+          Path("output/worker.log").write_text(
+              text.replace(os.environ["GITHUB_WORKSPACE"], ".").replace(os.environ["HOME"], "~")
+          )
+          PY
+          printf '%s\n' "$code" > output/exit
+          exit "$code"
+      - name: Seal output files
         if: always()
         run: |
-          mkdir -p smoke
-          (cd smoke && find . -type f ! -path './SHA256SUMS' -print0 | sort -z | xargs -0r sha256sum) > smoke/SHA256SUMS
+          mkdir -p output
+          (cd output && find . -type f ! -path './SHA256SUMS' -printf '%P\0' | sort -z | xargs -0r sha256sum) > output/SHA256SUMS
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: pc-m2-smoke-n8
-          path: smoke/
+          name: pc-m2-${{ matrix.kind }}-${{ matrix.id }}
+          path: output/
           if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
