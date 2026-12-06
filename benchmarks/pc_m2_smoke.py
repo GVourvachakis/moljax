@@ -46,7 +46,17 @@ def fixture(method, basis, params=None, *, sample_size=100):
 
     rows = []
     observer = obs.Observer(rows.append, sample_size=sample_size)
-    traced = obs.build_driver(p.model, method_id, 64, 1, pid, p.preconditioner, params, observer)
+    traced = obs.build_driver(
+        p.model,
+        method_id,
+        64,
+        1,
+        pid,
+        p.preconditioner,
+        params,
+        observer,
+        rho=lambda y: obs.reaction_radius(p, y),
+    )
 
     def observed():
         result = jax.block_until_ready(traced(*args))
@@ -150,8 +160,7 @@ def measure_fixture(method, basis, estimator):
         "oracle_more_iterations": oracle_more,
         "probe_attempt": saved["record"]["id"],
         "probe_stage": saved["record"]["stage"],
-        "reservoir": observer.reservoir,
-        "first_s": observer.first_s,
+        "reservoirs": observer.reservoirs,
         "warm_elapsed_seconds": timing,
         "median_warm_seconds": timings,
         "observer_overhead_seconds_per_attempt": (timings["observed"] - timings["plain"])

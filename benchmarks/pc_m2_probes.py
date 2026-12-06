@@ -86,7 +86,7 @@ def delta_fft(problem, system, fields, gh):
     return float(gh) * float(np.max(np.sqrt(mult) * mf.norm2(blocks)))
 
 
-def probes(problem, system, sample, estimator, *, side="right"):
+def probes(problem, system, sample, estimator, *, side="left"):
     """Time one state. The target always uses the core left-preconditioned residual."""
     if side not in ("left", "right"):
         raise ValueError("unknown diagnostic side")
@@ -169,7 +169,20 @@ def probes(problem, system, sample, estimator, *, side="right"):
 
     clock = perf_counter()
     norm, res, iters, cycles, exhausted, cap = jax.device_get(target())
+    finite = bool(np.isfinite(norm) and np.isfinite(res))
+    target_status = (
+        "defective"
+        if not finite
+        else "zero_rhs"
+        if norm == 0
+        else "valid"
+        if res <= TOL * norm
+        else "censored"
+        if iters == TARGET_CAP
+        else "defective"
+    )
     trial = {
+        "status": target_status,
         "iterations": int(iters),
         "cycles": int(cycles),
         "cap": int(cap),
