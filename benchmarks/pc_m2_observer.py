@@ -178,9 +178,11 @@ def number(x):
     return value
 
 
-def rejection(accepted, error, primary, auxiliary):
+def rejection(accepted, error, primary, auxiliary, status=st.StatusCode.RUNNING):
     if accepted:
         return None
+    if status != st.StatusCode.RUNNING:
+        return "O-terminal"
     if not primary["converged"] or not auxiliary["converged"] or not auxiliary["finite"]:
         return "S"
     if primary["finite"] and np.isfinite(error) and error > 1:
@@ -196,10 +198,11 @@ class Observer:
             raise ValueError("sampling cap must be in [0, 100]")
         self.sink = sink
         self.limit = sample_size
-        self.rng = random.Random(seed)
+        self.seeds = {"R_A": seed, "R_S": seed + 1}
+        self.rng = {k: random.Random(v) for k, v in self.seeds.items()}
         self.attempts = 0
-        self.first_s = []
-        self.reservoir = []
+        self.reservoirs = {k: [] for k in self.seeds}
+        self.seen = dict.fromkeys(self.seeds, 0)
         self.samples = {}
         self.pending = None
 
@@ -219,6 +222,7 @@ class Observer:
         a_stats,
         a_work,
         a_finite,
+        h_rho=None,
     ):
         if self.pending is not None:
             self.sink(self.pending)
@@ -247,22 +251,23 @@ class Observer:
             "raw_error_ratio": number(raw_ratio),
             "primary": p,
             "auxiliary": a,
-            "cause": rejection(bool(accept), float(ratio), p, a),
+            "cause": rejection(bool(accept), float(ratio), p, a, int(status)),
+            "h_rho": number(h_rho) if accept else None,
         }
-        retain = self.pending["cause"] == "S" and len(self.first_s) < self.limit
-        if retain:
-            self.first_s.append(idx)
-        if self.limit:
-            slot = idx if idx < self.limit else self.rng.randrange(idx + 1)
+        key = "R_A" if accept else "R_S" if self.pending["cause"] == "S" else None
+        retain = False
+        if key is not None and self.limit:
+            n = self.seen[key]
+            self.seen[key] += 1
+            slot = n if n < self.limit else self.rng[key].randrange(n + 1)
             if slot < self.limit:
                 retain = True
-                if idx < self.limit:
-                    self.reservoir.append(idx)
+                reservoir = self.reservoirs[key]
+                if n < self.limit:
+                    reservoir.append(idx)
                 else:
-                    old = self.reservoir[slot]
-                    if old not in self.first_s:
-                        self.samples.pop(old)
-                    self.reservoir[slot] = idx
+                    self.samples.pop(reservoir[slot])
+                    reservoir[slot] = idx
         if retain:
             self.pending["primary_stats_sha256"] = digest(p_stats._asdict())
             self.pending["auxiliary_stats_sha256"] = digest(a_stats._asdict())
@@ -287,6 +292,9 @@ class Observer:
         if self.pending is not None:
             self.pending["terminal_status"] = int(status)
             idx = self.pending["id"]
+            if not self.pending["accepted"] and int(status) != st.StatusCode.SUCCESS:
+                if self.pending["cause"] != "O-terminal":
+                    raise RuntimeError("Terminal rejection must be classified before sampling")
             if idx in self.samples:
                 self.samples[idx]["record"]["terminal_status"] = int(status)
             self.sink(self.pending)
@@ -303,6 +311,8 @@ def build_driver(
     params,
     observer,
     max_rejections=st._DEFAULT_MAX_REJECTIONS_PER_STEP,
+    *,
+    rho=None,
 ):
     if method not in (st.IntegratorType.CN, st.IntegratorType.BDF2):
         raise ValueError("PC-M2 observes only CN and BDF2")
@@ -315,6 +325,11 @@ def build_driver(
             jnp.array(0)
             if method == st.IntegratorType.CN
             else jnp.where(state.step_count == 0, 1, 2)
+        )
+        h_rho = (
+            jax.lax.cond(accept, lambda: h * rho(state.y), lambda: jnp.zeros_like(h))
+            if rho
+            else jnp.zeros_like(h)
         )
         keep = io_callback(
             observer.scalar,
@@ -333,6 +348,7 @@ def build_driver(
             a_stats,
             a_work,
             st.is_finite(a),
+            h_rho,
             ordered=True,
         )
 
@@ -418,3 +434,57 @@ def _driver_edits():
 
 
 _DRIVER_EDITS = _driver_edits()
+
+
+def reaction_radius(problem, state):
+    """Spectral radius of the two-species mean reaction block."""
+    a, b, c, d = jnp.mean(problem.blocks(problem.stack(state)), axis=(0, 1)).reshape(4)
+    center = (a + d) / 2
+    disc = ((a - d) / 2) ** 2 + b * c
+    return jnp.where(
+        disc >= 0,
+        jnp.abs(center) + jnp.sqrt(jnp.maximum(disc, 0)),
+        jnp.sqrt(jnp.maximum(center**2 - disc, 0)),
+    )
+
+
+def _trace_loop(cond, body, initial, t_end, cap):
+    def accept_one(carry):
+        old, times, steps = carry
+        new = body(old)
+        h = jnp.minimum(old.dt, (t_end - old.t).astype(old.dt.dtype))
+        accepted = new.n_accepted > old.n_accepted
+        index = jnp.where(accepted, old.n_accepted, cap)
+        return new, times.at[index].set(new.t), steps.at[index].set(h)
+
+    return jax.lax.while_loop(
+        lambda c: cond(c[0]),
+        accept_one,
+        (initial, jnp.zeros((cap,), initial.t.dtype), jnp.zeros((cap,), initial.dt.dtype)),
+    )
+
+
+def baseline_driver(model, method, max_steps, save_every, pid, preconditioner, params):
+    """Scalar-only timing baseline. The pinned core loop has no host callbacks."""
+    builder = clone(
+        st._build_adaptive_driver,
+        [
+            (
+                "final_state = lax.while_loop(cond_fn, body_fn, init_state)",
+                "final_state, times, steps = trace_loop(cond_fn, body_fn, init_state, t_end, max_steps)",
+            ),
+            ("status=final_status\n        )", "status=final_status\n        ), times, steps"),
+        ],
+        trace_loop=_trace_loop,
+    )
+    return builder(
+        model,
+        method,
+        max_steps,
+        save_every,
+        st.CFLParams(),
+        pid,
+        preconditioner,
+        params,
+        st._DEFAULT_MAX_REJECTIONS_PER_STEP,
+    )

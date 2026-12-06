@@ -73,7 +73,13 @@ class SparseNewton:
 
     def correction(self, y, b, alpha, beta):
         matrix = self.matrix(y, float(alpha), float(beta))
-        return splu(matrix).solve(np.asarray(b)).astype(b.dtype, copy=False)
+        try:
+            result = splu(matrix).solve(np.asarray(b)).astype(b.dtype, copy=False)
+        except (RuntimeError, ValueError) as err:
+            raise RuntimeError("PC-M2 LU failure") from err
+        if not np.all(np.isfinite(result)):
+            raise RuntimeError("PC-M2 LU failure")
+        return result
 
 
 def first_system(problem, sample, method=None):

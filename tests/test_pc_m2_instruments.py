@@ -68,7 +68,11 @@ def test_adaptive_observer_is_bitwise_and_logs_both_solve_counts(method, basis, 
     assert smoke.bitwise(plain(), logged())
     expected = "S" if force_s else "E"
     assert any(row["cause"] == expected for row in rows)
-    sample = next(s for s in observer.samples.values() if s["record"]["cause"] == expected)
+    sample = (
+        next(s for s in observer.samples.values() if s["record"]["cause"] == "S")
+        if force_s
+        else next(s for s in observer.samples.values() if s["record"]["accepted"])
+    )
     pair = replay.replay(p, "turing", sample, params)
     for kind, (_, stats, work) in zip(("primary", "auxiliary"), pair, strict=True):
         row = sample["record"][kind]
@@ -132,20 +136,58 @@ def test_sampling_is_seeded_and_storage_is_bounded():
     observer = obs.Observer(lambda _: None, seed=7)
     store = {"u": np.zeros((2, 2))}
     work = obs.Work(*(0 for _ in range(9)))
-    rng = random.Random(7)
-    expected = list(range(100))
+    eligible = {"R_A": list(range(1, 400, 2)), "R_S": list(range(0, 400, 2))}
+    selected = {}
+    for key, values in eligible.items():
+        rng = random.Random(observer.seeds[key])
+        expected = values[:100]
+        for j, i in enumerate(values[100:], 100):
+            slot = rng.randrange(j + 1)
+            if slot < 100:
+                expected[slot] = i
+        selected[key] = expected
     for i in range(400):
         solve = NKStats(converged=bool(i % 2), lin_iters=0, newton_iters=0, final_res_norm=1.0)
         if observer.scalar(
-            0.0, 1.0, 1.0, 2, bool(i % 2), 1.0, 1.0, 0, solve, work, True, solve, work, True
+            0.0, 1.0, 1.0, 2, bool(i % 2), 1.0, 1.0, 1, solve, work, True, solve, work, True, 2.0
         ):
             observer.store(store, store, store, store)
-        if i >= 100:
-            slot = rng.randrange(i + 1)
-            if slot < 100:
-                expected[slot] = i
         assert len(observer.samples) <= 200
-    assert observer.first_s == list(range(0, 200, 2))
-    assert observer.reservoir == expected
-    assert set(observer.samples) == set(expected) | set(observer.first_s)
+    assert observer.reservoirs == selected
+    assert set(observer.samples) == set(selected["R_A"]) | set(selected["R_S"])
     assert all(s["previous"] is not None for s in observer.samples.values())
+    assert all(observer.samples[i]["record"]["h_rho"] == 2 for i in selected["R_A"])
+
+
+def test_scalar_baseline_trace_and_rho():
+    from benchmarks import pc_m2_laptop as laptop
+    from benchmarks import pc_m2_plan as plan
+
+    row = plan.configs()["turing_64_periodic_cn_0.0001_D1"] | {"N": 8}
+    result = laptop.warm_gate(row, dict.fromkeys(probes.COST_KEYS, 1.0), short=True)
+    assert result["accepted"] >= 2
+    assert all(result["comparisons"].values()), result
+
+
+def test_v3_plan_select_replay_and_ranks():
+    from benchmarks import pc_m2_plan as plan
+    from benchmarks import pc_m2_summary as summary
+    from benchmarks import pc_m2_worker as worker
+
+    configs = plan.configs()
+    assert len(configs) == 78
+    assert sum(r["id"] != r["primary"] for r in configs.values()) == 6
+    assert (
+        sum(r["D"] == 1 and r["N"] == 64 and r["id"] == r["primary"] for r in configs.values())
+        == 20
+    )
+    rows = [
+        {"accepted": True, "primary": {"newton_iters": 1}, "h_rho": value, "id": i}
+        for i, value in enumerate((2.0, 10.0, 3.0, 10.0, 4.0))
+    ]
+    assert worker.selected(rows) == [1, 2]
+    assert summary.ranks([1, 2, 2, float("inf")]) == [2, 5, 5, 8]
+    assert summary.spearman([1, 2, 2], [3, 5, 5]) == 1
+    assert summary.spearman([2, 2, 2], [1, 2, 3]) is None
+    status = 6
+    assert obs.rejection(False, 10, {"converged": False}, {}, status) == "O-terminal"
