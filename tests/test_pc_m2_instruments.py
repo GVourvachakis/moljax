@@ -1,6 +1,7 @@
 """Unregistered, small fixtures only."""
 
 import random
+from types import SimpleNamespace
 
 import jax
 import jax.numpy as jnp
@@ -102,12 +103,23 @@ def test_padded_lu_matches_jvp_and_newton_replay(method, basis):
             pytest.xfail(f"oracle took more Newton iterations: {compare}")
 
 
-def test_cost_model_with_synthetic_counts_and_no_timing():
+def test_cost_model_with_synthetic_counts_and_no_timing(monkeypatch):
     unit = dict(zip(probes.COST_KEYS, (1.0, 2.0, 3.0), strict=True))
     costs = probes.combined_costs({"seed": 42, "medians": unit}, {"seed": 43, "medians": unit})
     counts = dict(zip(probes.COST_KEYS, (3, 3, 4), strict=True))
     assert probes.g_cost([{"primary": counts, "auxiliary": counts}], costs, 42)["pass"]
     assert not probes.g_cost([{"primary": counts, "auxiliary": counts}], costs, 1)["pass"]
+    trajectory = SimpleNamespace(
+        status=0, n_accepted=1, n_rejected=0, y_final={"u": np.array([3.0])}
+    )
+    ticks = iter((0.0, 42.0, 0.0, 42.0))
+    monkeypatch.setattr(probes, "perf_counter", lambda: next(ticks))
+    rows = [{"primary": counts, "auxiliary": counts, "accepted": True}]
+    assert probes.g_cost_warm(
+        lambda: trajectory, rows, costs, obs.digest(trajectory.y_final), warmup=lambda: None
+    )["pass"]
+    with pytest.raises(ValueError, match="differs"):
+        probes.g_cost_warm(lambda: trajectory, rows, costs, "invalid", warmup=lambda: None)
     for row in probes.order(42):
         assert sorted(row) == sorted(probes.COST_KEYS)
     assert list(probes.order(42)) == list(probes.order(42)) != list(probes.order(43))

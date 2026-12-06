@@ -90,7 +90,10 @@ def probes(problem, system, sample, estimator, *, side="right"):
     """Time one state. The target always uses the core left-preconditioned residual."""
     if side not in ("left", "right"):
         raise ValueError("unknown diagnostic side")
+    started = perf_counter()
     evaluate, jvp, inverse, flat, fields, gh = linear_system(problem, sample)
+    jax.block_until_ready(flat)
+    linear_system_seconds = perf_counter() - started
 
     def product(v):
         return jvp(flat, v)
@@ -178,6 +181,7 @@ def probes(problem, system, sample, estimator, *, side="right"):
     }
     return {
         "diagnostic_side": side,
+        "linear_system_seconds": linear_system_seconds,
         "delta_fft": delta,
         "fov": fov,
         "pseudospectrum": pseudo,
@@ -251,3 +255,20 @@ def g_cost(records, unit, uninstrumented_warm_seconds):
         "ratio": ratio,
         "pass": 0.75 <= ratio <= 1.25,
     }
+
+
+def g_cost_warm(trajectory, records, unit, expected_digest, *, warmup):
+    """Warm the same driver (short endpoint allowed), then check the full run."""
+    jax.block_until_ready(warmup())
+    start = perf_counter()
+    result = jax.block_until_ready(trajectory())
+    elapsed = perf_counter() - start
+    accepted = sum(row["accepted"] for row in records)
+    if (
+        int(result.status) != 0
+        or int(result.n_accepted) != accepted
+        or int(result.n_rejected) != len(records) - accepted
+        or obs.digest(result.y_final) != expected_digest
+    ):
+        raise ValueError("G-cost core run differs from the completed observed trajectory")
+    return g_cost(records, unit, elapsed)
