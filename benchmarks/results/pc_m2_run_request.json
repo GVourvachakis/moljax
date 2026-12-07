@@ -1,18 +1,10 @@
 {
-  "attempts": {
-    "schnakenberg_64_periodic_bdf2_0.0001_D1": [
-      7132,
-      11896
-    ],
-    "schnakenberg_64_periodic_bdf2_1e-06_D1": [
-      18917,
-      3736
-    ],
-    "schnakenberg_64_periodic_cn_0.0001_D1": [
-      880,
-      10945
-    ]
-  },
-  "source": 47703751061,
-  "stage": "targeted-probes"
+  "excluded": {},
+  "runs": [
+    47703751061,
+    47716372047,
+    47753106467,
+    47855617723
+  ],
+  "stage": "summarize"
 }
