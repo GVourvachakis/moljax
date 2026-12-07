@@ -1,0 +1,71 @@
+[
+  {
+    "artifact": "pc-m2-probe-shard-schnakenberg_64_periodic_bdf2_0.0001_D1-11896",
+    "exit": "142"
+  },
+  {
+    "artifact": "pc-m2-probe-shard-schnakenberg_64_periodic_bdf2_0.0001_D1-7132",
+    "exit": "142"
+  },
+  {
+    "artifact": "pc-m2-probe-shard-schnakenberg_64_periodic_bdf2_1e-06_D1-18917",
+    "exit": "142"
+  },
+  {
+    "artifact": "pc-m2-probe-shard-schnakenberg_64_periodic_bdf2_1e-06_D1-3736",
+    "attempt": 3736,
+    "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+    "exit": "0",
+    "probe": {
+      "delta_fft": {
+        "delta": 0.9848041691391545,
+        "k": 903,
+        "seconds": 0.040364805999999476
+      },
+      "diagnostic_side": "left",
+      "fov": {
+        "consistent": true,
+        "k": 17,
+        "origin_enclosed": false,
+        "prefactor": 2.0,
+        "rate": 0.4104190349721456,
+        "seconds": 33.80090070200001,
+        "setup_seconds": 1.1150298539999994
+      },
+      "id": 3736,
+      "linear_system_seconds": 0.4766656079999976,
+      "pseudospectrum": {
+        "budget_exhausted": true,
+        "evals": 48,
+        "k": null,
+        "origin_estimate": 0.6829457888930193,
+        "path_upper": 0.024009812890770123,
+        "reason": "sparse path probes do not construct the closed contour or arc length required by the Trefethen pseudospectral residual bound",
+        "seconds": 32.078074017999995,
+        "verdict": "provisional_window"
+      },
+      "reservoir": "R_A",
+      "restarted_first_correction_iterations": 5,
+      "seconds": 68.509558053,
+      "target": {
+        "budget_exhausted": false,
+        "cap": 400,
+        "converged": true,
+        "cycles": 1,
+        "iterations": 5,
+        "relative_left_residual": 2.9559625997466483e-07,
+        "rhs_zero": false,
+        "seconds": 0.995386357000001,
+        "status": "valid"
+      }
+    }
+  },
+  {
+    "artifact": "pc-m2-probe-shard-schnakenberg_64_periodic_cn_0.0001_D1-10945",
+    "exit": "142"
+  },
+  {
+    "artifact": "pc-m2-probe-shard-schnakenberg_64_periodic_cn_0.0001_D1-880",
+    "exit": "142"
+  }
+]
