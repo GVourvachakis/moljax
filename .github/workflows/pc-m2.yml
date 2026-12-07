@@ -35,12 +35,17 @@ jobs:
       - name: Validate request and expose the matrix
         id: request
         run: |
-          matrix="$(python3 -m benchmarks.pc_m2_plan benchmarks/results/pc_m2_run_request.json)"
+          request=benchmarks/results/pc_m2_run_request.json
+          if [[ "$(jq -r .stage "$request")" = targeted-probes ]]; then
+            matrix="$(python3 .github/pc_m2_probe_recovery.py matrix "$request")"
+          else
+            matrix="$(python3 -m benchmarks.pc_m2_plan "$request")"
+          fi
           printf 'matrix=%s\n' "$matrix" >> "$GITHUB_OUTPUT"
 
   run:
     needs: plan
-    name: ${{ matrix.kind }} ${{ matrix.id }}
+    name: ${{ matrix.kind }} ${{ matrix.id }} ${{ matrix.attempt }}
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -50,6 +55,7 @@ jobs:
       KIND: ${{ matrix.kind }}
       CONFIG: ${{ matrix.id }}
       SOURCE_RUN: ${{ matrix.run }}
+      ATTEMPT: ${{ matrix.attempt }}
     steps:
       - name: Fetch and verify the exact public commit without credentials
         run: |
@@ -59,7 +65,7 @@ jobs:
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           mkdir -p "$TMPDIR" output
       - name: Retrieve and check the pinned PR 18 estimator
-        if: matrix.kind == 'probe' || matrix.kind == 'smoke'
+        if: matrix.kind == 'probe' || matrix.kind == 'probe-shard' || matrix.kind == 'smoke'
         run: |
           pr18=924a90e5b84504c07a7b48fa9257c7295c910329
           git fetch -q --depth=1 --no-tags https://github.com/gogipav14/moljax.git "$pr18"
@@ -73,7 +79,7 @@ jobs:
         if: matrix.kind != 'summary'
         run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1 pytest==8.4.2
       - name: Download the requested source artifacts
-        if: matrix.kind == 'replay' || matrix.kind == 'probe' || matrix.kind == 'summary'
+        if: matrix.kind == 'replay' || matrix.kind == 'probe' || matrix.kind == 'probe-shard' || matrix.kind == 'summary'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -136,7 +142,10 @@ jobs:
           request=benchmarks/results/pc_m2_run_request.json
           code=0
           if [[ "$KIND" = summary ]]; then
-            python -m benchmarks.pc_m2_summary "$request" history output >worker.log 2>&1 || code=$?
+            (python .github/pc_m2_probe_recovery.py assemble history &&
+              python -m benchmarks.pc_m2_summary "$request" history output) >worker.log 2>&1 || code=$?
+          elif [[ "$KIND" = probe-shard ]]; then
+            python -u .github/pc_m2_probe_recovery.py probe "$CONFIG" "$ATTEMPT"               source output "$TMPDIR/estimator.py" >worker.log 2>&1 || code=$?
           else
             python -u -m benchmarks.pc_m2_worker "$KIND" "$CONFIG" output \
               --input source --estimator "$TMPDIR/estimator.py" >worker.log 2>&1 || code=$?
@@ -160,7 +169,7 @@ jobs:
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
-          name: pc-m2-${{ matrix.kind }}-${{ matrix.id }}
+          name: pc-m2-${{ matrix.kind }}-${{ matrix.id }}${{ matrix.attempt && format('-{0}', matrix.attempt) || '' }}
           path: output/
           if-no-files-found: error
           compression-level: 1
