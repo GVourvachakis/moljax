@@ -29,6 +29,7 @@ from moljax.experimental.tau_blend_active_block import (
     lemma1_iteration_bound,
     lemma6_tail_lower_bound,
     true_residual_gmres,
+    unrestarted_gmres,
 )
 
 
@@ -349,3 +350,30 @@ def test_resume_complete_checkpoint_does_not_write(tmp_path: Path, monkeypatch) 
     monkeypatch.setattr(audit, "write_json", reject_write)
     audit.main()
     assert output.read_bytes() == original
+
+
+@pytest.mark.parametrize(("degree", "prefactor"), [(0, 1.0), (-4, 1.0), (3, np.inf), (3.5, 1.0)])
+def test_lemma1_abstains_for_invalid_degree_or_prefactor(degree, prefactor) -> None:
+    blocks = extract_active_block(np.eye(3), np.array([True, False, False]))
+    assert lemma1_iteration_bound(
+        polynomial_degree=degree,
+        contour_modulus_bound=0.5,
+        theorem_prefactor=prefactor,
+        blocks=blocks,
+        target_tolerance=1e-8,
+    ) is None
+
+
+@pytest.mark.parametrize("which", ["operator", "rhs", "secondary"])
+def test_unrestarted_dense_gmres_rejects_complex_inputs(which) -> None:
+    operator = np.eye(2)
+    rhs = np.ones(2)
+    secondary = None
+    if which == "operator":
+        operator = operator.astype(complex)
+    elif which == "rhs":
+        rhs = rhs.astype(complex)
+    else:
+        secondary = (operator, rhs.astype(complex))
+    with pytest.raises(TypeError, match="only real operators"):
+        unrestarted_gmres(operator, rhs, 1e-8, 4, secondary=secondary)

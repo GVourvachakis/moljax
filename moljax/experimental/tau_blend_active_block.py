@@ -122,9 +122,21 @@ def lemma1_iteration_bound(
     """Return the Lemma 1' bound only for exact inactive identity columns."""
     if np.any(blocks.E) or np.any(blocks.F):
         return None
+    if (
+        isinstance(polynomial_degree, (bool, np.bool_))
+        or not isinstance(polynomial_degree, (int, np.integer))
+        or polynomial_degree < 1
+    ):
+        return None
     factor = float(contour_modulus_bound)
-    combined = blocks.lemma1_constant * float(theorem_prefactor)
-    if factor < 0.0 or factor >= 1.0 or combined < 0.0 or target_tolerance <= 0.0:
+    prefactor = float(theorem_prefactor)
+    combined = blocks.lemma1_constant * prefactor
+    if not (
+        0.0 <= factor < 1.0
+        and math.isfinite(prefactor)
+        and 0.0 <= combined < math.inf
+        and 0.0 < target_tolerance < math.inf
+    ):
         return None
     if combined <= target_tolerance:
         active_iterations = 0
@@ -133,7 +145,7 @@ def lemma1_iteration_bound(
     else:
         active_iterations = int(polynomial_degree) * max(
             0,
-            math.ceil(math.log(target_tolerance / combined) / math.log(factor)),
+            math.ceil((math.log(target_tolerance) - math.log(combined)) / math.log(factor)),
         )
     return 1 + active_iterations
 
@@ -155,6 +167,9 @@ def unrestarted_gmres(
         raise ValueError("this stop rule needs a secondary residual")
     matrix = np.asarray(operator)
     right_hand_side = np.asarray(rhs)
+    inputs = (matrix, right_hand_side) + (() if secondary is None else secondary)
+    if any(np.iscomplexobj(array) for array in inputs):
+        raise TypeError("unrestarted_gmres supports only real operators and right-hand sides")
     dimension = matrix.shape[0]
     beta = float(np.linalg.norm(right_hand_side))
     result: dict[str, Any] = {
