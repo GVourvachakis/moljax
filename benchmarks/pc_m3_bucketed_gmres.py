@@ -1,0 +1,97 @@
+"""Stage C experimental cycle copied from moljax.core.newton_krylov.
+
+The pinned source arithmetic is unchanged except for the two orthogonalisation
+products, which use static active-prefix buckets. Givens and the solve still
+use the original storage and operations. This is not a library solver.
+"""
+
+import jax
+from jax import lax
+from jax import numpy as jnp
+
+
+def bucketed_cycle(matvec, r0, x0, m: int, tol_abs):
+    """One GMRES cycle of at most m iterations that stops at the tolerance.
+
+    Arnoldi with modified Gram-Schmidt, one reorthogonalization pass and
+    Givens rotations, so the residual norm is known after each iteration and
+    the loop stops when it is at most tol_abs. r0 is the residual b -
+    matvec(x0) of the start vector. The caller computes it, so the cycle
+    does not use an operator product for it. Returns (x, iterations).
+    r0 and x0 are flat vectors. They can be real or complex.
+
+    The inner products use the complex conjugate (V.conj() @ w), and the
+    Givens rotations are unitary. For a real dtype, the arithmetic is the
+    same as the real algorithm.
+    """
+    beta = jnp.linalg.norm(r0)
+    n = r0.shape[0]
+    dtype = r0.dtype
+    V0 = jnp.zeros((m + 1, n), dtype=dtype).at[0].set(r0 / jnp.where(beta > 0, beta, 1.0))
+    H0 = jnp.zeros((m + 1, m), dtype=dtype)
+    # The product of the Givens rotations so far. One matrix product then
+    # applies them to a new column. A loop of scalar updates for the same
+    # work costs more than the matrix-vector product on a GPU.
+    Q0 = jnp.eye(m + 1, dtype=dtype)
+    g0 = jnp.zeros((m + 1,), dtype=dtype).at[0].set(beta)
+    sizes = tuple(sorted({min(size, m + 1) for size in (8, 16, 32, 64, m + 1)}))
+
+    def projector(size):
+        def project(args):
+            basis, w, k = args
+            prefix = basis[:size]
+            active = (jnp.arange(size) <= k).astype(dtype)
+            h = active * (prefix.conj() @ w)
+            w = w - h @ prefix
+            corr = active * (prefix.conj() @ w)
+            w = w - corr @ prefix
+            return jnp.pad(h + corr, (0, m + 1 - size)), w
+
+        return project
+
+    projections = tuple(projector(size) for size in sizes)
+
+    def cond(state):
+        _, _, _, g, k = state
+        return jnp.logical_and(k < m, jnp.abs(g[k]) > tol_abs)
+
+    def body(state):
+        V, H, Q, g, k = state
+        w = matvec(V[k])
+        bucket = sum((k >= size).astype(jnp.int32) for size in sizes[:-1])
+        h, w = lax.switch(bucket, projections, (V, w, k))
+        h_next = jnp.linalg.norm(w)
+        h = h.at[k + 1].set(h_next)
+        V = V.at[k + 1].set(w / jnp.where(h_next > 0, h_next, 1.0))
+
+        # Apply the earlier Givens rotations to the new column. Row k + 1
+        # of Q is still the unit row, so h[k + 1] stays h_next.
+        h = Q @ h
+
+        # A unitary rotation G with rows (conj(c), s) and (-s, c) on the
+        # rows k, k + 1. a = h[k] is complex, d = h_next is real and not
+        # negative. With r = sqrt(|a|^2 + d^2), c = a / r and s = d / r,
+        # G maps (a, d) to (r, 0): conj(c) a + s d = (|a|^2 + d^2) / r = r
+        # and -s a + c d = (-d a + a d) / r = 0. G is unitary because
+        # |c|^2 + s^2 = 1 and conj(c) (-s) + s conj(c) = 0. For real
+        # values, conj(c) = c and G is the real Givens rotation.
+        a = h[k]
+        d = h_next
+        r = jnp.sqrt(jnp.real(a * jnp.conj(a)) + d * d)
+        r = jnp.where(r > 0, r, 1.0)
+        c, s_ = a / r, d / r
+        c_bar = jnp.conj(c)
+        h = h.at[k].set(c_bar * a + s_ * d).at[k + 1].set(0.0)
+        g = g.at[k + 1].set(-s_ * g[k]).at[k].set(c_bar * g[k])
+        row_k, row_next = Q[k], Q[k + 1]
+        Q = Q.at[k].set(c_bar * row_k + s_ * row_next).at[k + 1].set(-s_ * row_k + c * row_next)
+        return V, H.at[:, k].set(h), Q, g, k + 1
+
+    V, H, _, g, k = lax.while_loop(
+        cond, body, (V0, H0, Q0, g0, jnp.array(0, dtype=jnp.int32)))
+
+    # Solve the k-by-k triangular system; the unused part is the identity.
+    used = jnp.arange(m) < k
+    R = jnp.where(used[:, None] & used[None, :], H[:m, :], jnp.eye(m, dtype=dtype))
+    y = jax.scipy.linalg.solve_triangular(R, jnp.where(used, g[:m], 0.0), lower=False)
+    return x0 + y @ V[:m], k
