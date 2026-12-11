@@ -116,3 +116,65 @@ replay fixture. The existing Stage A trace and the untraced PC-M2 solve differed
 in last-bit rounding on that fixture, with the same convergence and work counts.
 
 Source: `stage_c.json`, `/smoke_trace_verification`.
+
+## C2′/M″. Rounding sensitivity and reusable basis storage
+
+The agreement check repeats the Stage C cycles on the same saved systems. It applies a fixed-seed, componentwise uniform relative perturbation of half-width 1e-15 to the core right-hand side. Seed 20261211. The history is the sequence of projected GMRES residual norms. The metric is the maximum of the pointwise absolute differences divided by the unperturbed core values. Iterate differences use the relative Euclidean norm.
+
+Source: `stage_c_refinement.json`, `/agreement`.
+
+| Cases | Cycle | Identical counts | History passes | Iterate passes | All three |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Saved cycles | Original | 80/80 | 80/80 | 79/80 | 79/80 |
+| Saved cycles | Complete | 80/80 | 80/80 | 79/80 | 79/80 |
+| Fixtures | Original | 3/3 | 3/3 | 3/3 | 3/3 |
+| Fixtures | Complete | 3/3 | 3/3 | 3/3 | 3/3 |
+
+Source: `stage_c_refinement.json`, `/counts`.
+
+The complete cycle receives a reusable basis. In M″, the jitted caller donates the buffer and passes the resulting buffer to the next cycle. Both projections and the final combination select a bucket by active count. Lanes beyond the active prefix gather the already-written first row and contribute zero. The NaN check poisoned the unused buffer.
+
+The poison check passed 80/80 saved cycles and 3/3 fixtures.
+
+Source: `stage_c_refinement.json`, `/agreement/real_cycles` and `/agreement/fixtures`.
+
+The Stage D gate failed.
+
+Source: `stage_c_refinement.json`, `/stage_d_gate_pass`.
+
+At `schnakenberg_64_periodic_bdf2_1e-06_D1`, attempt 19747, m = 50, the complete cycle had a relative iterate difference of 2.0641e-10 against a limit of 7.7613e-13. Its maximum relative history difference was 8.0389e-05 against a limit of 0.00018988. Both cycles took 50 iterations.
+
+Source: `stage_c_refinement.json`, `/agreement/real_cycles/79`.
+
+### M″ cycle timings
+
+Cells show median ± IQR in milliseconds over 50 synchronised calls. The warm-up checks the actual stopping count and residual before timing. The last six cells compare core at restart 20 with the complete variant at restart 50. At warm-up the donated complete-variant basis was reused in 24/24 cells.
+
+| N | Group | Core m | Complete m | k | Core | Original prototype | Complete | Status |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 64 | M | 10 | 10 | 5 | 0.73242 ± 0.1491 | 0.82736 ± 0.11898 | 0.80387 ± 0.14088 | complete |
+| 64 | M | 20 | 20 | 5 | 0.93434 ± 0.15002 | 0.89057 ± 0.15855 | 0.81494 ± 0.064104 | complete |
+| 64 | M | 30 | 30 | 5 | 1.0266 ± 0.20809 | 0.88509 ± 0.14409 | 0.83528 ± 0.13893 | complete |
+| 64 | M | 50 | 50 | 5 | 1.4574 ± 0.40764 | 1.0672 ± 0.27175 | 0.92388 ± 0.20716 | complete |
+| 64 | M | 80 | 80 | 5 | 1.8962 ± 0.74901 | 1.3289 ± 0.47417 | 0.97654 ± 0.20539 | complete |
+| 64 | M | 20 | 20 | 20 | 3.2163 ± 0.35828 | 3.607 ± 0.58285 | 3.7839 ± 0.5357 | complete |
+| 64 | M | 30 | 30 | 20 | 3.6494 ± 0.20458 | 3.5732 ± 0.47229 | 3.8336 ± 0.54157 | complete |
+| 64 | M | 50 | 50 | 20 | 4.8885 ± 0.42602 | 4.0505 ± 0.53101 | 3.8658 ± 0.46668 | complete |
+| 64 | M | 80 | 80 | 20 | 5.8036 ± 0.62038 | 4.4725 ± 0.4865 | 4.1641 ± 0.44151 | complete |
+| 64 | control_overhead | 20 | 50 | 3 | 0.61033 ± 0.12018 | — | 0.54972 ± 0.066796 | complete |
+| 64 | control_overhead | 20 | 50 | 5 | 0.96325 ± 0.22341 | — | 0.87278 ± 0.092978 | complete |
+| 64 | control_overhead | 20 | 50 | 20 | 3.24 ± 0.35569 | — | 4.1302 ± 0.59459 | complete |
+| 128 | M | 10 | 10 | 5 | 2.9594 ± 0.50534 | 3.1011 ± 0.31364 | 3.155 ± 0.35779 | complete |
+| 128 | M | 20 | 20 | 5 | 3.6414 ± 0.27244 | 3.9317 ± 0.62339 | 3.419 ± 0.29732 | complete |
+| 128 | M | 30 | 30 | 5 | 5.933 ± 0.58761 | 4.9593 ± 0.79587 | 3.4785 ± 0.27821 | complete |
+| 128 | M | 50 | 50 | 5 | 11.043 ± 1.7388 | 8.3164 ± 0.74634 | 3.6471 ± 0.60809 | complete |
+| 128 | M | 80 | 80 | 5 | 29.2 ± 2.6539 | 15.444 ± 2.2484 | 3.8382 ± 0.45126 | complete |
+| 128 | M | 20 | 20 | 20 | 13.399 ± 1.0803 | 14.648 ± 1.4123 | 15.112 ± 1.4049 | complete |
+| 128 | M | 30 | 30 | 20 | 17.654 ± 1.2042 | 16.855 ± 1.3441 | 16.395 ± 1.3436 | complete |
+| 128 | M | 50 | 50 | 20 | 27.781 ± 4.8086 | 21.761 ± 2.5595 | 16.749 ± 2.077 | complete |
+| 128 | M | 80 | 80 | 20 | 78.364 ± 6.5148 | 28.673 ± 1.4811 | 16.48 ± 1.6412 | complete |
+| 128 | control_overhead | 20 | 50 | 3 | 2.4825 ± 0.47866 | — | 2.1486 ± 0.37553 | complete |
+| 128 | control_overhead | 20 | 50 | 5 | 3.8006 ± 0.46551 | — | 3.3526 ± 0.36722 | complete |
+| 128 | control_overhead | 20 | 50 | 20 | 14.281 ± 1.2329 | — | 16.752 ± 1.3438 | complete |
+
+Source: `stage_c_refinement.json`, `/micro/rows`.
