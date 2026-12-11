@@ -102,26 +102,30 @@ def oracle_steps(problem):
     matrix = exact.SparseNewton(problem, "schnakenberg")
     solver = obs.newton_with_work(exact=True)
 
-    def solve(factor):
+    def solve(factor, multistep=False):
         def newton(**kw):
             beta = kw["dt"] * factor
+            alpha = 1.0 / kw["precond_scale"] if multistep else 1.0
 
             def correction(y, rhs):
                 return jax.pure_callback(
-                    matrix.correction, jax.ShapeDtypeStruct(rhs.shape, rhs.dtype), y, rhs, 1.0, beta
+                    matrix.correction,
+                    jax.ShapeDtypeStruct(rhs.shape, rhs.dtype),
+                    y,
+                    rhs,
+                    alpha,
+                    beta,
                 )
 
             return solver(**kw, linear_solver=correction)
 
         return newton
 
-    def unused(*args, **kwargs):
-        raise ValueError("BX is defined for CN only")
-
+    # lax.cond traces both branches even when static CN will never take BDF2.
     return (
         obs.step_with_work(st.be_step, solve(1.0)),
         obs.step_with_work(st.cn_step, solve(0.5)),
-        unused,
+        obs.step_with_work(st.bdf2_step, solve(1.0, multistep=True)),
     )
 
 
@@ -143,7 +147,7 @@ def make_drivers(problem, method, pid, arm, total, cap, save):
             st._build_adaptive_driver,
             be_step=without_work(steps[0]),
             cn_step=without_work(steps[1]),
-            bdf2_step=steps[2],
+            bdf2_step=without_work(steps[2]),
         )
     else:
         observed, builder = obs.build_driver, st._build_adaptive_driver
