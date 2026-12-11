@@ -76,3 +76,21 @@ so `spectrum_relative_domain` remains off by default. This is a grid audit,
 not a new certificate or an updated verdict.
 
 Source: `tau_blend_scale_dry_run.json`, `/rows`.
+
+## Optional origin-refinement budget
+
+`assess_targeted_pseudospectral_connectivity` defaults to
+`origin_propack_operator_budget=None`. This preserves PROPACK's existing
+limits and the archived calling convention. For large operators, pass a
+positive integer to cap the total forward and adjoint products, including
+the final residual check. An exhausted call returns the reason code
+`origin_refinement_budget_exhausted`.
+
+The capped replay on the four archived PME operators covered eight
+connectivity calls (exact spectrum and matrix-free Ritz spectrum). Each
+used 255 forward and 257 adjoint products at the 512-product cap and
+returned `unresolved` before producing an origin estimate. The separately
+archived direct origin validations saved their uncapped product counts.
+
+Source: `pme_dst_tau_blend_pseudospectral_runtime_estimator.json`,
+`/records/0` through `/records/3`, and `tau_blend_origin_budget_audit.json`, `/pme/rows`.
