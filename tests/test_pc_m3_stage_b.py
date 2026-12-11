@@ -72,3 +72,44 @@ def test_job_matrix_and_small_output_roundtrip(tmp_path):
     observed, actual = study.read_result(path)
     assert observed == data
     np.testing.assert_array_equal(actual["u"], fields["u"])
+
+
+def test_registered_comparisons_and_missing_data():
+    from benchmarks import pc_m3_stage_b_summary as summary
+
+    rows = {
+        k: {
+            "status": "complete",
+            "counts": {"jvps": 100 if k[1] == "B0" else 75},
+            "accepted": 3,
+            "rejected": 1,
+            "causes": {"S": 10 if k[1] == "B0" else 1},
+        }
+        for k in study.JOBS
+    }
+    timing = {
+        c: {
+            "arms": {
+                a: {
+                    "complete": True,
+                    "minimum": 5.0,
+                    "maximum": 4.0 if a != "B0" else 5.0,
+                    "median": 5.0,
+                }
+                for a in (("B0", "B1", "B2") if c in study.TIMED else ("B0", "B1"))
+            }
+        }
+        for c in study.TIMED + study.CONTROLS
+    }
+    e = {c: {a: {"B0": 0.1, "B1": 0.2, "B2": 0.19} for a in ("B0", "B2")} for c in summary.LOW}
+    result = summary.registered(rows, timing, e)
+    assert all(v["status"] == "pass" for v in result.values())
+    assert "restart-free" in summary.decision(result)
+    timing[study.TIMED[0]]["arms"]["B1"]["maximum"] = 5.0
+    rows[study.PRIMARY[0], "B1"]["status"] = "missing"
+    for key in summary.LOW[:2]:
+        e[key]["B2"]["B0"] = 0.5
+    result = summary.registered(rows, timing, e)
+    assert result["HB1"]["status"] == "not assessable"
+    assert result["HB3"]["status"] == "fail"
+    assert result["HB4"]["status"] == "not assessable"
