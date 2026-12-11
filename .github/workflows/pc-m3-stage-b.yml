@@ -12,7 +12,7 @@ jobs:
   stage-b-tests:
     if: github.repository == 'GVourvachakis/moljax'
     name: Verify Stage B on the measurement commit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     env:
       JAX_PLATFORMS: cpu
@@ -42,7 +42,7 @@ jobs:
     needs: stage-b-tests
     if: github.repository == 'GVourvachakis/moljax'
     name: Trajectory ${{ matrix.index }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 350
     permissions:
       contents: write
