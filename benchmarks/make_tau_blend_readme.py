@@ -1666,6 +1666,13 @@ masked set `Z`, and diagonal input weights `W_w` that vanish on `Z`.
 | `cfl_reference_blend_B3` | CFL mask `chi_j = 4 dt d_j / h^2 <= eta`, `eta = {_fmt(eta_m2)}` at `m = 2` and `{_fmt(eta_other)}` otherwise | {reference_count} quantiles of the CFL-active coefficients with the same weights |
 | `one_inverse_cfl_mask` | the same CFL mask | one inverse at the active maximum |
 
+The repository blend chooses active-support diffusivity quantiles. With one
+reference the quantile is zero, so it uses the minimum active diffusivity, not
+the median. Increasing the reference count need not reduce the GMRES count.
+
+Source: `moljax/experimental/pme_dst_tau_blend.py` and
+`tau_blend_reference_count.json`, `/rows/*/gmres` [F7].
+
 At `m = 4` and `m = 8` the repository blend and the CFL blend select the same
 nodes and references in the committed cross-checks, so the study has {case_count}
 unique cases: the two CFL methods at all nine `(N, m)` pairs, and the repository
