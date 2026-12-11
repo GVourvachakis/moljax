@@ -22,38 +22,38 @@ Source: `pc_m3_stage_b.json`, `/hypotheses`.
 
 ## Hosted counts
 
-| Configuration | Arm | Status | Accepted | Rejected | S | E | O | O-terminal | JVPs | P applies | Residuals | Krylov | Exhausted | Newton | h median | h p90 | Runner s |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| schnakenberg_64_periodic_cn_0.0001_D1 | B0 | complete | 6293 | 6171 | 6167 | 4 | 0 | 0 | 4305248 | 4375318 | 239460 | 4031132 | 62846 | 70070 | 0.0145519 | 0.0280907 | 611.278 |
-| schnakenberg_64_periodic_cn_0.0001_D1 | B1 | complete | 1576 | 1074 | 1070 | 4 | 0 | 0 | 1257746 | 1283487 | 65981 | 1206264 | 23536 | 25741 | 0.052812 | 0.146419 | 382.43 |
-| schnakenberg_64_periodic_cn_0.0001_D1 | B2 | complete | 1101 | 535 | 530 | 5 | 0 | 0 | 1253168 | 1263383 | 30134 | 1216933 | 7734 | 10215 | 0.0183303 | 0.225 | 785.428 |
-| schnakenberg_64_periodic_cn_1e-06_D1 | B0 | complete | 10776 | 5345 | 5340 | 5 | 0 | 0 | 4570546 | 4653765 | 261312 | 4264371 | 66754 | 83219 | 0.00133714 | 0.0275766 | 894.786 |
-| schnakenberg_64_periodic_cn_1e-06_D1 | B1 | complete | 6826 | 1073 | 1068 | 5 | 0 | 0 | 1316214 | 1352458 | 97232 | 1243726 | 22911 | 36244 | 4.18099e-05 | 0.0569531 | 810.745 |
-| schnakenberg_64_periodic_cn_1e-06_D1 | B2 | complete | 6484 | 683 | 677 | 6 | 0 | 0 | 1615525 | 1638666 | 68168 | 1549890 | 9310 | 23141 | 4.1425e-05 | 0.0222446 | 981.158 |
-| schnakenberg_64_periodic_bdf2_0.0001_D1 | B0 | complete | 7579 | 7554 | 7550 | 4 | 0 | 0 | 3814702 | 3876001 | 208524 | 3573384 | 58288 | 61299 | 0.0101881 | 0.0248345 | 766.955 |
-| schnakenberg_64_periodic_bdf2_0.0001_D1 | B1 | complete | 1552 | 1024 | 1020 | 4 | 0 | 0 | 668933 | 683347 | 39116 | 640105 | 12152 | 14414 | 0.050625 | 0.157537 | 416.507 |
-| schnakenberg_64_periodic_bdf2_0.0001_D1 | B2 | complete | 991 | 396 | 391 | 5 | 0 | 0 | 600044 | 606008 | 17307 | 580815 | 3573 | 5964 | 0.00432915 | 0.225 | 372.847 |
-| schnakenberg_64_periodic_bdf2_1e-06_D1 | B0 | complete | 13206 | 7960 | 7955 | 5 | 0 | 0 | 4153375 | 4230197 | 253920 | 3873325 | 61743 | 76822 | 0.00498871 | 0.0175675 | 810.565 |
-| schnakenberg_64_periodic_bdf2_1e-06_D1 | B1 | complete | 6772 | 995 | 990 | 5 | 0 | 0 | 748985 | 774849 | 72343 | 697257 | 11731 | 25864 | 4.17699e-05 | 0.0569531 | 491.339 |
-| schnakenberg_64_periodic_bdf2_1e-06_D1 | B2 | complete | 6237 | 393 | 387 | 6 | 0 | 0 | 660174 | 677717 | 50953 | 618326 | 3338 | 17543 | 4.02611e-05 | 0.00260526 | 411.58 |
-| schnakenberg_128_periodic_cn_0.0001_D1 | B0 | complete | 7129 | 7106 | 7101 | 5 | 0 | 0 | 5142920 | 5227244 | 275265 | 4814691 | 74456 | 84324 | 0.0128528 | 0.0244979 | 5781.92 |
-| schnakenberg_128_periodic_cn_0.0001_D1 | B1 | complete | 1028 | 488 | 483 | 5 | 0 | 0 | 628023 | 641628 | 35749 | 600813 | 11340 | 13605 | 0.0149584 | 0.225 | 654.254 |
-| schnakenberg_128_periodic_cn_0.0001_D1 | B2 | complete | 1013 | 471 | 466 | 5 | 0 | 0 | 1148236 | 1158421 | 29315 | 1113952 | 6214 | 10185 | 0.0106927 | 0.225 | 774.281 |
-| schnakenberg_128_periodic_cn_1e-06_D1 | B0 | complete | 11242 | 6237 | 6231 | 6 | 0 | 0 | 4371987 | 4451939 | 263613 | 4078497 | 62733 | 79952 | 0.00728501 | 0.0244554 | 5381.57 |
-| schnakenberg_128_periodic_cn_1e-06_D1 | B1 | complete | 6406 | 1010 | 1004 | 6 | 0 | 0 | 1212622 | 1246172 | 90137 | 1145522 | 21153 | 33550 | 3.4189e-05 | 0.0640723 | 1117.39 |
-| schnakenberg_128_periodic_cn_1e-06_D1 | B2 | complete | 5928 | 468 | 462 | 6 | 0 | 0 | 1435041 | 1456065 | 59253 | 1375822 | 8463 | 21024 | 2.28424e-05 | 0.00422486 | 1509.53 |
-| schnakenberg_128_periodic_bdf2_0.0001_D1 | B0 | complete | 4931 | 4729 | 4722 | 7 | 0 | 0 | 2580870 | 2622812 | 135677 | 2416869 | 39676 | 41942 | 0.0161417 | 0.0371649 | 1243.4 |
-| schnakenberg_128_periodic_bdf2_0.0001_D1 | B1 | complete | 986 | 436 | 429 | 7 | 0 | 0 | 344031 | 352186 | 24294 | 327721 | 5970 | 8155 | 0.00549307 | 0.225 | 242.483 |
-| schnakenberg_128_periodic_bdf2_0.0001_D1 | B2 | complete | 986 | 436 | 429 | 7 | 0 | 0 | 818903 | 826225 | 22948 | 794071 | 5002 | 7322 | 0.00549307 | 0.225 | 1367.28 |
-| schnakenberg_128_periodic_bdf2_1e-06_D1 | B0 | complete | 10664 | 5603 | 5597 | 6 | 0 | 0 | 3038794 | 3097084 | 189090 | 2830298 | 45378 | 58290 | 0.0037707 | 0.0255197 | 3900.04 |
-| schnakenberg_128_periodic_bdf2_1e-06_D1 | B1 | complete | 5905 | 433 | 427 | 6 | 0 | 0 | 431704 | 450498 | 55224 | 394116 | 5901 | 18794 | 2.23602e-05 | 0.00349343 | 731.506 |
-| schnakenberg_128_periodic_bdf2_1e-06_D1 | B2 | complete | 5902 | 430 | 424 | 6 | 0 | 0 | 884586 | 902435 | 53922 | 839027 | 4863 | 17849 | 2.22989e-05 | 0.00343608 | 1459.28 |
-| gray_scott_64_periodic_cn_0.0001_D1 | B0 | complete | 2504 | 0 | 0 | 0 | 0 | 0 | 12730 | 14627 | 8802 | 8936 | 0 | 1897 | 5 | 5 | 9.4866 |
-| gray_scott_64_periodic_cn_0.0001_D1 | B1 | complete | 2504 | 0 | 0 | 0 | 0 | 0 | 12730 | 14627 | 8802 | 8936 | 0 | 1897 | 5 | 5 | 16.1959 |
-| hopf_64_periodic_cn_0.0001_D1 | B0 | complete | 7303 | 0 | 0 | 0 | 0 | 0 | 179444 | 208653 | 73024 | 121026 | 0 | 29209 | 0.00517489 | 0.00933413 | 64.0184 |
-| hopf_64_periodic_cn_0.0001_D1 | B1 | complete | 7303 | 0 | 0 | 0 | 0 | 0 | 179444 | 208653 | 73024 | 121026 | 0 | 29209 | 0.00517489 | 0.00933413 | 91.1321 |
-| turing_64_periodic_cn_0.0001_D1 | B0 | complete | 360 | 1 | 0 | 1 | 0 | 0 | 17504 | 18913 | 3540 | 14601 | 0 | 1409 | 0.390238 | 1 | 6.02853 |
-| turing_64_periodic_cn_0.0001_D1 | B1 | complete | 360 | 1 | 0 | 1 | 0 | 0 | 17349 | 18758 | 3540 | 14531 | 0 | 1409 | 0.390238 | 1 | 7.87108 |
+| Configuration | Arm | Status | Accepted | Rejected | S | E | O | O-terminal | JVPs | P applies | Residuals | Krylov | Exhausted | Newton | h median | h p90 | Runner s  Runner CPU model |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | ---  --- |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B0 | complete | 6293 | 6171 | 6167 | 4 | 0 | 0 | 4305248 | 4375318 | 239460 | 4031132 | 62846 | 70070 | 0.0145519 | 0.0280907 | 611.278  AMD EPYC 9V45 96-Core Processor |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B1 | complete | 1576 | 1074 | 1070 | 4 | 0 | 0 | 1257746 | 1283487 | 65981 | 1206264 | 23536 | 25741 | 0.052812 | 0.146419 | 382.43  AMD EPYC 9V74 80-Core Processor |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B2 | complete | 1101 | 535 | 530 | 5 | 0 | 0 | 1253168 | 1263383 | 30134 | 1216933 | 7734 | 10215 | 0.0183303 | 0.225 | 785.428  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_cn_1e-06_D1 | B0 | complete | 10776 | 5345 | 5340 | 5 | 0 | 0 | 4570546 | 4653765 | 261312 | 4264371 | 66754 | 83219 | 0.00133714 | 0.0275766 | 894.786  AMD EPYC 9V74 80-Core Processor |
+| schnakenberg_64_periodic_cn_1e-06_D1 | B1 | complete | 6826 | 1073 | 1068 | 5 | 0 | 0 | 1316214 | 1352458 | 97232 | 1243726 | 22911 | 36244 | 4.18099e-05 | 0.0569531 | 810.745  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_cn_1e-06_D1 | B2 | complete | 6484 | 683 | 677 | 6 | 0 | 0 | 1615525 | 1638666 | 68168 | 1549890 | 9310 | 23141 | 4.1425e-05 | 0.0222446 | 981.158  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B0 | complete | 7579 | 7554 | 7550 | 4 | 0 | 0 | 3814702 | 3876001 | 208524 | 3573384 | 58288 | 61299 | 0.0101881 | 0.0248345 | 766.955  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B1 | complete | 1552 | 1024 | 1020 | 4 | 0 | 0 | 668933 | 683347 | 39116 | 640105 | 12152 | 14414 | 0.050625 | 0.157537 | 416.507  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B2 | complete | 991 | 396 | 391 | 5 | 0 | 0 | 600044 | 606008 | 17307 | 580815 | 3573 | 5964 | 0.00432915 | 0.225 | 372.847  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | B0 | complete | 13206 | 7960 | 7955 | 5 | 0 | 0 | 4153375 | 4230197 | 253920 | 3873325 | 61743 | 76822 | 0.00498871 | 0.0175675 | 810.565  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | B1 | complete | 6772 | 995 | 990 | 5 | 0 | 0 | 748985 | 774849 | 72343 | 697257 | 11731 | 25864 | 4.17699e-05 | 0.0569531 | 491.339  INTEL(R) XEON(R) PLATINUM 8573C |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | B2 | complete | 6237 | 393 | 387 | 6 | 0 | 0 | 660174 | 677717 | 50953 | 618326 | 3338 | 17543 | 4.02611e-05 | 0.00260526 | 411.58  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_128_periodic_cn_0.0001_D1 | B0 | complete | 7129 | 7106 | 7101 | 5 | 0 | 0 | 5142920 | 5227244 | 275265 | 4814691 | 74456 | 84324 | 0.0128528 | 0.0244979 | 5781.92  Intel(R) Xeon(R) 6973P-C |
+| schnakenberg_128_periodic_cn_0.0001_D1 | B1 | complete | 1028 | 488 | 483 | 5 | 0 | 0 | 628023 | 641628 | 35749 | 600813 | 11340 | 13605 | 0.0149584 | 0.225 | 654.254  AMD EPYC 7763 64-Core Processor |
+| schnakenberg_128_periodic_cn_0.0001_D1 | B2 | complete | 1013 | 471 | 466 | 5 | 0 | 0 | 1148236 | 1158421 | 29315 | 1113952 | 6214 | 10185 | 0.0106927 | 0.225 | 774.281  AMD EPYC 9V45 96-Core Processor |
+| schnakenberg_128_periodic_cn_1e-06_D1 | B0 | complete | 11242 | 6237 | 6231 | 6 | 0 | 0 | 4371987 | 4451939 | 263613 | 4078497 | 62733 | 79952 | 0.00728501 | 0.0244554 | 5381.57  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_128_periodic_cn_1e-06_D1 | B1 | complete | 6406 | 1010 | 1004 | 6 | 0 | 0 | 1212622 | 1246172 | 90137 | 1145522 | 21153 | 33550 | 3.4189e-05 | 0.0640723 | 1117.39  AMD EPYC 9V74 80-Core Processor |
+| schnakenberg_128_periodic_cn_1e-06_D1 | B2 | complete | 5928 | 468 | 462 | 6 | 0 | 0 | 1435041 | 1456065 | 59253 | 1375822 | 8463 | 21024 | 2.28424e-05 | 0.00422486 | 1509.53  AMD EPYC 7763 64-Core Processor |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | B0 | complete | 4931 | 4729 | 4722 | 7 | 0 | 0 | 2580870 | 2622812 | 135677 | 2416869 | 39676 | 41942 | 0.0161417 | 0.0371649 | 1243.4  AMD EPYC 9V45 96-Core Processor |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | B1 | complete | 986 | 436 | 429 | 7 | 0 | 0 | 344031 | 352186 | 24294 | 327721 | 5970 | 8155 | 0.00549307 | 0.225 | 242.483  AMD EPYC 9V45 96-Core Processor |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | B2 | complete | 986 | 436 | 429 | 7 | 0 | 0 | 818903 | 826225 | 22948 | 794071 | 5002 | 7322 | 0.00549307 | 0.225 | 1367.28  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | B0 | complete | 10664 | 5603 | 5597 | 6 | 0 | 0 | 3038794 | 3097084 | 189090 | 2830298 | 45378 | 58290 | 0.0037707 | 0.0255197 | 3900.04  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | B1 | complete | 5905 | 433 | 427 | 6 | 0 | 0 | 431704 | 450498 | 55224 | 394116 | 5901 | 18794 | 2.23602e-05 | 0.00349343 | 731.506  Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | B2 | complete | 5902 | 430 | 424 | 6 | 0 | 0 | 884586 | 902435 | 53922 | 839027 | 4863 | 17849 | 2.22989e-05 | 0.00343608 | 1459.28  Intel(R) Xeon(R) 6975P-C |
+| gray_scott_64_periodic_cn_0.0001_D1 | B0 | complete | 2504 | 0 | 0 | 0 | 0 | 0 | 12730 | 14627 | 8802 | 8936 | 0 | 1897 | 5 | 5 | 9.4866  AMD EPYC 9V74 80-Core Processor |
+| gray_scott_64_periodic_cn_0.0001_D1 | B1 | complete | 2504 | 0 | 0 | 0 | 0 | 0 | 12730 | 14627 | 8802 | 8936 | 0 | 1897 | 5 | 5 | 16.1959  INTEL(R) XEON(R) PLATINUM 8573C |
+| hopf_64_periodic_cn_0.0001_D1 | B0 | complete | 7303 | 0 | 0 | 0 | 0 | 0 | 179444 | 208653 | 73024 | 121026 | 0 | 29209 | 0.00517489 | 0.00933413 | 64.0184  AMD EPYC 7763 64-Core Processor |
+| hopf_64_periodic_cn_0.0001_D1 | B1 | complete | 7303 | 0 | 0 | 0 | 0 | 0 | 179444 | 208653 | 73024 | 121026 | 0 | 29209 | 0.00517489 | 0.00933413 | 91.1321  AMD EPYC 7763 64-Core Processor |
+| turing_64_periodic_cn_0.0001_D1 | B0 | complete | 360 | 1 | 0 | 1 | 0 | 0 | 17504 | 18913 | 3540 | 14601 | 0 | 1409 | 0.390238 | 1 | 6.02853  AMD EPYC 9V45 96-Core Processor |
+| turing_64_periodic_cn_0.0001_D1 | B1 | complete | 360 | 1 | 0 | 1 | 0 | 0 | 17349 | 18758 | 3540 | 14531 | 0 | 1409 | 0.390238 | 1 | 7.87108  AMD EPYC 9V45 96-Core Processor |
 
 Source: `pc_m3_stage_b.json`, `/counts`.
 
@@ -94,7 +94,28 @@ Source: `pc_m3_stage_b.json`, `/b0_reproducibility`.
 
 Source: `pc_m3_stage_b.json`, `/timing`.
 
-## Accuracy on the rtol 1e-4 primary configurations
+## Host variation in counts
+
+Each hosted row is one realisation on a heterogeneous runner pool. The paired counts below show that accepted and rejected steps can differ between hosts. HB1 has a clear JVP margin on the runners and HB3 has non-overlapping laptop ranges. The cross-host step counts do not measure variation in either margin. Read the 10-fold S-rejection cut-off in HB2 and HB2′ with the host variation in mind.
+
+| Configuration | Arm | Hosted accepted / rejected | Laptop accepted / rejected |
+| --- | --- | --- | --- |
+| gray_scott_64_periodic_cn_0.0001_D1 | B0 | 2,504 / 0 | 2,504 / 0 |
+| gray_scott_64_periodic_cn_0.0001_D1 | B1 | 2,504 / 0 | 2,504 / 0 |
+| hopf_64_periodic_cn_0.0001_D1 | B0 | 7,303 / 0 | 7,303 / 0 |
+| hopf_64_periodic_cn_0.0001_D1 | B1 | 7,303 / 0 | 7,303 / 0 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B0 | 7,579 / 7,554 | 7,655 / 7,635 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B1 | 1,552 / 1,024 | 1,536 / 1,017 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B2 | 991 / 396 | 985 / 389 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B0 | 6,293 / 6,171 | 6,360 / 6,244 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B1 | 1,576 / 1,074 | 1,462 / 945 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B2 | 1,101 / 535 | 1,480 / 951 |
+| turing_64_periodic_cn_0.0001_D1 | B0 | 360 / 1 | 360 / 1 |
+| turing_64_periodic_cn_0.0001_D1 | B1 | 360 / 1 | 360 / 1 |
+
+Source: `pc_m3_stage_b.json`, `/cross_host_timing_check`, `/counts`, `/timing` and `/hypotheses`.
+
+## Accuracy on the rtol 1e-4 primary configurations (as posted, including padding)
 
 | Configuration | Reference at rtol 1e-6 | e(B0) | e(B1) | e(B2) |
 | --- | --- | --- | --- | --- |
@@ -108,6 +129,43 @@ Source: `pc_m3_stage_b.json`, `/timing`.
 | schnakenberg_128_periodic_bdf2_0.0001_D1 | B2 | 0.00153486 | 0.00153486 | 0.00153486 |
 
 Source: `pc_m3_stage_b.json`, `/accuracy`.
+
+### Corrected endpoint accuracy (interior cells only)
+
+The registered error is a norm of the solution. The as-posted implementation included ghost entries, which are not periodic copies in the stored state. The corrected norm excludes them and uses the same arms, endpoint time and references. HB4 and HB4′ remain passes, with all four configurations informative and passing against both references.
+
+Source: `pc_m3_stage_b.json`, `/accuracy` and `/corrections_2026_12_11/HB4`.
+
+Across the stored Schnakenberg endpoints the largest absolute ghost entry was 4.59e+05. The interiors spanned u ∈ [0.135, 4.42] and v ∈ [0.281, 0.832].
+
+Source: `pc_m3_stage_b.json`, `/corrections_2026_12_11/padding_max_abs` and `/corrections_2026_12_11/interior_field_ranges`.
+
+| Configuration | Tight reference | e(B0) | e(B1) | e(B2) |
+| --- | --- | --- | --- | --- |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | B0 | 9.50303531e-04 | 9.50303529e-04 | 9.50303529e-04 |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | B2 | 9.50303530e-04 | 9.50303528e-04 | 9.50303528e-04 |
+| schnakenberg_128_periodic_cn_0.0001_D1 | B0 | 3.05493258e-04 | 3.05493266e-04 | 3.05493273e-04 |
+| schnakenberg_128_periodic_cn_0.0001_D1 | B2 | 3.05493252e-04 | 3.05493260e-04 | 3.05493267e-04 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B0 | 5.27318009e-04 | 5.27318025e-04 | 5.27330425e-04 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | B2 | 5.27318056e-04 | 5.27318072e-04 | 5.27330472e-04 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B0 | 1.47140028e-04 | 1.47140027e-04 | 1.47180966e-04 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B2 | 1.47140007e-04 | 1.47140006e-04 | 1.47180945e-04 |
+
+Source: `pc_m3_stage_b.json`, `/corrections_2026_12_11/accuracy_interior`.
+
+At the same rtol, pairwise relative interior endpoint differences range from 2.01e-13 to 1.03e-07. The runs end in almost identical patterns. HB4 compares accuracy only at the endpoint and does not establish accuracy along the transient.
+
+Source: `pc_m3_stage_b.json`, `/corrections_2026_12_11/same_rtol_endpoint_agreement`.
+
+### Ghost-cell coupling (descriptive observation, not a Stage B result)
+
+At 64² the padded Newton–Krylov system has 8,712 entries, including 520 ghost entries. The RHS refills the ghosts from periodic interior values before evaluating the operators, so stored ghost values do not enter the interior RHS. The reaction is also evaluated on the filled ghosts. In CN the ghost residual rows thus contain an identity block and couple to the interior through the timestep times the local reaction derivative. For an unscaled reaction Jacobian the factor is `(h/2) γ`.
+
+Source: `pc_m3_stage_b.json`, `/corrections_2026_12_11/padded_unknowns_at_N64` and `/corrections_2026_12_11/ghost_unknowns_at_N64`. See also `moljax/core/model.py` (`rhs`) and `moljax/core/stepping.py` (CN residual).
+
+A separate visited-state check reported a coupling gain of about 8 at h = 0.01 and 167 at h = 0.2. Near equilibrium the CN residual was concentrated in the ghost rows. The field of values enclosed the origin with or without the coupling and reached about five times deeper with it. Decoupling improved the final GMRES(20) residual by about 3–10 times at h = 0.1–0.2 but did not remove stagnation. Stage C tests these observations on the saved attempts.
+
+Source: `pc_m3_stage_b.json`, `/corrections_2026_12_11/ghost_coupling_observation`.
 
 ## Descriptive cycle microbenchmark M
 
@@ -137,6 +195,8 @@ Source: `pc_m3_stage_b.json`, `/M`.
 ## BX and execution notes
 
 BX was complete. Runner wall time was 261.517521634 s. Accepted and rejected attempts were 676 and 5.
+
+Runner CPU model: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz.
 
 Source: `pc_m3_stage_b.json`, `/BX`.
 

@@ -1612,6 +1612,445 @@
       "status": "exact"
     }
   },
+  "corrections_2026_12_11": {
+    "HB4": {
+      "HB4": {
+        "B0": {
+          "comparisons": {
+            "schnakenberg_128_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_128_periodic_cn_0.0001_D1": true,
+            "schnakenberg_64_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_64_periodic_cn_0.0001_D1": true
+          },
+          "not_informative": [],
+          "status": "pass"
+        },
+        "B2": {
+          "comparisons": {
+            "schnakenberg_128_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_128_periodic_cn_0.0001_D1": true,
+            "schnakenberg_64_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_64_periodic_cn_0.0001_D1": true
+          },
+          "not_informative": [],
+          "status": "pass"
+        }
+      },
+      "HB4\u2032": {
+        "B0": {
+          "comparisons": {
+            "schnakenberg_128_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_128_periodic_cn_0.0001_D1": true,
+            "schnakenberg_64_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_64_periodic_cn_0.0001_D1": true
+          },
+          "not_informative": [],
+          "status": "pass"
+        },
+        "B2": {
+          "comparisons": {
+            "schnakenberg_128_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_128_periodic_cn_0.0001_D1": true,
+            "schnakenberg_64_periodic_bdf2_0.0001_D1": true,
+            "schnakenberg_64_periodic_cn_0.0001_D1": true
+          },
+          "not_informative": [],
+          "status": "pass"
+        }
+      }
+    },
+    "accuracy_interior": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+        "B0": {
+          "B0": 0.0009503035314022895,
+          "B1": 0.0009503035292161212,
+          "B2": 0.0009503035292859544
+        },
+        "B2": {
+          "B0": 0.000950303529907205,
+          "B1": 0.0009503035277210367,
+          "B2": 0.00095030352779087
+        }
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1": {
+        "B0": {
+          "B0": 0.00030549325834119934,
+          "B1": 0.00030549326577885996,
+          "B2": 0.0003054932727559647
+        },
+        "B2": {
+          "B0": 0.00030549325224844424,
+          "B1": 0.0003054932596861051,
+          "B2": 0.0003054932666632097
+        }
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "B0": {
+          "B0": 0.0005273180086927783,
+          "B1": 0.0005273180248168371,
+          "B2": 0.0005273304248219477
+        },
+        "B2": {
+          "B0": 0.0005273180562569705,
+          "B1": 0.0005273180723810315,
+          "B2": 0.0005273304723893656
+        }
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "B0": {
+          "B0": 0.0001471400278937652,
+          "B1": 0.00014714002727468734,
+          "B2": 0.00014718096649017872
+        },
+        "B2": {
+          "B0": 0.00014714000674378923,
+          "B1": 0.00014714000612471142,
+          "B2": 0.0001471809453387753
+        }
+      }
+    },
+    "definition": "Relative Euclidean norm over both interior fields, excluding one ghost cell on each side",
+    "ghost_coupling_observation": {
+      "FoV": "both enclose the origin; the coupling deepened enclosure about fivefold",
+      "GMRES20": "stagnation remained without coupling",
+      "GMRES20_comparison_h": [
+        0.1,
+        0.2
+      ],
+      "GMRES20_residual_improvement_factor_after_decoupling_approx": [
+        3,
+        10
+      ],
+      "example_coupling_gain_approx": [
+        8,
+        167
+      ],
+      "example_h": [
+        0.01,
+        0.2
+      ],
+      "model_revision": "d007487",
+      "near_equilibrium": "the residual was concentrated in ghost rows",
+      "operator": "left-FFT-preconditioned periodic Schnakenberg Newton operator at N=64",
+      "status": "external diagnostic supplied before Stage C, not a Stage B result"
+    },
+    "ghost_unknowns_at_N64": 520,
+    "interior_field_ranges": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1/B0": {
+        "u": [
+          0.134959656264023,
+          4.424702434759017
+        ],
+        "v": [
+          0.2808241717414533,
+          0.8319374782040552
+        ]
+      },
+      "schnakenberg_128_periodic_bdf2_0.0001_D1/B1": {
+        "u": [
+          0.13495965626403703,
+          4.424702434759557
+        ],
+        "v": [
+          0.28082417174139984,
+          0.8319374782040547
+        ]
+      },
+      "schnakenberg_128_periodic_bdf2_0.0001_D1/B2": {
+        "u": [
+          0.13495965626403694,
+          4.424702434759577
+        ],
+        "v": [
+          0.2808241717413973,
+          0.8319374782040548
+        ]
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1/B0": {
+        "u": [
+          0.13496232533002556,
+          4.424635732339462
+        ],
+        "v": [
+          0.28083269049702286,
+          0.8319345707441794
+        ]
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1/B1": {
+        "u": [
+          0.13496232533001445,
+          4.4246357323402945
+        ],
+        "v": [
+          0.2808326904969683,
+          0.831934570744146
+        ]
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1/B2": {
+        "u": [
+          0.13496232533001404,
+          4.424635732340319
+        ],
+        "v": [
+          0.28083269049696546,
+          0.8319345707441467
+        ]
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1/B0": {
+        "u": [
+          0.134961477271826,
+          4.424656785664887
+        ],
+        "v": [
+          0.2808300236853449,
+          0.8319354963800003
+        ]
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1/B1": {
+        "u": [
+          0.1349614772719088,
+          4.424656785663948
+        ],
+        "v": [
+          0.28083002369086735,
+          0.8319354963771096
+        ]
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1/B2": {
+        "u": [
+          0.1349614772718368,
+          4.424656785665606
+        ],
+        "v": [
+          0.2808300236871176,
+          0.8319354963791225
+        ]
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1/B0": {
+        "u": [
+          0.13496235279382815,
+          4.424635129499887
+        ],
+        "v": [
+          0.2808327669351972,
+          0.8319345405283665
+        ]
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1/B1": {
+        "u": [
+          0.13496235279382102,
+          4.4246351295006034
+        ],
+        "v": [
+          0.2808327669349126,
+          0.8319345405285625
+        ]
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1/B2": {
+        "u": [
+          0.13496235279382163,
+          4.424635129500348
+        ],
+        "v": [
+          0.2808327669349741,
+          0.8319345405285988
+        ]
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1/B0": {
+        "u": [
+          0.13551896659230486,
+          4.416227246918013
+        ],
+        "v": [
+          0.2806501404995925,
+          0.8322695973808615
+        ]
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1/B1": {
+        "u": [
+          0.13551896659279256,
+          4.416227246940405
+        ],
+        "v": [
+          0.2806501404985558,
+          0.8322695973794398
+        ]
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1/B2": {
+        "u": [
+          0.1355189666553798,
+          4.4162272563214495
+        ],
+        "v": [
+          0.28065013944794015,
+          0.8322695973059062
+        ]
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1/B0": {
+        "u": [
+          0.13551907302388108,
+          4.416364588922128
+        ],
+        "v": [
+          0.28063617183956935,
+          0.8322695116355195
+        ]
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1/B1": {
+        "u": [
+          0.13551907302392616,
+          4.416364588899386
+        ],
+        "v": [
+          0.28063617184039,
+          0.8322695116351664
+        ]
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1/B2": {
+        "u": [
+          0.13551907302390906,
+          4.41636458890284
+        ],
+        "v": [
+          0.28063617184012096,
+          0.8322695116351664
+        ]
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1/B0": {
+        "u": [
+          0.13551905586911087,
+          4.416330601679266
+        ],
+        "v": [
+          0.2806396096553141,
+          0.8322695209882683
+        ]
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1/B1": {
+        "u": [
+          0.13551905586911323,
+          4.416330601679001
+        ],
+        "v": [
+          0.2806396096571302,
+          0.8322695209900807
+        ]
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1/B2": {
+        "u": [
+          0.13551905597873282,
+          4.416330616099792
+        ],
+        "v": [
+          0.28063960801597543,
+          0.8322695208604574
+        ]
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1/B0": {
+        "u": [
+          0.135519072768029,
+          4.416365507728255
+        ],
+        "v": [
+          0.2806360802353468,
+          0.8322695122744419
+        ]
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1/B1": {
+        "u": [
+          0.13551907276792768,
+          4.416365507723799
+        ],
+        "v": [
+          0.2806360802358995,
+          0.8322695122733845
+        ]
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1/B2": {
+        "u": [
+          0.13551907276798988,
+          4.416365507723522
+        ],
+        "v": [
+          0.2806360802360504,
+          0.8322695122734576
+        ]
+      }
+    },
+    "padded_unknowns_at_N64": 8712,
+    "padding_max_abs": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1/B0": 459215.42627030937,
+      "schnakenberg_128_periodic_bdf2_0.0001_D1/B1": 459215.42586264294,
+      "schnakenberg_128_periodic_bdf2_0.0001_D1/B2": 459215.4258626406,
+      "schnakenberg_128_periodic_bdf2_1e-06_D1/B0": 459207.8880564258,
+      "schnakenberg_128_periodic_bdf2_1e-06_D1/B1": 459207.8880564634,
+      "schnakenberg_128_periodic_bdf2_1e-06_D1/B2": 459207.88805646286,
+      "schnakenberg_128_periodic_cn_0.0001_D1/B0": 459210.5079842577,
+      "schnakenberg_128_periodic_cn_0.0001_D1/B1": 459210.50791535457,
+      "schnakenberg_128_periodic_cn_0.0001_D1/B2": 459210.50791529444,
+      "schnakenberg_128_periodic_cn_1e-06_D1/B0": 459207.780183581,
+      "schnakenberg_128_periodic_cn_1e-06_D1/B1": 459207.7801835109,
+      "schnakenberg_128_periodic_cn_1e-06_D1/B2": 459207.78018352715,
+      "schnakenberg_64_periodic_bdf2_0.0001_D1/B0": 456632.7487908197,
+      "schnakenberg_64_periodic_bdf2_0.0001_D1/B1": 456632.74854026467,
+      "schnakenberg_64_periodic_bdf2_0.0001_D1/B2": 456632.74810698465,
+      "schnakenberg_64_periodic_bdf2_1e-06_D1/B0": 456641.2316227037,
+      "schnakenberg_64_periodic_bdf2_1e-06_D1/B1": 456641.2316229841,
+      "schnakenberg_64_periodic_bdf2_1e-06_D1/B2": 456641.23162380164,
+      "schnakenberg_64_periodic_cn_0.0001_D1/B0": 456638.9061301309,
+      "schnakenberg_64_periodic_cn_0.0001_D1/B1": 456638.90606525366,
+      "schnakenberg_64_periodic_cn_0.0001_D1/B2": 456638.90513259755,
+      "schnakenberg_64_periodic_cn_1e-06_D1/B0": 456641.3083555312,
+      "schnakenberg_64_periodic_cn_1e-06_D1/B1": 456641.30835541274,
+      "schnakenberg_64_periodic_cn_1e-06_D1/B2": 456641.3083553172
+    },
+    "same_rtol_endpoint_agreement": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+        "B1_relative_to_B0": 2.821057668449493e-12,
+        "B2_relative_to_B0": 2.866255291373494e-12,
+        "B2_relative_to_B1": 2.019932214559952e-13
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1": {
+        "B1_relative_to_B0": 1.79382668026655e-12,
+        "B2_relative_to_B0": 1.9304797402824703e-12,
+        "B2_relative_to_B1": 2.0092117256418934e-13
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1": {
+        "B1_relative_to_B0": 1.4640165311895305e-11,
+        "B2_relative_to_B0": 1.554794909537914e-11,
+        "B2_relative_to_B1": 9.740380481511607e-12
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1": {
+        "B1_relative_to_B0": 8.211690389061523e-12,
+        "B2_relative_to_B0": 9.292682309012682e-12,
+        "B2_relative_to_B1": 3.2192652380221448e-12
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "B1_relative_to_B0": 4.2709917496584805e-11,
+        "B2_relative_to_B0": 5.579530327703238e-08,
+        "B2_relative_to_B1": 5.575340049792608e-08
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+        "B1_relative_to_B0": 1.6505610073440376e-11,
+        "B2_relative_to_B0": 5.7033390043638496e-11,
+        "B2_relative_to_B1": 4.091040400205803e-11
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "B1_relative_to_B0": 1.5056534930554623e-12,
+        "B2_relative_to_B0": 1.0340010631239644e-07,
+        "B2_relative_to_B1": 1.0340071808414964e-07
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1": {
+        "B1_relative_to_B0": 1.3983598270566848e-11,
+        "B2_relative_to_B0": 2.127823674942631e-11,
+        "B2_relative_to_B1": 7.41006880392196e-12
+      }
+    },
+    "same_rtol_endpoint_agreement_range": [
+      2.0092117256418934e-13,
+      1.0340071808414964e-07
+    ]
+  },
   "counts": {
     "gray_scott_64_periodic_cn_0.0001_D1/B0": {
       "accepted": 2504,
@@ -3282,14 +3721,6 @@
     "trajectory_job_urls": {
       "0": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480912",
       "1": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480720",
-      "2": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480655",
-      "3": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480717",
-      "4": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480646",
-      "5": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480688",
-      "6": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480583",
-      "7": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480706",
-      "8": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480703",
-      "9": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480704",
       "10": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480783",
       "11": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480733",
       "12": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480750",
@@ -3300,6 +3731,7 @@
       "17": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480908",
       "18": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480657",
       "19": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480696",
+      "2": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480655",
       "20": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480771",
       "21": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480746",
       "22": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480884",
@@ -3310,7 +3742,14 @@
       "27": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480747",
       "28": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480757",
       "29": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480928",
-      "30": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480871"
+      "3": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480717",
+      "30": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480871",
+      "4": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480646",
+      "5": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480688",
+      "6": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480583",
+      "7": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480706",
+      "8": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480703",
+      "9": "https://github.com/GVourvachakis/moljax/actions/runs/48699301603/job/149695480704"
     }
   },
   "hosted_run": 48699301603,
