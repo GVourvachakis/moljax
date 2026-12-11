@@ -33,3 +33,9 @@ turing_64_periodic_cn_0.0001_D1,96,valid,8,,37,provisional_window,88.63522404100
 turing_64_periodic_cn_0.0001_D1,359,valid,10,,,not_certified,70.48174523199998
 turing_64_periodic_cn_1e-06_D1,377,valid,5,357,19,provisional_window,87.24719147400003
 turing_64_periodic_cn_1e-06_D1,864,valid,4,7,6,provisional_window,59.50300418200004
+schnakenberg_64_periodic_bdf2_1e-06_D1,3736,valid,5,903,17,provisional_window,68.509558053
+schnakenberg_64_periodic_bdf2_1e-06_D1,18917,valid,58,,,timeout,947.5211378460017
+schnakenberg_64_periodic_bdf2_0.0001_D1,11896,valid,43,,,timeout,941.410724297999
+schnakenberg_64_periodic_bdf2_0.0001_D1,7132,valid,62,,,timeout,941.2470805089988
+schnakenberg_64_periodic_cn_0.0001_D1,10945,valid,31,,,timeout,941.9244131130008
+schnakenberg_64_periodic_cn_0.0001_D1,880,valid,58,,,timeout,942.7634530689975

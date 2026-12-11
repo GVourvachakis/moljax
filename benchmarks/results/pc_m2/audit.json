@@ -1,4 +1,263 @@
 {
+  "closeout": {
+    "deviations": [
+      "The five capped probes were run on the laptop, one system at a time.",
+      "The descriptive PR #18 stage used the fixed estimator and a 15-minute cap. The pinned predictors, target and restarted correction count were unchanged."
+    ],
+    "diagnosis": {
+      "attempt": 880,
+      "confirmed_pr18": true,
+      "elapsed_seconds": 626,
+      "exit": 143,
+      "frames": [],
+      "sampled_propack_origin": true,
+      "stack_samples": 2,
+      "stage_seconds_since_delta": {
+        "FoV": 0.975,
+        "PR18": 39.574,
+        "delta": 0.0
+      },
+      "stages": [
+        "delta",
+        "FoV",
+        "PR18"
+      ],
+      "stop_reason": "Stopped deliberately after two matching stack samples, before the 20-minute hard stop."
+    },
+    "exploratory_ranking_disclosure": "Before this rerun, an independent exploratory, unregistered rank check used the 34 summarised probes and attempt 3736. The five-attempt rerun plan was fixed regardless of those ranks. The preregistered rules were not changed.",
+    "fixed_descriptive_estimator_sha256": "502bfec0ced2a309a50aca76c9fc235eb7aaeb1b447e729be159748b8f4f9e16",
+    "pinned_probe_revision": "d1856b2",
+    "post_hoc_seconds_per_jvp": {
+      "schnakenberg_64_periodic_cn_0.0001_D1": 0.0001038748294166367,
+      "turing_64_periodic_cn_0.0001_D1": 5.244406879886114e-05
+    },
+    "probes": [
+      {
+        "delta_k": null,
+        "description": {
+          "evals": null,
+          "k": null,
+          "seconds": 900.0,
+          "verdict": "timeout"
+        },
+        "descriptive_exit": 124,
+        "fov_k": null,
+        "id": 11896,
+        "registered_exit": 0,
+        "target": "valid",
+        "target_k": 43,
+        "trajectory": "schnakenberg_64_periodic_bdf2_0.0001_D1"
+      },
+      {
+        "delta_k": null,
+        "description": {
+          "evals": null,
+          "k": null,
+          "seconds": 900.0,
+          "verdict": "timeout"
+        },
+        "descriptive_exit": 124,
+        "fov_k": null,
+        "id": 7132,
+        "registered_exit": 0,
+        "target": "valid",
+        "target_k": 62,
+        "trajectory": "schnakenberg_64_periodic_bdf2_0.0001_D1"
+      },
+      {
+        "delta_k": null,
+        "description": {
+          "evals": null,
+          "k": null,
+          "seconds": 900.0,
+          "verdict": "timeout"
+        },
+        "descriptive_exit": 124,
+        "fov_k": null,
+        "id": 18917,
+        "registered_exit": 0,
+        "target": "valid",
+        "target_k": 58,
+        "trajectory": "schnakenberg_64_periodic_bdf2_1e-06_D1"
+      },
+      {
+        "delta_k": null,
+        "description": {
+          "evals": null,
+          "k": null,
+          "seconds": 900.0,
+          "verdict": "timeout"
+        },
+        "descriptive_exit": 124,
+        "fov_k": null,
+        "id": 10945,
+        "registered_exit": 0,
+        "target": "valid",
+        "target_k": 31,
+        "trajectory": "schnakenberg_64_periodic_cn_0.0001_D1"
+      },
+      {
+        "delta_k": null,
+        "description": {
+          "evals": null,
+          "k": null,
+          "seconds": 900.0,
+          "verdict": "timeout"
+        },
+        "descriptive_exit": 124,
+        "fov_k": null,
+        "id": 880,
+        "registered_exit": 0,
+        "target": "valid",
+        "target_k": 58,
+        "trajectory": "schnakenberg_64_periodic_cn_0.0001_D1"
+      }
+    ],
+    "replayed_error_ratios": {
+      "R_A_other": {
+        "median": 0.7392408565755678,
+        "n": 5600
+      },
+      "R_A_schnakenberg": {
+        "median": 6.970243842334011e-07,
+        "n": 1600
+      },
+      "R_S": {
+        "maximum": 0.5201853380515848,
+        "median": 4.780814783605713e-08,
+        "n": 1600,
+        "rescued": 1600
+      }
+    },
+    "schnakenberg": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+        "S_jvp_share": 0.6732365442660808,
+        "auxiliary_exhausted_share": 0.9667594171678185,
+        "median_h": 0.016141717207151154,
+        "median_h_times_rho": 23.876034106537947,
+        "primary_exhausted_share": 0.8644207066557108
+      },
+      "schnakenberg_128_periodic_bdf2_0.0001_D4": {
+        "S_jvp_share": 0.678104284046676,
+        "auxiliary_exhausted_share": 0.9689208793661421,
+        "median_h": 0.015493057812337346,
+        "median_h_times_rho": 22.916569036291573,
+        "primary_exhausted_share": 0.8777777777777778
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1": {
+        "S_jvp_share": 0.6615887750206167,
+        "auxiliary_exhausted_share": 0.8513106603487314,
+        "median_h": 0.003770695112826308,
+        "median_h_times_rho": 5.577423481200723,
+        "primary_exhausted_share": 0.5765421710143052
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D4": {
+        "S_jvp_share": 0.6615887750206167,
+        "auxiliary_exhausted_share": 0.8513106603487314,
+        "median_h": 0.003770695112826308,
+        "median_h_times_rho": 5.577423481200723,
+        "primary_exhausted_share": 0.5765421710143052
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1": {
+        "S_jvp_share": 0.66415110481983,
+        "auxiliary_exhausted_share": 0.9263548757846344,
+        "median_h": 0.012852830796810885,
+        "median_h_times_rho": 19.011275103636493,
+        "primary_exhausted_share": 0.8327533265097237
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1_rep": {
+        "S_jvp_share": 0.66415110481983,
+        "auxiliary_exhausted_share": 0.9263548757846344,
+        "median_h": 0.012852830796810885,
+        "median_h_times_rho": 19.011275103636493,
+        "primary_exhausted_share": 0.8327533265097237
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D4": {
+        "S_jvp_share": 0.66415110481983,
+        "auxiliary_exhausted_share": 0.9263548757846344,
+        "median_h": 0.012852830796810885,
+        "median_h_times_rho": 19.011275103636493,
+        "primary_exhausted_share": 0.8327533265097237
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1": {
+        "S_jvp_share": 0.6139441860188514,
+        "auxiliary_exhausted_share": 0.8267121675688397,
+        "median_h": 0.0072850094053146285,
+        "median_h_times_rho": 10.775627573917783,
+        "primary_exhausted_share": 0.7369067321552506
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D4": {
+        "S_jvp_share": 0.6139441860188514,
+        "auxiliary_exhausted_share": 0.8267121675688397,
+        "median_h": 0.0072850094053146285,
+        "median_h_times_rho": 10.775627573917783,
+        "primary_exhausted_share": 0.7369067321552506
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "S_jvp_share": 0.7272871087673118,
+        "auxiliary_exhausted_share": 0.9663357625141065,
+        "median_h": 0.0100533178219378,
+        "median_h_times_rho": 14.883981169282201,
+        "primary_exhausted_share": 0.8914532082170936
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D4": {
+        "S_jvp_share": 0.7238856403462184,
+        "auxiliary_exhausted_share": 0.9650633114602774,
+        "median_h": 0.010188105294074566,
+        "median_h_times_rho": 15.08353461349307,
+        "primary_exhausted_share": 0.8892377463806035
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+        "S_jvp_share": 0.7096348268388156,
+        "auxiliary_exhausted_share": 0.863020686743597,
+        "median_h": 0.005121472195798513,
+        "median_h_times_rho": 7.582362069059974,
+        "primary_exhausted_share": 0.5643218501565888
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D4": {
+        "S_jvp_share": 0.7096348268388156,
+        "auxiliary_exhausted_share": 0.863020686743597,
+        "median_h": 0.005121472195798513,
+        "median_h_times_rho": 7.582362069059974,
+        "primary_exhausted_share": 0.5643218501565888
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "S_jvp_share": 0.6614587591702035,
+        "auxiliary_exhausted_share": 0.9395159154705789,
+        "median_h": 0.014551866384806982,
+        "median_h_times_rho": 21.544102065159834,
+        "primary_exhausted_share": 0.847096694317197
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1_rep": {
+        "S_jvp_share": 0.6614587591702035,
+        "auxiliary_exhausted_share": 0.9395159154705789,
+        "median_h": 0.014551866384806982,
+        "median_h_times_rho": 21.544102065159834,
+        "primary_exhausted_share": 0.847096694317197
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D4": {
+        "S_jvp_share": 0.6614587591702035,
+        "auxiliary_exhausted_share": 0.9395159154705789,
+        "median_h": 0.014551866384806982,
+        "median_h_times_rho": 21.544102065159834,
+        "primary_exhausted_share": 0.847096694317197
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1": {
+        "S_jvp_share": 0.6674528601178065,
+        "auxiliary_exhausted_share": 0.8357211079274116,
+        "median_h": 0.001337140170186405,
+        "median_h_times_rho": 1.979552546702603,
+        "primary_exhausted_share": 0.7625791926278863
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D4": {
+        "S_jvp_share": 0.624857062097611,
+        "auxiliary_exhausted_share": 0.8196361058601134,
+        "median_h": 0.002282699810450714,
+        "median_h_times_rho": 3.37953039220144,
+        "primary_exhausted_share": 0.7313698359359557
+      }
+    }
+  },
   "deviations": {
     "G_cost": "fail",
     "budget_excluded": {},
