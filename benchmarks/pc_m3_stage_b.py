@@ -353,7 +353,16 @@ def micro(history_root, n, output):
                 fn = jax.jit(lambda b, z, tol: nk._gmres_cycle(action, b, z, m, tol))
                 _, actual = jax.block_until_ready(fn(rhs, zero, tol))
                 record["observed_k"] = int(actual)
+                # At m == k, the dimension limit alone would also return k.
+                # Verify the residual crossed the same frozen tolerance.
                 if int(actual) == k:
+                    traced_m = jax.jit(lambda b, z, t: traced(action, b, z, m, t))
+                    _, observed, residuals = jax.block_until_ready(traced_m(rhs, zero, tol))
+                    final_residual = float(residuals[int(observed)])
+                    record["observed_residual"] = obs.number(final_residual)
+                else:
+                    observed, final_residual = -1, float("inf")
+                if int(observed) == k and final_residual <= tol:
                     times, counts = [], []
                     for _ in range(50):
                         t = perf_counter()

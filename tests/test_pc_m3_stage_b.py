@@ -113,3 +113,12 @@ def test_registered_comparisons_and_missing_data():
     assert result["HB1"]["status"] == "not assessable"
     assert result["HB3"]["status"] == "fail"
     assert result["HB4"]["status"] == "not assessable"
+
+
+def test_short_warmup_and_other_horizon_use_one_executable(monkeypatch):
+    monkeypatch.setattr(study.plan, "MAX_STEPS", 64)
+    problem, method, pid = worker.setup(study.CASES[study.CONTROLS[-1]] | {"N": 8})
+    executable = study.timed_driver(problem, method, pid, "B1")
+    result = jax.block_until_ready(executable(problem.y0, 0.0, 0.09, 0.01))
+    assert int(result.status) == st.StatusCode.SUCCESS
+    assert float(result.t_final) == 0.09
