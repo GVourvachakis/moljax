@@ -58,17 +58,23 @@ class MatrixFreeSigmaMinResult:
     forward_adjoint_pairs: int
     operator_applications: int
     elapsed_seconds: float
+    propack_operator_applications: int = 0
 
 
 @dataclass(frozen=True)
 class TargetedPseudospectralEstimate:
-    """Result of a sparse path-connectivity pseudospectral estimate."""
+    """Result of a sparse path-connectivity pseudospectral estimate.
+
+    ``certified`` certifies connectivity relative to the spectrum and origin
+    bound asserted by the caller, not a GMRES convergence rate. In provisional
+    mode an upper estimate of the origin threshold can make the window optimistic.
+    """
 
     certified: bool
     provisional: bool
     verdict: str
     reason: str
-    epsilon_zero_estimate: float
+    epsilon_zero_estimate: float | None
     epsilon_zero_lower_bound: float | None
     eps_connect_path_upper: float | None
     window_nonempty: bool
@@ -89,6 +95,17 @@ class TargetedPseudospectralEstimate:
     lipschitz_path_upper: float | None
     spectrum_coverage_upper: float
     evaluation_budget_exhausted: bool
+    reason_code: str | None = None
+    origin_propack_operator_applications: int = 0
+
+
+class _PropackBudgetExhausted(RuntimeError):
+    """Stop the Fortran solver at the callback boundary before another product."""
+
+    def __init__(self, forward: int, adjoint: int) -> None:
+        super().__init__("PROPACK origin operator evaluation budget exhausted")
+        self.operator_applications = forward + adjoint
+        self.forward_adjoint_pairs = min(forward, adjoint)
 
 
 def _normal_action(
@@ -150,6 +167,7 @@ def estimate_sigma_min_matrix_free(
     refine_with_propack: bool = False,
     propack_tolerance: float = 1.0e-6,
     propack_max_iterations: int = 2000,
+    propack_operator_budget: int | None = None,
 ) -> MatrixFreeSigmaMinResult:
     """Estimate ``sigma_min(point I - A)`` with matrix-free normal actions.
 
@@ -158,7 +176,9 @@ def estimate_sigma_min_matrix_free(
     Lanczos bidiagonalization when an accurate origin value or dense
     cross-check is required. In either mode the estimate is the norm of
     the shifted action on the final unit vector; the normal-operator
-    residual reports approximation quality.
+    residual reports approximation quality. The optional PROPACK operator
+    budget counts forward and adjoint actions together, including the final
+    residual check. It is independent of SciPy's PROPACK subspace-size limit.
     """
     require_x64("matrix-free pseudospectral sigma-min estimate")
     if not 1 <= arnoldi_steps <= operator.n:
@@ -170,13 +190,27 @@ def estimate_sigma_min_matrix_free(
     if propack_max_iterations < 1:
         raise ValueError("propack_max_iterations must be positive")
 
+    if propack_operator_budget is not None and propack_operator_budget < 1:
+        raise ValueError("propack_operator_budget must be positive")
+
     shifted_scale = (operator_norm_scale + abs(complex(point))) ** 2
+    forward_applications = 0
+    adjoint_applications = 0
     if refine_with_propack:
-        forward_applications = 0
-        adjoint_applications = 0
+        budget_stop = None
+
+        def admit_product() -> None:
+            nonlocal budget_stop
+            if (
+                propack_operator_budget is not None
+                and forward_applications + adjoint_applications >= propack_operator_budget
+            ):
+                budget_stop = _PropackBudgetExhausted(forward_applications, adjoint_applications)
+                raise budget_stop
 
         def shifted_forward(vector: np.ndarray) -> np.ndarray:
             nonlocal forward_applications
+            admit_product()
             forward_applications += 1
             value = jnp.asarray(vector, dtype=jnp.complex128)
             result = complex(point) * value - operator.matvec(value)
@@ -184,6 +218,7 @@ def estimate_sigma_min_matrix_free(
 
         def shifted_adjoint(vector: np.ndarray) -> np.ndarray:
             nonlocal adjoint_applications
+            admit_product()
             adjoint_applications += 1
             value = jnp.asarray(vector, dtype=jnp.complex128)
             result = complex(point).conjugate() * value - operator.matvec_adjoint(value)
@@ -196,19 +231,31 @@ def estimate_sigma_min_matrix_free(
             dtype=np.complex128,
         )
         started = perf_counter()
+        # SciPy's PROPACK maxiter sets kmax, not the total number of callback
+        # products. Bound storage as well as products when a budget is given.
+        subspace_limit = propack_max_iterations
+        if propack_operator_budget is not None:
+            subspace_limit = min(subspace_limit, max(2, propack_operator_budget))
         try:
             _, _, right_adjoint = scipy.sparse.linalg.svds(
                 shifted,
                 k=1,
                 which="SM",
                 tol=propack_tolerance,
-                maxiter=propack_max_iterations,
+                maxiter=subspace_limit,
                 solver="propack",
                 return_singular_vectors=True,
                 random_state=seed,
             )
-        except (ValueError, np.linalg.LinAlgError, scipy.sparse.linalg.ArpackNoConvergence):
-            pass
+        except _PropackBudgetExhausted:
+            raise
+        except (ValueError, np.linalg.LinAlgError, scipy.sparse.linalg.ArpackNoConvergence, SystemError) as exc:
+            # F2PY may surface an aborted callback as SystemError. Only turn
+            # that into a budget abstention if we actually denied a product.
+            if budget_stop is not None:
+                raise budget_stop from exc
+            if isinstance(exc, SystemError):
+                raise
         else:
             vector = np.asarray(right_adjoint.conjugate().T[:, 0], dtype=np.complex128)
             vector_norm = np.linalg.norm(vector)
@@ -234,6 +281,7 @@ def estimate_sigma_min_matrix_free(
                     forward_adjoint_pairs=pairs,
                     operator_applications=forward_applications + adjoint_applications,
                     elapsed_seconds=elapsed,
+                    propack_operator_applications=forward_applications + adjoint_applications,
                 )
 
 
@@ -270,11 +318,12 @@ def estimate_sigma_min_matrix_free(
         solver="normal_arnoldi",
         converged=bool(residual <= 1.0e-8 * shifted_scale),
         arnoldi_steps=int(hessenberg.shape[1]),
-        forward_applications=pairs,
-        adjoint_applications=pairs,
-        forward_adjoint_pairs=pairs,
-        operator_applications=2 * pairs,
+        forward_applications=pairs + forward_applications,
+        adjoint_applications=pairs + adjoint_applications,
+        forward_adjoint_pairs=pairs + min(forward_applications, adjoint_applications),
+        operator_applications=2 * pairs + forward_applications + adjoint_applications,
         elapsed_seconds=elapsed,
+        propack_operator_applications=forward_applications + adjoint_applications,
     )
 
 
@@ -402,6 +451,7 @@ class _CachedSigmaEstimator:
         point: complex,
         *,
         refine_with_propack: bool = False,
+        propack_operator_budget: int | None = None,
     ) -> MatrixFreeSigmaMinResult | None:
         key = self._key(point)
         if key in self.cache and (not refine_with_propack or self.cache[key].solver == "propack"):
@@ -416,6 +466,7 @@ class _CachedSigmaEstimator:
             operator_norm_scale=self.operator_norm_scale,
             seed=self.seed + evaluated,
             refine_with_propack=refine_with_propack,
+            propack_operator_budget=propack_operator_budget,
         )
         self.cache[key] = result
         return result
@@ -521,18 +572,23 @@ def assess_targeted_pseudospectral_connectivity(
     bisection_iterations: int = 10,
     seed: int = 20261027,
     refine_origin_with_propack: bool = True,
+    origin_propack_operator_budget: int = 512,
 ) -> TargetedPseudospectralEstimate:
     """Assess a sparse spectrum-connectivity path below the origin threshold.
 
     ``certified`` can be true only when the supplied spectrum is complete,
     its points are exact eigenvalues, and ``epsilon_zero_lower_bound`` is a
     trusted positive lower bound.  Omitting any of these runs the same search
-    as a provisional estimator and cannot produce a theorem-level verdict.
+    as a provisional estimator and cannot prove connectivity. A connectivity
+    result does not bound a rate. Exhausting the origin PROPACK budget returns
+    an unresolved result without using a provisional origin value.
     """
     require_x64("targeted matrix-free pseudospectral assessment")
     points = np.asarray(spectrum_points, dtype=np.complex128).ravel()
     if points.size == 0 or not np.all(np.isfinite(points)):
         raise ValueError("spectrum_points must be a nonempty finite sequence")
+    if origin_propack_operator_budget < 1:
+        raise ValueError("origin_propack_operator_budget must be positive")
     if maximum_sigma_min_evaluations < 1:
         raise ValueError("maximum_sigma_min_evaluations must be positive")
     if bisection_iterations < 1:
@@ -577,20 +633,26 @@ def assess_targeted_pseudospectral_connectivity(
         )
         coverage_upper = 0.0
 
-    origin_result = estimator.evaluate(
-        0.0j,
-        refine_with_propack=refine_origin_with_propack,
-    )
-    if origin_result is None:
+    origin_failure = None
+    origin_result = None
+    try:
+        origin_result = estimator.evaluate(
+            0.0j,
+            refine_with_propack=refine_origin_with_propack,
+            propack_operator_budget=origin_propack_operator_budget,
+        )
+    except _PropackBudgetExhausted as exc:
+        origin_failure = exc
+    if origin_result is None and origin_failure is None:
         raise RuntimeError("evaluation budget was exhausted before the origin estimate")
-    epsilon_estimate = origin_result.estimate
+    epsilon_estimate = origin_result.estimate if origin_result is not None else None
     threshold = (
         float(epsilon_zero_lower_bound)
         if epsilon_zero_lower_bound is not None
         else epsilon_estimate
     )
-    high = threshold * (1.0 - 16.0 * np.finfo(float).eps)
-    high_status = _tree_below_level(
+    high = threshold * (1.0 - 16.0 * np.finfo(float).eps) if threshold is not None else 0.0
+    high_status = None if origin_failure is not None else _tree_below_level(
         anchors,
         endpoint_values,
         edges,
@@ -619,20 +681,25 @@ def assess_targeted_pseudospectral_connectivity(
                 budget_exhausted = budget_exhausted or status is None
         path_upper = high
 
-    sampled_maximum, lipschitz_upper = _sampled_and_lipschitz_maxima(
-        anchors,
-        endpoint_values,
-        edges,
-        estimator,
-    )
+    if origin_failure is not None:
+        sampled_maximum = lipschitz_upper = None
+    else:
+        sampled_maximum, lipschitz_upper = _sampled_and_lipschitz_maxima(
+            anchors, endpoint_values, edges, estimator
+        )
     if path_upper is not None:
         path_upper = max(path_upper, coverage_upper)
         sampled_maximum = min(sampled_maximum, path_upper)
         lipschitz_upper = min(lipschitz_upper, path_upper)
-    window_nonempty = path_upper is not None and path_upper < threshold
+    window_nonempty = path_upper is not None and threshold is not None and path_upper < threshold
     certified = bool(window_nonempty and prerequisite_complete)
     provisional = not certified
-    if certified:
+    reason_code = None
+    if origin_failure is not None:
+        verdict = "unresolved"
+        reason = "the origin PROPACK refinement exhausted its operator evaluation budget"
+        reason_code = "origin_refinement_budget_exhausted"
+    elif certified:
         verdict = "certified"
         reason = "tested spectrum-spanning paths lie below a trusted origin-exclusion level"
     elif window_nonempty:
@@ -649,6 +716,13 @@ def assess_targeted_pseudospectral_connectivity(
         reason = "no tested spectrum-spanning path was established below the origin threshold"
 
     results = estimator.computed_results
+    attempted_origin_apps = origin_failure.operator_applications if origin_failure else 0
+    attempted_origin_pairs = origin_failure.forward_adjoint_pairs if origin_failure else 0
+    propack_apps = (
+        origin_result.propack_operator_applications
+        if origin_result is not None
+        else attempted_origin_apps
+    )
     return TargetedPseudospectralEstimate(
         certified=certified,
         provisional=provisional,
@@ -664,10 +738,14 @@ def assess_targeted_pseudospectral_connectivity(
         anchor_count=int(selected.size),
         tree_edge_count=len(edges),
         bisection_iterations=bisection_iterations,
-        sigma_min_evaluations=len(results),
+        sigma_min_evaluations=len(results) + int(origin_failure is not None),
         arnoldi_steps_per_evaluation=arnoldi_steps,
-        forward_adjoint_pairs=adjoint_pairs + sum(result.forward_adjoint_pairs for result in results),
-        operator_applications=2 * adjoint_pairs + sum(result.operator_applications for result in results),
+        forward_adjoint_pairs=(
+            adjoint_pairs + attempted_origin_pairs + sum(r.forward_adjoint_pairs for r in results)
+        ),
+        operator_applications=(
+            2 * adjoint_pairs + attempted_origin_apps + sum(r.operator_applications for r in results)
+        ),
         elapsed_seconds=perf_counter() - started,
         rate_bound_available=False,
         rate_bound_reason=(
@@ -678,6 +756,8 @@ def assess_targeted_pseudospectral_connectivity(
         lipschitz_path_upper=lipschitz_upper,
         spectrum_coverage_upper=coverage_upper,
         evaluation_budget_exhausted=budget_exhausted,
+        reason_code=reason_code,
+        origin_propack_operator_applications=propack_apps,
     )
 
 

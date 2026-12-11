@@ -190,3 +190,38 @@ def test_truncated_arnoldi_does_not_claim_converged() -> None:
     result = estimate_sigma_min_matrix_free(operator, 0.0j, arnoldi_steps=2, operator_norm_scale=3.0)
     assert not result.converged
     assert result.normal_residual_norm > 1.0e-8 * 3.0**2
+
+
+def _nonnormal_operator():
+    matrix = jnp.diag(jnp.array([1.0, 1.2, 1.4, 1.6])) + jnp.diag(jnp.full(3, 0.35), 1)
+    return matrix, LinearizedOperator(
+        lambda v: matrix @ v, lambda v: matrix.conj().T @ v, matrix.shape[0]
+    )
+
+
+def test_truncated_nonnormal_estimate_remains_an_upper_bound() -> None:
+    matrix, operator = _nonnormal_operator()
+    point = 1.1 + 0.2j
+    exact = np.linalg.svd(point * np.eye(operator.n) - np.asarray(matrix), compute_uv=False)[-1]
+    result = estimate_sigma_min_matrix_free(
+        operator, point, arnoldi_steps=2, operator_norm_scale=2.0
+    )
+    assert result.arnoldi_steps == 2 < operator.n
+    assert result.estimate >= exact
+    assert not result.converged
+
+
+def test_origin_propack_budget_abstains_on_nonnormal_operator() -> None:
+    _, operator = _nonnormal_operator()
+    result = assess_targeted_pseudospectral_connectivity(
+        operator, [1.0, 1.2, 1.4, 1.6],
+        spectrum_source="analytic triangular spectrum", spectrum_complete=True,
+        exact_spectrum_points=True, epsilon_zero_lower_bound=0.25,
+        arnoldi_steps=2, operator_norm_scale=2.0, origin_propack_operator_budget=1,
+    )
+    assert result.verdict == "unresolved"
+    assert result.reason_code == "origin_refinement_budget_exhausted"
+    assert result.origin_propack_operator_applications == 1
+    assert result.operator_applications == 3  # Includes the adjoint check.
+    assert result.epsilon_zero_estimate is None
+    assert not result.certified and not result.window_nonempty
