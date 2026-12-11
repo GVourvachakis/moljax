@@ -231,12 +231,16 @@ def native_check(history):
                     step, count, residuals = cycle(action, rhs, jnp.zeros_like(rhs), restart, tol)
                     return step, count, residuals
 
-                c, i, rc = one(original)
-                v, j, rv = one(variant)
+                # Compare the native returns, not the diagnostic history clones.
+                # The clones are used only to expose the stopping residuals.
+                c, i = nk._gmres_cycle(action, rhs, jnp.zeros_like(rhs), restart, tol)
+                v, j = bucketed_cycle(action, rhs, jnp.zeros_like(rhs), restart, tol)
+                _, trace_i, rc = one(original)
+                _, trace_j, rv = one(variant)
                 norm = jnp.linalg.norm(c)
                 difference_norm = jnp.linalg.norm(c - v)
                 relative = jnp.where(norm > 0, difference_norm / norm, difference_norm)
-                return i, j, relative, tol, rc, rv
+                return i, j, relative, tol, rc, rv, trace_i, trace_j
 
             return check
 
@@ -248,12 +252,14 @@ def native_check(history):
             start = sample["start"]
             previous = start if sample["previous"] is None else sample["previous"]
             for arm, m in ncycles.items():
-                core, candidate, relative, tol, rc, rv = jax.block_until_ready(
+                core, candidate, relative, tol, rc, rv, trace_i, trace_j = jax.block_until_ready(
                     compare(record["stage"], m)(
                         start, previous, record["t"], record["h"], record["h_prev"]
                     )
                 )
                 core, candidate = int(core), int(candidate)
+                trace_i, trace_j = int(trace_i), int(trace_j)
+                assert (core, candidate) == (trace_i, trace_j), "a residual trace changed the stop"
                 core_stop, bucket_stop = float(rc[core]), float(rv[candidate])
                 border = None
                 if core != candidate:
