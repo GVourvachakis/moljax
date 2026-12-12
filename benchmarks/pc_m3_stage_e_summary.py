@@ -401,6 +401,12 @@ def render(doc):
             "",
             "Source: `pc_m3_stage_e.json`, `/introductory_qualification`, and `pc_m3_stage_d.json`, `/descriptive/endpoint_identity`.",
             "",
+            f"The laptop block completed {doc['projection']['completed_laptop_trajectories']} trajectories "
+            f"in {doc['projection']['actual_wall_seconds']} s of elapsed wall time.",
+            "",
+            "Source: `pc_m3_stage_e.json`, `/projection/completed_laptop_trajectories` and "
+            "`/projection/actual_wall_seconds`.",
+            "",
             *(f"- {text}" for text in doc["deviations"]),
             "",
             "Source: `pc_m3_stage_e.json`, `/deviations` and `/projection`.",
@@ -436,7 +442,7 @@ def main():
         "descriptive": descriptive(pairs, controls, timing, stage_b),
         "introductory_qualification": (
             "The protocol's Stage D opening describes identical endpoints. "
-            "Stage D's D0/D1 comparison had identical endpoint digests for Gray–Scott and Hopf; "
+            "Stage D's D0/D1 comparison had identical endpoint digests for Gray–Scott and Hopf. "
             "Turing's digests differed. The Stage E design and thresholds apply as registered."
         ),
         "deviations": projection.get("deviations") or ["No Stage E execution deviations."],
