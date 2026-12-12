@@ -267,6 +267,41 @@ def table(headers, rows, pointer):
     ]
 
 
+def hosted_counts(counts):
+    rows = []
+    for r in counts.values():
+        vals = [r.get(k) for k in ("config", "arm", "status", "accepted", "rejected")]
+        vals += [r.get("causes", {}).get(k) for k in st.CAUSES]
+        vals += [r.get("counts", {}).get(k) for k in st.OPERATIONS]
+        vals += [(r.get("accepted_h") or {}).get(k) for k in ("median", "p90")] + [
+            r.get("runner_seconds"),
+            r.get("environment", {}).get("cpu_model"),
+        ]
+        rows.append(vals)
+    return table(
+        [
+            "Configuration",
+            "Arm",
+            "Status",
+            "Accepted",
+            "Rejected",
+            *st.CAUSES,
+            "JVPs",
+            "P applies",
+            "Residuals",
+            "Krylov",
+            "Exhausted",
+            "Newton",
+            "h median",
+            "h p90",
+            "Runner s",
+            "Runner CPU model",
+        ],
+        rows,
+        "/counts",
+    )
+
+
 def render(data):
     text = [
         "# PC-M3 Stage B",
@@ -284,36 +319,7 @@ def render(data):
         "/hypotheses",
     )
     text += ["## Hosted counts", ""]
-    rows = []
-    for r in data["counts"].values():
-        vals = [r.get(k) for k in ("config", "arm", "status", "accepted", "rejected")]
-        vals += [r.get("causes", {}).get(k) for k in st.CAUSES]
-        vals += [r.get("counts", {}).get(k) for k in st.OPERATIONS]
-        vals += [(r.get("accepted_h") or {}).get(k) for k in ("median", "p90")] + [
-            r.get("runner_seconds")
-        ]
-        rows.append(vals)
-    text += table(
-        [
-            "Configuration",
-            "Arm",
-            "Status",
-            "Accepted",
-            "Rejected",
-            *st.CAUSES,
-            "JVPs",
-            "P applies",
-            "Residuals",
-            "Krylov",
-            "Exhausted",
-            "Newton",
-            "h median",
-            "h p90",
-            "Runner s",
-        ],
-        rows,
-        "/counts",
-    )
+    text += hosted_counts(data["counts"])
     text += ["## B0 comparison with PC-M2", ""]
     text += table(
         ["Configuration", "Counts", "Identical endpoint"],
