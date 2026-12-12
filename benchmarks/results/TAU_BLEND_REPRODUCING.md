@@ -77,20 +77,17 @@ not a new certificate or an updated verdict.
 
 Source: `tau_blend_scale_dry_run.json`, `/rows`.
 
-## Optional origin-refinement budget
+## Origin-refinement budget
 
-`assess_targeted_pseudospectral_connectivity` defaults to
-`origin_propack_operator_budget=None`. This preserves PROPACK's existing
-limits and the archived calling convention. For large operators, pass a
-positive integer to cap the total forward and adjoint products, including
-the final residual check. An exhausted call returns the reason code
-`origin_refinement_budget_exhausted`.
+`assess_targeted_pseudospectral_connectivity` defaults to `origin_propack_operator_budget=2560`.
+The cap counts forward and adjoint actions together, including the final residual check.
+An exhausted call returns an unresolved result with reason code `origin_refinement_budget_exhausted`.
+Pass `None` to use PROPACK's own limits only.
 
-The capped replay on the four archived PME operators covered eight
-connectivity calls (exact spectrum and matrix-free Ritz spectrum). Each
-used 255 forward and 257 adjoint products at the 512-product cap and
-returned `unresolved` before producing an origin estimate. The separately
-archived direct origin validations saved their uncapped product counts.
+The 12 uncapped PME calls used 1,030 to 1,217 products.
+The tested budget of 2,560 is twice the largest PME count rounded up to a multiple of 256.
+All 12 calls reproduced the archived verdicts and origin values under that budget.
+The Schnakenberg Newton operator from PC-M2 attempt 880 exhausted the budget in 11.887 s.
+A 512-product cap exhausted before producing an origin estimate in every audited PME and 2D call.
 
-Source: `pme_dst_tau_blend_pseudospectral_runtime_estimator.json`,
-`/records/0` through `/records/3`, and `tau_blend_origin_budget_audit.json`, `/pme/rows`.
+Source: `tau_blend_origin_budget_audit.json`, `/measured_default`, `/pme/rows` and `/pc_m2/rows`.

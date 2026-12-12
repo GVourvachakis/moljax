@@ -572,7 +572,7 @@ def assess_targeted_pseudospectral_connectivity(
     bisection_iterations: int = 10,
     seed: int = 20261027,
     refine_origin_with_propack: bool = True,
-    origin_propack_operator_budget: int | None = None,
+    origin_propack_operator_budget: int | None = 2560,
 ) -> TargetedPseudospectralEstimate:
     """Assess a sparse spectrum-connectivity path below the origin threshold.
 
@@ -580,10 +580,11 @@ def assess_targeted_pseudospectral_connectivity(
     its points are exact eigenvalues, and ``epsilon_zero_lower_bound`` is a
     trusted positive lower bound.  Omitting any of these runs the same search
     as a provisional estimator and cannot prove connectivity. A connectivity
-    result does not bound a rate. The default adds no operator-product cap
-    to PROPACK's own limits. Set `origin_propack_operator_budget` to a
-    positive integer to bound the combined forward and adjoint actions.
-    Exhausting that budget returns an unresolved result.
+    result does not bound a rate. The default origin budget is 2560 combined
+    forward and adjoint products, including the final residual check. Set
+    `origin_propack_operator_budget` to a positive integer to change the
+    budget, or to `None` to use only PROPACK's own limits. Exhausting the
+    product budget returns an unresolved result.
     """
     require_x64("targeted matrix-free pseudospectral assessment")
     points = np.asarray(spectrum_points, dtype=np.complex128).ravel()
