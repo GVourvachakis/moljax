@@ -1,0 +1,145 @@
+name: PC-M3 Stage E hosted trajectories
+
+on:
+  push:
+    branches: [experiment/schnakenberg-nk-stage-e]
+    paths: [.github/workflows/pc-m3-stage-e.yml]
+
+permissions:
+  contents: read
+
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PYTHONPATH: .
+  MALLOC_ARENA_MAX: '4'
+  OPENBLAS_NUM_THREADS: '1'
+  TMPDIR: ${{ github.workspace }}/.pc-tmp
+  MPLCONFIGDIR: ${{ github.workspace }}/.pc-tmp/matplotlib
+
+jobs:
+  verify:
+    if: github.repository == 'GVourvachakis/moljax'
+    name: Verify the Stage E measurement revision
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch exact revision without credentials
+        run: |
+          git init -q
+          git remote add origin https://github.com/GVourvachakis/moljax.git
+          git fetch -q --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          mkdir -p "$TMPDIR"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Run the smoke and activation tests
+        run: |
+          python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1 pytest==8.4.2
+          python -m pytest -q -p no:cacheprovider --basetemp "$TMPDIR/pytest" tests/test_pc_m3_grow_gmres.py
+  pair:
+    needs: verify
+    if: github.repository == 'GVourvachakis/moljax'
+    name: Trajectory group ${{ matrix.index }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    env:
+      JOB_INDEX: ${{ matrix.index }}
+    steps:
+      - name: Fetch exact revision without credentials
+        run: |
+          git init -q
+          git remote add origin https://github.com/GVourvachakis/moljax.git
+          git fetch -q --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          mkdir -p "$TMPDIR"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Run paired arms or the three E controls in sequence
+        shell: bash
+        run: |
+          set -euo pipefail
+          start=$SECONDS
+          if [[ "$JOB_INDEX" == 8 ]]; then
+            cases=(8:E 9:E 10:E)
+          else
+            cases=("$JOB_INDEX:D1" "$JOB_INDEX:E")
+          fi
+          for case in "${cases[@]}"; do
+            index=${case%:*}
+            arm=${case#*:}
+            arm_start=$SECONDS
+            remaining=$((330*60 - arm_start + start))
+            rc=124
+            path=$(printf '%s/%02d-%s.npz' "$TMPDIR" "$index" "$arm")
+            if ((remaining > 0)); then
+              rc=0
+              timeout --kill-after=5s "${remaining}s" python -m benchmarks.pc_m3_stage_e job "$index" "$arm" "$path" || rc=$?
+            fi
+            if ((rc)); then
+              python -m benchmarks.pc_m3_stage_e job "$index" "$arm" "$path" --failure "$rc" --elapsed "$((SECONDS-arm_start))"
+            fi
+          done
+      - name: Return each available result by a fork commit and verify its blob
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$JOB_INDEX" == 8 ]]; then
+            expected_files=3
+          else
+            expected_files=2
+          fi
+          published=0
+          shopt -s nullglob
+          for file in "$TMPDIR"/*.npz; do
+            [[ -s "$file" ]] || continue
+            name=${file##*/}
+            index=${name%-*}
+            arm=${name#*-}
+            arm=${arm%.npz}
+            path="benchmarks/results/pc_m3/stage_e_raw/$GITHUB_RUN_ID/$name"
+            python - "$file" "$TMPDIR/body.json" "$index" "$arm" <<'PY'
+          import base64, json, sys
+          from pathlib import Path
+          file, out, index, arm = sys.argv[1:]
+          doc = {
+              "branch": "experiment/schnakenberg-nk-stage-e",
+              "message": f"bench: record Stage E trajectory {index} {arm}",
+              "content": base64.b64encode(Path(file).read_bytes()).decode(),
+          }
+          Path(out).write_text(json.dumps(doc))
+          PY
+            expected=$(git hash-object "$file")
+            endpoint="repos/$GITHUB_REPOSITORY/contents/$path"
+            for attempt in {1..20}; do
+              if actual=$(gh api --method PUT "$endpoint" --input "$TMPDIR/body.json" --jq '.content.sha' 2>"$TMPDIR/publish-error.log") ||
+                 actual=$(gh api --method GET "$endpoint" -f ref=experiment/schnakenberg-nk-stage-e --jq '.sha' 2>/dev/null); then
+                test "$actual" = "$expected"
+                printf 'Verified %s at Git blob %s\n' "$path" "$actual"
+                ((published+=1))
+                break
+              fi
+              if [[ "$attempt" == 20 ]]; then
+                cat "$TMPDIR/publish-error.log" >&2
+                exit 1
+              fi
+              sleep "$((1 + RANDOM % 5))"
+            done
+          done
+          test "$published" = "$expected_files"
