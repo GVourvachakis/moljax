@@ -1,0 +1,117 @@
+name: PC-M3 Stage E close-out
+
+on:
+  push:
+    branches: [experiment/schnakenberg-nk-stage-e]
+    paths:
+      - .github/workflows/pc-m3-stage-e-closeout.yml
+      - benchmarks/pc_m3_stage_e_summary.py
+      - benchmarks/results/pc_m3/PC_M3_SUMMARY.md
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-m3-stage-e-closeout
+  cancel-in-progress: false
+
+env:
+  PYTHONPATH: .
+  PYTHONDONTWRITEBYTECODE: '1'
+  JAX_PLATFORMS: cpu
+  TMPDIR: ${{ github.workspace }}/.pc-tmp
+
+jobs:
+  render:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - name: Fetch the exact revision without credentials
+        run: |
+          git init -q
+          git remote add origin https://github.com/GVourvachakis/moljax.git
+          git fetch -q --depth=1 --no-tags origin "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          mkdir -p "$TMPDIR"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Render and preserve the original results
+        run: |
+          python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+          python -m benchmarks.pc_m3_stage_e_summary --describe-existing
+          python - <<'PY'
+          import json
+          import subprocess
+          from pathlib import Path
+
+          folder = Path("benchmarks/results/pc_m3")
+
+          def original(name):
+              return subprocess.check_output(["git", "show", f"HEAD:{folder / name}"])
+
+          name = "pc_m3_stage_e.json"
+          before = json.loads(original(name))
+          after = json.loads((folder / name).read_bytes())
+          for key in after["descriptive"].keys() - before["descriptive"].keys():
+              del after["descriptive"][key]
+          if before != after:
+              raise SystemExit("Existing Stage E results changed")
+          name = "PC_M3_STAGE_E_SUMMARY.md"
+          if not (folder / name).read_bytes().startswith(original(name)):
+              raise SystemExit("Existing Stage E summary changed")
+          PY
+      - name: Check closing summary sources
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          root = Path("benchmarks/results/pc_m3")
+          closing = root / "PC_M3_SUMMARY.md"
+          if not closing.exists():
+              raise SystemExit(0)
+
+          count = 0
+          for line in closing.read_text().splitlines():
+              if "Source:" not in line:
+                  continue
+              current = None
+              for token in re.finditer(r"\[[^\]]+\]\(([^)]+)\)|`(/[^\x60]*)`", line):
+                  if token[1]:
+                      path = root / token[1]
+                      if not path.is_file():
+                          raise SystemExit(f"Missing closing-summary source {path.name}")
+                      current = json.loads(path.read_text()) if path.suffix == ".json" else None
+                  else:
+                      value = current
+                      for part in token[2].split("/")[1:]:
+                          part = part.replace("~1", "/").replace("~0", "~")
+                          try:
+                              value = value[int(part)] if isinstance(value, list) else value[part]
+                          except (IndexError, KeyError, TypeError, ValueError):
+                              raise SystemExit(f"Unresolved closing-summary pointer {token[2]}") from None
+                      count += 1
+          if count == 0:
+              raise SystemExit("No closing-summary source pointers")
+          print(f"Verified {count} closing-summary JSON pointers.")
+          PY
+      - name: Return changed summary files as a fork commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add benchmarks/results/pc_m3/pc_m3_stage_e.json benchmarks/results/pc_m3/PC_M3_STAGE_E_SUMMARY.md
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'bench: record Stage E close-out descriptives'
+          authorization=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          echo "::add-mask::$authorization"
+          git -c "http.extraHeader=Authorization: Basic $authorization" push origin HEAD:refs/heads/experiment/schnakenberg-nk-stage-e
+          head=$(git ls-remote origin refs/heads/experiment/schnakenberg-nk-stage-e | cut -f1)
+          test "$head" = "$(git rev-parse HEAD)"

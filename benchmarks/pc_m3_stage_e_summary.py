@@ -2,6 +2,7 @@
 
 import argparse
 from pathlib import Path
+from statistics import median
 
 import numpy as np
 
@@ -206,8 +207,113 @@ def descriptive(pairs, controls, timing, stage_b):
     return {"laptop": laptop, "hosted": hosted, "laptop_D0d_over_D0": direct}
 
 
-def table(title, header, rows, path, extra=""):
-    yield f"## {title}"
+def attempt_count(row):
+    return row["accepted"] + row["rejected"]
+
+
+def realization(row, host, stage, source):
+    return {
+        "stage": stage,
+        "arm": row["arm"],
+        "host": host,
+        "accepted": row["accepted"],
+        "rejected": row["rejected"],
+        "endpoint_sha256": row["endpoint_sha256"],
+        "source": source,
+    }
+
+
+def cn_realizations(stage_b, stage_d, stage_e):
+    realizations = {}
+    for config in (base.TIMED[0], base.TIMED[0].replace("_64_", "_128_")):
+        rows = []
+        sources = (
+            ("B", stage_b, ("B1",), ("B1",)),
+            ("D", stage_d, ("D1", "D1v"), ("D1v",)),
+            ("E", stage_e, ("D1", "E"), ("D1", "E")),
+        )
+        for stage, doc, laptop_arms, hosted_arms in sources:
+            timing = doc["timing"].get(config, {})
+            for index, row in enumerate(timing.get("records", ())):
+                if row["complete"] and row["arm"] in laptop_arms:
+                    rows.append(
+                        realization(
+                            row, timing["environment"]["host"], stage,
+                            f"/timing/{config}/records/{index}",
+                        )
+                    )
+            for arm in hosted_arms:
+                if stage == "B":
+                    source = f"/counts/{config}~1{arm}"
+                    row = doc["counts"][f"{config}/{arm}"]
+                else:
+                    source = f"/hosted_pairs/{config}/arms/{arm}"
+                    row = doc["hosted_pairs"][config]["arms"][arm]
+                if row["status"] == "complete":
+                    rows.append(realization(row, row["environment"]["cpu_model"], stage, source))
+        realizations[config] = rows
+    return realizations
+
+
+def closeout_descriptive(doc, stage_b, stage_d):
+    laptop = {}
+    against_default = {}
+    for config in base.TIMED:
+        timing = doc["timing"][config]
+        previous = stage_b["timing"][config]["arms"]
+        laptop[config] = {}
+        for arm in ("D1", "E"):
+            groups = {}
+            for row in timing["records"]:
+                if row["complete"] and row["arm"] == arm:
+                    key = (row["accepted"], row["rejected"], row["endpoint_sha256"])
+                    groups.setdefault(key, []).append(row["seconds"])
+            laptop[config][arm] = [
+                {
+                    "accepted": a,
+                    "rejected": r,
+                    "endpoint_sha256": digest,
+                    "repetitions": len(seconds),
+                    "median_seconds": median(seconds),
+                    "median_seconds_per_attempt": median(seconds) / (a + r),
+                }
+                for (a, r, digest), seconds in groups.items()
+            ]
+        if timing["arms"]["E"]["complete"] and timing["arms"]["D1"]["complete"]:
+            against_default[config] = {
+                "E_over_stage_B_B0": timing["arms"]["E"]["median"] / previous["B0"]["median"],
+                "stage_B_B1_median_seconds": previous["B1"]["median"],
+                "stage_E_D1_median_seconds": timing["arms"]["D1"]["median"],
+            }
+
+    pairs = doc["hosted_pairs"]
+    cycles = {}
+    runner_time = {}
+    for config, pair in (pairs | doc["hosted_controls"]).items():
+        cycles[config] = {}
+        for arm, row in pair["arms"].items():
+            if row["status"] == "complete":
+                ops = row["counts"]
+                if ops["newton_iters"]:
+                    cycles[config][arm] = (ops["jvps"] - ops["lin_iters"]) / ops["newton_iters"]
+        if config in pairs and all(r["status"] == "complete" for r in pair["arms"].values()):
+            d1, e = (pair["arms"][arm] for arm in ("D1", "E"))
+            ratio = e["runner_seconds"] / d1["runner_seconds"]
+            runner_time[config] = {
+                "E_over_D1_seconds": ratio,
+                "E_over_D1_seconds_per_attempt": ratio * attempt_count(d1) / attempt_count(e),
+            }
+    return {
+        "schnakenberg_laptop_realizations": laptop,
+        "hosted_extra_jvps_per_newton_iteration": cycles,
+        "hosted_time_ratios": runner_time,
+        "rounding_equivalent_realizations": cn_realizations(stage_b, stage_d, doc),
+        "against_default": against_default,
+    }
+
+
+def table(title, header, rows, path, extra="", level="##"):
+    yield f"{level} {title}"
     yield ""
     yield "| " + " | ".join(header) + " |"
     yield "| " + " | ".join("---" for _ in header) + " |"
@@ -246,6 +352,73 @@ def timing_rows(timing):
                 f"{complete_count}/{s['expected']}",
                 *(fmt(s.get(key)) for key in ("minimum", "median", "maximum", "iqr")),
             )
+
+
+def render_closeout(notes):
+    yield ""
+    yield "## Descriptive notes (not registered; no outcome changes)"
+    yield ""
+    yield from table(
+        "Laptop Schnakenberg realizations",
+        ("Configuration", "Arm", "Repetitions", "Accepted", "Rejected", "Endpoint digest",
+         "Median s", "Median ms per attempt"),
+        (
+            (config, arm, r["repetitions"], r["accepted"], r["rejected"],
+             f'`{r["endpoint_sha256"]}`', f'{r["median_seconds"]:.3f}',
+             f'{1000 * r["median_seconds_per_attempt"]:.2f}')
+            for config, arms in notes["schnakenberg_laptop_realizations"].items()
+            for arm, rows in arms.items()
+            for r in rows
+        ),
+        "/descriptive/schnakenberg_laptop_realizations", level="###",
+    )
+    yield "One initial JVP and one residual-check JVP per cycle imply one cycle per solve on average when the ratio is 2."
+    yield ""
+    yield from table(
+        "Hosted extra JVPs per Newton iteration",
+        ("Configuration", "Arm", "(JVPs − Krylov iterations) / Newton iterations"),
+        (
+            (config, arm, f"{ratio:.4f}")
+            for config, arms in notes["hosted_extra_jvps_per_newton_iteration"].items()
+            for arm, ratio in arms.items()
+        ),
+        "/descriptive/hosted_extra_jvps_per_newton_iteration", level="###",
+    )
+    yield "Runner timing is descriptive. It includes compilation and the observer, with arms run in sequence."
+    yield ""
+    yield from table(
+        "Hosted runner time",
+        ("Configuration", "E / D1 seconds", "E / D1 seconds per attempt"),
+        (
+            (config, f'{r["E_over_D1_seconds"]:.3f}', f'{r["E_over_D1_seconds_per_attempt"]:.3f}')
+            for config, r in notes["hosted_time_ratios"].items()
+        ),
+        "/descriptive/hosted_time_ratios", level="###",
+    )
+    yield "Stage D's hosted pairs contained D1v and D1vg. The no-restart comparison below uses the D1v records."
+    yield ""
+    yield from table(
+        "Rounding-equivalent realizations",
+        ("Configuration", "Stage", "Arm", "Host or CPU model", "Accepted", "Rejected",
+         "Endpoint digest", "Pointer in stage JSON"),
+        (
+            (config, r["stage"], r["arm"], r["host"], r["accepted"], r["rejected"],
+             f'`{r["endpoint_sha256"]}`', f'`{r["source"]}`')
+            for config, rows in notes["rounding_equivalent_realizations"].items()
+            for r in rows
+        ),
+        "/descriptive/rounding_equivalent_realizations", level="###",
+    )
+    yield from table(
+        "Against the laptop default",
+        ("Configuration", "E / Stage B B0 median", "Stage B B1 median s", "Stage E D1 median s"),
+        (
+            (config, f'{r["E_over_stage_B_B0"]:.3f}', f'{r["stage_B_B1_median_seconds"]:.1f}',
+             f'{r["stage_E_D1_median_seconds"]:.1f}')
+            for config, r in notes["against_default"].items()
+        ),
+        "/descriptive/against_default", level="###",
+    )
 
 
 def render(doc):
@@ -413,18 +586,39 @@ def render(doc):
             "",
         )
     )
+    if "schnakenberg_laptop_realizations" in doc["descriptive"]:
+        lines.extend(render_closeout(doc["descriptive"]))
     return "\n".join(lines)
+
+
+def write_summary(doc):
+    base.dump(base.RESULTS / "pc_m3_stage_e.json", doc)
+    (base.RESULTS / "PC_M3_STAGE_E_SUMMARY.md").write_text(render(doc))
+
+
+def add_closeout(doc, stage_b):
+    stage_d = base.read(base.RESULTS / "pc_m3_stage_d.json")
+    doc["descriptive"].update(closeout_descriptive(doc, stage_b, stage_d))
+    write_summary(doc)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run")
-    parser.add_argument("revision")
-    parser.add_argument("timing", type=Path)
+    parser.add_argument("run", nargs="?")
+    parser.add_argument("revision", nargs="?")
+    parser.add_argument("timing", type=Path, nargs="?")
+    parser.add_argument("--describe-existing", action="store_true")
     args = parser.parse_args()
+    stage_b = base.read(base.RESULTS / "pc_m3_stage_b.json")
+    if args.describe_existing:
+        if any((args.run, args.revision, args.timing)):
+            parser.error("--describe-existing uses the committed summary files")
+        add_closeout(base.read(base.RESULTS / "pc_m3_stage_e.json"), stage_b)
+        return
+    if not all((args.run, args.revision, args.timing)):
+        parser.error("run, revision and timing are required for a measurement summary")
     pairs, controls = load_hosted(args.run, args.revision)
     projection = base.read(args.timing / "projection.json")
-    stage_b = base.read(base.RESULTS / "pc_m3_stage_b.json")
     timing = load_timing(args.timing, args.revision, projection, stage_b)
     hypotheses = registered(pairs, timing)
     document = {
@@ -447,8 +641,7 @@ def main():
         ),
         "deviations": projection.get("deviations") or ["No Stage E execution deviations."],
     }
-    base.dump(base.RESULTS / "pc_m3_stage_e.json", document)
-    (base.RESULTS / "PC_M3_STAGE_E_SUMMARY.md").write_text(render(document))
+    add_closeout(document, stage_b)
 
 
 if __name__ == "__main__":
