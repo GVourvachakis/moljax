@@ -173,6 +173,14 @@ def decide(h):
 
 def descriptive(doc, stage_b, stage_c):
     """Derive descriptive comparisons from the recorded trajectories and clocks."""
+    for config, timing in doc["timing"].items():
+        required = study.CONTROL_ARMS if config in base.CONTROLS else ("D1", "D1v")
+        if any(not timing["arms"][arm]["complete"] for arm in required):
+            return {"unavailable_reason": f"Incomplete timing series for {config}."}
+    for config, pair in doc["hosted_pairs"].items():
+        if any(row["status"] != "complete" for row in pair["arms"].values()):
+            return {"unavailable_reason": f"Incomplete hosted pair for {config}."}
+
     identity, ratios, per_iteration, solve_sample = {}, {}, {}, {}
     for config in base.CONTROLS + base.TIMED:
         timing = doc["timing"][config]
@@ -266,6 +274,13 @@ def render_descriptive(data):
 
     yield "## Descriptive notes (not registered; no outcome changes)"
     yield ""
+    if "unavailable_reason" in data:
+        yield data["unavailable_reason"]
+        yield ""
+        yield "Source: `pc_m3_stage_d.json`, `/descriptive/unavailable_reason`."
+        yield ""
+        return
+
     identity = data["endpoint_identity"]
     yield from table(
         "Laptop endpoint identity",
