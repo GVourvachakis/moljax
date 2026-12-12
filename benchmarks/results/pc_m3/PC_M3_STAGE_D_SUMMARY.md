@@ -102,3 +102,88 @@ Source: `pc_m3_stage_d.json`, `/projection/completed_laptop_trajectories` and `/
 - No Stage D execution deviations.
 
 Source: `pc_m3_stage_d.json`, `/deviations` and `/projection`.
+
+## Descriptive notes (not registered; no outcome changes)
+
+### Laptop endpoint identity
+
+| Control | D0 / D0v | D1 / D1v | D0 / D1 |
+| --- | --- | --- | --- |
+| gray_scott_64_periodic_cn_0.0001_D1 | yes | yes | yes |
+| hopf_64_periodic_cn_0.0001_D1 | yes | yes | yes |
+| turing_64_periodic_cn_0.0001_D1 | yes | yes | no |
+
+Source: `pc_m3_stage_d.json`, `/descriptive/endpoint_identity`, and `pc_m3_stage_d.json`, `/timing`.
+
+### Schnakenberg laptop counts and endpoints
+
+| Configuration | D1 accepted / rejected | D1v accepted / rejected | D1 / D1v digest |
+| --- | --- | --- | --- |
+| schnakenberg_64_periodic_cn_0.0001_D1 | 1462/945 | 1462/945 | yes |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | 1536/1017 | 1567/1041 | no |
+
+Source: `pc_m3_stage_d.json`, `/descriptive/endpoint_identity`.
+
+### Laptop median time ratios
+
+| Configuration | D1 / D0 | D1v / D1 | D1v / D0v |
+| --- | --- | --- | --- |
+| gray_scott_64_periodic_cn_0.0001_D1 | 1.43087 | 0.89677 | 1.06125 |
+| hopf_64_periodic_cn_0.0001_D1 | 1.47961 | 0.817949 | 0.960634 |
+| turing_64_periodic_cn_0.0001_D1 | 1.58066 | 0.772293 | 0.884031 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | unavailable | 0.865458 | unavailable |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | unavailable | 0.834271 | unavailable |
+
+Source: `pc_m3_stage_d.json`, `/descriptive/ratios`, and `pc_m3_stage_d.json`, `/timing`.
+
+The per-iteration estimates divide laptop time differences by Stage B hosted B0 Krylov counts. Hopf's endpoint digest agrees with the laptop. For Gray–Scott and Turing the digests differ, so the denominators are approximate.
+
+### Excess laptop time per hosted Krylov iteration
+
+| Control | D0v − D0, µs | D1 − D0, µs | Hosted B0 Krylov iterations | Hosted B0 CPU | Endpoint digest agrees |
+| --- | --- | --- | --- | --- | --- |
+| gray_scott_64_periodic_cn_0.0001_D1 | 70.732 | 145.747 | 8936 | AMD EPYC 9V74 80-Core Processor | no |
+| hopf_64_periodic_cn_0.0001_D1 | 85.886 | 158.526 | 121026 | AMD EPYC 7763 64-Core Processor | yes |
+| turing_64_periodic_cn_0.0001_D1 | 93.852 | 143.083 | 14601 | AMD EPYC 9V45 96-Core Processor | no |
+
+Source: `pc_m3_stage_d.json`, `/descriptive/per_iteration_microseconds`, `pc_m3_stage_d.json`, `/timing`, and `pc_m3_stage_b.json`, `/counts`.
+
+### S sample against the Stage B trajectories
+
+| Control | S core-20 counts | Hosted B0 Krylov / Newton | S final 20 / core 20 | Laptop D0v / D0 |
+| --- | --- | --- | --- | --- |
+| gray_scott_64_periodic_cn_0.0001_D1 | 3, 3, 3, 3, 3 | 4.7106 | 0.938041 | 1.2091 |
+| hopf_64_periodic_cn_0.0001_D1 | 4, 4, 4, 4, 4 | 4.14345 | 0.959597 | 1.25984 |
+| turing_64_periodic_cn_0.0001_D1 | 3, 3, 3, 4, 4 | 10.3627 | 0.948211 | 1.38087 |
+
+Source: `pc_m3_stage_d.json`, `/descriptive/S_sample`, `stage_c_final.json`, `/S/rows` and `/S/groups`, and `pc_m3_stage_b.json`, `/counts`.
+
+### Hosted Stage D D1v against Stage B B1
+
+| Configuration | Counts match | Digest matches | Stage D D1v CPU | Stage B B1 CPU |
+| --- | --- | --- | --- | --- |
+| schnakenberg_64_periodic_cn_0.0001_D1 | yes | yes | AMD EPYC 9V74 80-Core Processor | AMD EPYC 9V74 80-Core Processor |
+| schnakenberg_64_periodic_cn_1e-06_D1 | yes | yes | Intel(R) Xeon(R) 6975P-C | Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | no | no | AMD EPYC 9V74 80-Core Processor | Intel(R) Xeon(R) 6975P-C |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | no | no | Intel(R) Xeon(R) 6975P-C | INTEL(R) XEON(R) PLATINUM 8573C |
+| schnakenberg_128_periodic_cn_0.0001_D1 | no | no | Intel(R) Xeon(R) 6975P-C | AMD EPYC 7763 64-Core Processor |
+| schnakenberg_128_periodic_cn_1e-06_D1 | yes | yes | AMD EPYC 9V45 96-Core Processor | AMD EPYC 9V74 80-Core Processor |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | no | no | AMD EPYC 9V45 96-Core Processor | AMD EPYC 9V45 96-Core Processor |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | no | no | AMD EPYC 7763 64-Core Processor | Intel(R) Xeon(R) 6975P-C |
+
+Source: `pc_m3_stage_d.json`, `/descriptive/hosted_D1v_vs_Stage_B_B1`, `pc_m3_stage_d.json`, `/hosted_pairs`, and `pc_m3_stage_b.json`, `/counts`.
+
+### Ghost decoupling by resolution
+
+| Configuration | D1v S rejections | D1vg S rejections | D1vg / D1v JVPs |
+| --- | --- | --- | --- |
+| schnakenberg_64_periodic_cn_0.0001_D1 | 1070 | 560 | 0.675687 |
+| schnakenberg_64_periodic_cn_1e-06_D1 | 1068 | 537 | 0.687036 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | 971 | 399 | 0.496004 |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | 997 | 387 | 0.503844 |
+| schnakenberg_128_periodic_cn_0.0001_D1 | 482 | 443 | 1.01576 |
+| schnakenberg_128_periodic_cn_1e-06_D1 | 1004 | 831 | 1.07128 |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | 434 | 430 | 1.01753 |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | 424 | 427 | 0.960082 |
+
+Source: `pc_m3_stage_d.json`, `/descriptive/ghost_by_resolution`.

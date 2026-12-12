@@ -171,6 +171,218 @@ def decide(h):
     return {"cycle_and_restart": main, "ghost_decoupling": ghost}
 
 
+def descriptive(doc, stage_b, stage_c):
+    """Derive descriptive comparisons from the recorded trajectories and clocks."""
+    identity, ratios, per_iteration, solve_sample = {}, {}, {}, {}
+    for config in base.CONTROLS + base.TIMED:
+        timing = doc["timing"][config]
+        arms = timing["arms"]
+        records = {arm: [r for r in timing["records"] if r["arm"] == arm] for arm in arms}
+        endpoint = {arm: {r["endpoint_sha256"] for r in rows} for arm, rows in records.items()}
+        pairs = (("D0", "D0v"), ("D1", "D1v"), ("D0", "D1"))
+        comparisons = pairs if config in base.CONTROLS else (pairs[1],)
+        identity[config] = {
+            f"{left}/{right}": len(endpoint[left]) == 1 and endpoint[left] == endpoint[right]
+            for left, right in comparisons
+        }
+        identity[config]["accepted_rejected"] = {
+            arm: sorted({(r["accepted"], r["rejected"]) for r in rows})
+            for arm, rows in records.items()
+            if rows
+        }
+        ratios[config] = {"D1v/D1": arms["D1v"]["median"] / arms["D1"]["median"]}
+        if config not in base.CONTROLS:
+            continue
+        ratios[config] |= {
+            "D1/D0": arms["D1"]["median"] / arms["D0"]["median"],
+            "D1v/D0v": arms["D1v"]["median"] / arms["D0v"]["median"],
+        }
+        baseline = stage_b["counts"][f"{config}/B0"]
+        counts = baseline["counts"]
+        per_iteration[config] = {
+            f"{arm}-D0": 1e6 * (arms[arm]["median"] - arms["D0"]["median"]) / counts["lin_iters"]
+            for arm in ("D0v", "D1")
+        } | {
+            "hosted_B0_lin_iters": counts["lin_iters"],
+            "hosted_B0_cpu": baseline["environment"]["cpu_model"],
+            "hosted_B0_digest_matches_laptop_D0": endpoint["D0"] == {baseline["endpoint_sha256"]},
+        }
+        s = stage_c["S"]
+        solve_sample[config] = {
+            "systems": [
+                {
+                    "attempt": row["attempt"],
+                    "core_20_iterations": row["solvers"]["core_20"]["iterations"],
+                }
+                for row in s["rows"]
+                if row["config"] == config
+            ],
+            "hosted_B0_lin_iters_per_newton_iter": counts["lin_iters"] / counts["newton_iters"],
+            "S_median_final_20_over_core_20": s["groups"][config.split("_64_")[0]][
+                "median_ratios_to_core_20"
+            ]["final_20"],
+            "trajectory_median_D0v_over_D0": arms["D0v"]["median"] / arms["D0"]["median"],
+        }
+
+    hosted, ghost = {}, {}
+    for config, pair in doc["hosted_pairs"].items():
+        variant, decoupled = (pair["arms"][arm] for arm in study.PAIRED_ARMS)
+        prior = stage_b["counts"][f"{config}/B1"]
+        count_fields = ("accepted", "rejected", "causes", "counts")
+        hosted[config] = {
+            "counts_match": all(variant[k] == prior[k] for k in count_fields),
+            "endpoint_matches": variant["endpoint_sha256"] == prior["endpoint_sha256"],
+            "Stage_D_D1v_cpu": variant["environment"]["cpu_model"],
+            "Stage_B_B1_cpu": prior["environment"]["cpu_model"],
+        }
+        ghost[config] = {
+            "D1v_S": variant["causes"]["S"],
+            "D1vg_S": decoupled["causes"]["S"],
+            "D1vg_over_D1v_jvps": pair["jvp_ratio"],
+        }
+    return {
+        "endpoint_identity": identity,
+        "ratios": ratios,
+        "per_iteration_microseconds": per_iteration,
+        "S_sample": solve_sample,
+        "hosted_D1v_vs_Stage_B_B1": hosted,
+        "ghost_by_resolution": ghost,
+    }
+
+
+def render_descriptive(data):
+    yes = {True: "yes", False: "no"}
+
+    def table(title, header, rows, key, extra=""):
+        source = f"Source: `pc_m3_stage_d.json`, `/descriptive/{key}`{extra}."
+        yield f"### {title}"
+        yield ""
+        yield "| " + " | ".join(header) + " |"
+        yield "| " + " | ".join("---" for _ in header) + " |"
+        yield from ("| " + " | ".join(map(str, row)) + " |" for row in rows)
+        yield ""
+        yield source
+        yield ""
+
+    yield "## Descriptive notes (not registered; no outcome changes)"
+    yield ""
+    identity = data["endpoint_identity"]
+    yield from table(
+        "Laptop endpoint identity",
+        ("Control", "D0 / D0v", "D1 / D1v", "D0 / D1"),
+        (
+            (config, *(yes[result[pair]] for pair in ("D0/D0v", "D1/D1v", "D0/D1")))
+            for config in base.CONTROLS
+            for result in (identity[config],)
+        ),
+        "endpoint_identity",
+        ", and `pc_m3_stage_d.json`, `/timing`",
+    )
+    yield from table(
+        "Schnakenberg laptop counts and endpoints",
+        ("Configuration", "D1 accepted / rejected", "D1v accepted / rejected", "D1 / D1v digest"),
+        (
+            (
+                config,
+                counts["D1"],
+                counts["D1v"],
+                yes[identity[config]["D1/D1v"]],
+            )
+            for config in base.TIMED
+            for counts in (
+                {
+                    arm: ", ".join(f"{a}/{r}" for a, r in pairs)
+                    for arm, pairs in identity[config]["accepted_rejected"].items()
+                },
+            )
+        ),
+        "endpoint_identity",
+    )
+    yield from table(
+        "Laptop median time ratios",
+        ("Configuration", "D1 / D0", "D1v / D1", "D1v / D0v"),
+        (
+            (config, *(fmt(row.get(key)) for key in ("D1/D0", "D1v/D1", "D1v/D0v")))
+            for config, row in data["ratios"].items()
+        ),
+        "ratios",
+        ", and `pc_m3_stage_d.json`, `/timing`",
+    )
+    yield "The per-iteration estimates divide laptop time differences by Stage B hosted B0 Krylov counts. Hopf's endpoint digest agrees with the laptop. For Gray–Scott and Turing the digests differ, so the denominators are approximate."
+    yield ""
+    yield from table(
+        "Excess laptop time per hosted Krylov iteration",
+        (
+            "Control",
+            "D0v − D0, µs",
+            "D1 − D0, µs",
+            "Hosted B0 Krylov iterations",
+            "Hosted B0 CPU",
+            "Endpoint digest agrees",
+        ),
+        (
+            (
+                config,
+                f"{row['D0v-D0']:.3f}",
+                f"{row['D1-D0']:.3f}",
+                row["hosted_B0_lin_iters"],
+                row["hosted_B0_cpu"],
+                yes[row["hosted_B0_digest_matches_laptop_D0"]],
+            )
+            for config, row in data["per_iteration_microseconds"].items()
+        ),
+        "per_iteration_microseconds",
+        ", `pc_m3_stage_d.json`, `/timing`, and `pc_m3_stage_b.json`, `/counts`",
+    )
+    yield from table(
+        "S sample against the Stage B trajectories",
+        (
+            "Control",
+            "S core-20 counts",
+            "Hosted B0 Krylov / Newton",
+            "S final 20 / core 20",
+            "Laptop D0v / D0",
+        ),
+        (
+            (
+                config,
+                ", ".join(str(item["core_20_iterations"]) for item in row["systems"]),
+                fmt(row["hosted_B0_lin_iters_per_newton_iter"]),
+                fmt(row["S_median_final_20_over_core_20"]),
+                fmt(row["trajectory_median_D0v_over_D0"]),
+            )
+            for config, row in data["S_sample"].items()
+        ),
+        "S_sample",
+        ", `stage_c_final.json`, `/S/rows` and `/S/groups`, and `pc_m3_stage_b.json`, `/counts`",
+    )
+    yield from table(
+        "Hosted Stage D D1v against Stage B B1",
+        ("Configuration", "Counts match", "Digest matches", "Stage D D1v CPU", "Stage B B1 CPU"),
+        (
+            (
+                config,
+                yes[row["counts_match"]],
+                yes[row["endpoint_matches"]],
+                row["Stage_D_D1v_cpu"],
+                row["Stage_B_B1_cpu"],
+            )
+            for config, row in data["hosted_D1v_vs_Stage_B_B1"].items()
+        ),
+        "hosted_D1v_vs_Stage_B_B1",
+        ", `pc_m3_stage_d.json`, `/hosted_pairs`, and `pc_m3_stage_b.json`, `/counts`",
+    )
+    yield from table(
+        "Ghost decoupling by resolution",
+        ("Configuration", "D1v S rejections", "D1vg S rejections", "D1vg / D1v JVPs"),
+        (
+            (config, row["D1v_S"], row["D1vg_S"], fmt(row["D1vg_over_D1v_jvps"]))
+            for config, row in data["ghost_by_resolution"].items()
+        ),
+        "ghost_by_resolution",
+    )
+
+
 def fmt(value):
     return "unavailable" if value is None else f"{value:.6g}"
 
@@ -297,6 +509,7 @@ def render(doc):
             "",
         )
     )
+    lines.extend(render_descriptive(doc["descriptive"]))
     return "\n".join(lines)
 
 
@@ -322,6 +535,11 @@ def main():
         "decision": decide(hypotheses),
         "deviations": projection.get("deviations") or ["No Stage D execution deviations."],
     }
+    document["descriptive"] = descriptive(
+        document,
+        base.read(base.RESULTS / "pc_m3_stage_b.json"),
+        base.read(base.RESULTS / "stage_c_final.json"),
+    )
     base.dump(base.RESULTS / "pc_m3_stage_d.json", document)
     (base.RESULTS / "PC_M3_STAGE_D_SUMMARY.md").write_text(render(document))
 

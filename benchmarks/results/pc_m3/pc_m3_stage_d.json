@@ -3,6 +3,370 @@
     "cycle_and_restart": "Propose only a documented per-model restart setting.",
     "ghost_decoupling": "Report ghost decoupling as an observation only."
   },
+  "descriptive": {
+    "S_sample": {
+      "gray_scott_64_periodic_cn_0.0001_D1": {
+        "S_median_final_20_over_core_20": 0.9380410382349793,
+        "hosted_B0_lin_iters_per_newton_iter": 4.710595677385346,
+        "systems": [
+          {
+            "attempt": 22,
+            "core_20_iterations": 3
+          },
+          {
+            "attempt": 60,
+            "core_20_iterations": 3
+          },
+          {
+            "attempt": 72,
+            "core_20_iterations": 3
+          },
+          {
+            "attempt": 99,
+            "core_20_iterations": 3
+          },
+          {
+            "attempt": 109,
+            "core_20_iterations": 3
+          }
+        ],
+        "trajectory_median_D0v_over_D0": 1.2091030607324698
+      },
+      "hopf_64_periodic_cn_0.0001_D1": {
+        "S_median_final_20_over_core_20": 0.9595966186146645,
+        "hosted_B0_lin_iters_per_newton_iter": 4.143448936971481,
+        "systems": [
+          {
+            "attempt": 99,
+            "core_20_iterations": 4
+          },
+          {
+            "attempt": 109,
+            "core_20_iterations": 4
+          },
+          {
+            "attempt": 171,
+            "core_20_iterations": 4
+          },
+          {
+            "attempt": 195,
+            "core_20_iterations": 4
+          },
+          {
+            "attempt": 228,
+            "core_20_iterations": 4
+          }
+        ],
+        "trajectory_median_D0v_over_D0": 1.2598419386793245
+      },
+      "turing_64_periodic_cn_0.0001_D1": {
+        "S_median_final_20_over_core_20": 0.9482106928450937,
+        "hosted_B0_lin_iters_per_newton_iter": 10.362668559261888,
+        "systems": [
+          {
+            "attempt": 6,
+            "core_20_iterations": 3
+          },
+          {
+            "attempt": 7,
+            "core_20_iterations": 3
+          },
+          {
+            "attempt": 8,
+            "core_20_iterations": 3
+          },
+          {
+            "attempt": 16,
+            "core_20_iterations": 4
+          },
+          {
+            "attempt": 20,
+            "core_20_iterations": 4
+          }
+        ],
+        "trajectory_median_D0v_over_D0": 1.3808719853263605
+      }
+    },
+    "endpoint_identity": {
+      "gray_scott_64_periodic_cn_0.0001_D1": {
+        "D0/D0v": true,
+        "D0/D1": true,
+        "D1/D1v": true,
+        "accepted_rejected": {
+          "D0": [
+            [
+              2504,
+              0
+            ]
+          ],
+          "D0v": [
+            [
+              2504,
+              0
+            ]
+          ],
+          "D1": [
+            [
+              2504,
+              0
+            ]
+          ],
+          "D1v": [
+            [
+              2504,
+              0
+            ]
+          ]
+        }
+      },
+      "hopf_64_periodic_cn_0.0001_D1": {
+        "D0/D0v": true,
+        "D0/D1": true,
+        "D1/D1v": true,
+        "accepted_rejected": {
+          "D0": [
+            [
+              7303,
+              0
+            ]
+          ],
+          "D0v": [
+            [
+              7303,
+              0
+            ]
+          ],
+          "D1": [
+            [
+              7303,
+              0
+            ]
+          ],
+          "D1v": [
+            [
+              7303,
+              0
+            ]
+          ]
+        }
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "D1/D1v": false,
+        "accepted_rejected": {
+          "D1": [
+            [
+              1536,
+              1017
+            ]
+          ],
+          "D1v": [
+            [
+              1567,
+              1041
+            ]
+          ],
+          "D1vg": [
+            [
+              998,
+              412
+            ]
+          ]
+        }
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "D1/D1v": true,
+        "accepted_rejected": {
+          "D1": [
+            [
+              1462,
+              945
+            ]
+          ],
+          "D1v": [
+            [
+              1462,
+              945
+            ]
+          ],
+          "D1vg": [
+            [
+              1102,
+              538
+            ]
+          ]
+        }
+      },
+      "turing_64_periodic_cn_0.0001_D1": {
+        "D0/D0v": true,
+        "D0/D1": false,
+        "D1/D1v": true,
+        "accepted_rejected": {
+          "D0": [
+            [
+              360,
+              1
+            ]
+          ],
+          "D0v": [
+            [
+              360,
+              1
+            ]
+          ],
+          "D1": [
+            [
+              360,
+              1
+            ]
+          ],
+          "D1v": [
+            [
+              360,
+              1
+            ]
+          ]
+        }
+      }
+    },
+    "ghost_by_resolution": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+        "D1v_S": 434,
+        "D1vg_S": 430,
+        "D1vg_over_D1v_jvps": 1.0175254907050866
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1": {
+        "D1v_S": 424,
+        "D1vg_S": 427,
+        "D1vg_over_D1v_jvps": 0.9600820676941505
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1": {
+        "D1v_S": 482,
+        "D1vg_S": 443,
+        "D1vg_over_D1v_jvps": 1.0157586895389763
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1": {
+        "D1v_S": 1004,
+        "D1vg_S": 831,
+        "D1vg_over_D1v_jvps": 1.0712753026087272
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "D1v_S": 971,
+        "D1vg_S": 399,
+        "D1vg_over_D1v_jvps": 0.4960042335908978
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+        "D1v_S": 997,
+        "D1vg_S": 387,
+        "D1vg_over_D1v_jvps": 0.5038438465278088
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "D1v_S": 1070,
+        "D1vg_S": 560,
+        "D1vg_over_D1v_jvps": 0.6756873009335749
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1": {
+        "D1v_S": 1068,
+        "D1vg_S": 537,
+        "D1vg_over_D1v_jvps": 0.6870364545583013
+      }
+    },
+    "hosted_D1v_vs_Stage_B_B1": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+        "Stage_B_B1_cpu": "AMD EPYC 9V45 96-Core Processor",
+        "Stage_D_D1v_cpu": "AMD EPYC 9V45 96-Core Processor",
+        "counts_match": false,
+        "endpoint_matches": false
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1": {
+        "Stage_B_B1_cpu": "Intel(R) Xeon(R) 6975P-C",
+        "Stage_D_D1v_cpu": "AMD EPYC 7763 64-Core Processor",
+        "counts_match": false,
+        "endpoint_matches": false
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1": {
+        "Stage_B_B1_cpu": "AMD EPYC 7763 64-Core Processor",
+        "Stage_D_D1v_cpu": "Intel(R) Xeon(R) 6975P-C",
+        "counts_match": false,
+        "endpoint_matches": false
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1": {
+        "Stage_B_B1_cpu": "AMD EPYC 9V74 80-Core Processor",
+        "Stage_D_D1v_cpu": "AMD EPYC 9V45 96-Core Processor",
+        "counts_match": true,
+        "endpoint_matches": true
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "Stage_B_B1_cpu": "Intel(R) Xeon(R) 6975P-C",
+        "Stage_D_D1v_cpu": "AMD EPYC 9V74 80-Core Processor",
+        "counts_match": false,
+        "endpoint_matches": false
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+        "Stage_B_B1_cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "Stage_D_D1v_cpu": "Intel(R) Xeon(R) 6975P-C",
+        "counts_match": false,
+        "endpoint_matches": false
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "Stage_B_B1_cpu": "AMD EPYC 9V74 80-Core Processor",
+        "Stage_D_D1v_cpu": "AMD EPYC 9V74 80-Core Processor",
+        "counts_match": true,
+        "endpoint_matches": true
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1": {
+        "Stage_B_B1_cpu": "Intel(R) Xeon(R) 6975P-C",
+        "Stage_D_D1v_cpu": "Intel(R) Xeon(R) 6975P-C",
+        "counts_match": true,
+        "endpoint_matches": true
+      }
+    },
+    "per_iteration_microseconds": {
+      "gray_scott_64_periodic_cn_0.0001_D1": {
+        "D0v-D0": 70.7318845119339,
+        "D1-D0": 145.74685060434476,
+        "hosted_B0_cpu": "AMD EPYC 9V74 80-Core Processor",
+        "hosted_B0_digest_matches_laptop_D0": false,
+        "hosted_B0_lin_iters": 8936
+      },
+      "hopf_64_periodic_cn_0.0001_D1": {
+        "D0v-D0": 85.88557781800354,
+        "D1-D0": 158.5258180969496,
+        "hosted_B0_cpu": "AMD EPYC 7763 64-Core Processor",
+        "hosted_B0_digest_matches_laptop_D0": true,
+        "hosted_B0_lin_iters": 121026
+      },
+      "turing_64_periodic_cn_0.0001_D1": {
+        "D0v-D0": 93.85224518872299,
+        "D1-D0": 143.0833066912865,
+        "hosted_B0_cpu": "AMD EPYC 9V45 96-Core Processor",
+        "hosted_B0_digest_matches_laptop_D0": false,
+        "hosted_B0_lin_iters": 14601
+      }
+    },
+    "ratios": {
+      "gray_scott_64_periodic_cn_0.0001_D1": {
+        "D1/D0": 1.4308680980830446,
+        "D1v/D0v": 1.0612491155685362,
+        "D1v/D1": 0.8967699786951794
+      },
+      "hopf_64_periodic_cn_0.0001_D1": {
+        "D1/D0": 1.4796108607701843,
+        "D1v/D0v": 0.9606337273495639,
+        "D1v/D1": 0.8179492929612916
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "D1v/D1": 0.8342711075560225
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "D1v/D1": 0.8654577793139588
+      },
+      "turing_64_periodic_cn_0.0001_D1": {
+        "D1/D0": 1.5806619008100078,
+        "D1v/D0v": 0.8840313763397439,
+        "D1v/D1": 0.7722930255429663
+      }
+    }
+  },
   "deviations": [
     "No Stage D execution deviations."
   ],
