@@ -11,6 +11,7 @@ from benchmarks.pc_m3_stage_c import difference
 from benchmarks.pc_m3_stage_d_summary import fmt, stats, status
 
 base = study.base
+CLOSEOUT_HEADING = "## Descriptive notes (not registered; no outcome changes)"
 
 
 def load_hosted(run, revision):
@@ -356,7 +357,7 @@ def timing_rows(timing):
 
 def render_closeout(notes):
     yield ""
-    yield "## Descriptive notes (not registered; no outcome changes)"
+    yield CLOSEOUT_HEADING
     yield ""
     yield from table(
         "Laptop Schnakenberg realizations",
@@ -591,15 +592,18 @@ def render(doc):
     return "\n".join(lines)
 
 
-def write_summary(doc):
-    base.dump(base.RESULTS / "pc_m3_stage_e.json", doc)
-    (base.RESULTS / "PC_M3_STAGE_E_SUMMARY.md").write_text(render(doc))
-
-
-def add_closeout(doc, stage_b):
+def add_closeout(doc, stage_b, existing=False):
     stage_d = base.read(base.RESULTS / "pc_m3_stage_d.json")
     doc["descriptive"].update(closeout_descriptive(doc, stage_b, stage_d))
-    write_summary(doc)
+    path = base.RESULTS / "PC_M3_STAGE_E_SUMMARY.md"
+    if existing:
+        # The committed JSON sorts keys. Keep the original table ordering in Markdown.
+        prefix = path.read_text().partition("\n" + CLOSEOUT_HEADING)[0]
+        markdown = prefix + "\n".join(render_closeout(doc["descriptive"]))
+    else:
+        markdown = render(doc)
+    base.dump(base.RESULTS / "pc_m3_stage_e.json", doc)
+    path.write_text(markdown)
 
 
 def main():
@@ -613,7 +617,7 @@ def main():
     if args.describe_existing:
         if any((args.run, args.revision, args.timing)):
             parser.error("--describe-existing uses the committed summary files")
-        add_closeout(base.read(base.RESULTS / "pc_m3_stage_e.json"), stage_b)
+        add_closeout(base.read(base.RESULTS / "pc_m3_stage_e.json"), stage_b, existing=True)
         return
     if not all((args.run, args.revision, args.timing)):
         parser.error("run, revision and timing are required for a measurement summary")
