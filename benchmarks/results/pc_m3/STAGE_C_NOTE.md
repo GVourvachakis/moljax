@@ -178,3 +178,60 @@ Cells show median ± IQR in milliseconds over 50 synchronised calls. The warm-up
 | 128 | control_overhead | 20 | 50 | 20 | 14.281 ± 1.2329 | — | 16.752 ± 1.3438 | complete |
 
 Source: `stage_c_refinement.json`, `/micro/rows`.
+
+## C‴. Permutation-calibrated agreement and whole-solve timing
+
+Core was compared with the earlier complete variant and the final variant on the same saved cycles and fixtures.
+The final variant uses buckets of eight rows capped at m + 1. Its outer GMRES solve allocates the basis after the initial left-preconditioned residual and before the restart loop. The restart cycles share that allocation within the solve.
+The reference includes the recorded RHS perturbation and a core run on a permuted system. The permutation seed is recorded below the agreement records.
+
+Source: `stage_c_final.json`, `/agreement/seed`, `/agreement/allocation`, and `/agreement/real_cycles`.
+
+| Variant | Saved cycles passing | Fixtures passing |
+|---|---:|---:|
+| complete | 80/80 | 3/3 |
+| final | 80/80 | 3/3 |
+
+Source: `stage_c_final.json`, `/agreement/real_cycles` and `/agreement/fixtures`.
+
+The Stage D gate passed. NaN-poisoned inactive rows produced the same finite result in 83 of 83 comparisons.
+
+Source: `stage_c_final.json`, `/agreement/gate_pass`, `/agreement/real_cycles`, and `/agreement/fixtures`.
+
+| System group | Systems | Core 20 | Core 50 | Final 20 | Final 50 |
+|---|---:|---:|---:|---:|---:|
+| gray_scott | 5 | 1.000 | 1.339 | 0.938 | 0.928 |
+| hopf | 5 | 1.000 | 1.398 | 0.960 | 0.962 |
+| turing | 5 | 1.000 | 1.379 | 0.948 | 0.948 |
+| schnakenberg R_A | 5 | 1.000 | 1.027 | 1.098 | 0.897 |
+| schnakenberg R_S | 5 | 1.000 | 1.096 | 1.148 | 1.147 |
+
+Each entry is the median of the per-system median wall-time ratios to core with restart 20. Both restart settings use a budget of 50. The four solves were interleaved after warm-up, with 50 synchronised calls per solve and per system. Raw samples, medians and IQRs are in the solve records.
+
+Source: `stage_c_final.json`, `/S/groups`, `/S/rows`, and `/S/repetitions`.
+
+### Comparisons within a factor of two of a limit
+
+| Case | Attempt | m | Core / permuted / complete / final k | s_b^x / s_P^x | s_b^h / s_P^h | Complete / final iterate difference | Complete / final history difference | True relative residual, core / permuted / complete / final |
+|---|---:|---:|---|---|---|---|---|---|
+| cn_0.0001_D1 | 3759 | 50 | 46 / 46 / 46 / 46 | 1.6749e-10 / 6.571e-11 | 1.9367e-05 / 1.0058e-05 | 0 / 0 | 0 / 0 | 7.702e-07 / 7.702e-07 / 7.702e-07 / 7.702e-07 |
+| cn_0.0001_D1 | 3859 | 50 | 43 / 43 / 43 / 43 | 6.6153e-10 / 1.42e-09 | 8.0543e-06 / 7.0737e-06 | 0 / 0 | 0 / 0 | 9.0379e-07 / 9.0379e-07 / 9.0379e-07 / 9.0379e-07 |
+| cn_0.0001_D1 | 3907 | 50 | 42 / 42 / 42 / 42 | 5.693e-10 / 1.3763e-09 | 1.6712e-05 / 9.441e-06 | 0 / 0 | 0 / 0 | 8.3368e-07 / 8.3367e-07 / 8.3368e-07 / 8.3368e-07 |
+| cn_0.0001_D1 | 4443 | 50 | 46 / 46 / 46 / 46 | 1.2686e-10 / 2.6765e-10 | 2.6524e-05 / 7.1283e-05 | 0 / 0 | 0 / 0 | 7.3647e-07 / 7.3647e-07 / 7.3647e-07 / 7.3647e-07 |
+| cn_0.0001_D1 | 5142 | 50 | 41 / 41 / 41 / 41 | 6.6729e-13 / 1.9222e-11 | 1.7886e-05 / 4.2044e-06 | 0 / 0 | 0 / 0 | 9.2105e-07 / 9.2105e-07 / 9.2105e-07 / 9.2105e-07 |
+| cn_0.0001_D1 | 6110 | 50 | 48 / 48 / 48 / 48 | 3.8949e-08 / 3.007e-08 | 6.302e-06 / 2.1117e-05 | 0 / 0 | 0 / 0 | 7.2132e-07 / 7.2132e-07 / 7.2132e-07 / 7.2132e-07 |
+| cn_0.0001_D1 | 9287 | 50 | 46 / 46 / 46 / 46 | 4.4277e-11 / 3.2535e-11 | 5.6059e-06 / 4.3878e-06 | 0 / 0 | 0 / 0 | 8.6804e-07 / 8.6804e-07 / 8.6804e-07 / 8.6804e-07 |
+| cn_0.0001_D1 | 11152 | 50 | 47 / 47 / 47 / 47 | 2.7396e-11 / 8.445e-12 | 1.1348e-05 / 2.8425e-05 | 0 / 0 | 0 / 0 | 6.7035e-07 / 6.7035e-07 / 6.7035e-07 / 6.7035e-07 |
+| cn_1e-06_D1 | 6363 | 50 | 49 / 49 / 49 / 49 | 1.4516e-09 / 2.5263e-09 | 0.00056943 / 0.00074519 | 0 / 0 | 0 / 0 | 6.8681e-07 / 6.8682e-07 / 6.8681e-07 / 6.8681e-07 |
+| cn_1e-06_D1 | 7693 | 50 | 48 / 48 / 48 / 48 | 1.3435e-12 / 2.2829e-12 | 0.0014265 / 0.001582 | 0 / 0 | 0 / 0 | 6.4522e-07 / 6.4522e-07 / 6.4522e-07 / 6.4522e-07 |
+| cn_1e-06_D1 | 7770 | 50 | 47 / 47 / 47 / 47 | 2.1901e-11 / 1.036e-11 | 0.00034813 / 0.00011954 | 0 / 0 | 0 / 0 | 6.6311e-07 / 6.6311e-07 / 6.6311e-07 / 6.6311e-07 |
+| cn_1e-06_D1 | 8774 | 50 | 49 / 49 / 49 / 49 | 4.8216e-11 / 3.3326e-11 | 0.0003532 / 0.00015491 | 0 / 0 | 0 / 0 | 7.4274e-07 / 7.4274e-07 / 7.4274e-07 / 7.4274e-07 |
+| bdf2_0.0001_D1 | 2008 | 50 | 50 / 50 / 50 / 50 | 2.1746e-13 / 9.6536e-13 | 3.444e-05 / 0.00017773 | 5.2368e-13 / 5.2368e-13 | 2.2564e-05 / 2.2564e-05 | 8.5505e-07 / 8.5505e-07 / 8.5505e-07 / 8.5505e-07 |
+| bdf2_0.0001_D1 | 4642 | 20 | 20 / 20 / 20 / 20 | 1.6059e-13 / 1.304e-13 | 4.3643e-13 / 2.0839e-13 | 1.3022e-12 / 1.3022e-12 | 5.5905e-12 / 5.5905e-12 | 0.015771 / 0.015771 / 0.015771 / 0.015771 |
+| bdf2_0.0001_D1 | 9116 | 50 | 50 / 50 / 50 / 50 | 2.6248e-10 / 3.2696e-10 | 0.00021346 / 0.00069191 | 1.8755e-10 / 1.8755e-10 | 0.00029245 / 0.00029245 | 7.9052e-07 / 7.9051e-07 / 7.9052e-07 / 7.9052e-07 |
+| bdf2_1e-06_D1 | 5903 | 50 | 33 / 33 / 33 / 33 | 4.7565e-11 / 4.8988e-11 | 8.2354e-05 / 0.00013445 | 3.9377e-11 / 3.9377e-11 | 6.4431e-05 / 6.4431e-05 | 9.5635e-07 / 9.5635e-07 / 9.5635e-07 / 9.5635e-07 |
+| bdf2_1e-06_D1 | 16300 | 50 | 49 / 49 / 49 / 49 | 9.371e-11 / 1.3669e-10 | 0.00038728 / 0.00044226 | 1.706e-10 / 1.706e-10 | 0.00027062 / 0.00027062 | 8.5847e-07 / 8.5848e-07 / 8.5846e-07 / 8.5846e-07 |
+| bdf2_1e-06_D1 | 19747 | 50 | 50 / 50 / 50 / 50 | 7.7613e-14 / 6.8396e-11 | 1.8988e-05 / 0.00010917 | 2.0641e-10 / 2.0641e-10 | 8.0389e-05 / 8.0389e-05 | 9.7686e-07 / 9.7686e-07 / 9.7686e-07 / 9.7686e-07 |
+| real_nonnormal | fixture | 16 | 15 / 15 / 15 / 15 | 8.7169e-16 / 9.0258e-17 | 2.309e-13 / 9.998e-14 | 0 / 0 | 0 / 0 | 1.1334e-11 / 1.1334e-11 / 1.1334e-11 / 1.1334e-11 |
+
+Source: `stage_c_final.json`, `/agreement/real_cycles` and `/agreement/fixtures`.

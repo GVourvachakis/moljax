@@ -5,7 +5,7 @@ from jax import lax
 from jax import numpy as jnp
 
 
-def complete_cycle(matvec, r0, x0, m: int, tol_abs, basis, *, track_history=False):
+def complete_cycle(matvec, r0, x0, m: int, tol_abs, basis, *, track_history=False, fine_buckets=False):
     """One GMRES cycle of at most m iterations that stops at the tolerance.
 
     Arnoldi with modified Gram-Schmidt, one reorthogonalization pass and
@@ -30,7 +30,11 @@ def complete_cycle(matvec, r0, x0, m: int, tol_abs, basis, *, track_history=Fals
     # work costs more than the matrix-vector product on a GPU.
     Q0 = jnp.eye(m + 1, dtype=dtype)
     g0 = jnp.zeros((m + 1,), dtype=dtype).at[0].set(beta)
-    sizes = tuple(sorted({min(size, m + 1) for size in (8, 16, 32, 64, m + 1)}))
+    sizes = (
+        (*range(8, m + 1, 8), m + 1)
+        if fine_buckets
+        else tuple(sorted({min(size, m + 1) for size in (8, 16, 32, 64, m + 1)}))
+    )
 
     history0 = jnp.zeros(m + 1, dtype=beta.dtype).at[0].set(beta) if track_history else None
 
@@ -119,3 +123,48 @@ def complete_cycle(matvec, r0, x0, m: int, tol_abs, basis, *, track_history=Fals
         lambda: jnp.zeros_like(x0),
     )
     return x0 + correction, k, V, history
+
+
+
+def gmres_solve(matvec, b, x0, tol, max_iters, restart=20, M=None, *, return_work=False):
+    """Match the pinned core outer solve with one reusable basis per solve.
+
+    Allocate after the initial left-preconditioned residual and immediately
+    before entering the restart loop. The buffer is carried through that loop
+    and discarded when the solve returns. The loop checks the true residual.
+    """
+    restart_used = max(1, min(max_iters, restart))
+    max_cycles = -(-max_iters // restart_used)
+    if M is None:
+        op = matvec
+        rhs = b
+    else:
+        def op(v):
+            return M(matvec(v))
+
+        rhs = M(b)
+    tol_abs = tol * jnp.linalg.norm(rhs)
+    r0 = rhs - op(x0)
+    basis = jnp.zeros((restart_used + 1, r0.size), dtype=r0.dtype)
+
+    def cond(state):
+        _, _, res, _, cycle, _ = state
+        return (cycle < max_cycles) & (res > tol_abs)
+
+    def body(state):
+        x, r, _, iterations, cycle, basis = state
+        x, k, basis, _ = complete_cycle(
+            op, r, x, restart_used, tol_abs, basis, fine_buckets=True
+        )
+        r = rhs - op(x)
+        return x, r, jnp.linalg.norm(r), iterations + k, cycle + 1, basis
+
+    zero = jnp.array(0, dtype=jnp.int32)
+    init = (x0, r0, jnp.linalg.norm(r0), zero, zero, basis)
+    x, _, res, iterations, cycles, _ = lax.while_loop(cond, body, init)
+    if return_work:
+        products = iterations + 1 + cycles
+        applies = products + 1 if M is not None else jnp.zeros_like(products)
+        exhausted = (cycles == max_cycles) & (res > tol_abs)
+        return x, iterations, products, applies, cycles, exhausted
+    return x, iterations
