@@ -1,0 +1,1805 @@
+{
+  "fixtures": [
+    {
+      "E_k": 15,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "baseline_source": "recomputed core-50",
+      "checks": {
+        "bitwise_short": true,
+        "trace_counts": true,
+        "ungrown": true
+      },
+      "core20_k": 15,
+      "core20_projected_residual": 6.941937142695223e-11,
+      "core50_k": 15,
+      "fixture": "real_nonnormal",
+      "grown": 0,
+      "limits": {
+        "h": 1e-10,
+        "true_residual": 1.6327512906904052e-11,
+        "x": 8.860164119347544e-15
+      },
+      "pass": true,
+      "reference": "core20_bitwise",
+      "s_P": {
+        "h": 9.998019550646722e-14,
+        "x": 9.025788997234274e-17
+      },
+      "s_b": {
+        "h": 7.743743788062827e-14,
+        "x": 8.860164119347544e-16
+      },
+      "true_residual": {
+        "E": 1.1334379971527138e-11,
+        "core20": 1.1334379971527138e-11,
+        "core50": 1.1334379971527138e-11
+      }
+    },
+    {
+      "E_k": 16,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "baseline_source": "recomputed core-50",
+      "checks": {
+        "bitwise_short": true,
+        "trace_counts": true,
+        "ungrown": true
+      },
+      "core20_k": 16,
+      "core20_projected_residual": 5.152429252878194e-42,
+      "core50_k": 16,
+      "fixture": "complex_nonnormal",
+      "grown": 0,
+      "limits": {
+        "h": 16.635541633245694,
+        "true_residual": 1.1545295096382737e-11,
+        "x": 6.605576922420195e-15
+      },
+      "pass": true,
+      "reference": "core20_bitwise",
+      "s_P": {
+        "h": 1.6635541633245694,
+        "x": 4.743473552810263e-16
+      },
+      "s_b": {
+        "h": 0.26277703204323344,
+        "x": 6.605576922420196e-16
+      },
+      "true_residual": {
+        "E": 2.761049914968744e-16,
+        "core20": 2.761049914968744e-16,
+        "core50": 2.761049914968744e-16
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "baseline_source": "recomputed core-50",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "core20_k": 20,
+      "core20_projected_residual": 4.12881571985305e-34,
+      "core50_k": 50,
+      "fixture": "diagonal",
+      "grown": 1,
+      "limits": {
+        "h": 7.4938858251309135,
+        "true_residual": 0.0,
+        "x": 7.86472290879355e-15
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.42394376877658363,
+        "x": 2.5712238808513323e-16
+      },
+      "s_b": {
+        "h": 0.7493885825130914,
+        "x": 7.86472290879355e-16
+      },
+      "true_residual": {
+        "E": 2.781913223032232e-16,
+        "core20": 2.781913223032232e-16,
+        "core50": 2.781913223032232e-16
+      }
+    }
+  ],
+  "gate_pass": true,
+  "saved_systems": [
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 2944,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.429140195656623e-07,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0004671253339144742,
+        "true_residual": 1e-06,
+        "x": 8.830713916767282e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 4.671253339144742e-05,
+        "x": 8.311699150836774e-09
+      },
+      "s_b": {
+        "h": 2.493509562053117e-05,
+        "x": 8.830713916767281e-09
+      },
+      "true_residual": {
+        "E": 1.3307321499043268e-06,
+        "core20": 0.0006616654546388719,
+        "core50": 1.3307321499043268e-06
+      }
+    },
+    {
+      "E_k": 46,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 3759,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.516107774486154e-07,
+      "core50_k": 46,
+      "grown": 1,
+      "limits": {
+        "h": 0.00019367158983092122,
+        "true_residual": 1e-06,
+        "x": 1.674858641075647e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 1.0058456512285872e-05,
+        "x": 6.570989488721972e-11
+      },
+      "s_b": {
+        "h": 1.9367158983092122e-05,
+        "x": 1.674858641075647e-10
+      },
+      "true_residual": {
+        "E": 7.702044835800435e-07,
+        "core20": 0.0005140938007875542,
+        "core50": 7.702044835800435e-07
+      }
+    },
+    {
+      "E_k": 43,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 3859,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 8.773805417413122e-08,
+      "core50_k": 43,
+      "grown": 1,
+      "limits": {
+        "h": 8.054278510424196e-05,
+        "true_residual": 1e-06,
+        "x": 1.4199671429948401e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 7.073724491214943e-06,
+        "x": 1.4199671429948402e-09
+      },
+      "s_b": {
+        "h": 8.054278510424195e-06,
+        "x": 6.615271830092584e-10
+      },
+      "true_residual": {
+        "E": 9.037925895908311e-07,
+        "core20": 0.0005640925373311279,
+        "core50": 9.037925895908311e-07
+      }
+    },
+    {
+      "E_k": 42,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 3907,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 5.6507311736544766e-08,
+      "core50_k": 42,
+      "grown": 1,
+      "limits": {
+        "h": 0.00016711665592530404,
+        "true_residual": 1e-06,
+        "x": 1.3762614430442988e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 9.441047838850721e-06,
+        "x": 1.3762614430442988e-09
+      },
+      "s_b": {
+        "h": 1.6711665592530405e-05,
+        "x": 5.693014887200086e-10
+      },
+      "true_residual": {
+        "E": 8.336751226535485e-07,
+        "core20": 0.0006366091028847021,
+        "core50": 8.336751226535485e-07
+      }
+    },
+    {
+      "E_k": 46,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 4443,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.3876641656243365e-07,
+      "core50_k": 46,
+      "grown": 1,
+      "limits": {
+        "h": 0.0007128295610363746,
+        "true_residual": 1e-06,
+        "x": 2.676506551412989e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 7.128295610363746e-05,
+        "x": 2.676506551412989e-10
+      },
+      "s_b": {
+        "h": 2.652409756327127e-05,
+        "x": 1.2685944047425959e-10
+      },
+      "true_residual": {
+        "E": 7.364666529335416e-07,
+        "core20": 0.0006123334589918333,
+        "core50": 7.364666529335416e-07
+      }
+    },
+    {
+      "E_k": 41,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 5142,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 5.7364662310313e-08,
+      "core50_k": 41,
+      "grown": 1,
+      "limits": {
+        "h": 0.0001788569159101103,
+        "true_residual": 1e-06,
+        "x": 1.922179654077852e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 4.20438752230924e-06,
+        "x": 1.922179654077852e-11
+      },
+      "s_b": {
+        "h": 1.788569159101103e-05,
+        "x": 6.67294983587309e-13
+      },
+      "true_residual": {
+        "E": 9.21047374024707e-07,
+        "core20": 0.0008547206033603432,
+        "core50": 9.21047374024707e-07
+      }
+    },
+    {
+      "E_k": 48,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 6110,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 6.154008796666256e-07,
+      "core50_k": 48,
+      "grown": 1,
+      "limits": {
+        "h": 0.00021117377569091676,
+        "true_residual": 1e-06,
+        "x": 3.89489786652806e-07
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 2.1117377569091675e-05,
+        "x": 3.007041059535454e-08
+      },
+      "s_b": {
+        "h": 6.302033913022622e-06,
+        "x": 3.89489786652806e-08
+      },
+      "true_residual": {
+        "E": 7.213195557865205e-07,
+        "core20": 0.0007085105660456026,
+        "core50": 7.213195557865205e-07
+      }
+    },
+    {
+      "E_k": 46,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 9287,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 6.008319493270296e-07,
+      "core50_k": 46,
+      "grown": 1,
+      "limits": {
+        "h": 5.60592669403498e-05,
+        "true_residual": 1e-06,
+        "x": 4.4276784535806387e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 4.38779974704394e-06,
+        "x": 3.25351703601848e-11
+      },
+      "s_b": {
+        "h": 5.60592669403498e-06,
+        "x": 4.427678453580639e-11
+      },
+      "true_residual": {
+        "E": 8.680432325311363e-07,
+        "core20": 0.0009413746039360161,
+        "core50": 8.680432325311363e-07
+      }
+    },
+    {
+      "E_k": 47,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 11152,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 4.686622494168841e-07,
+      "core50_k": 47,
+      "grown": 1,
+      "limits": {
+        "h": 0.00028425327176704175,
+        "true_residual": 1e-06,
+        "x": 2.7395615122407383e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 2.8425327176704176e-05,
+        "x": 8.44500150725959e-12
+      },
+      "s_b": {
+        "h": 1.1347568122540023e-05,
+        "x": 2.7395615122407385e-11
+      },
+      "true_residual": {
+        "E": 6.703543364650881e-07,
+        "core20": 0.0009734270800719152,
+        "core50": 6.703543364650881e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 12370,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.0992321119342948e-06,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0001102194794317465,
+        "true_residual": 1e-06,
+        "x": 8.829632282594135e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 1.102194794317465e-05,
+        "x": 1.4887364398587916e-11
+      },
+      "s_b": {
+        "h": 3.401040414141318e-06,
+        "x": 8.829632282594135e-10
+      },
+      "true_residual": {
+        "E": 1.3478131993652482e-06,
+        "core20": 0.0009824042198646147,
+        "core50": 1.3478131993652482e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 6142,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 5.284718297747077e-08,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 2.5444778607746567e-05,
+        "true_residual": 1e-06,
+        "x": 4.233649879562192e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 9.068858936339543e-07,
+        "x": 1.9355080246293616e-10
+      },
+      "s_b": {
+        "h": 2.5444778607746566e-06,
+        "x": 4.233649879562192e-09
+      },
+      "true_residual": {
+        "E": 0.00010174464117343641,
+        "core20": 0.03720005524262748,
+        "core50": 0.00010174464117343641
+      }
+    },
+    {
+      "E_k": 49,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 6363,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.655968319462694e-09,
+      "core50_k": 49,
+      "grown": 1,
+      "limits": {
+        "h": 0.007451853727507633,
+        "true_residual": 1e-06,
+        "x": 2.5263369322253047e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.0007451853727507633,
+        "x": 2.526336932225305e-09
+      },
+      "s_b": {
+        "h": 0.0005694338174122294,
+        "x": 1.4516362812595394e-09
+      },
+      "true_residual": {
+        "E": 6.868135746028422e-07,
+        "core20": 0.006968260149400463,
+        "core50": 6.868135746028422e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 7661,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.151694896566496e-07,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.005109772970399759,
+        "true_residual": 1e-06,
+        "x": 5.2367807930099896e-06
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00018766287461185354,
+        "x": 4.5879664984055455e-07
+      },
+      "s_b": {
+        "h": 0.0005109772970399759,
+        "x": 5.236780793009989e-07
+      },
+      "true_residual": {
+        "E": 7.13463471786595e-06,
+        "core20": 0.0006147261911971489,
+        "core50": 7.13463471786595e-06
+      }
+    },
+    {
+      "E_k": 48,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 7693,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.2812717344867016e-08,
+      "core50_k": 48,
+      "grown": 1,
+      "limits": {
+        "h": 0.015820312864051854,
+        "true_residual": 1e-06,
+        "x": 2.2828745719176848e-11
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.0015820312864051854,
+        "x": 2.282874571917685e-12
+      },
+      "s_b": {
+        "h": 0.0014264741056678365,
+        "x": 1.3435086762592805e-12
+      },
+      "true_residual": {
+        "E": 6.452215091150002e-07,
+        "core20": 0.0007243833418499501,
+        "core50": 6.452215091150002e-07
+      }
+    },
+    {
+      "E_k": 47,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 7770,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.015077703997394e-08,
+      "core50_k": 47,
+      "grown": 1,
+      "limits": {
+        "h": 0.00348131745469394,
+        "true_residual": 1e-06,
+        "x": 2.1900897850419672e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00011953773606290566,
+        "x": 1.0359681858440421e-11
+      },
+      "s_b": {
+        "h": 0.000348131745469394,
+        "x": 2.190089785041967e-11
+      },
+      "true_residual": {
+        "E": 6.631119959147888e-07,
+        "core20": 0.0007299003054135834,
+        "core50": 6.631119959147888e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 7954,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 4.772001754326426e-07,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0006391835518700403,
+        "true_residual": 1e-06,
+        "x": 2.1255946008390088e-07
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 6.391835518700403e-05,
+        "x": 2.1255946008390088e-08
+      },
+      "s_b": {
+        "h": 4.70294640054671e-05,
+        "x": 1.7887129202956646e-08
+      },
+      "true_residual": {
+        "E": 8.436159226743805e-06,
+        "core20": 0.0006093354919775105,
+        "core50": 8.436159226743805e-06
+      }
+    },
+    {
+      "E_k": 49,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 8774,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 9.476506127839195e-08,
+      "core50_k": 49,
+      "grown": 1,
+      "limits": {
+        "h": 0.003531998601161307,
+        "true_residual": 1e-06,
+        "x": 4.821640781622335e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00015490622045426979,
+        "x": 3.3325835915085545e-11
+      },
+      "s_b": {
+        "h": 0.0003531998601161307,
+        "x": 4.821640781622335e-11
+      },
+      "true_residual": {
+        "E": 7.427369749113319e-07,
+        "core20": 0.0008736567547099852,
+        "core50": 7.427369749113319e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 12179,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 5.72609393260334e-07,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 2.100354653689672e-05,
+        "true_residual": 1e-06,
+        "x": 2.1704368972901373e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 1.0779871082820494e-06,
+        "x": 1.0681820544703411e-10
+      },
+      "s_b": {
+        "h": 2.100354653689672e-06,
+        "x": 2.1704368972901375e-10
+      },
+      "true_residual": {
+        "E": 1.8474946134522177e-06,
+        "core20": 0.0009583066497958747,
+        "core50": 1.8474946134522177e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 14686,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.2217213471366621e-06,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.000324348148091472,
+        "true_residual": 1e-06,
+        "x": 2.557029388489301e-07
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 3.24348148091472e-05,
+        "x": 2.557029388489301e-08
+      },
+      "s_b": {
+        "h": 4.453717127662012e-06,
+        "x": 2.859566766922681e-09
+      },
+      "true_residual": {
+        "E": 1.561792499454267e-05,
+        "core20": 0.0018742867088591842,
+        "core50": 1.561792499454267e-05
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 15632,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 7.962784763067426e-07,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0016466949642607834,
+        "true_residual": 1e-06,
+        "x": 3.188850898261676e-05
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00016466949642607835,
+        "x": 3.188850898261676e-06
+      },
+      "s_b": {
+        "h": 0.00011161036378845097,
+        "x": 2.1612979176691924e-06
+      },
+      "true_residual": {
+        "E": 7.887381426553928e-06,
+        "core20": 0.001522363550023207,
+        "core50": 7.887381426553928e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 6.0549864474995464e-09,
+        "x": 4.4383264532680956e-11
+      },
+      "attempt": 1199,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 5.047978239966921e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 3.167954084535964e-05,
+        "true_residual": 1e-06,
+        "x": 4.4006583960758737e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 2.4770104548967286e-06,
+        "x": 4.4006583960758737e-11
+      },
+      "s_b": {
+        "h": 3.1679540845359638e-06,
+        "x": 2.7438539289715322e-11
+      },
+      "true_residual": {
+        "E": 2.5408657821975224e-05,
+        "core20": 0.013400326614168375,
+        "core50": 2.540865772258562e-05
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 3.334089990286731e-08,
+        "x": 1.4550227823984458e-13
+      },
+      "attempt": 2008,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 7.337393841602536e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0017773437232489967,
+        "true_residual": 1e-06,
+        "x": 9.653564133350246e-12
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00017773437232489967,
+        "x": 9.653564133350247e-13
+      },
+      "s_b": {
+        "h": 3.444015307363897e-05,
+        "x": 2.1745726652248004e-13
+      },
+      "true_residual": {
+        "E": 8.550460801811804e-07,
+        "core20": 0.011243584628198883,
+        "core50": 8.550460839865591e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 6.365359430535086e-08,
+        "x": 4.756405280770707e-09
+      },
+      "attempt": 4448,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.0790146081814842e-09,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 8.24779044362e-05,
+        "true_residual": 1e-06,
+        "x": 1.8768544544166267e-07
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 8.24779044362e-06,
+        "x": 9.665153915938824e-09
+      },
+      "s_b": {
+        "h": 7.357211432377582e-06,
+        "x": 1.8768544544166266e-08
+      },
+      "true_residual": {
+        "E": 4.86664408677553e-05,
+        "core20": 0.008970216000463136,
+        "core50": 4.8666437769971936e-05
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 4.6401211083053285e-08,
+        "x": 1.2445427304017248e-13
+      },
+      "attempt": 4642,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 3.90755399995724e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0010803779289598426,
+        "true_residual": 1e-06,
+        "x": 2.954743737843244e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00010803779289598427,
+        "x": 1.1514541025845008e-11
+      },
+      "s_b": {
+        "h": 2.425300800628881e-05,
+        "x": 2.954743737843244e-11
+      },
+      "true_residual": {
+        "E": 5.086726446517718e-06,
+        "core20": 0.015771475557618497,
+        "core50": 5.0867264442915425e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 1.1010021658033307e-06,
+        "x": 6.263531820066034e-08
+      },
+      "attempt": 4830,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 9.194467781336384e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.06569803057846603,
+        "true_residual": 1e-06,
+        "x": 7.900506411036402e-06
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.0065698030578466024,
+        "x": 7.900506411036402e-07
+      },
+      "s_b": {
+        "h": 0.0043695305075812365,
+        "x": 7.214544102946397e-07
+      },
+      "true_residual": {
+        "E": 8.138847089322815e-05,
+        "core20": 0.008084856175977677,
+        "core50": 8.138838128450381e-05
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 2.1431265255622454e-07,
+        "x": 1.417349366623305e-09
+      },
+      "attempt": 6789,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.5640227508987764e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.000452134972945114,
+        "true_residual": 1e-06,
+        "x": 7.9646976984001e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 3.8464629538860986e-05,
+        "x": 7.9646976984001e-09
+      },
+      "s_b": {
+        "h": 4.52134972945114e-05,
+        "x": 1.1854675214925878e-09
+      },
+      "true_residual": {
+        "E": 9.64394044822181e-06,
+        "core20": 0.0274606575872885,
+        "core50": 9.64393838136546e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 9.411125015800823e-07,
+        "x": 8.23178502254711e-09
+      },
+      "attempt": 6872,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.3860003598748965e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.00031694527434770033,
+        "true_residual": 1e-06,
+        "x": 2.7721099975536595e-06
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 3.169452743477003e-05,
+        "x": 2.7721099975536593e-07
+      },
+      "s_b": {
+        "h": 3.023389847136921e-05,
+        "x": 1.2995617161702198e-07
+      },
+      "true_residual": {
+        "E": 2.7592220488241075e-05,
+        "core20": 0.01721406939869638,
+        "core50": 2.7592246455723416e-05
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 3.673357328874414e-07,
+        "x": 7.520429814168229e-12
+      },
+      "attempt": 9116,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 8.528619215815101e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.006919085946583294,
+        "true_residual": 1e-06,
+        "x": 3.269601540351164e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.0006919085946583294,
+        "x": 3.269601540351164e-10
+      },
+      "s_b": {
+        "h": 0.00021346242747341193,
+        "x": 2.6248231793047404e-10
+      },
+      "true_residual": {
+        "E": 7.905175213362548e-07,
+        "core20": 0.010584581311532153,
+        "core50": 7.905176088901822e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 1.7808361585176076e-08,
+        "x": 1.2914251993008617e-11
+      },
+      "attempt": 12342,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.0326717019907856e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0007810494260155129,
+        "true_residual": 1e-06,
+        "x": 2.834077034900553e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 7.085618791027161e-05,
+        "x": 1.0088310886490905e-10
+      },
+      "s_b": {
+        "h": 7.810494260155129e-05,
+        "x": 2.834077034900553e-10
+      },
+      "true_residual": {
+        "E": 1.9985238192643658e-05,
+        "core20": 0.009954583930220088,
+        "core50": 1.9985238211229987e-05
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 9.275459564949802e-08,
+        "x": 8.977443489314384e-14
+      },
+      "attempt": 14991,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 5.1402139721216694e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0008119282418146645,
+        "true_residual": 1e-06,
+        "x": 1.805344101795201e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 5.876593899233762e-05,
+        "x": 1.805344101795201e-11
+      },
+      "s_b": {
+        "h": 8.119282418146645e-05,
+        "x": 1.5567046981188442e-11
+      },
+      "true_residual": {
+        "E": 3.091067687982496e-06,
+        "core20": 0.01695231707961547,
+        "core50": 3.0910676893526557e-06
+      }
+    },
+    {
+      "E_k": 33,
+      "E_vs_reference": {
+        "h": 1.4330992145478402e-10,
+        "x": 8.036782873233769e-16
+      },
+      "attempt": 5903,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 9.385869357344571e-07,
+      "core50_k": 33,
+      "grown": 1,
+      "limits": {
+        "h": 0.001344544797696919,
+        "true_residual": 1e-06,
+        "x": 4.89878887637301e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.0001344544797696919,
+        "x": 4.89878887637301e-11
+      },
+      "s_b": {
+        "h": 8.23536901058497e-05,
+        "x": 4.756464719816521e-11
+      },
+      "true_residual": {
+        "E": 9.563505354554656e-07,
+        "core20": 0.00030391505528396624,
+        "core50": 9.56350535465338e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 3.875971638477418e-08,
+        "x": 2.3567221577355375e-09
+      },
+      "attempt": 7262,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 4.3410307758470856e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0012842432928424628,
+        "true_residual": 1e-06,
+        "x": 4.2389353313339034e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 3.60419623718149e-05,
+        "x": 1.7533839130087765e-09
+      },
+      "s_b": {
+        "h": 0.00012842432928424628,
+        "x": 4.2389353313339035e-09
+      },
+      "true_residual": {
+        "E": 4.639383714275468e-05,
+        "core20": 0.013844668720944633,
+        "core50": 4.639383736408403e-05
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 2.1840378694250134e-08,
+        "x": 6.212826946996651e-08
+      },
+      "attempt": 7611,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 3.2417817747981923e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.003913101505543742,
+        "true_residual": 1e-06,
+        "x": 5.834990984952889e-05
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00019197390084624765,
+        "x": 7.59973275100415e-07
+      },
+      "s_b": {
+        "h": 0.00039131015055437416,
+        "x": 5.834990984952889e-06
+      },
+      "true_residual": {
+        "E": 0.00044390978316897486,
+        "core20": 0.011223919346675756,
+        "core50": 0.0004439097898904424
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 1.0314622210033531e-07,
+        "x": 5.96545002497298e-12
+      },
+      "attempt": 8065,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.0918752347610302e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0011655475229482807,
+        "true_residual": 1e-06,
+        "x": 5.605604769226739e-11
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 5.6501294267960334e-05,
+        "x": 5.605604769226739e-12
+      },
+      "s_b": {
+        "h": 0.00011655475229482807,
+        "x": 2.119863132747197e-12
+      },
+      "true_residual": {
+        "E": 4.181699011554092e-06,
+        "core20": 0.004511912086992885,
+        "core50": 4.181698978766671e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 4.377399705987774e-08,
+        "x": 1.436215978579887e-10
+      },
+      "attempt": 8312,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.423333714826458e-10,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0005693550422276832,
+        "true_residual": 1e-06,
+        "x": 2.1940962064569327e-08
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 5.693550422276832e-05,
+        "x": 3.746935670453252e-10
+      },
+      "s_b": {
+        "h": 3.7151670795305164e-05,
+        "x": 2.1940962064569327e-09
+      },
+      "true_residual": {
+        "E": 0.00010383618637855484,
+        "core20": 0.017269661975809897,
+        "core50": 0.00010383618656653487
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 2.5001072593168254e-07,
+        "x": 8.96833557013415e-12
+      },
+      "attempt": 9701,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 8.915251308355175e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0030577729845707733,
+        "true_residual": 1e-06,
+        "x": 1.3931394259703477e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.0003057772984570773,
+        "x": 1.3931394259703477e-11
+      },
+      "s_b": {
+        "h": 0.0001945228923349406,
+        "x": 9.264596162259724e-12
+      },
+      "true_residual": {
+        "E": 4.067732253200025e-06,
+        "core20": 0.005759999306675102,
+        "core50": 4.067732277632165e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 0.0,
+        "x": 0.0
+      },
+      "attempt": 13084,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 3.1229058143451714e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.001113768988793556,
+        "true_residual": 1e-06,
+        "x": 1.3772292623761394e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 8.534649860883883e-05,
+        "x": 1.3772292623761395e-10
+      },
+      "s_b": {
+        "h": 0.00011137689887935559,
+        "x": 2.2924735578464776e-11
+      },
+      "true_residual": {
+        "E": 1.7884418644086988e-06,
+        "core20": 0.013503405325147402,
+        "core50": 1.7884418644086988e-06
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 3.116302976711059e-08,
+        "x": 2.330490197272798e-14
+      },
+      "attempt": 13674,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 1.6143464730466473e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0009797598515414348,
+        "true_residual": 1e-06,
+        "x": 2.7742571451121866e-11
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 9.797598515414347e-05,
+        "x": 1.4818843798447533e-13
+      },
+      "s_b": {
+        "h": 9.75780500588471e-05,
+        "x": 2.7742571451121864e-12
+      },
+      "true_residual": {
+        "E": 6.722434536186732e-06,
+        "core20": 0.012800703998962304,
+        "core50": 6.722434536086083e-06
+      }
+    },
+    {
+      "E_k": 49,
+      "E_vs_reference": {
+        "h": 1.3162889757368786e-06,
+        "x": 3.728380643385951e-12
+      },
+      "attempt": 16300,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 2.134443896050703e-11,
+      "core50_k": 49,
+      "grown": 1,
+      "limits": {
+        "h": 0.004422583095048621,
+        "true_residual": 1e-06,
+        "x": 1.366852071944598e-09
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00044225830950486207,
+        "x": 1.366852071944598e-10
+      },
+      "s_b": {
+        "h": 0.00038728380270525235,
+        "x": 9.370954562255682e-11
+      },
+      "true_residual": {
+        "E": 8.584698601892007e-07,
+        "core20": 0.0176762024884859,
+        "core50": 8.584701451236028e-07
+      }
+    },
+    {
+      "E_k": 50,
+      "E_vs_reference": {
+        "h": 2.4085268249129165e-08,
+        "x": 3.208339380694549e-13
+      },
+      "attempt": 19747,
+      "baseline_source": "Stage C core-50 match",
+      "checks": {
+        "count": true,
+        "grown": true,
+        "history": true,
+        "iterate": true,
+        "residual": true,
+        "trace_counts": true
+      },
+      "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+      "core20_k": 20,
+      "core20_projected_residual": 6.949271720792596e-11,
+      "core50_k": 50,
+      "grown": 1,
+      "limits": {
+        "h": 0.0010917386022617286,
+        "true_residual": 1e-06,
+        "x": 6.83955916724323e-10
+      },
+      "pass": true,
+      "reference": "core50_agreement",
+      "s_P": {
+        "h": 0.00010917386022617287,
+        "x": 6.83955916724323e-11
+      },
+      "s_b": {
+        "h": 1.8987872762648437e-05,
+        "x": 7.761300757061449e-14
+      },
+      "true_residual": {
+        "E": 9.768629198000226e-07,
+        "core20": 0.01022529063537206,
+        "core50": 9.768629238940742e-07
+      }
+    }
+  ],
+  "seed": 20261212
+}

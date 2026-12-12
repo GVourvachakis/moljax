@@ -95,11 +95,11 @@ def environment():
     return base.mf.environment() | {"stage_d_protocol_sha256": base.sha(PROTOCOL)}
 
 
-def trajectory(config, arm, *, smoke=False):
+def trajectory(config, arm, *, smoke=False, totals_factory=base.Totals):
     problem, method, pid = setup(config, arm, smoke)
     cap = 64 if smoke else base.plan.MAX_STEPS
     final = 0.06 if smoke else problem.final
-    totals = base.Totals()
+    totals = totals_factory()
     integrate, observer = observed_driver(problem, method, pid, arm, cap, cap, totals)
     start = perf_counter()
     result = jax.block_until_ready(integrate(problem.y0, 0.0, final, 0.01))
