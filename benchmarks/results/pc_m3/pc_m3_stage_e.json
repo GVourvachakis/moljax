@@ -1,6 +1,18 @@
 {
   "decision": "The per-model restart setting stands. Report solver E as an observation.",
   "descriptive": {
+    "against_default": {
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "E_over_stage_B_B0": 0.20994109228455,
+        "stage_B_B1_median_seconds": 229.87953277199995,
+        "stage_E_D1_median_seconds": 227.87171871400005
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "E_over_stage_B_B0": 0.4915381809781427,
+        "stage_B_B1_median_seconds": 370.95535459099983,
+        "stage_E_D1_median_seconds": 379.05505758999993
+      }
+    },
     "hosted": {
       "gray_scott_64_periodic_cn_0.0001_D1": {
         "D0_cpu": "AMD EPYC 9V74 80-Core Processor",
@@ -113,6 +125,83 @@
         "grown_cycles": 85
       }
     },
+    "hosted_extra_jvps_per_newton_iteration": {
+      "gray_scott_64_periodic_cn_0.0001_D1": {
+        "E": 2.0
+      },
+      "hopf_64_periodic_cn_0.0001_D1": {
+        "E": 2.0
+      },
+      "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1": {
+        "D1": 2.0,
+        "E": 2.0
+      },
+      "turing_64_periodic_cn_0.0001_D1": {
+        "E": 2.0
+      }
+    },
+    "hosted_time_ratios": {
+      "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+        "E_over_D1_seconds": 0.9925539036132556,
+        "E_over_D1_seconds_per_attempt": 0.9925539036132556
+      },
+      "schnakenberg_128_periodic_bdf2_1e-06_D1": {
+        "E_over_D1_seconds": 0.9256859344616397,
+        "E_over_D1_seconds_per_attempt": 0.9256859344616396
+      },
+      "schnakenberg_128_periodic_cn_0.0001_D1": {
+        "E_over_D1_seconds": 1.1461211015517614,
+        "E_over_D1_seconds_per_attempt": 0.9256897122815505
+      },
+      "schnakenberg_128_periodic_cn_1e-06_D1": {
+        "E_over_D1_seconds": 0.8978135386511183,
+        "E_over_D1_seconds_per_attempt": 0.8978135386511182
+      },
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "E_over_D1_seconds": 0.73569614026495,
+        "E_over_D1_seconds_per_attempt": 0.73569614026495
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+        "E_over_D1_seconds": 0.677413879483434,
+        "E_over_D1_seconds_per_attempt": 0.677413879483434
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "E_over_D1_seconds": 0.7367820283735268,
+        "E_over_D1_seconds_per_attempt": 0.7367820283735268
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1": {
+        "E_over_D1_seconds": 0.7044197852879454,
+        "E_over_D1_seconds_per_attempt": 0.7044197852879454
+      }
+    },
     "laptop": {
       "gray_scott_64_periodic_cn_0.0001_D1": {
         "D0_source": "Stage E laptop D0",
@@ -144,6 +233,265 @@
       "gray_scott_64_periodic_cn_0.0001_D1": 1.0120030489335765,
       "hopf_64_periodic_cn_0.0001_D1": 0.9733115322449694,
       "turing_64_periodic_cn_0.0001_D1": 1.0005393372216982
+    },
+    "rounding_equivalent_realizations": {
+      "schnakenberg_128_periodic_cn_0.0001_D1": [
+        {
+          "accepted": 1028,
+          "arm": "B1",
+          "endpoint_sha256": "baf36da0c0d26881a9773eb9cf1b110d8f6e4ff33f15c35f95d9e84d1a0930b6",
+          "host": "AMD EPYC 7763 64-Core Processor",
+          "rejected": 488,
+          "source": "/counts/schnakenberg_128_periodic_cn_0.0001_D1~1B1",
+          "stage": "B"
+        },
+        {
+          "accepted": 1027,
+          "arm": "D1v",
+          "endpoint_sha256": "c15d72906afb3978d87a9b282c59c11003add9393efa95d70674fb9d1394af26",
+          "host": "Intel(R) Xeon(R) 6975P-C",
+          "rejected": 487,
+          "source": "/hosted_pairs/schnakenberg_128_periodic_cn_0.0001_D1/arms/D1v",
+          "stage": "D"
+        },
+        {
+          "accepted": 1028,
+          "arm": "D1",
+          "endpoint_sha256": "baf36da0c0d26881a9773eb9cf1b110d8f6e4ff33f15c35f95d9e84d1a0930b6",
+          "host": "AMD EPYC 7763 64-Core Processor",
+          "rejected": 488,
+          "source": "/hosted_pairs/schnakenberg_128_periodic_cn_0.0001_D1/arms/D1",
+          "stage": "E"
+        },
+        {
+          "accepted": 1196,
+          "arm": "E",
+          "endpoint_sha256": "7e12826673b4d3150c60f9ed5a0d60591dc3b32ca33e675ed01d5ed2d90acd89",
+          "host": "AMD EPYC 7763 64-Core Processor",
+          "rejected": 681,
+          "source": "/hosted_pairs/schnakenberg_128_periodic_cn_0.0001_D1/arms/E",
+          "stage": "E"
+        }
+      ],
+      "schnakenberg_64_periodic_cn_0.0001_D1": [
+        {
+          "accepted": 1462,
+          "arm": "B1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/1",
+          "stage": "B"
+        },
+        {
+          "accepted": 1462,
+          "arm": "B1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/4",
+          "stage": "B"
+        },
+        {
+          "accepted": 1462,
+          "arm": "B1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/7",
+          "stage": "B"
+        },
+        {
+          "accepted": 1576,
+          "arm": "B1",
+          "endpoint_sha256": "1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a",
+          "host": "AMD EPYC 9V74 80-Core Processor",
+          "rejected": 1074,
+          "source": "/counts/schnakenberg_64_periodic_cn_0.0001_D1~1B1",
+          "stage": "B"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/0",
+          "stage": "D"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1v",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/1",
+          "stage": "D"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/3",
+          "stage": "D"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1v",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/4",
+          "stage": "D"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/6",
+          "stage": "D"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1v",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/7",
+          "stage": "D"
+        },
+        {
+          "accepted": 1576,
+          "arm": "D1v",
+          "endpoint_sha256": "1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a",
+          "host": "AMD EPYC 9V74 80-Core Processor",
+          "rejected": 1074,
+          "source": "/hosted_pairs/schnakenberg_64_periodic_cn_0.0001_D1/arms/D1v",
+          "stage": "D"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/0",
+          "stage": "E"
+        },
+        {
+          "accepted": 1715,
+          "arm": "E",
+          "endpoint_sha256": "66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 1227,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/1",
+          "stage": "E"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/2",
+          "stage": "E"
+        },
+        {
+          "accepted": 1715,
+          "arm": "E",
+          "endpoint_sha256": "66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 1227,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/3",
+          "stage": "E"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 945,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/4",
+          "stage": "E"
+        },
+        {
+          "accepted": 1715,
+          "arm": "E",
+          "endpoint_sha256": "66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21",
+          "host": "laptop CPU (AMD Ryzen 7 5800H)",
+          "rejected": 1227,
+          "source": "/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/5",
+          "stage": "E"
+        },
+        {
+          "accepted": 1576,
+          "arm": "D1",
+          "endpoint_sha256": "1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a",
+          "host": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "rejected": 1074,
+          "source": "/hosted_pairs/schnakenberg_64_periodic_cn_0.0001_D1/arms/D1",
+          "stage": "E"
+        },
+        {
+          "accepted": 1576,
+          "arm": "E",
+          "endpoint_sha256": "1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a",
+          "host": "INTEL(R) XEON(R) PLATINUM 8573C",
+          "rejected": 1074,
+          "source": "/hosted_pairs/schnakenberg_64_periodic_cn_0.0001_D1/arms/E",
+          "stage": "E"
+        }
+      ]
+    },
+    "schnakenberg_laptop_realizations": {
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "D1": [
+          {
+            "accepted": 1536,
+            "endpoint_sha256": "3e72b6d85bbd44fb8901866c94d8e941ee070a31f44f3db1f5438d4d618e320b",
+            "median_seconds": 227.87171871400005,
+            "median_seconds_per_attempt": 0.08925645073012145,
+            "rejected": 1017,
+            "repetitions": 1
+          }
+        ],
+        "E": [
+          {
+            "accepted": 1536,
+            "endpoint_sha256": "3e72b6d85bbd44fb8901866c94d8e941ee070a31f44f3db1f5438d4d618e320b",
+            "median_seconds": 215.68639748499982,
+            "median_seconds_per_attempt": 0.08448350861143746,
+            "rejected": 1017,
+            "repetitions": 1
+          }
+        ]
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "D1": [
+          {
+            "accepted": 1462,
+            "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+            "median_seconds": 379.05505758999993,
+            "median_seconds_per_attempt": 0.1574802898171998,
+            "rejected": 945,
+            "repetitions": 3
+          }
+        ],
+        "E": [
+          {
+            "accepted": 1715,
+            "endpoint_sha256": "66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21",
+            "median_seconds": 459.9384129079999,
+            "median_seconds_per_attempt": 0.1563352865084976,
+            "rejected": 1227,
+            "repetitions": 3
+          }
+        ]
+      }
     }
   },
   "deviations": [

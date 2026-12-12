@@ -151,3 +151,102 @@ Source: `pc_m3_stage_e.json`, `/projection/completed_laptop_trajectories` and `/
 - The laptop rebooted during the initial CN E call. Its interrupted call produced no record. The completed D1 record was retained and the unfinished E repetition resumed manually in the original interleaving. The original two-hour wall budget included the interruption.
 
 Source: `pc_m3_stage_e.json`, `/deviations` and `/projection`.
+
+## Descriptive notes (not registered; no outcome changes)
+
+### Laptop Schnakenberg realizations
+
+| Configuration | Arm | Repetitions | Accepted | Rejected | Endpoint digest | Median s | Median ms per attempt |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D1 | 3 | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | 379.055 | 157.48 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | 3 | 1715 | 1227 | `66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21` | 459.938 | 156.34 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | D1 | 1 | 1536 | 1017 | `3e72b6d85bbd44fb8901866c94d8e941ee070a31f44f3db1f5438d4d618e320b` | 227.872 | 89.26 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | E | 1 | 1536 | 1017 | `3e72b6d85bbd44fb8901866c94d8e941ee070a31f44f3db1f5438d4d618e320b` | 215.686 | 84.48 |
+
+Source: `pc_m3_stage_e.json`, `/descriptive/schnakenberg_laptop_realizations`.
+
+One initial JVP and one residual-check JVP per cycle imply one cycle per solve on average when the ratio is 2.
+
+### Hosted extra JVPs per Newton iteration
+
+| Configuration | Arm | (JVPs − Krylov iterations) / Newton iterations |
+| --- | --- | --- |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | D1 | 2.0000 |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | E | 2.0000 |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | D1 | 2.0000 |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | E | 2.0000 |
+| schnakenberg_128_periodic_cn_0.0001_D1 | D1 | 2.0000 |
+| schnakenberg_128_periodic_cn_0.0001_D1 | E | 2.0000 |
+| schnakenberg_128_periodic_cn_1e-06_D1 | D1 | 2.0000 |
+| schnakenberg_128_periodic_cn_1e-06_D1 | E | 2.0000 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | D1 | 2.0000 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | E | 2.0000 |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | D1 | 2.0000 |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | E | 2.0000 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D1 | 2.0000 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | 2.0000 |
+| schnakenberg_64_periodic_cn_1e-06_D1 | D1 | 2.0000 |
+| schnakenberg_64_periodic_cn_1e-06_D1 | E | 2.0000 |
+| gray_scott_64_periodic_cn_0.0001_D1 | E | 2.0000 |
+| hopf_64_periodic_cn_0.0001_D1 | E | 2.0000 |
+| turing_64_periodic_cn_0.0001_D1 | E | 2.0000 |
+
+Source: `pc_m3_stage_e.json`, `/descriptive/hosted_extra_jvps_per_newton_iteration`.
+
+Runner timing is descriptive. It includes compilation and the observer, with arms run in sequence.
+
+### Hosted runner time
+
+| Configuration | E / D1 seconds | E / D1 seconds per attempt |
+| --- | --- | --- |
+| schnakenberg_128_periodic_bdf2_0.0001_D1 | 0.993 | 0.993 |
+| schnakenberg_128_periodic_bdf2_1e-06_D1 | 0.926 | 0.926 |
+| schnakenberg_128_periodic_cn_0.0001_D1 | 1.146 | 0.926 |
+| schnakenberg_128_periodic_cn_1e-06_D1 | 0.898 | 0.898 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | 0.736 | 0.736 |
+| schnakenberg_64_periodic_bdf2_1e-06_D1 | 0.677 | 0.677 |
+| schnakenberg_64_periodic_cn_0.0001_D1 | 0.737 | 0.737 |
+| schnakenberg_64_periodic_cn_1e-06_D1 | 0.704 | 0.704 |
+
+Source: `pc_m3_stage_e.json`, `/descriptive/hosted_time_ratios`.
+
+Stage D's hosted pairs contained D1v and D1vg. The no-restart comparison below uses the D1v records.
+
+### Rounding-equivalent realizations
+
+| Configuration | Stage | Arm | Host or CPU model | Accepted | Rejected | Endpoint digest | Pointer in stage JSON |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B | B1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/1` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B | B1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/4` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B | B1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/7` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | B | B1 | AMD EPYC 9V74 80-Core Processor | 1576 | 1074 | `1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a` | `/counts/schnakenberg_64_periodic_cn_0.0001_D1~1B1` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D | D1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/0` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D | D1v | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/1` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D | D1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/3` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D | D1v | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/4` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D | D1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/6` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D | D1v | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/7` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | D | D1v | AMD EPYC 9V74 80-Core Processor | 1576 | 1074 | `1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a` | `/hosted_pairs/schnakenberg_64_periodic_cn_0.0001_D1/arms/D1v` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | D1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/0` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | E | laptop CPU (AMD Ryzen 7 5800H) | 1715 | 1227 | `66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/1` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | D1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/2` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | E | laptop CPU (AMD Ryzen 7 5800H) | 1715 | 1227 | `66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/3` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | D1 | laptop CPU (AMD Ryzen 7 5800H) | 1462 | 945 | `1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/4` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | E | laptop CPU (AMD Ryzen 7 5800H) | 1715 | 1227 | `66305f7b799eb22f80bb6ee8c681daf462bde7c8178ba89e43490c6e4134bd21` | `/timing/schnakenberg_64_periodic_cn_0.0001_D1/records/5` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | D1 | INTEL(R) XEON(R) PLATINUM 8573C | 1576 | 1074 | `1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a` | `/hosted_pairs/schnakenberg_64_periodic_cn_0.0001_D1/arms/D1` |
+| schnakenberg_64_periodic_cn_0.0001_D1 | E | E | INTEL(R) XEON(R) PLATINUM 8573C | 1576 | 1074 | `1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a` | `/hosted_pairs/schnakenberg_64_periodic_cn_0.0001_D1/arms/E` |
+| schnakenberg_128_periodic_cn_0.0001_D1 | B | B1 | AMD EPYC 7763 64-Core Processor | 1028 | 488 | `baf36da0c0d26881a9773eb9cf1b110d8f6e4ff33f15c35f95d9e84d1a0930b6` | `/counts/schnakenberg_128_periodic_cn_0.0001_D1~1B1` |
+| schnakenberg_128_periodic_cn_0.0001_D1 | D | D1v | Intel(R) Xeon(R) 6975P-C | 1027 | 487 | `c15d72906afb3978d87a9b282c59c11003add9393efa95d70674fb9d1394af26` | `/hosted_pairs/schnakenberg_128_periodic_cn_0.0001_D1/arms/D1v` |
+| schnakenberg_128_periodic_cn_0.0001_D1 | E | D1 | AMD EPYC 7763 64-Core Processor | 1028 | 488 | `baf36da0c0d26881a9773eb9cf1b110d8f6e4ff33f15c35f95d9e84d1a0930b6` | `/hosted_pairs/schnakenberg_128_periodic_cn_0.0001_D1/arms/D1` |
+| schnakenberg_128_periodic_cn_0.0001_D1 | E | E | AMD EPYC 7763 64-Core Processor | 1196 | 681 | `7e12826673b4d3150c60f9ed5a0d60591dc3b32ca33e675ed01d5ed2d90acd89` | `/hosted_pairs/schnakenberg_128_periodic_cn_0.0001_D1/arms/E` |
+
+Source: `pc_m3_stage_e.json`, `/descriptive/rounding_equivalent_realizations`.
+
+### Against the laptop default
+
+| Configuration | E / Stage B B0 median | Stage B B1 median s | Stage E D1 median s |
+| --- | --- | --- | --- |
+| schnakenberg_64_periodic_cn_0.0001_D1 | 0.492 | 371.0 | 379.1 |
+| schnakenberg_64_periodic_bdf2_0.0001_D1 | 0.210 | 229.9 | 227.9 |
+
+Source: `pc_m3_stage_e.json`, `/descriptive/against_default`.
