@@ -1,0 +1,1970 @@
+{
+  "decision": {
+    "cycle_and_restart": "Propose only a documented per-model restart setting.",
+    "ghost_decoupling": "Report ghost decoupling as an observation only."
+  },
+  "deviations": [
+    "No Stage D execution deviations."
+  ],
+  "hosted_pairs": {
+    "schnakenberg_128_periodic_bdf2_0.0001_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 990,
+          "arm": "D1v",
+          "causes": {
+            "E": 7,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 434
+          },
+          "config": "schnakenberg_128_periodic_bdf2_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 6024,
+            "jvps": 346695,
+            "lin_iters": 330285,
+            "newton_iters": 8205,
+            "preconditioner_applies": 354900,
+            "residual_evaluations": 24359
+          },
+          "endpoint_sha256": "90e1e7e89ebd28c3ef5cf3a4fcce9d92470edc18eaffa620723b7006bcfd2148",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 6,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/06-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 441,
+          "runner_seconds": 290.85905907,
+          "sha256": "ca06d87dbff083f42c534b7906d9092a610d2b14441053f3c697f435190a6cc3",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 987,
+          "arm": "D1vg",
+          "causes": {
+            "E": 7,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 430
+          },
+          "config": "schnakenberg_128_periodic_bdf2_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 6179,
+            "jvps": 352771,
+            "lin_iters": 336207,
+            "newton_iters": 8282,
+            "preconditioner_applies": 361053,
+            "residual_evaluations": 29451
+          },
+          "endpoint_sha256": "77f672c985ff051afce55a3152a7ac0c115b8da7db4759f9159f3dd854663e35",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 6,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/06-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 437,
+          "runner_seconds": 295.6365849449999,
+          "sha256": "6944e88fdf9d33c0ef1373c8341e8b0548838c1d9a2a67d019ebc6e86ccab02b",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+      "interior_endpoint_relative_l2": 1.2883429483765607e-11,
+      "jvp_ratio": 1.0175254907050866
+    },
+    "schnakenberg_128_periodic_bdf2_1e-06_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 5902,
+          "arm": "D1v",
+          "causes": {
+            "E": 6,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 424
+          },
+          "config": "schnakenberg_128_periodic_bdf2_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 5817,
+            "jvps": 427452,
+            "lin_iters": 390028,
+            "newton_iters": 18712,
+            "preconditioner_applies": 446164,
+            "residual_evaluations": 55133
+          },
+          "endpoint_sha256": "ec545ef4692ef2a456ad0ee0227f1cec756ac0060f24137f782d3256cd369996",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 7,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/07-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 430,
+          "runner_seconds": 457.785993344,
+          "sha256": "64b00d8a783e014523fb4ae94741af8ef890f8e84b0afc9d10e77c6c925ff8fb",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 5905,
+          "arm": "D1vg",
+          "causes": {
+            "E": 6,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 427
+          },
+          "config": "schnakenberg_128_periodic_bdf2_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 6036,
+            "jvps": 410389,
+            "lin_iters": 376295,
+            "newton_iters": 17047,
+            "preconditioner_applies": 427436,
+            "residual_evaluations": 56867
+          },
+          "endpoint_sha256": "a9fe69b0230a5f87f90577483314858a61f4c9cc56a4a5d6294602dbbf942c8f",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 7,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/07-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 433,
+          "runner_seconds": 444.882563416,
+          "sha256": "0afa618132afbac5963651bf445644f4ac704d10526b12c43dead760d53b1a38",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "interior_endpoint_relative_l2": 5.189577325901968e-09,
+      "jvp_ratio": 0.9600820676941505
+    },
+    "schnakenberg_128_periodic_cn_0.0001_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 1027,
+          "arm": "D1v",
+          "causes": {
+            "E": 5,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 482
+          },
+          "config": "schnakenberg_128_periodic_cn_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 12169,
+            "jvps": 667124,
+            "lin_iters": 638414,
+            "newton_iters": 14355,
+            "preconditioner_applies": 681479,
+            "residual_evaluations": 37019
+          },
+          "endpoint_sha256": "c15d72906afb3978d87a9b282c59c11003add9393efa95d70674fb9d1394af26",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 4,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/04-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 487,
+          "runner_seconds": 1299.243979064,
+          "sha256": "29a5ce638e5a04b69cbf01d88cc1d83e35e7093d2158e996374a3347fb3fb79f",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 992,
+          "arm": "D1vg",
+          "causes": {
+            "E": 5,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 443
+          },
+          "config": "schnakenberg_128_periodic_cn_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 12446,
+            "jvps": 677637,
+            "lin_iters": 648589,
+            "newton_iters": 14524,
+            "preconditioner_applies": 692161,
+            "residual_evaluations": 37761
+          },
+          "endpoint_sha256": "cd62f578b3e09ef48a27beef69b072ee89b3e5b10db36c0c64404a5423c372a8",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 4,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/04-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 448,
+          "runner_seconds": 1291.801694149,
+          "sha256": "301310d6591e5c1a235f5562c46418d04a2102400cce0f341c5ffb0d46c01007",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "interior_endpoint_relative_l2": 1.823380839936743e-10,
+      "jvp_ratio": 1.0157586895389763
+    },
+    "schnakenberg_128_periodic_cn_1e-06_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 6406,
+          "arm": "D1v",
+          "causes": {
+            "E": 6,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 1004
+          },
+          "config": "schnakenberg_128_periodic_cn_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 21153,
+            "jvps": 1212622,
+            "lin_iters": 1145522,
+            "newton_iters": 33550,
+            "preconditioner_applies": 1246172,
+            "residual_evaluations": 90137
+          },
+          "endpoint_sha256": "e35fc935f596ff74db89754c544bac3eb657066e16e2dd4282e5e2f9fd73904c",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 5,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/05-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 1010,
+          "runner_seconds": 792.9416293859999,
+          "sha256": "145357e6a6f9e4a451263b193e30a547db3a94a2ac06d3f71efff2ce5f20ae45",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 6249,
+          "arm": "D1vg",
+          "causes": {
+            "E": 6,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 831
+          },
+          "config": "schnakenberg_128_periodic_cn_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 23251,
+            "jvps": 1299052,
+            "lin_iters": 1230722,
+            "newton_iters": 34165,
+            "preconditioner_applies": 1333217,
+            "residual_evaluations": 86711
+          },
+          "endpoint_sha256": "3f2729aac9f62f58bb83933e7824019ab4cd69e323fbeb7a7e7b6b5c28cf78bd",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 5,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/05-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 837,
+          "runner_seconds": 819.7609050570001,
+          "sha256": "756903d915b0eedec55d74cac1fc95b313828386a15edbaa01afd97bd2bbb34a",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+      "interior_endpoint_relative_l2": 1.4611217578461125e-09,
+      "jvp_ratio": 1.0712753026087272
+    },
+    "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 1507,
+          "arm": "D1v",
+          "causes": {
+            "E": 4,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 971
+          },
+          "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 11498,
+            "jvps": 634922,
+            "lin_iters": 607402,
+            "newton_iters": 13760,
+            "preconditioner_applies": 648682,
+            "residual_evaluations": 37674
+          },
+          "endpoint_sha256": "2ca2cd97e80fefe1f7a28b1c4d3db4bbda909f87c1d9c985a6241c62e743867c",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 2,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/02-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 975,
+          "runner_seconds": 177.961076476,
+          "sha256": "1ac27cb01111a9ac21f4dbdbdad4fbf0bee1885f4b49342356ce96f0723036c6",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 991,
+          "arm": "D1vg",
+          "causes": {
+            "E": 4,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 399
+          },
+          "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 5331,
+            "jvps": 314924,
+            "lin_iters": 299814,
+            "newton_iters": 7555,
+            "preconditioner_applies": 322479,
+            "residual_evaluations": 20275
+          },
+          "endpoint_sha256": "af233152331d813e5c5ba4430230fa31a8301eace9fa11756f6b6d11fb4a1630",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 2,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/02-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 403,
+          "runner_seconds": 89.817263785,
+          "sha256": "b5ebcd7cd4201dbaaba9d45f984d8a1c5df574053de734cc485bb67c6beff62a",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "interior_endpoint_relative_l2": 2.692827989539372e-10,
+      "jvp_ratio": 0.4960042335908978
+    },
+    "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 6782,
+          "arm": "D1v",
+          "causes": {
+            "E": 5,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 997
+          },
+          "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 11531,
+            "jvps": 738453,
+            "lin_iters": 687131,
+            "newton_iters": 25661,
+            "preconditioner_applies": 764114,
+            "residual_evaluations": 72200
+          },
+          "endpoint_sha256": "eea9b4dfddebbbde15b7101c800d59167a551b9a0759ee514c4e9ed1bf45159d",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 3,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/03-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 1002,
+          "runner_seconds": 338.648350473,
+          "sha256": "e3bdb61754c09d7130196ed78e7bc8b3e203a94152fa861bbb6124dec21bd069",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 6233,
+          "arm": "D1vg",
+          "causes": {
+            "E": 5,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 387
+          },
+          "config": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 5139,
+            "jvps": 372065,
+            "lin_iters": 338397,
+            "newton_iters": 16834,
+            "preconditioner_applies": 388899,
+            "residual_evaluations": 49479
+          },
+          "endpoint_sha256": "9ec9a8971420f1e94b6fe9c04b9e1c92733ee394ff700c7d1e5ae4a69cc88f87",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 3,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/03-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 392,
+          "runner_seconds": 168.198204117,
+          "sha256": "4a84a2af402f94fc16f35697de6eeaf129138b739444d4cf620c435636d32d66",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "interior_endpoint_relative_l2": 8.389956618162096e-10,
+      "jvp_ratio": 0.5038438465278088
+    },
+    "schnakenberg_64_periodic_cn_0.0001_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 1576,
+          "arm": "D1v",
+          "causes": {
+            "E": 4,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 1070
+          },
+          "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 23536,
+            "jvps": 1257746,
+            "lin_iters": 1206264,
+            "newton_iters": 25741,
+            "preconditioner_applies": 1283487,
+            "residual_evaluations": 65981
+          },
+          "endpoint_sha256": "1b2491569c3f10ab2603294ee97948a29acce62f944b845a49b5126249d8ba6a",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 0,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/00-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 1074,
+          "runner_seconds": 334.021639935,
+          "sha256": "d24f642f59c42b2245636b071a84a0741f534df129f6f4ae193438301cce66d9",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 1124,
+          "arm": "D1vg",
+          "causes": {
+            "E": 4,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 560
+          },
+          "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 15681,
+            "jvps": 849843,
+            "lin_iters": 814131,
+            "newton_iters": 17856,
+            "preconditioner_applies": 867699,
+            "residual_evaluations": 43315
+          },
+          "endpoint_sha256": "2ea829adffecc0fabd03536f1c233487d34a6c3351d6c021e139a8cd41ec9bd9",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 0,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/00-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 564,
+          "runner_seconds": 231.82614444399997,
+          "sha256": "cc3569fd9a9d583c7eef136ceac10255525eb61c0c98ced8496d4152326584f5",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "interior_endpoint_relative_l2": 2.7293200999732865e-09,
+      "jvp_ratio": 0.6756873009335749
+    },
+    "schnakenberg_64_periodic_cn_1e-06_D1": {
+      "arms": {
+        "D1v": {
+          "accepted": 6826,
+          "arm": "D1v",
+          "causes": {
+            "E": 5,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 1068
+          },
+          "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 22911,
+            "jvps": 1316214,
+            "lin_iters": 1243726,
+            "newton_iters": 36244,
+            "preconditioner_applies": 1352458,
+            "residual_evaluations": 97232
+          },
+          "endpoint_sha256": "becaa5e6fddfd0f7c47353818d2eb87823aaed04c5400b4d9bc73a8462385a4a",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 1,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/01-D1v.npz",
+          "planned_time": 100.0,
+          "rejected": 1073,
+          "runner_seconds": 607.4414434109999,
+          "sha256": "1bb2fb7f367e49184e288ebe1c9f8aaade0f079f6d92ad5e51f2d6632ec3ca29",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        },
+        "D1vg": {
+          "accepted": 6352,
+          "arm": "D1vg",
+          "causes": {
+            "E": 5,
+            "O": 0,
+            "O-terminal": 0,
+            "S": 537
+          },
+          "config": "schnakenberg_64_periodic_cn_1e-06_D1",
+          "core_status": 0,
+          "counts": {
+            "exhausted_corrections": 15469,
+            "jvps": 904287,
+            "lin_iters": 850107,
+            "newton_iters": 27090,
+            "preconditioner_applies": 931377,
+            "residual_evaluations": 71466
+          },
+          "endpoint_sha256": "402fd14e507c62654d4f413cff2059c5b5bbf535a4f486a373e1ab39566faecf",
+          "environment": {
+            "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+            "backend": "cpu",
+            "commit": "44e0ece18589391fe000ea859a581224b2515197",
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host": "GitHub-hosted runner",
+            "jax": "0.11.2",
+            "jaxlib": "0.11.2",
+            "matrix_index": null,
+            "numpy": "2.5.4",
+            "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+            "python": "3.12.3",
+            "run_id": "48923587870",
+            "scipy": "1.18.1",
+            "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+            "x64": true
+          },
+          "final_time": 100.0,
+          "index": 1,
+          "path": "benchmarks/results/pc_m3/stage_d_raw/48923587870/01-D1vg.npz",
+          "planned_time": 100.0,
+          "rejected": 542,
+          "runner_seconds": 420.2628236160001,
+          "sha256": "2bd73ea7b806d02549b1bf473f74b8d7bd968bf4e82df7fbf11b3f97818c9eeb",
+          "solver": "stage_c_final_gmres_solve",
+          "status": "complete"
+        }
+      },
+      "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+      "interior_endpoint_relative_l2": 2.5803292313215947e-10,
+      "jvp_ratio": 0.6870364545583013
+    }
+  },
+  "hosted_run": "48923587870",
+  "hypotheses": {
+    "HD1": {
+      "by_configuration": {
+        "gray_scott_64_periodic_cn_0.0001_D1": false,
+        "hopf_64_periodic_cn_0.0001_D1": false,
+        "turing_64_periodic_cn_0.0001_D1": false
+      },
+      "ratios": {
+        "gray_scott_64_periodic_cn_0.0001_D1": 1.2831595538335436,
+        "hopf_64_periodic_cn_0.0001_D1": 1.2102466574248203,
+        "turing_64_periodic_cn_0.0001_D1": 1.220734161737057
+      },
+      "status": "fail",
+      "threshold": 1.1
+    },
+    "HD2": {
+      "by_configuration": {
+        "schnakenberg_64_periodic_bdf2_0.0001_D1": true,
+        "schnakenberg_64_periodic_cn_0.0001_D1": true
+      },
+      "status": "pass"
+    },
+    "HD3": {
+      "by_configuration": {
+        "gray_scott_64_periodic_cn_0.0001_D1": false,
+        "hopf_64_periodic_cn_0.0001_D1": false,
+        "turing_64_periodic_cn_0.0001_D1": false
+      },
+      "ratios": {
+        "gray_scott_64_periodic_cn_0.0001_D1": 1.2091030607324698,
+        "hopf_64_periodic_cn_0.0001_D1": 1.2598419386793245,
+        "turing_64_periodic_cn_0.0001_D1": 1.3808719853263605
+      },
+      "status": "fail",
+      "threshold": 1.05
+    },
+    "HD4": {
+      "completed_pairs": 8,
+      "endpoint_passes": 8,
+      "endpoint_threshold": 1e-06,
+      "jvp_passes": 4,
+      "jvp_threshold": 0.9,
+      "required_jvp_passes": 6,
+      "status": "fail"
+    }
+  },
+  "projection": {
+    "actual_wall_seconds": 4701,
+    "browser_window": {
+      "confirmed_closed": "2026-12-12T06:04:37+02:00",
+      "reopen_notice": "2026-12-12T07:23:18+02:00",
+      "timing_end": "2026-12-12T07:22:58+02:00",
+      "timing_start": "2026-12-12T06:04:37+02:00"
+    },
+    "budget_seconds": 10800,
+    "completed_laptop_trajectories": 72,
+    "deviations": [],
+    "elapsed_after_first_cn_seconds": 1057,
+    "first_cn_round_wall_seconds": 1024.2692054439995,
+    "projected_bdf_round_seconds": 689.6385983159998,
+    "projected_controls_seconds": 1878.5822846499923,
+    "projected_full_seconds": 5973.759293853991,
+    "projection_basis": "First Stage D CN round, Stage B maximum B1 for BDF2, and Stage B control maxima for two sets of arms",
+    "repetitions": {
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": 1,
+      "schnakenberg_64_periodic_cn_0.0001_D1": 3
+    },
+    "scopes": {
+      "bdf2": {
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "peak": 482123776
+      },
+      "cn-first": {
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "peak": 412196864
+      },
+      "cn-rest": {
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "peak": 421679104
+      },
+      "gray_scott": {
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "peak": 437460992
+      },
+      "hopf": {
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "peak": 429203456
+      },
+      "turing": {
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "peak": 420212736
+      }
+    },
+    "warmup_allowance_seconds": 300
+  },
+  "protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+  "revision": "44e0ece18589391fe000ea859a581224b2515197",
+  "route": "sequential pairs, checkpoints committed to the fork branch by the hosted jobs",
+  "timing": {
+    "gray_scott_64_periodic_cn_0.0001_D1": {
+      "arms": {
+        "D0": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.027404882999690017,
+          "maximum": 3.1378868390002026,
+          "median": 3.022720556000422,
+          "minimum": 2.8781781649995537,
+          "observed": 5
+        },
+        "D0v": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.25888952200148196,
+          "maximum": 3.915159442998629,
+          "median": 3.6547806759990635,
+          "minimum": 3.527968422999038,
+          "observed": 5
+        },
+        "D1": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.16775513100037642,
+          "maximum": 4.494661360000464,
+          "median": 4.325114413000847,
+          "minimum": 4.2356606390003435,
+          "observed": 5
+        },
+        "D1v": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.307330665000336,
+          "maximum": 4.2334651940000185,
+          "median": 3.8786327600009827,
+          "minimum": 3.676282051999806,
+          "observed": 5
+        }
+      },
+      "compilation": "Timed calls use the identical AOT executable as short-horizon warm-up",
+      "config": "gray_scott_64_periodic_cn_0.0001_D1",
+      "environment": {
+        "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+        "backend": "cpu",
+        "commit": "44e0ece18589391fe000ea859a581224b2515197",
+        "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
+        "host": "laptop CPU (AMD Ryzen 7 5800H)",
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "matrix_index": null,
+        "numpy": "2.5.4",
+        "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+        "python": "3.12.3",
+        "run_id": null,
+        "scipy": "1.18.1",
+        "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+        "x64": true
+      },
+      "records": [
+        {
+          "accepted": 2504,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.1378868390002026,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.5947013089989923,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 4.494661360000464,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 4.2334651940000185,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 2.8781781649995537,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.6547806759990635,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 4.270513049999863,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.8786327600009827,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.0000856970000314,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.8535908310004743,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 4.325114413000847,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 4.064278845000445,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.0274905799997214,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.915159442998629,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 4.2356606390003435,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.676282051999806,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.022720556000422,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.527968422999038,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 4.43826818100024,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 2504,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "64fe03e29ef24337e91703ac3b67430428cafa30c5640be48c8c0f7807ac702f",
+          "rejected": 0,
+          "seconds": 3.7569481800001086,
+          "solver": "stage_c_final_gmres_solve"
+        }
+      ],
+      "warmup_horizon": 0.06
+    },
+    "hopf_64_periodic_cn_0.0001_D1": {
+      "arms": {
+        "D0": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.34183543199833366,
+          "maximum": 40.68922961499993,
+          "median": 40.00273394599935,
+          "minimum": 39.48084497899981,
+          "observed": 5
+        },
+        "D0v": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 1.0706584389990894,
+          "maximum": 51.0945566169994,
+          "median": 50.39712188700105,
+          "minimum": 48.88539926700105,
+          "observed": 5
+        },
+        "D1": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 1.5756008600001223,
+          "maximum": 59.89452072799941,
+          "median": 59.18847960700077,
+          "minimum": 57.42775773100038,
+          "observed": 5
+        },
+        "D1v": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 1.43809062299988,
+          "maximum": 49.92722185000093,
+          "median": 48.413175046000106,
+          "minimum": 48.2116489680011,
+          "observed": 5
+        }
+      },
+      "compilation": "Timed calls use the identical AOT executable as short-horizon warm-up",
+      "config": "hopf_64_periodic_cn_0.0001_D1",
+      "environment": {
+        "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+        "backend": "cpu",
+        "commit": "44e0ece18589391fe000ea859a581224b2515197",
+        "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
+        "host": "laptop CPU (AMD Ryzen 7 5800H)",
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "matrix_index": null,
+        "numpy": "2.5.4",
+        "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+        "python": "3.12.3",
+        "run_id": null,
+        "scipy": "1.18.1",
+        "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+        "x64": true
+      },
+      "records": [
+        {
+          "accepted": 7303,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 40.00273394599935,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 50.594844444000046,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 59.81424942100057,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 48.413175046000106,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 39.48084497899981,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 51.0945566169994,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 59.89452072799941,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 49.92722185000093,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 39.874874291001106,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 50.39712188700105,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 57.42775773100038,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 48.2116489680011,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 40.21670972299944,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 48.88539926700105,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 58.238648561000446,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 49.70584835099908,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 40.68922961499993,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 49.524186005000956,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 59.18847960700077,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 7303,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "54b50fc58f112ae6a79268bcc576ac6af70acbdb0c18a0576968931c5efa57d1",
+          "rejected": 0,
+          "seconds": 48.2677577279992,
+          "solver": "stage_c_final_gmres_solve"
+        }
+      ],
+      "warmup_horizon": 0.06
+    },
+    "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+      "arms": {
+        "D0": {
+          "complete": true,
+          "expected": 1,
+          "iqr": 0.0,
+          "maximum": 1027.366272786,
+          "median": 1027.366272786,
+          "minimum": 1027.366272786,
+          "observed": 1,
+          "source": "`pc_m3_stage_b.json`, `/timing/schnakenberg_64_periodic_bdf2_0.0001_D1/arms/B0`"
+        },
+        "D1": {
+          "complete": true,
+          "expected": 1,
+          "iqr": 0.0,
+          "maximum": 229.01936234099958,
+          "median": 229.01936234099958,
+          "minimum": 229.01936234099958,
+          "observed": 1
+        },
+        "D1v": {
+          "complete": true,
+          "expected": 1,
+          "iqr": 0.0,
+          "maximum": 191.06423707199974,
+          "median": 191.06423707199974,
+          "minimum": 191.06423707199974,
+          "observed": 1
+        },
+        "D1vg": {
+          "complete": true,
+          "expected": 1,
+          "iqr": 0.0,
+          "maximum": 93.5384247689999,
+          "median": 93.5384247689999,
+          "minimum": 93.5384247689999,
+          "observed": 1
+        }
+      },
+      "compilation": "Timed calls use the identical AOT executable as short-horizon warm-up",
+      "config": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+      "environment": {
+        "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+        "backend": "cpu",
+        "commit": "44e0ece18589391fe000ea859a581224b2515197",
+        "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
+        "host": "laptop CPU (AMD Ryzen 7 5800H)",
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "matrix_index": null,
+        "numpy": "2.5.4",
+        "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+        "python": "3.12.3",
+        "run_id": null,
+        "scipy": "1.18.1",
+        "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+        "x64": true
+      },
+      "records": [
+        {
+          "accepted": 1536,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "3e72b6d85bbd44fb8901866c94d8e941ee070a31f44f3db1f5438d4d618e320b",
+          "rejected": 1017,
+          "seconds": 229.01936234099958,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 1567,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "41c75a1ff861dbf9e6800480efa70c8d32f40b2a60c1abf917875c795c39fb2b",
+          "rejected": 1041,
+          "seconds": 191.06423707199974,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 998,
+          "arm": "D1vg",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ef16d6b37e3f7d0416fa057d41f32719f23dc4c47a58c9c7d96d8a8811f816f8",
+          "rejected": 412,
+          "seconds": 93.5384247689999,
+          "solver": "stage_c_final_gmres_solve"
+        }
+      ],
+      "warmup_horizon": 0.06
+    },
+    "schnakenberg_64_periodic_cn_0.0001_D1": {
+      "arms": {
+        "D0": {
+          "complete": true,
+          "expected": 3,
+          "iqr": 132.35923408050007,
+          "maximum": 1102.2141011960002,
+          "median": 935.712485229,
+          "minimum": 837.4956330350001,
+          "observed": 3,
+          "source": "`pc_m3_stage_b.json`, `/timing/schnakenberg_64_periodic_cn_0.0001_D1/arms/B0`"
+        },
+        "D1": {
+          "complete": true,
+          "expected": 3,
+          "iqr": 35.1520194765003,
+          "maximum": 437.15550525900017,
+          "median": 372.59210732800057,
+          "minimum": 366.85146630599957,
+          "observed": 3
+        },
+        "D1v": {
+          "complete": true,
+          "expected": 3,
+          "iqr": 18.670472227999653,
+          "maximum": 358.5281439199998,
+          "median": 322.4627377979996,
+          "minimum": 321.1871994640005,
+          "observed": 3
+        },
+        "D1vg": {
+          "complete": true,
+          "expected": 3,
+          "iqr": 0.3236366800010728,
+          "maximum": 229.2328296250016,
+          "median": 229.1807481020005,
+          "minimum": 228.58555626499947,
+          "observed": 3
+        }
+      },
+      "compilation": "Timed calls use the identical AOT executable as short-horizon warm-up",
+      "config": "schnakenberg_64_periodic_cn_0.0001_D1",
+      "environment": {
+        "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+        "backend": "cpu",
+        "commit": "44e0ece18589391fe000ea859a581224b2515197",
+        "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
+        "host": "laptop CPU (AMD Ryzen 7 5800H)",
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "matrix_index": null,
+        "numpy": "2.5.4",
+        "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+        "python": "3.12.3",
+        "run_id": null,
+        "scipy": "1.18.1",
+        "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+        "x64": true
+      },
+      "records": [
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "rejected": 945,
+          "seconds": 437.15550525900017,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "rejected": 945,
+          "seconds": 358.5281439199998,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 1102,
+          "arm": "D1vg",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ebff9b97abcb9fdf4ba4e9912942d2d55bcf3dda17f6a0ec8e5bb72693530939",
+          "rejected": 538,
+          "seconds": 228.58555626499947,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "rejected": 945,
+          "seconds": 366.85146630599957,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "rejected": 945,
+          "seconds": 322.4627377979996,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 1102,
+          "arm": "D1vg",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ebff9b97abcb9fdf4ba4e9912942d2d55bcf3dda17f6a0ec8e5bb72693530939",
+          "rejected": 538,
+          "seconds": 229.2328296250016,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "rejected": 945,
+          "seconds": 372.59210732800057,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 1462,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "1b07cbfc87591339748eb71929e669d54800619ee3b2110d3773b092daffa5d8",
+          "rejected": 945,
+          "seconds": 321.1871994640005,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 1102,
+          "arm": "D1vg",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ebff9b97abcb9fdf4ba4e9912942d2d55bcf3dda17f6a0ec8e5bb72693530939",
+          "rejected": 538,
+          "seconds": 229.1807481020005,
+          "solver": "stage_c_final_gmres_solve"
+        }
+      ],
+      "warmup_horizon": 0.06
+    },
+    "turing_64_periodic_cn_0.0001_D1": {
+      "arms": {
+        "D0": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.12274934000015492,
+          "maximum": 3.7107242319998477,
+          "median": 3.5978929529992456,
+          "minimum": 3.4723025350012904,
+          "observed": 5
+        },
+        "D0v": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.09582325700102956,
+          "maximum": 5.536036243998751,
+          "median": 4.96822958499979,
+          "minimum": 4.805899753999256,
+          "observed": 5
+        },
+        "D1": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.32434523300071305,
+          "maximum": 6.02870669999902,
+          "median": 5.68705231399872,
+          "minimum": 5.235662521999984,
+          "observed": 5
+        },
+        "D1v": {
+          "complete": true,
+          "expected": 5,
+          "iqr": 0.3845376490007766,
+          "maximum": 4.651407613000629,
+          "median": 4.392070837999199,
+          "minimum": 3.9531274099990696,
+          "observed": 5
+        }
+      },
+      "compilation": "Timed calls use the identical AOT executable as short-horizon warm-up",
+      "config": "turing_64_periodic_cn_0.0001_D1",
+      "environment": {
+        "amendment_sha256": "3bd44165239f5a68b9764fd09fde47c647871bc08cf2b2685019b80de74e6ad2",
+        "backend": "cpu",
+        "commit": "44e0ece18589391fe000ea859a581224b2515197",
+        "cpu_model": "AMD Ryzen 7 5800H with Radeon Graphics",
+        "host": "laptop CPU (AMD Ryzen 7 5800H)",
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "matrix_index": null,
+        "numpy": "2.5.4",
+        "protocol_sha256": "a70198d872130e1225b8aad7cb6932dc86e935207b436bcd2b00f85ab0c8383a",
+        "python": "3.12.3",
+        "run_id": null,
+        "scipy": "1.18.1",
+        "stage_d_protocol_sha256": "53a4e2fbb39395ce8427a55d5a920ebd1ffe5824b3019240f8a9548e4234d1fd",
+        "x64": true
+      },
+      "records": [
+        {
+          "accepted": 360,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 3.4723025350012904,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 5.536036243998751,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 6.02870669999902,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 4.392070837999199,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 3.6211049310004455,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 4.96822958499979,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 5.235662521999984,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 4.070799705999889,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 3.4983555910002906,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 4.937269275998915,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 5.458972140999322,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 4.455337355000665,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 3.5978929529992456,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 5.0330925329999445,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 5.783317374000035,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 4.651407613000629,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 3.7107242319998477,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D0v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "ec14f67b925fe01404a74714fdbbce2683aa52de87d55baad98410853c22618b",
+          "rejected": 1,
+          "seconds": 4.805899753999256,
+          "solver": "stage_c_final_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 5.68705231399872,
+          "solver": "core_gmres_solve"
+        },
+        {
+          "accepted": 360,
+          "arm": "D1v",
+          "complete": true,
+          "core_status": 0,
+          "endpoint_sha256": "d9517d0375bd2f5fd24f8aaa09a6b831805b0fc73f0f5a4f1c34efc410ed8aa2",
+          "rejected": 1,
+          "seconds": 3.9531274099990696,
+          "solver": "stage_c_final_gmres_solve"
+        }
+      ],
+      "warmup_horizon": 0.06
+    }
+  }
+}

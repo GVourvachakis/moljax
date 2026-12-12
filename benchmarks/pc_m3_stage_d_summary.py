@@ -209,6 +209,19 @@ def render(doc):
             "",
             "Source: `pc_m3_stage_d.json`, `/hypotheses`.",
             "",
+            "| Control | Median D1v/D0 (HD1) | Median D0v/D0 (HD3) |",
+            "|---|---:|---:|",
+        )
+    )
+    for config in base.CONTROLS:
+        hd1 = doc["hypotheses"]["HD1"]["ratios"][config]
+        hd3 = doc["hypotheses"]["HD3"]["ratios"][config]
+        lines.append(f"| {config} | {fmt(hd1)} | {fmt(hd3)} |")
+    lines.extend(
+        (
+            "",
+            "Source: `pc_m3_stage_d.json`, `/hypotheses/HD1/ratios` and `/hypotheses/HD3/ratios`.",
+            "",
             "## Hosted pairs",
             "",
             "| Configuration | Runner CPU model | Arm | Accepted | Rejected | S | E | O | O-terminal | JVPs | Applies | Residuals | Krylov iterations | Exhausted | Newton iterations | Runner s |",
@@ -269,6 +282,12 @@ def render(doc):
         (
             "",
             "Source: `pc_m3_stage_d.json`, `/timing`. Schnakenberg D0 timings are from `pc_m3_stage_b.json`, `/timing`.",
+            "",
+            f"The laptop block completed {doc['projection']['completed_laptop_trajectories']} trajectories "
+            f"in {doc['projection']['actual_wall_seconds']} s of elapsed wall time.",
+            "",
+            "Source: `pc_m3_stage_d.json`, `/projection/completed_laptop_trajectories` and "
+            "`/projection/actual_wall_seconds`.",
             "",
             "## Deviations",
             "",
