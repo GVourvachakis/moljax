@@ -99,7 +99,7 @@ def test_deflation_reduces_products_for_a_cluster_near_zero():
     assert deflated["products"] < baseline["products"]
     assert 5 in deflated["retained_counts"]
     limited = p1.gmres_dr(action, rhs, retain=5, budget=50)
-    assert limited["products"] <= 50
+    assert limited["arnoldi_products"] <= 50
 
 
 def test_population_bins_and_auc_with_ties():
@@ -108,3 +108,122 @@ def test_population_bins_and_auc_with_ties():
     populated = [r for r in stats["bins"] if r["attempts"]]
     assert [r["rate"] for r in populated] == [0.5, 0, 1]
     assert stats["auc"] == pytest.approx(0.625)
+
+
+def _ghost_structure_fixture():
+    n = 48
+    rng = np.random.default_rng(4137)
+    interior = np.eye(n) - 0.93 * np.eye(n, k=1)
+    matrix = np.block([[interior, np.zeros((n, n))], [1000 * np.eye(n), np.eye(n)]])
+    rhs = np.r_[5e-4 * rng.standard_normal(n), rng.standard_normal(n)]
+    assert np.linalg.cond(matrix) < 1e8
+    return matrix, jnp.asarray(rhs)
+
+
+def _ghost_core_reference(matrix, rhs):
+    device = jnp.asarray(matrix)
+
+    def action(v):
+        return device @ v
+
+    return p1.traced_s20(action, rhs), p1.core_solver(action, None, "S20")(rhs)
+
+
+def test_dr0_large_norm_with_product_rounding():
+    matrix, rhs = _ghost_structure_fixture()
+    core, counted = _ghost_core_reference(matrix, rhs)
+    rng = np.random.default_rng(441)
+    eps = np.finfo(float).eps
+
+    def action(v):
+        return (matrix @ v) * (1 + eps * rng.uniform(-1, 1))
+
+    trial = p1.gmres_dr(action, rhs, retain=0)
+    gate = p1.dr0_criterion(core, counted, trial)
+    assert core["history"][1] < 0.5
+    assert gate["decision_equal"]
+    assert gate["history_ratio"] <= 10_000
+    assert gate["passed"], gate["history_ratio"]
+    print(f"large-norm fixture: v0 relative metric {gate['history_max_relative']:.8g}, "
+          f"v1 ratio {gate['history_ratio']:.8g}")
+
+
+def test_dr0_rejects_planted_restart_product_error():
+    matrix, rhs = _ghost_structure_fixture()
+    core, counted = _ghost_core_reference(matrix, rhs)
+    call_index = 0
+
+    def action(v):
+        nonlocal call_index
+        result = matrix @ v
+        if call_index in (21, 42):
+            result *= 1 + 1e-5
+        call_index += 1
+        return result
+
+    assert core["history"][20] > 1e-2
+    trial = p1.gmres_dr(action, rhs, retain=0)
+    gate = p1.dr0_criterion(core, counted, trial)
+    assert call_index >= 43
+    assert not gate["passed"]
+    assert not gate["tie"]
+    assert gate["history_ratio"] > 10_000
+    print(f"planted restart-product error: v1 ratio {gate['history_ratio']:.8g}")
+
+
+def _bidiagonal_fixture():
+    diagonal = np.r_[[0.05, 0.08, 0.1, 0.15, 0.2], np.linspace(0.7, 1.3, 295)]
+    matrix = np.diag(diagonal) + 0.3 * np.eye(diagonal.size, k=1)
+    rhs = np.random.default_rng(4243).standard_normal(diagonal.size)
+
+    def action(v):
+        return matrix @ v
+
+    return action, rhs
+
+
+def test_dr_cycle_consistency_on_nonnormal_fixture():
+    action, rhs = _bidiagonal_fixture()
+    baseline = p1.gmres_dr(action, rhs, retain=0, budget=400)
+    trial = p1.gmres_dr(action, rhs, retain=10, budget=50)
+    assert baseline["converged"] and trial["converged"]
+    assert trial["arnoldi_products"] < baseline["arnoldi_products"]
+    assert trial["consistency_max_ratio"] <= 1000
+    assert trial["arnoldi_products"] <= 50
+    assert trial["residual_products"] == trial["cycles"]
+    assert trial["products"] == trial["arnoldi_products"] + trial["residual_products"]
+    assert trial["within_budget"] == (trial["converged"] and trial["arnoldi_products"] <= 50)
+    print(f"DR0: {baseline['arnoldi_products']} Arnoldi products, ratio "
+          f"{baseline['consistency_max_ratio']:.8g}. "
+          f"DR: {trial['arnoldi_products']} Arnoldi products, ratio "
+          f"{trial['consistency_max_ratio']:.8g}.")
+
+
+def test_dr_cycle_consistency_detects_broken_restart(monkeypatch):
+    action, rhs = _bidiagonal_fixture()
+    original = p1.restarted_basis
+
+    def scaled_restart(residual, retained, m):
+        basis, raw, g, rotated, rotations, kept = original(residual, retained, m)
+        if kept:
+            raw[:kept + 1, :kept] *= 1.01
+            q, r = np.linalg.qr(raw[:kept + 1, :kept], mode="complete")
+            rotations[:kept + 1, :kept + 1] = q.conj().T
+            rotated[:kept + 1, :kept] = r
+            g[:kept + 1] = q.conj().T @ (basis[:kept + 1].conj() @ residual)
+        return basis, raw, g, rotated, rotations, kept
+
+    monkeypatch.setattr(p1, "restarted_basis", scaled_restart)
+    trial = p1.gmres_dr(action, rhs, retain=10, budget=50)
+    assert trial["consistency_max_ratio"] > 1000
+    print(f"scaled restart-projection ratio {trial['consistency_max_ratio']:.8g}")
+
+
+def test_dr_exhausts_only_arnoldi_budget():
+    action, rhs = _bidiagonal_fixture()
+    trial = p1.gmres_dr(action, rhs, retain=10, budget=21)
+    assert trial["arnoldi_products"] == 21
+    assert trial["residual_products"] == trial["cycles"] == 2
+    assert trial["products"] == 23
+    assert trial["budget_exhausted"]
+    assert not trial["within_budget"]
