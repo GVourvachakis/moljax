@@ -182,3 +182,92 @@ def test_replay_matches_counted_steps(arm, stage):
         ))
         counts = dict(zip(gpu.WORK, map(int, work), strict=True))
         assert recorder.counts(role) == {field: counts[field] for field in pilot.REPLAY_FIELDS}
+
+
+@pytest.mark.parametrize("method", ["cn", "be", "bdf2"])
+def test_split_agrees_with_dense_jacobian(method):
+    problem = gpu.Problem(gpu.CONFIGS[method == "bdf2"], 8)
+    start, previous = (problem.initial_state(seed) for seed in (42, 43))
+    sample = dict(
+        start=start, previous=previous,
+        record=dict(stage=method, t=0.01, h=0.014, h_prev=0.01),
+    )
+    args = pilot.replay_args(problem, sample)
+    x, _ = pilot.ravel_pytree(start)
+    role = "auxiliary" if method == "be" else "primary"
+    evaluate, product, inverse = pilot.linear_system(problem, method, role, args, x)
+    dense = np.asarray(jax.jit(lambda: jax.vmap(inverse, in_axes=1, out_axes=1)(jax.jacfwd(evaluate)(x)))())
+    blocks = pilot.Blocks.from_state(start)
+
+    def action(v):
+        return inverse(product(v))
+
+    b, c, u, g = blocks.actions(action)
+    i, ghosts = blocks.interior, blocks.ghosts
+    for op, rows, columns in ((b, i, i), (c, ghosts, i), (u, i, ghosts), (g, ghosts, ghosts)):
+        actual = np.asarray(jax.jit(jax.vmap(op, in_axes=1, out_axes=1))(jnp.eye(columns.size)))
+        np.testing.assert_allclose(actual, dense[np.ix_(rows, columns)], rtol=1e-12, atol=1e-12)
+    np.testing.assert_allclose(dense[np.ix_(i, ghosts)], 0, atol=1e-12)
+    np.testing.assert_allclose(dense[np.ix_(ghosts, ghosts)], np.eye(ghosts.size), rtol=1e-12, atol=1e-12)
+    identity, _ = pilot.operator_identity(evaluate, action, inverse, x, 1.0)
+    assert identity["passed"]
+    structure = pilot.structure_gate(jax.jit(u), jax.jit(g), ghosts.size, x.dtype,
+                                     identity["operator_norm_estimate"])
+    assert structure["passed"]
+    assert structure["lambda_g"] == pytest.approx(1.0, rel=1e-12)
+    norm, right, left, products, status = pilot.ghost_singular_pair(c, i.size, ghosts.size)
+    assert status == "converged"
+    assert products <= 300
+    assert norm == pytest.approx(np.linalg.norm(dense[np.ix_(ghosts, i)], 2), rel=1e-8)
+    np.testing.assert_allclose(c(jnp.asarray(right)), norm * left, rtol=1e-12, atol=1e-12)
+
+
+@pytest.mark.parametrize(("a", "c", "inside"), [(1.0, 1.0, False), (1.0, 2.5, True),
+                                              (-2.0, 0.1, True), (1 + 1j, 2.0, False),
+                                              (1 + 1j, 3.0, True)])
+def test_ghost_lemma(a, c, inside):
+    assert pilot.ghost_lemma(c, a)["holds"] == inside
+    result = pilot.signed_distance(np.array([[a, 0], [c, 1]]))
+    assert result["verdict"] == ("inside" if inside else "outside")
+
+
+def test_schnakenberg_reaction_jacobian():
+    problem = gpu.Problem(gpu.CONFIGS[0], 8)
+    shape = problem.initial_state(42)["u"].shape
+    point = jnp.array([1.23, 0.83])
+
+    def uniform_rhs(value):
+        state = {name: jnp.full(shape, entry) for name, entry in zip(("u", "v"), value, strict=True)}
+        rhs = problem.model.rhs(state, 0.0)
+        return jnp.asarray([rhs[name][2, 2] for name in ("u", "v")])
+
+    actual = pilot.reaction_jacobian(*np.asarray(point), problem.model.params["gamma"])
+    np.testing.assert_allclose(actual, jax.jacfwd(uniform_rhs)(point), rtol=1e-14)
+
+
+def test_corrected_cycle_bound():
+    rng = np.random.default_rng(20261220)
+    for shift in (-4.0, 0.0, 4.0):
+        matrix = rng.normal(size=(30, 30))
+        matrix = (matrix + matrix.T) / 2 + shift * np.eye(30)
+        rhs = rng.normal(size=30)
+        vectors, raw = arnoldi(matrix, rhs, 12)
+        for k in range(1, 13):
+            h = raw[:k + 1, :k]
+            beta = np.linalg.norm(rhs)
+            cycle = pilot.Cycle(h, vectors[:, :k + 1].T @ vectors[:, :k + 1],
+                                beta, beta * np.prod(pilot.residual_ratios(h)), 12)
+            row = pilot.analyse(cycle, attribution=True)
+            eigenvalues = np.linalg.eigvalsh((h[:k] + h[:k].T) / 2)
+            exact_distance = max(0, eigenvalues[0], -eigenvalues[-1])
+            assert exact_distance <= row["corrected_cycle_bound"] + 1e-12 * row["h_norm"]
+            if k >= 5:
+                assert row["prefix5_s_lower"] <= row["prefix5_s_upper"]
+            assert len(row["rho_profile"]) == k
+
+
+def test_numpy_json_round_trip(tmp_path):
+    path = tmp_path / "scalars.json"
+    values = {"list": [np.bool_(True), np.int64(13), np.float32(0.5), np.longdouble(np.inf)]}
+    pilot.dump(path, pilot.clean_numbers(values))
+    assert pilot.read(path) == {"list": [True, 13, 0.5, None]}
