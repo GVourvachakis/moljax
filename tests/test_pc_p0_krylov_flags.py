@@ -271,3 +271,11 @@ def test_numpy_json_round_trip(tmp_path):
     values = {"list": [np.bool_(True), np.int64(13), np.float32(0.5), np.longdouble(np.inf)]}
     pilot.dump(path, pilot.clean_numbers(values))
     assert pilot.read(path) == {"list": [True, 13, 0.5, None]}
+
+
+def test_script_provenance_hashes_the_runner():
+    from pathlib import Path
+
+    identity = pilot.provenance()
+    assert identity["script_sha256"] == gpu.sha(Path(pilot.__file__))
+    assert identity["helper_script_sha256"] == gpu.sha(Path(gpu.__file__))

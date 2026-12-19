@@ -32,10 +32,12 @@ from benchmarks.gmres_basis_growth_gpu import (
     core_counted,
     cycle_kernels,
     dump,
-    provenance,
     replace_once,
     section,
     sha,
+)
+from benchmarks.gmres_basis_growth_gpu import (
+    provenance as helper_provenance,
 )
 from moljax.conditioning.field_of_values import numerical_range
 from moljax.conditioning.linearization import LinearizedOperator
@@ -58,6 +60,13 @@ CYCLE_EDITS = (
     (CYCLE_END, "    G = V.conj() @ V.T\n"
      "    jax.debug.callback(tap, H, Q, G, beta, k, g[k], ordered=True)\n" + CYCLE_END),
 )
+
+
+def provenance():
+    identity = helper_provenance()
+    identity["helper_script_sha256"] = identity["script_sha256"]
+    identity["script_sha256"] = sha(Path(__file__))
+    return identity
 
 
 def recording_source(source):
@@ -761,7 +770,7 @@ def pilot(args):
     if stage["source_run"] != SOURCE_RUN:
         raise ValueError("Wrong source run")
     identity = provenance()
-    meta = {key: identity[key] for key in ("commit", "script_sha256", "versions")}
+    meta = {key: identity[key] for key in ("commit", "script_sha256", "helper_script_sha256", "versions")}
     meta.update(stage_a_sha256=STAGE_A_SHA, source_run=SOURCE_RUN,
                 cpu_model="laptop CPU (AMD Ryzen 7 5800H)")
     args.journal.mkdir(parents=True, exist_ok=True)
@@ -1267,7 +1276,7 @@ def attribution(args):
     if stage["source_run"] != SOURCE_RUN:
         raise ValueError("Wrong source run")
     identity = provenance()
-    meta = {key: identity[key] for key in ("commit", "script_sha256", "versions")}
+    meta = {key: identity[key] for key in ("commit", "script_sha256", "helper_script_sha256", "versions")}
     versions = {"python": "3.12.3", "jax": "0.11.2", "jaxlib": "0.11.2", "numpy": "2.5.4", "scipy": "1.18.1"}
     if meta["versions"] != versions:
         raise ValueError("Attribution requires the Stage A reproduction environment")
