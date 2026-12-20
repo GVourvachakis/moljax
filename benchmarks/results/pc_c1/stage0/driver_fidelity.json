@@ -1,0 +1,107 @@
+{
+  "D1": {
+    "V0_error_ratio": 70.35439848715527,
+    "V1_error_ratio": 70.35439848715525,
+    "atol": 1.0000000000000002e-06,
+    "attempt": 2,
+    "capture_error_ratio": 70.35439848715525,
+    "distinct_values": 2,
+    "error_matches_A1": true,
+    "error_matches_capture_solutions": true,
+    "error_sha256": "2640ad32698ef9f2e6f1fcf8223fa4cea32431896b83bc3b540b305d48a21dc3",
+    "grid": {
+      "n_ghost": 1,
+      "nx": 64,
+      "ny": 64,
+      "x_max": 1.0,
+      "x_min": 0.0,
+      "y_max": 1.0,
+      "y_min": 0.0
+    },
+    "primary_matches_A1": true,
+    "primary_sha256": "4366ee1ec3404ce0d0c152fda2db3e8a303e808137fa61e92fb26ebc791acd8c",
+    "rtol": 0.0001,
+    "unrelated_while_output": 5.0,
+    "values": {
+      "eager": 70.35439848715527,
+      "jit": 70.35439848715527,
+      "jit_while_once": 70.35439848715525,
+      "jit_while_once_with_output": 70.35439848715525
+    },
+    "values_17_digits": {
+      "eager": "70.354398487155265",
+      "jit": "70.354398487155265",
+      "jit_while_once": "70.354398487155251",
+      "jit_while_once_with_output": "70.354398487155251"
+    }
+  },
+  "D2": {
+    "a": {
+      "accepted": 6293,
+      "core_revision": "5a6d87b71bdd290ce01aac475d0ded88253acc03",
+      "core_status": 0,
+      "endpoint_sha256": "583fa5f10d3ddc001d7fd9ff1d2972daf51dd409ebc86ecd76117b55f3703197",
+      "final_time": 100.0,
+      "kind": "core",
+      "rejected": 6171,
+      "seconds": 829.611380258
+    },
+    "b": {
+      "accepted": 6050,
+      "core_revision": "5a6d87b71bdd290ce01aac475d0ded88253acc03",
+      "core_status": 0,
+      "endpoint_sha256": "982fa2e150bc25fc9a99795dc2e0af831fe8425a856895da06bd2e1a424a2de9",
+      "final_time": 100.0,
+      "kind": "port",
+      "rejected": 5908,
+      "seconds": 789.9495819420001,
+      "stream_sha256": "3d9c68775ee5b6f223b8cd2a126dd453779a2086f96e80c2a081e62ca66f179f"
+    },
+    "c": {
+      "accepted": 6050,
+      "core_revision": "fcdc38c42cf8e599080c543d6c0834587de30cbf",
+      "core_status": 0,
+      "endpoint_sha256": "982fa2e150bc25fc9a99795dc2e0af831fe8425a856895da06bd2e1a424a2de9",
+      "final_time": 100.0,
+      "kind": "core",
+      "rejected": 5908,
+      "seconds": 730.486997217
+    },
+    "d": {
+      "accepted": 6050,
+      "core_revision": "fcdc38c42cf8e599080c543d6c0834587de30cbf",
+      "core_status": 0,
+      "endpoint_sha256": "982fa2e150bc25fc9a99795dc2e0af831fe8425a856895da06bd2e1a424a2de9",
+      "final_time": 100.0,
+      "kind": "port",
+      "rejected": 5908,
+      "seconds": 793.4794291420003,
+      "stream_sha256": "3d9c68775ee5b6f223b8cd2a126dd453779a2086f96e80c2a081e62ca66f179f"
+    }
+  },
+  "comparisons": {
+    "V0_vs_a": null,
+    "a_vs_b": {
+      "field": "accepted",
+      "left": 6293,
+      "right": 6050
+    },
+    "b_vs_d": null,
+    "c_vs_d": null
+  },
+  "continue": false,
+  "decision": "R2",
+  "provenance": {
+    "amendment_sha256": "68739494d7c9ea612925086f049e8638390c6ed3c2121ecc2da55f9ccd598c7e",
+    "commit": "6951fbf62607e6a45691f20250378f1f28ca81f1",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3",
+    "runner_cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "workflow_run": "50685568650"
+  }
+}
