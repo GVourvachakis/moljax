@@ -9,3 +9,15 @@ Commit `87332c1` implements float64-time handling in `newton_krylov.py` and `ste
 > **Hunk reversions:** V2 with exactly one candidate hunk of §2 reverted, one variant per hunk.
 
 The rejection branch of the MOL adaptive driver is also on this path. Include one reversion for its `DT_TOO_SMALL` predicate, which changed from `dt_reject <= pid_params.dt_min * 1.1` to `dt_clamped <= jnp.asarray(pid_params.dt_min).astype(dt_clamped.dtype)`. Record whether either predicate is true on a recorded rejection. The separate `_check_dt0` validation is in the public wrapper and is outside the cloned driver used for S0.1b.
+
+## Amendment A2
+
+> It amounts to 2 units in the last place.
+>
+> A 2-ulp difference in one rejected attempt's error ratio, with every solve identical, leads to a different full run: −3.9% accepted and −4.3% rejected in S0.1.
+
+The logged values are adjacent binary64 numbers, `0x1.196ae76fe055cp+6` and `0x1.196ae76fe055bp+6`. The difference is one ulp. The S0.1 full-run counts differed by the percentages stated. S0.1 did not isolate the effect of intervening on this scalar alone. The registered comparison and decision are unchanged.
+
+> If every context gives one value, the harnesses must differ in input or code at this point. Then STOP: that is a port defect proper.
+
+Equality in the four D1 contexts would show that those evaluations did not reproduce a context-dependent difference. It would leave the cause of the original discrepancy open. The registered STOP still applies.
