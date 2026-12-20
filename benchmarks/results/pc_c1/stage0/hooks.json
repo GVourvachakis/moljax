@@ -1,0 +1,129 @@
+{
+  "c_fixed": {
+    "90": {
+      "dt0": 0.003249097472924188,
+      "dt_max": 0.003249097472924188,
+      "passed": true
+    },
+    "150": {
+      "dt0": 0.005415162454873646,
+      "dt_max": 0.005415162454873646,
+      "passed": true
+    },
+    "250": {
+      "dt0": 0.009025270758122744,
+      "dt_max": 0.009025270758122744,
+      "passed": true
+    },
+    "400": {
+      "dt0": 0.01,
+      "dt_max": 0.01444043321299639,
+      "passed": true
+    }
+  },
+  "passed": true,
+  "pc_c0_commit": "19ef6ea20481ef4fd07fe46004393cd5358c49ca",
+  "proposal_input": "reconstructed from PC-C0 proposal() on logged decisions, including the last row",
+  "short": {
+    "baseline_end": {
+      "accepted": 64,
+      "core_status": 2,
+      "endpoint_sha256": "7038c37b6e193e96b737369af61c15d91325dbac814e1c8c6084039e9f2d6989",
+      "final_time": 0.0077674019906579924,
+      "rejected": 3
+    },
+    "cell": "8-42-cn-0.0001-K0",
+    "difference": null,
+    "horizon": 0.06,
+    "observed_end": {
+      "accepted": 64,
+      "core_status": 2,
+      "endpoint_sha256": "7038c37b6e193e96b737369af61c15d91325dbac814e1c8c6084039e9f2d6989",
+      "final_time": 0.0077674019906579924,
+      "rejected": 3
+    },
+    "passed": true
+  },
+  "streams": {
+    "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+      "arms": {
+        "H1": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 15290,
+          "transition_matches": 15290
+        },
+        "M(0.7,5,1.2)": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 15290,
+          "transition_matches": 15290
+        }
+      },
+      "attempts": 15290,
+      "nonterminal": 15290,
+      "s_matches": 15290,
+      "sha256": "fb5e8db3759d958bbff41c6b9db6d958b35cc3aafefd02c355a03da422dc4a39"
+    },
+    "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+      "arms": {
+        "H1": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 20802,
+          "transition_matches": 20802
+        },
+        "M(0.7,5,1.2)": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 20802,
+          "transition_matches": 20802
+        }
+      },
+      "attempts": 20802,
+      "nonterminal": 20802,
+      "s_matches": 20802,
+      "sha256": "dca6a89032ea18ca0666f6e62f1cef071089f3c98a80af63b931d19d52f5c818"
+    },
+    "schnakenberg_64_periodic_cn_0.0001_D1": {
+      "arms": {
+        "H1": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 12464,
+          "transition_matches": 12464
+        },
+        "M(0.7,5,1.2)": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 12464,
+          "transition_matches": 12464
+        }
+      },
+      "attempts": 12464,
+      "nonterminal": 12464,
+      "s_matches": 12464,
+      "sha256": "9f9bcda0e150106ceb74ae6972f195725621c0f20431e6d19ddee161aa2aa8fe"
+    },
+    "schnakenberg_64_periodic_cn_1e-06_D1": {
+      "arms": {
+        "H1": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 16121,
+          "transition_matches": 16121
+        },
+        "M(0.7,5,1.2)": {
+          "first_difference": null,
+          "passed": true,
+          "proposal_matches": 16121,
+          "transition_matches": 16121
+        }
+      },
+      "attempts": 16121,
+      "nonterminal": 16121,
+      "s_matches": 16121,
+      "sha256": "e4f98dfddb50574d86e9f4604ed33c1242dc21c395048c38cf9388c534d4a8c7"
+    }
+  }
+}
