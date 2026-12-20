@@ -1,0 +1,127 @@
+{
+  "G2": {
+    "cases": {
+      "schnakenberg_64_periodic_bdf2_0.0001_D1": {
+        "differences": {
+          "JVPs_per_time": 0.03583669521628474,
+          "S_share": 0.0005536765513701747,
+          "attempts_per_time": 0.03175016350555926
+        },
+        "logged": {
+          "JVPs_per_time": 39950.33,
+          "S_share": 0.4990843688685415,
+          "attempts_per_time": 152.9
+        },
+        "passed": true,
+        "simulated": {
+          "JVPs_per_time": 41382.0178,
+          "S_share": 0.4996380454199117,
+          "attempts_per_time": 157.7546
+        }
+      },
+      "schnakenberg_64_periodic_bdf2_1e-06_D1": {
+        "differences": {
+          "JVPs_per_time": 0.022748998551657795,
+          "S_share": 0.0011990435203119154,
+          "attempts_per_time": 0.008790500913373744
+        },
+        "logged": {
+          "JVPs_per_time": 39382.96,
+          "S_share": 0.3732814152485338,
+          "attempts_per_time": 208.02
+        },
+        "passed": true,
+        "simulated": {
+          "JVPs_per_time": 40278.8829,
+          "S_share": 0.3744804587688457,
+          "attempts_per_time": 209.8486
+        }
+      },
+      "schnakenberg_64_periodic_cn_0.0001_D1": {
+        "differences": {
+          "JVPs_per_time": -0.03897676510156922,
+          "S_share": -0.0021216952244616505,
+          "attempts_per_time": -0.05511312580231065
+        },
+        "logged": {
+          "JVPs_per_time": 43052.48,
+          "S_share": 0.4947849807445443,
+          "attempts_per_time": 124.64
+        },
+        "passed": true,
+        "simulated": {
+          "JVPs_per_time": 41374.4336,
+          "S_share": 0.49266328552008265,
+          "attempts_per_time": 117.7707
+        }
+      },
+      "schnakenberg_64_periodic_cn_1e-06_D1": {
+        "differences": {
+          "JVPs_per_time": 0.031817316793223416,
+          "S_share": 0.0057593317216091955,
+          "attempts_per_time": 0.0345921468891508
+        },
+        "logged": {
+          "JVPs_per_time": 45705.46,
+          "S_share": 0.3312449599900751,
+          "attempts_per_time": 161.21
+        },
+        "passed": true,
+        "simulated": {
+          "JVPs_per_time": 47159.6851,
+          "S_share": 0.3370042917116843,
+          "attempts_per_time": 166.7866
+        }
+      }
+    },
+    "passed": true
+  },
+  "arm_results_are_evidence": false,
+  "arms": [
+    {
+      "E": 1800,
+      "S": 2716335,
+      "W_c": {
+        "schnakenberg_64_periodic_bdf2_0.0001_D1": 1.0,
+        "schnakenberg_64_periodic_bdf2_1e-06_D1": 1.0,
+        "schnakenberg_64_periodic_cn_0.0001_D1": 1.0,
+        "schnakenberg_64_periodic_cn_1e-06_D1": 1.0
+      },
+      "arm": "B",
+      "attempt_cap": 0,
+      "attempts": 6521605,
+      "draws": 6519005,
+      "extrapolated_draws": 6931,
+      "family": "baseline",
+      "flags": [],
+      "jvps": 1701950194,
+      "paired_band": [
+        1.0,
+        1.0
+      ],
+      "passes": null,
+      "pooled_W": 1.0,
+      "residuals": 96852369,
+      "terminal_events": 0
+    }
+  ],
+  "decision": "replay not valid",
+  "runtime_estimate": {
+    "arm": "B",
+    "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+    "estimated_full_seconds": 5316.96165321875,
+    "pilot_attempts": 209230,
+    "pilot_seconds": 3.10925300999952,
+    "replications": 10
+  },
+  "seconds": {
+    "G0": 1.634730124998896,
+    "G0b": 0.4426402820026851,
+    "G2": 11.058100733003812,
+    "arms": 0.00024170800315914676,
+    "descriptive": 0.10830778099625604,
+    "models_and_G1": 0.5956297520024236,
+    "runtime_estimate": 3.10925300999952
+  },
+  "shortlist": []
+}
