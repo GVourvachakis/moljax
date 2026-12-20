@@ -1,0 +1,582 @@
+{
+  "V2_projection_difference": {
+    "attempt": 2,
+    "field": "error_ratio",
+    "left": 70.35439848715527,
+    "right": 70.35439848715525
+  },
+  "attempts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "cell": "64-42-cn-0.0001-K0",
+  "decision": "port defect",
+  "path_facts": {
+    "cast_dtypes": [
+      [
+        "<PC-C1 _newton_start>",
+        "_newton_start",
+        25,
+        "u",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "<PC-C1 _newton_start>",
+        "_newton_start",
+        25,
+        "v",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "create_implicit_residual",
+        706,
+        "u",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "create_implicit_residual",
+        706,
+        "v",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "residual",
+        702,
+        "u",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "residual",
+        702,
+        "v",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "residual",
+        709,
+        "u",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "residual",
+        709,
+        "v",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "residual",
+        777,
+        "u",
+        "float64",
+        "float64",
+        "float64"
+      ],
+      [
+        "newton_krylov.py",
+        "residual",
+        777,
+        "v",
+        "float64",
+        "float64",
+        "float64"
+      ]
+    ],
+    "diagnostic_difference": null,
+    "dt_min_predicates": [
+      {
+        "attempt": 0,
+        "new": false,
+        "old": false
+      },
+      {
+        "attempt": 1,
+        "new": false,
+        "old": false
+      },
+      {
+        "attempt": 2,
+        "new": false,
+        "old": false
+      },
+      {
+        "attempt": 3,
+        "new": false,
+        "old": false
+      },
+      {
+        "attempt": 4,
+        "new": false,
+        "old": false
+      }
+    ],
+    "initial_dt": {
+      "attempted": 0.01,
+      "dt_max": 1.0,
+      "dt_min": 1e-12,
+      "input": 0.01
+    },
+    "pivot_cycles": 90,
+    "zero_counts": [
+      {
+        "attempt": 0,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 1,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 2,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 3,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 4,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 5,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 6,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 7,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 8,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 9,
+        "zero_error": 0,
+        "zero_scale": 0
+      },
+      {
+        "attempt": 10,
+        "zero_error": 0,
+        "zero_scale": 0
+      }
+    ],
+    "zero_pivots": 0
+  },
+  "port_difference": {
+    "attempt": 2,
+    "field": "error_ratio",
+    "left": 70.35439848715527,
+    "right": 70.35439848715525
+  },
+  "provenance": {
+    "amendment_sha256": "b5d7e8f776995d7e78282d0a34911ade4edd0ffcb4e2af26dea9a8613844c0d9",
+    "commit": "83197cffdb92c005cbaaa715b09248466fb0eff3",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3",
+    "runner_cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "workflow_run": "50681651891"
+  },
+  "reason": "V1 differs from V0",
+  "variants": {
+    "V0": {
+      "base": "5a6d87b71bdd290ce01aac475d0ded88253acc03\n",
+      "core_sha256": {
+        "moljax/core/__init__.py": "c9c163d32f1973324bead7af06bbb43e5f0bc8536cedb83e54c8aa3f1f768813",
+        "moljax/core/bc.py": "6212c852570ad3c92c000a2a057e398ba7ce37394aaf0e0c893673e719a6d2ce",
+        "moljax/core/dt_policy.py": "2ed257ec7af546e608c0b7cfae2354804edb17aa0024d2d0182cb27dc1f91b13",
+        "moljax/core/fft_integrators.py": "fe9bba659acfab9ec56feba71a762ccaa884f6e54447056ffbea01d0525090ce",
+        "moljax/core/fft_nonperiodic.py": "48b8b7e7cad3832695f843115b280515925cd6f3d049ec11f75e1bcee3fb9ff1",
+        "moljax/core/fft_operators.py": "3d47e33f9536542038e1b06a37a0175e5073340dff6c332e51a5bd9331f7829e",
+        "moljax/core/fft_solvers.py": "82e3e320b902c36ad6d706777720a9831369d31d73991b6cf7dcc6645425452e",
+        "moljax/core/gpu_benchmarks.py": "2ca9fed9fa155d555cded025c7874083ff7a256e6a3d29c5a264ddd255a93ee4",
+        "moljax/core/grid.py": "e2b71931537a6fa736e75984b1cceb5e0c6a89f0898e9a31397add284a0f8055",
+        "moljax/core/jit_kernels.py": "ece46bb2155bd4da257823e18c7bd312c34c1a06a5a4ca043eb5e114d404d57a",
+        "moljax/core/model.py": "82c22846029edf65d2903ec08b172169f20784d55e323d27b42edace9fab5c3e",
+        "moljax/core/newton_krylov.py": "938e230f5d3561ef4229be4d458dc8c98bf4b7e961c673c02f8cf6b449b246dc",
+        "moljax/core/operators.py": "eb45bf770c0df95738d5bd7a853018a65dd3ecbdfd112cb4ce953555f278f688",
+        "moljax/core/operators_ho.py": "b436b5cd616442d56edca0983b0c343f134f12c50c01868d0483b0c9fbb63cf2",
+        "moljax/core/preconditioners.py": "8822e98a0a89f46b6823b1e872d1471602db811d4f62ddfa214dbc12db44ca12",
+        "moljax/core/state.py": "0e39d3b06e5f54c9717790647c46848598aed3464de9dd9d00d2ea315e5e6115",
+        "moljax/core/stepping.py": "860a9084b5d8f36d5b515e14ee52a44123eabd092f98217cd06672e409de7546",
+        "moljax/core/utils.py": "823db36045cbf1dbdec81d5f6cc81122f9f12648cf0e5cc40cc8e36a6eef8a4b",
+        "moljax/core/variable_coeff.py": "e4a1687d842bc5294884dd29fabfa67ff1af75e297e26bd6ac09b840aac6fd0f"
+      },
+      "direction": null,
+      "hunks": [],
+      "solution_hashes": {
+        "0": {
+          "auxiliary": "375e96140a6f9508cd6a21f915a7267bc0d1cf4731ab40be445c5aa13e1fced9",
+          "error_estimate": "23f2f78e67439c3ac7fc9b7ab52f0c38998d7238b18fffa144fc136cbef3bdb5",
+          "primary": "32bb03df92c91e1b0b30260ef446b250b486e936f339abace0391dc991514264"
+        },
+        "1": {
+          "auxiliary": "fbd9b79b562ce6456fa2e0da8d441042b4be35e55eb8780e9cf695f584abeac6",
+          "error_estimate": "8ceb88a13ab5643d65f3d4100ece3c2b960ee5951c525d33ab0e558927bb46d5",
+          "primary": "85c999fbe13a2b3b8243b4f32c39a8c739690d1b7ee3bf758460b6b79ed30db6"
+        },
+        "10": {
+          "auxiliary": "babe24f05d4945a4d6e476b613794115019282785899bda63161e8bc9a06ba02",
+          "error_estimate": "99ed3d7109ac5d09172ed205b3b0aafc3fa968a5567be5fb04a0c00e505ddd17",
+          "primary": "413e0a0be5b7b8a08ac99d1b4f5d111b3bee6c06accfeb64f741c876c4fb17c6"
+        },
+        "2": {
+          "auxiliary": "5e6f66ec20fb6a22b8d68c5eb40d272a95cd6a635ffff6714649777b2273dea8",
+          "error_estimate": "2640ad32698ef9f2e6f1fcf8223fa4cea32431896b83bc3b540b305d48a21dc3",
+          "primary": "4366ee1ec3404ce0d0c152fda2db3e8a303e808137fa61e92fb26ebc791acd8c"
+        },
+        "3": {
+          "auxiliary": "d6442e8da80a6b0a3a7fc5f2900bbd79156e9c11ba2645d6d609f6130e120aa7",
+          "error_estimate": "0f79386e085f0a39259c2b9c93c15065cbf8fc55c9a25f47905e2bd2e38aa642",
+          "primary": "e5dba68e815d4d90b5245321954a23fb97d1fdbe6c2d95db18f020a0f0eed58e"
+        },
+        "4": {
+          "auxiliary": "a693ed4a37b566704c4dcee6744cd2067846ede2034d9ecd4079b520f88e5d85",
+          "error_estimate": "2f4131ff23c6638ac573fb3af320fcd16d5aefb3983ef4b1c634986be8baf2d4",
+          "primary": "df7362853cd2cd8bb01faecd5fb425ae824709472a6e56016a1ce5cb16fcf093"
+        },
+        "5": {
+          "auxiliary": "d34473f75e2c5af272f006d1dd2838cd34071639207695acf11758223098b0f4",
+          "error_estimate": "4ce5aeb5abee8252f352cc4dad5192910ad325a32ef47ae0748c85a49979829b",
+          "primary": "b2cabea9df72e91996e2fea4af7102348846de907ea42033eb46597a6df5fad1"
+        },
+        "6": {
+          "auxiliary": "679f17d2f7fa2d30601e5626b5a9b1ed5dd5b86398396c1bb179fd94dcfd6e50",
+          "error_estimate": "3622c63f0f7f911bd9c6d97d80f5e758bd92c43363c1f909375a7e3837a7b2c4",
+          "primary": "88364e4bd62ba2a674491bfa84aa045a886f00981ffdef7d5c2c124fe9d83406"
+        },
+        "7": {
+          "auxiliary": "5325d177ea8785ce39d288b160dfaa357460392b2d0259ae058da13c30fcd730",
+          "error_estimate": "673291b997f082f0af86b9e596c19a00e75272bd9f6e8a2165d30ebd0d16d452",
+          "primary": "23f2592c8d97efcdccc3ce5576262ce25fa937134f7f7d6f84fbade7ce527797"
+        },
+        "8": {
+          "auxiliary": "e759d57846c372173d386c6f95113bb08e7c63933f28da37cb094b2640ffae4d",
+          "error_estimate": "88e36036a94c312c0c76543eb5c02e09b4d327fe61dbaba15e46f3c51cfac302",
+          "primary": "be45a7e0059bdab9538f0b37b56fe90d190a78b7425956fde5c823537bca6bfc"
+        },
+        "9": {
+          "auxiliary": "c7848fc80829e97ea1b68384b6232d4f0b597274615d3a653777872756e33ba7",
+          "error_estimate": "94a7f4b25613b47690451d46e1564c1eed8ecc9b40ae56f2bba1aaf5c9c8d5a2",
+          "primary": "8120872eecb044aafed987ebfe820ac0f5fc45f982ea210a8133a04ff3a95cba"
+        }
+      }
+    },
+    "V1": {
+      "base": "5a6d87b71bdd290ce01aac475d0ded88253acc03\n",
+      "core_sha256": {
+        "moljax/core/__init__.py": "c9c163d32f1973324bead7af06bbb43e5f0bc8536cedb83e54c8aa3f1f768813",
+        "moljax/core/bc.py": "6212c852570ad3c92c000a2a057e398ba7ce37394aaf0e0c893673e719a6d2ce",
+        "moljax/core/dt_policy.py": "2ed257ec7af546e608c0b7cfae2354804edb17aa0024d2d0182cb27dc1f91b13",
+        "moljax/core/fft_integrators.py": "fe9bba659acfab9ec56feba71a762ccaa884f6e54447056ffbea01d0525090ce",
+        "moljax/core/fft_nonperiodic.py": "48b8b7e7cad3832695f843115b280515925cd6f3d049ec11f75e1bcee3fb9ff1",
+        "moljax/core/fft_operators.py": "3d47e33f9536542038e1b06a37a0175e5073340dff6c332e51a5bd9331f7829e",
+        "moljax/core/fft_solvers.py": "82e3e320b902c36ad6d706777720a9831369d31d73991b6cf7dcc6645425452e",
+        "moljax/core/gpu_benchmarks.py": "2ca9fed9fa155d555cded025c7874083ff7a256e6a3d29c5a264ddd255a93ee4",
+        "moljax/core/grid.py": "e2b71931537a6fa736e75984b1cceb5e0c6a89f0898e9a31397add284a0f8055",
+        "moljax/core/jit_kernels.py": "ece46bb2155bd4da257823e18c7bd312c34c1a06a5a4ca043eb5e114d404d57a",
+        "moljax/core/model.py": "82c22846029edf65d2903ec08b172169f20784d55e323d27b42edace9fab5c3e",
+        "moljax/core/newton_krylov.py": "938e230f5d3561ef4229be4d458dc8c98bf4b7e961c673c02f8cf6b449b246dc",
+        "moljax/core/operators.py": "eb45bf770c0df95738d5bd7a853018a65dd3ecbdfd112cb4ce953555f278f688",
+        "moljax/core/operators_ho.py": "b436b5cd616442d56edca0983b0c343f134f12c50c01868d0483b0c9fbb63cf2",
+        "moljax/core/preconditioners.py": "8822e98a0a89f46b6823b1e872d1471602db811d4f62ddfa214dbc12db44ca12",
+        "moljax/core/state.py": "0e39d3b06e5f54c9717790647c46848598aed3464de9dd9d00d2ea315e5e6115",
+        "moljax/core/stepping.py": "860a9084b5d8f36d5b515e14ee52a44123eabd092f98217cd06672e409de7546",
+        "moljax/core/utils.py": "823db36045cbf1dbdec81d5f6cc81122f9f12648cf0e5cc40cc8e36a6eef8a4b",
+        "moljax/core/variable_coeff.py": "e4a1687d842bc5294884dd29fabfa67ff1af75e297e26bd6ac09b840aac6fd0f"
+      },
+      "direction": null,
+      "first_difference_from_V0": {
+        "attempt": 2,
+        "field": "error_ratio",
+        "left": 70.35439848715527,
+        "right": 70.35439848715525
+      },
+      "hunks": [],
+      "solution_hashes": {
+        "0": {
+          "auxiliary": "375e96140a6f9508cd6a21f915a7267bc0d1cf4731ab40be445c5aa13e1fced9",
+          "error_estimate": "23f2f78e67439c3ac7fc9b7ab52f0c38998d7238b18fffa144fc136cbef3bdb5",
+          "primary": "32bb03df92c91e1b0b30260ef446b250b486e936f339abace0391dc991514264"
+        },
+        "1": {
+          "auxiliary": "fbd9b79b562ce6456fa2e0da8d441042b4be35e55eb8780e9cf695f584abeac6",
+          "error_estimate": "8ceb88a13ab5643d65f3d4100ece3c2b960ee5951c525d33ab0e558927bb46d5",
+          "primary": "85c999fbe13a2b3b8243b4f32c39a8c739690d1b7ee3bf758460b6b79ed30db6"
+        },
+        "10": {
+          "auxiliary": "babe24f05d4945a4d6e476b613794115019282785899bda63161e8bc9a06ba02",
+          "error_estimate": "99ed3d7109ac5d09172ed205b3b0aafc3fa968a5567be5fb04a0c00e505ddd17",
+          "primary": "413e0a0be5b7b8a08ac99d1b4f5d111b3bee6c06accfeb64f741c876c4fb17c6"
+        },
+        "2": {
+          "auxiliary": "5e6f66ec20fb6a22b8d68c5eb40d272a95cd6a635ffff6714649777b2273dea8",
+          "error_estimate": "2640ad32698ef9f2e6f1fcf8223fa4cea32431896b83bc3b540b305d48a21dc3",
+          "primary": "4366ee1ec3404ce0d0c152fda2db3e8a303e808137fa61e92fb26ebc791acd8c"
+        },
+        "3": {
+          "auxiliary": "d6442e8da80a6b0a3a7fc5f2900bbd79156e9c11ba2645d6d609f6130e120aa7",
+          "error_estimate": "0f79386e085f0a39259c2b9c93c15065cbf8fc55c9a25f47905e2bd2e38aa642",
+          "primary": "e5dba68e815d4d90b5245321954a23fb97d1fdbe6c2d95db18f020a0f0eed58e"
+        },
+        "4": {
+          "auxiliary": "a693ed4a37b566704c4dcee6744cd2067846ede2034d9ecd4079b520f88e5d85",
+          "error_estimate": "2f4131ff23c6638ac573fb3af320fcd16d5aefb3983ef4b1c634986be8baf2d4",
+          "primary": "df7362853cd2cd8bb01faecd5fb425ae824709472a6e56016a1ce5cb16fcf093"
+        },
+        "5": {
+          "auxiliary": "d34473f75e2c5af272f006d1dd2838cd34071639207695acf11758223098b0f4",
+          "error_estimate": "4ce5aeb5abee8252f352cc4dad5192910ad325a32ef47ae0748c85a49979829b",
+          "primary": "b2cabea9df72e91996e2fea4af7102348846de907ea42033eb46597a6df5fad1"
+        },
+        "6": {
+          "auxiliary": "679f17d2f7fa2d30601e5626b5a9b1ed5dd5b86398396c1bb179fd94dcfd6e50",
+          "error_estimate": "3622c63f0f7f911bd9c6d97d80f5e758bd92c43363c1f909375a7e3837a7b2c4",
+          "primary": "88364e4bd62ba2a674491bfa84aa045a886f00981ffdef7d5c2c124fe9d83406"
+        },
+        "7": {
+          "auxiliary": "5325d177ea8785ce39d288b160dfaa357460392b2d0259ae058da13c30fcd730",
+          "error_estimate": "673291b997f082f0af86b9e596c19a00e75272bd9f6e8a2165d30ebd0d16d452",
+          "primary": "23f2592c8d97efcdccc3ce5576262ce25fa937134f7f7d6f84fbade7ce527797"
+        },
+        "8": {
+          "auxiliary": "e759d57846c372173d386c6f95113bb08e7c63933f28da37cb094b2640ffae4d",
+          "error_estimate": "88e36036a94c312c0c76543eb5c02e09b4d327fe61dbaba15e46f3c51cfac302",
+          "primary": "be45a7e0059bdab9538f0b37b56fe90d190a78b7425956fde5c823537bca6bfc"
+        },
+        "9": {
+          "auxiliary": "c7848fc80829e97ea1b68384b6232d4f0b597274615d3a653777872756e33ba7",
+          "error_estimate": "94a7f4b25613b47690451d46e1564c1eed8ecc9b40ae56f2bba1aaf5c9c8d5a2",
+          "primary": "8120872eecb044aafed987ebfe820ac0f5fc45f982ea210a8133a04ff3a95cba"
+        }
+      }
+    },
+    "V2": {
+      "base": "fcdc38c42cf8e599080c543d6c0834587de30cbf\n",
+      "core_sha256": {
+        "moljax/core/__init__.py": "c9c163d32f1973324bead7af06bbb43e5f0bc8536cedb83e54c8aa3f1f768813",
+        "moljax/core/bc.py": "6ac97c78161433646faaa46e71e64efbe6053d528a3f7737191c02c9dc4d1f74",
+        "moljax/core/dt_policy.py": "2ed257ec7af546e608c0b7cfae2354804edb17aa0024d2d0182cb27dc1f91b13",
+        "moljax/core/fft_integrators.py": "bbf2b0ef8bfb8e4636c22ff3882b300148a72437233b2e2570362cc30a7526a7",
+        "moljax/core/fft_nonperiodic.py": "6f16ee2b4737da4660873cd087e5712c61d076714a4c9ae6175b13a2f026a4c5",
+        "moljax/core/fft_operators.py": "f5d66b481ce991c6c7ac02590943833b5b2b9ecb6b06f620bcac4996f3cb3784",
+        "moljax/core/fft_solvers.py": "3c6a10c656028131897e0f0eb18ffa2d061488646fc08bdc1e5eaedd6a4fe048",
+        "moljax/core/gpu_benchmarks.py": "2ca9fed9fa155d555cded025c7874083ff7a256e6a3d29c5a264ddd255a93ee4",
+        "moljax/core/grid.py": "e2b71931537a6fa736e75984b1cceb5e0c6a89f0898e9a31397add284a0f8055",
+        "moljax/core/jit_kernels.py": "6d1ff69c32a7f978c0dcb20f729fd458ac4fc2715528b415d1a14327678ad706",
+        "moljax/core/model.py": "c2596a6ab6ab26e3106393bdd7205820f66a9c5db0760720c1e3c36cc4403203",
+        "moljax/core/newton_krylov.py": "70ee286b8a8175ebb3e02430cb3a616623f4d0a4444f6aa172de9e936d7c9575",
+        "moljax/core/operators.py": "eb45bf770c0df95738d5bd7a853018a65dd3ecbdfd112cb4ce953555f278f688",
+        "moljax/core/operators_ho.py": "b436b5cd616442d56edca0983b0c343f134f12c50c01868d0483b0c9fbb63cf2",
+        "moljax/core/preconditioners.py": "8822e98a0a89f46b6823b1e872d1471602db811d4f62ddfa214dbc12db44ca12",
+        "moljax/core/state.py": "8273f49b5bd1ab92479032cda45d968f216ede642558fd585d7259166c308ea3",
+        "moljax/core/stepping.py": "7257c39d6f4a153035fd2b57bbc6a7e223dd8dfe6ce36ef6c806cec530d3ae9d",
+        "moljax/core/utils.py": "823db36045cbf1dbdec81d5f6cc81122f9f12648cf0e5cc40cc8e36a6eef8a4b",
+        "moljax/core/variable_coeff.py": "06044782b6179c1396425a0cf9701c1145a6de897606e1d3a53601351eb671b7"
+      },
+      "direction": null,
+      "first_difference_from_V0": {
+        "attempt": 2,
+        "field": "error_ratio",
+        "left": 70.35439848715527,
+        "right": 70.35439848715525
+      },
+      "hunks": [],
+      "solution_hashes": {
+        "0": {
+          "auxiliary": "375e96140a6f9508cd6a21f915a7267bc0d1cf4731ab40be445c5aa13e1fced9",
+          "error_estimate": "23f2f78e67439c3ac7fc9b7ab52f0c38998d7238b18fffa144fc136cbef3bdb5",
+          "primary": "32bb03df92c91e1b0b30260ef446b250b486e936f339abace0391dc991514264"
+        },
+        "1": {
+          "auxiliary": "fbd9b79b562ce6456fa2e0da8d441042b4be35e55eb8780e9cf695f584abeac6",
+          "error_estimate": "8ceb88a13ab5643d65f3d4100ece3c2b960ee5951c525d33ab0e558927bb46d5",
+          "primary": "85c999fbe13a2b3b8243b4f32c39a8c739690d1b7ee3bf758460b6b79ed30db6"
+        },
+        "10": {
+          "auxiliary": "babe24f05d4945a4d6e476b613794115019282785899bda63161e8bc9a06ba02",
+          "error_estimate": "99ed3d7109ac5d09172ed205b3b0aafc3fa968a5567be5fb04a0c00e505ddd17",
+          "primary": "413e0a0be5b7b8a08ac99d1b4f5d111b3bee6c06accfeb64f741c876c4fb17c6"
+        },
+        "2": {
+          "auxiliary": "5e6f66ec20fb6a22b8d68c5eb40d272a95cd6a635ffff6714649777b2273dea8",
+          "error_estimate": "2640ad32698ef9f2e6f1fcf8223fa4cea32431896b83bc3b540b305d48a21dc3",
+          "primary": "4366ee1ec3404ce0d0c152fda2db3e8a303e808137fa61e92fb26ebc791acd8c"
+        },
+        "3": {
+          "auxiliary": "d6442e8da80a6b0a3a7fc5f2900bbd79156e9c11ba2645d6d609f6130e120aa7",
+          "error_estimate": "0f79386e085f0a39259c2b9c93c15065cbf8fc55c9a25f47905e2bd2e38aa642",
+          "primary": "e5dba68e815d4d90b5245321954a23fb97d1fdbe6c2d95db18f020a0f0eed58e"
+        },
+        "4": {
+          "auxiliary": "a693ed4a37b566704c4dcee6744cd2067846ede2034d9ecd4079b520f88e5d85",
+          "error_estimate": "2f4131ff23c6638ac573fb3af320fcd16d5aefb3983ef4b1c634986be8baf2d4",
+          "primary": "df7362853cd2cd8bb01faecd5fb425ae824709472a6e56016a1ce5cb16fcf093"
+        },
+        "5": {
+          "auxiliary": "d34473f75e2c5af272f006d1dd2838cd34071639207695acf11758223098b0f4",
+          "error_estimate": "4ce5aeb5abee8252f352cc4dad5192910ad325a32ef47ae0748c85a49979829b",
+          "primary": "b2cabea9df72e91996e2fea4af7102348846de907ea42033eb46597a6df5fad1"
+        },
+        "6": {
+          "auxiliary": "679f17d2f7fa2d30601e5626b5a9b1ed5dd5b86398396c1bb179fd94dcfd6e50",
+          "error_estimate": "3622c63f0f7f911bd9c6d97d80f5e758bd92c43363c1f909375a7e3837a7b2c4",
+          "primary": "88364e4bd62ba2a674491bfa84aa045a886f00981ffdef7d5c2c124fe9d83406"
+        },
+        "7": {
+          "auxiliary": "5325d177ea8785ce39d288b160dfaa357460392b2d0259ae058da13c30fcd730",
+          "error_estimate": "673291b997f082f0af86b9e596c19a00e75272bd9f6e8a2165d30ebd0d16d452",
+          "primary": "23f2592c8d97efcdccc3ce5576262ce25fa937134f7f7d6f84fbade7ce527797"
+        },
+        "8": {
+          "auxiliary": "e759d57846c372173d386c6f95113bb08e7c63933f28da37cb094b2640ffae4d",
+          "error_estimate": "88e36036a94c312c0c76543eb5c02e09b4d327fe61dbaba15e46f3c51cfac302",
+          "primary": "be45a7e0059bdab9538f0b37b56fe90d190a78b7425956fde5c823537bca6bfc"
+        },
+        "9": {
+          "auxiliary": "c7848fc80829e97ea1b68384b6232d4f0b597274615d3a653777872756e33ba7",
+          "error_estimate": "94a7f4b25613b47690451d46e1564c1eed8ecc9b40ae56f2bba1aaf5c9c8d5a2",
+          "primary": "8120872eecb044aafed987ebfe820ac0f5fc45f982ea210a8133a04ff3a95cba"
+        }
+      }
+    },
+    "V2-facts": {
+      "base": "fcdc38c42cf8e599080c543d6c0834587de30cbf\n",
+      "core_sha256": {
+        "moljax/core/__init__.py": "c9c163d32f1973324bead7af06bbb43e5f0bc8536cedb83e54c8aa3f1f768813",
+        "moljax/core/bc.py": "6ac97c78161433646faaa46e71e64efbe6053d528a3f7737191c02c9dc4d1f74",
+        "moljax/core/dt_policy.py": "2ed257ec7af546e608c0b7cfae2354804edb17aa0024d2d0182cb27dc1f91b13",
+        "moljax/core/fft_integrators.py": "bbf2b0ef8bfb8e4636c22ff3882b300148a72437233b2e2570362cc30a7526a7",
+        "moljax/core/fft_nonperiodic.py": "6f16ee2b4737da4660873cd087e5712c61d076714a4c9ae6175b13a2f026a4c5",
+        "moljax/core/fft_operators.py": "f5d66b481ce991c6c7ac02590943833b5b2b9ecb6b06f620bcac4996f3cb3784",
+        "moljax/core/fft_solvers.py": "3c6a10c656028131897e0f0eb18ffa2d061488646fc08bdc1e5eaedd6a4fe048",
+        "moljax/core/gpu_benchmarks.py": "2ca9fed9fa155d555cded025c7874083ff7a256e6a3d29c5a264ddd255a93ee4",
+        "moljax/core/grid.py": "e2b71931537a6fa736e75984b1cceb5e0c6a89f0898e9a31397add284a0f8055",
+        "moljax/core/jit_kernels.py": "6d1ff69c32a7f978c0dcb20f729fd458ac4fc2715528b415d1a14327678ad706",
+        "moljax/core/model.py": "c2596a6ab6ab26e3106393bdd7205820f66a9c5db0760720c1e3c36cc4403203",
+        "moljax/core/newton_krylov.py": "70ee286b8a8175ebb3e02430cb3a616623f4d0a4444f6aa172de9e936d7c9575",
+        "moljax/core/operators.py": "eb45bf770c0df95738d5bd7a853018a65dd3ecbdfd112cb4ce953555f278f688",
+        "moljax/core/operators_ho.py": "b436b5cd616442d56edca0983b0c343f134f12c50c01868d0483b0c9fbb63cf2",
+        "moljax/core/preconditioners.py": "8822e98a0a89f46b6823b1e872d1471602db811d4f62ddfa214dbc12db44ca12",
+        "moljax/core/state.py": "8273f49b5bd1ab92479032cda45d968f216ede642558fd585d7259166c308ea3",
+        "moljax/core/stepping.py": "7257c39d6f4a153035fd2b57bbc6a7e223dd8dfe6ce36ef6c806cec530d3ae9d",
+        "moljax/core/utils.py": "823db36045cbf1dbdec81d5f6cc81122f9f12648cf0e5cc40cc8e36a6eef8a4b",
+        "moljax/core/variable_coeff.py": "06044782b6179c1396425a0cf9701c1145a6de897606e1d3a53601351eb671b7"
+      },
+      "direction": null,
+      "first_difference_from_V0": {
+        "attempt": 2,
+        "field": "error_ratio",
+        "left": 70.35439848715527,
+        "right": 70.35439848715525
+      },
+      "hunks": [],
+      "solution_hashes": {
+        "0": {
+          "auxiliary": "375e96140a6f9508cd6a21f915a7267bc0d1cf4731ab40be445c5aa13e1fced9",
+          "error_estimate": "23f2f78e67439c3ac7fc9b7ab52f0c38998d7238b18fffa144fc136cbef3bdb5",
+          "primary": "32bb03df92c91e1b0b30260ef446b250b486e936f339abace0391dc991514264"
+        },
+        "1": {
+          "auxiliary": "fbd9b79b562ce6456fa2e0da8d441042b4be35e55eb8780e9cf695f584abeac6",
+          "error_estimate": "8ceb88a13ab5643d65f3d4100ece3c2b960ee5951c525d33ab0e558927bb46d5",
+          "primary": "85c999fbe13a2b3b8243b4f32c39a8c739690d1b7ee3bf758460b6b79ed30db6"
+        },
+        "10": {
+          "auxiliary": "babe24f05d4945a4d6e476b613794115019282785899bda63161e8bc9a06ba02",
+          "error_estimate": "99ed3d7109ac5d09172ed205b3b0aafc3fa968a5567be5fb04a0c00e505ddd17",
+          "primary": "413e0a0be5b7b8a08ac99d1b4f5d111b3bee6c06accfeb64f741c876c4fb17c6"
+        },
+        "2": {
+          "auxiliary": "5e6f66ec20fb6a22b8d68c5eb40d272a95cd6a635ffff6714649777b2273dea8",
+          "error_estimate": "2640ad32698ef9f2e6f1fcf8223fa4cea32431896b83bc3b540b305d48a21dc3",
+          "primary": "4366ee1ec3404ce0d0c152fda2db3e8a303e808137fa61e92fb26ebc791acd8c"
+        },
+        "3": {
+          "auxiliary": "d6442e8da80a6b0a3a7fc5f2900bbd79156e9c11ba2645d6d609f6130e120aa7",
+          "error_estimate": "0f79386e085f0a39259c2b9c93c15065cbf8fc55c9a25f47905e2bd2e38aa642",
+          "primary": "e5dba68e815d4d90b5245321954a23fb97d1fdbe6c2d95db18f020a0f0eed58e"
+        },
+        "4": {
+          "auxiliary": "a693ed4a37b566704c4dcee6744cd2067846ede2034d9ecd4079b520f88e5d85",
+          "error_estimate": "2f4131ff23c6638ac573fb3af320fcd16d5aefb3983ef4b1c634986be8baf2d4",
+          "primary": "df7362853cd2cd8bb01faecd5fb425ae824709472a6e56016a1ce5cb16fcf093"
+        },
+        "5": {
+          "auxiliary": "d34473f75e2c5af272f006d1dd2838cd34071639207695acf11758223098b0f4",
+          "error_estimate": "4ce5aeb5abee8252f352cc4dad5192910ad325a32ef47ae0748c85a49979829b",
+          "primary": "b2cabea9df72e91996e2fea4af7102348846de907ea42033eb46597a6df5fad1"
+        },
+        "6": {
+          "auxiliary": "679f17d2f7fa2d30601e5626b5a9b1ed5dd5b86398396c1bb179fd94dcfd6e50",
+          "error_estimate": "3622c63f0f7f911bd9c6d97d80f5e758bd92c43363c1f909375a7e3837a7b2c4",
+          "primary": "88364e4bd62ba2a674491bfa84aa045a886f00981ffdef7d5c2c124fe9d83406"
+        },
+        "7": {
+          "auxiliary": "5325d177ea8785ce39d288b160dfaa357460392b2d0259ae058da13c30fcd730",
+          "error_estimate": "673291b997f082f0af86b9e596c19a00e75272bd9f6e8a2165d30ebd0d16d452",
+          "primary": "23f2592c8d97efcdccc3ce5576262ce25fa937134f7f7d6f84fbade7ce527797"
+        },
+        "8": {
+          "auxiliary": "e759d57846c372173d386c6f95113bb08e7c63933f28da37cb094b2640ffae4d",
+          "error_estimate": "88e36036a94c312c0c76543eb5c02e09b4d327fe61dbaba15e46f3c51cfac302",
+          "primary": "be45a7e0059bdab9538f0b37b56fe90d190a78b7425956fde5c823537bca6bfc"
+        },
+        "9": {
+          "auxiliary": "c7848fc80829e97ea1b68384b6232d4f0b597274615d3a653777872756e33ba7",
+          "error_estimate": "94a7f4b25613b47690451d46e1564c1eed8ecc9b40ae56f2bba1aaf5c9c8d5a2",
+          "primary": "8120872eecb044aafed987ebfe820ac0f5fc45f982ea210a8133a04ff3a95cba"
+        }
+      }
+    }
+  }
+}
