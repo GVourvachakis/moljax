@@ -1,0 +1,60 @@
+name: PC-C1 A1 attribution
+
+on:
+  push:
+    branches: [run/pc-c1-stage0]
+    paths:
+      - .github/workflows/pc-c1-a1-attribution.yml
+
+permissions:
+  contents: read
+
+env:
+  TZ: Europe/Athens
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  PYTHONDONTWRITEBYTECODE: '1'
+  MALLOC_ARENA_MAX: '4'
+  OPENBLAS_NUM_THREADS: '1'
+
+jobs:
+  attribution:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Fetch and verify the exact public commits without credentials
+        run: |
+          git init -q
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth=1 --no-tags "$url" "$GITHUB_SHA"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          git fetch -q --depth=1 --no-tags "$url" 5a6d87b71bdd290ce01aac475d0ded88253acc03
+          git fetch -q --depth=1 --no-tags "$url" fcdc38c42cf8e599080c543d6c0834587de30cbf
+          mkdir -p output
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: S0.1b, run and classify the prefix variants
+        timeout-minutes: 300
+        run: |
+          export TMPDIR="$RUNNER_TEMP/pc-c1-a1"
+          mkdir -p "$TMPDIR"
+          python -u -m benchmarks.pc_c1_a1 run output "$TMPDIR/variants"
+      - name: Seal attribution files
+        if: always()
+        run: |
+          mkdir -p output
+          (cd output && find . -type f ! -path './SHA256SUMS' -printf '%P\0' | sort -z | xargs -0r sha256sum) > output/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-c1-a1-attribution
+          path: output/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
