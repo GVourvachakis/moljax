@@ -219,6 +219,17 @@ def test_dr_cycle_consistency_detects_broken_restart(monkeypatch):
     print(f"scaled restart-projection ratio {trial['consistency_max_ratio']:.8g}")
 
 
+@pytest.mark.parametrize(("size", "within_budget"), [(50, True), (51, False)])
+def test_su_uses_the_registered_budget(size, within_budget):
+    # The cyclic shift reaches the first RHS component again after size products.
+    rhs = jnp.zeros(size).at[0].set(1.0)
+    solve = p1.core_solver(lambda vector: jnp.roll(vector, 1), None, "SU")
+    row = solve(rhs)
+    assert row["converged"]
+    assert row["arnoldi_products"] == size
+    assert row["within_budget"] is within_budget
+
+
 def test_dr_exhausts_only_arnoldi_budget():
     action, rhs = _bidiagonal_fixture()
     trial = p1.gmres_dr(action, rhs, retain=10, budget=21)

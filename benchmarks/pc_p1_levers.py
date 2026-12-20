@@ -31,7 +31,8 @@ SUPERSEDED_PROTOCOL_SHA = "8253fc2550b9614dac8ff88ce56bafb58f43cac5f363a89da4583
 ATTRIBUTION = RESULT_ROOT / "pc_p0/attribution/attribution.json"
 ATTRIBUTION_RITZ = ATTRIBUTION.with_name("attribution_ritz.npz")
 PRECONDS = ("P0", "PR1", "PR2")
-CORE_SETTINGS = {"S20": (20, 50), "S50": (50, 50), "SU": (400, 400)}
+REGISTERED_BUDGET = 50
+CORE_SETTINGS = {"S20": (20, REGISTERED_BUDGET), "S50": (50, REGISTERED_BUDGET), "SU": (400, 400)}
 TOL = 1e-6
 DR0_FACTOR = 10_000
 DRC_FACTOR = 1_000
@@ -336,13 +337,17 @@ def step_population(history, cases):
     )
 
 
+def within_registered_budget(converged, iterations):
+    return bool(converged and iterations <= REGISTERED_BUDGET)
+
+
 def core_solver(product, precondition, solver):
-    restart, budget = CORE_SETTINGS[solver]
+    restart, cap = CORE_SETTINGS[solver]
 
     @jax.jit
     def solve(rhs):
         answer, iterations, products, _, cycles, exhausted, _, _ = gpu.core_counted()(
-            product, rhs, jnp.zeros_like(rhs), TOL, budget, restart, M=precondition
+            product, rhs, jnp.zeros_like(rhs), TOL, cap, restart, M=precondition
         )
         left = precondition(rhs) if precondition is not None else rhs
         value = product(answer)
@@ -355,7 +360,7 @@ def core_solver(product, precondition, solver):
         return dict(
             iterations=int(iterations), arnoldi_products=int(iterations),
             residual_products=int(products - iterations), products=int(products), cycles=int(cycles),
-            converged=converged, within_budget=converged and iterations <= budget,
+            converged=converged, within_budget=within_registered_budget(converged, iterations),
             budget_exhausted=bool(exhausted),
             relative_residual=float(res / norm) if norm else 0.0,
         )
@@ -609,17 +614,40 @@ def ghost_rows(systems):
     return results
 
 
+def result_summary(systems, gates, meta, elapsed_seconds, stopped):
+    """Apply the registered budget to measurements and summarise the completed phases."""
+    for system in systems:
+        for row in system.get("solves", ()):
+            row["within_budget"] = within_registered_budget(row["converged"], row["arnoldi_products"])
+    solves = list(all_solves(systems))
+    costs = dict(elapsed_seconds=elapsed_seconds, solve_seconds=sum(r["seconds"] for r in solves))
+    costs["phase_seconds"] = {
+        "identity_base": sum(row["seconds"] for row in gates["identity_base"]),
+        "dr0": sum(row["seconds"] for name in ("dr0", "dr0_ties") for row in gates[name]),
+        **{phase: sum(r.get(f"{phase}_seconds", 0) for r in systems)
+           for phase in ("solve", "ritz", "fov")},
+    }
+    costs["apply_ms_median"] = {name: median(r["apply_ms"][name] for r in systems if "apply_ms" in r)
+                                for name in PRECONDS} if solves else {}
+    return p0.clean_numbers(dict(
+        provenance=meta, gates=gates, systems=systems, time_cap_reached=stopped,
+        combination_summary=combination_summary(solves), decision_inputs=decision_inputs(systems, gates["dr_assessable"]),
+        predictions=prediction_inputs(systems), ghost_rows=ghost_rows(systems), costs=costs,
+    ))
+
+
 def write_outputs(args, systems, gates, population_doc, meta, start, stopped):
     """Render the completed portions of each registered phase."""
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
-    solves = list(all_solves(systems))
     archive = {}
     for index, system in enumerate(systems):
         if "ritz" in system:
             with np.load(args.journal / f"ritz-{index:03}.npz", allow_pickle=False) as source:
                 archive.update({name: source[name] for name in source.files})
     p0.save_npz(output / "levers_ritz.npz", archive)
+    summary = result_summary(systems, gates, meta, None, stopped)
+    solves = list(all_solves(summary["systems"]))
     columns = list(dict.fromkeys(key for row in solves for key in row))
     with (output / "levers_solves.csv.gz").open("wb") as fd:
         with gzip.GzipFile(filename="", fileobj=fd, mode="wb", mtime=0) as zipped:
@@ -632,21 +660,9 @@ def write_outputs(args, systems, gates, population_doc, meta, start, stopped):
                         if field in values:
                             values[field] = json.dumps(values[field], separators=(",", ":"))
                     writer.writerow(values)
-    costs = dict(elapsed_seconds=time() - start, solve_seconds=sum(r["seconds"] for r in solves))
-    costs["phase_seconds"] = {
-        "identity_base": sum(row["seconds"] for row in gates["identity_base"]),
-        "dr0": sum(row["seconds"] for name in ("dr0", "dr0_ties") for row in gates[name]),
-        **{phase: sum(r.get(f"{phase}_seconds", 0) for r in systems)
-           for phase in ("solve", "ritz", "fov")},
-    }
-    costs["apply_ms_median"] = {name: median(r["apply_ms"][name] for r in systems if "apply_ms" in r)
-                                for name in PRECONDS} if solves else {}
+    summary["costs"]["elapsed_seconds"] = time() - start
     p0.dump(output / "population_h.json", p0.clean_numbers(population_doc))
-    p0.dump(output / "levers.json", p0.clean_numbers(dict(
-        provenance=meta, gates=gates, systems=systems, time_cap_reached=stopped,
-        combination_summary=combination_summary(solves), decision_inputs=decision_inputs(systems, gates["dr_assessable"]),
-        predictions=prediction_inputs(systems), ghost_rows=ghost_rows(systems), costs=costs,
-    )))
+    p0.dump(output / "levers.json", summary)
 
 
 def read_inputs(args):
