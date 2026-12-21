@@ -1,0 +1,126 @@
+name: PC-C1 A4 fidelity
+
+on:
+  push:
+    branches: [run/pc-c1-stage0]
+    paths:
+      - .github/workflows/pc-c1-a4-fidelity.yml
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TZ: Europe/Athens
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  PYTHONPATH: .
+  PYTHONDONTWRITEBYTECODE: '1'
+  MALLOC_ARENA_MAX: '4'
+  OPENBLAS_NUM_THREADS: '1'
+  STUDY_COMMIT: ffa5a92f1bac6152822fc73233852b9b35ee97e0
+  PC_C0_COMMIT: 19ef6ea20481ef4fd07fe46004393cd5358c49ca
+  PC_M2_COMMIT: 5a6d87b71bdd290ce01aac475d0ded88253acc03
+
+jobs:
+  fidelity:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [cn, bdf2]
+        rtol: ['1e-4', '1e-6']
+    env:
+      METHOD: ${{ matrix.method }}
+      RTOL: ${{ matrix.rtol }}
+    steps:
+      - name: Fetch and verify exact public commits without credentials
+        run: |
+          git init -q
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth=1 --no-tags "$url" "$STUDY_COMMIT"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$STUDY_COMMIT"
+          git fetch -q --depth=1 --no-tags "$url" "$PC_C0_COMMIT"
+          git fetch -q --depth=1 --no-tags "$url" "$PC_M2_COMMIT"
+          git worktree add --detach "$RUNNER_TEMP/pc-m2" "$PC_M2_COMMIT"
+          test "$(git -C "$RUNNER_TEMP/pc-m2" rev-parse HEAD)" = "$PC_M2_COMMIT"
+          mkdir -p output
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Retrieve the registered PC-M2 stream
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tol="$(python -c 'import sys; print(format(float(sys.argv[1]), "g"))' "$RTOL")"
+          artifact="pc-m2-trajectory-schnakenberg_64_periodic_${METHOD}_${tol}_D1"
+          gh run download 47703751061 --repo "$GITHUB_REPOSITORY" --name "$artifact" --dir "$RUNNER_TEMP/frozen"
+          (cd "$RUNNER_TEMP/frozen" && sha256sum --strict -c SHA256SUMS)
+      - name: S0.1c″ fidelity and realization spread
+        timeout-minutes: 300
+        run: |
+          python -u -m benchmarks.pc_c1_a4 cell "$RUNNER_TEMP/pc-m2" \
+            "$RUNNER_TEMP/frozen" "$METHOD" "$RTOL" output
+      - name: Seal results
+        if: always()
+        run: |
+          mkdir -p output
+          find output -type f -name '*.jsonl' -exec gzip -n -- {} +
+          (cd output && find . -type f ! -path './SHA256SUMS' -printf '%P\0' | sort -z | xargs -0r sha256sum) > output/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-c1-a4-cell-${{ matrix.method }}-${{ matrix.rtol }}
+          path: output/
+          if-no-files-found: error
+          compression-level: 1
+          retention-days: 30
+  analysis:
+    needs: fidelity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Fetch and verify exact public commits without credentials
+        run: |
+          git init -q
+          url="https://github.com/$GITHUB_REPOSITORY.git"
+          git fetch -q --depth=1 --no-tags "$url" "$STUDY_COMMIT"
+          git checkout -q --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$STUDY_COMMIT"
+          git fetch -q --depth=1 --no-tags "$url" "$PC_C0_COMMIT"
+          mkdir -p output
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: pc-c1-a4-cell-*
+          path: cells
+      - name: Verify the fidelity artifacts
+        run: |
+          for artifact in cells/pc-c1-a4-cell-*; do
+            (cd "$artifact" && sha256sum --strict -c SHA256SUMS)
+          done
+      - name: Compare recorded and reconstructed pre-hook proposals
+        run: python -u -m benchmarks.pc_c1_a4 analysis cells output
+      - name: Seal analysis
+        if: always()
+        run: |
+          mkdir -p output
+          (cd output && find . -type f ! -path './SHA256SUMS' -printf '%P\0' | sort -z | xargs -0r sha256sum) > output/SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: pc-c1-a4-pre-hook-analysis
+          path: output/
+          if-no-files-found: error
+          retention-days: 30
