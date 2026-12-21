@@ -265,3 +265,312 @@ Completed endpoints and work before the gate stop or matrix cancellation.
 | port-0 | 17649 | 11511 | 6133 | 5 | 4539716 |
 | port-1 | 15512 | 10483 | 5024 | 5 | 3933884 |
 | port-2 | 16274 | 10850 | 5419 | 5 | 4198472 |
+
+## A4 revision 1 S0.1c″ fidelity and realisation spread
+
+[Hosted S0.1c″ and analysis](https://github.com/GVourvachakis/moljax/actions/runs/50713343962)
+
+| Cell | Runner CPU | Safety | kI | Order | Minimum factor | G2 | G4 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 64-42-bdf2-0.0001-K0 | Intel(R) Xeon(R) 6975P-C | 0.9 | 0.7 | 2 | 0.2 | n/a | Pass |
+| 64-42-bdf2-1e-06-K0 | AMD EPYC 7763 64-Core Processor | 0.9 | 0.7 | 2 | 0.2 | n/a | Pass |
+| 64-42-cn-0.0001-K0 | AMD EPYC 7763 64-Core Processor | 0.9 | 0.7 | 2 | 0.2 | Pass | Pass |
+| 64-42-cn-1e-06-K0 | AMD EPYC 7763 64-Core Processor | 0.9 | 0.7 | 2 | 0.2 | n/a | Pass |
+
+### 64-42-bdf2-0.0001-K0
+
+The three calls used lowering SHA-256 `59bf3182ca3051dbe79c574c698781e7aa0d93acd75706fd8f9ffb5980f52f45`.
+
+| Environment | CPU | Python | JAX | jaxlib | NumPy | SciPy |
+| --- | --- | --- | --- | --- | --- | --- |
+| Frozen D1 | AMD EPYC 7763 64-Core Processor | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+| Run 3 | Intel(R) Xeon(R) 6975P-C | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+
+| Run | Status | Accepted | Rejected | Final time | Endpoint SHA-256 prefix | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| K1-core | 0 | 1369 | 824 | 100 | a390da45dee9 | 329.51996 |
+| K1-port | 0 | 1369 | 824 | 100 | a390da45dee9 | 340.83126 |
+| PC-M2 | 0 | 7579 | 7554 | 100 | 7650e16345d3 | 726.1384 |
+| core | 0 | 8039 | 8049 | 100 | a7ee6e5963f5 | 785.96071 |
+| port-0 | 0 | 8039 | 8049 | 100 | a7ee6e5963f5 | 836.46705 |
+| port-1 | 0 | 7786 | 7777 | 100 | 99da54c6cce4 | 819.62469 |
+| port-2 | 0 | 7712 | 7697 | 100 | 9b7a072b94b5 | 767.31766 |
+
+| Five-field comparison | Result |
+| --- | --- |
+| Run 1 against nominal run 2 | Equal |
+| K1 moljax against K1 port | Equal |
+
+#### Run 3 against frozen D1
+
+Different realisation beginning at attempt 46.
+
+| Field | Run 3 | Frozen D1 |
+| --- | --- | --- |
+| h | 0.0006301912578592751 | 0.0006301912578592752 |
+
+#### Run 3 against nominal run 2
+
+Different realisation beginning at attempt 14.
+
+| Field | Run 3 | Nominal run 2 |
+| --- | --- | --- |
+| h | 4.3004069475856727e-7 | 4.300406947585674e-7 |
+
+| Endpoint SHA-256 prefix | Runs that share the endpoint |
+| --- | --- |
+| 7650e16345d3 | PC-M2 |
+| 99da54c6cce4 | port-1 |
+| 9b7a072b94b5 | port-2 |
+| a390da45dee9 | K1-core, K1-port |
+| a7ee6e5963f5 | core, port-0 |
+
+#### Three calls to one executable
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| port-0 | 16088 | 8039 | 8045 | 4 | 4172682 | 0.95152268 | 0.00049720323 | 0.047980112 | 0.95885635 | 1.125 | 0 | 0 |
+| port-1 | 15563 | 7786 | 7773 | 4 | 4089559 | 0.95046957 | 0.0010292037 | 0.048501222 | 0.95901284 | 1.125 | 3.4694293e-11 | 1.6075411e-11 |
+| port-2 | 15409 | 7712 | 7693 | 4 | 3867037 | 0.95528402 | 0.0001299883 | 0.044585987 | 0.95749963 | 1.125 | 8.9633829e-12 | 4.5951279e-12 |
+
+#### All distinct K0 endpoint groups
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PC-M2 | 15133 | 7579 | 7550 | 4 | 3814702 | 0.95298013 | 0 | 0.047019868 | 0.95961396 | 1.125 | 4.1590897e-11 | 2.0235798e-11 |
+| port-1 | 15563 | 7786 | 7773 | 4 | 4089559 | 0.95046957 | 0.0010292037 | 0.048501222 | 0.95901284 | 1.125 | 3.4694293e-11 | 1.6075411e-11 |
+| port-2 | 15409 | 7712 | 7693 | 4 | 3867037 | 0.95528402 | 0.0001299883 | 0.044585987 | 0.95749963 | 1.125 | 8.9633829e-12 | 4.5951279e-12 |
+| core | — | — | — | — | — | — | — | — | — | — | 0 | 0 |
+| port-0 | 16088 | 8039 | 8045 | 4 | 4172682 | 0.95152268 | 0.00049720323 | 0.047980112 | 0.95885635 | 1.125 | 0 | 0 |
+
+### 64-42-bdf2-1e-06-K0
+
+The three calls used lowering SHA-256 `0869f0eeaedc74e28c03edc4272bd89e65c9d9f05aa1d1731192e858eb4c5336`.
+
+| Environment | CPU | Python | JAX | jaxlib | NumPy | SciPy |
+| --- | --- | --- | --- | --- | --- | --- |
+| Frozen D1 | AMD EPYC 7763 64-Core Processor | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+| Run 3 | AMD EPYC 7763 64-Core Processor | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+
+| Run | Status | Accepted | Rejected | Final time | Endpoint SHA-256 prefix | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| K1-core | 0 | 6745 | 964 | 100 | 5851fe3ec03c | 273.44063 |
+| K1-port | 0 | 6745 | 964 | 100 | 5851fe3ec03c | 316.58826 |
+| PC-M2 | 0 | 13032 | 7770 | 100 | fe6e3fa00c5e | 974.7005 |
+| core | 0 | 13031 | 7770 | 100 | 939b722dc8d2 | 978.09493 |
+| port-0 | 0 | 13031 | 7770 | 100 | 939b722dc8d2 | 1089.3266 |
+| port-1 | 0 | 13058 | 7798 | 100 | ea2a076133d7 | 1079.1157 |
+| port-2 | 0 | 13015 | 7752 | 100 | 0d1e2c654297 | 1091.9891 |
+
+| Five-field comparison | Result |
+| --- | --- |
+| Run 1 against nominal run 2 | Equal |
+| K1 moljax against K1 port | Equal |
+
+#### Run 3 against frozen D1
+
+Same trajectory with 0 differing rows. Of those, 0 were accepted and 0 had both solves converged in both streams.
+
+| Field | Differing rows | Maximum relative difference |
+| --- | --- | --- |
+| auxiliary.final_res_norm | 0 | 0 |
+| error_ratio | 0 | 0 |
+| h | 0 | 0 |
+| h_prev | 0 | 0 |
+| h_rho | 0 | 0 |
+| primary.final_res_norm | 0 | 0 |
+| raw_error_ratio | 0 | 0 |
+| t | 0 | 0 |
+
+#### Run 3 against nominal run 2
+
+Different realisation beginning at attempt 65.
+
+| Field | Run 3 | Nominal run 2 |
+| --- | --- | --- |
+| h | 3.083203869035189e-8 | 3.0832038690351876e-8 |
+
+| Endpoint SHA-256 prefix | Runs that share the endpoint |
+| --- | --- |
+| 0d1e2c654297 | port-2 |
+| 5851fe3ec03c | K1-core, K1-port |
+| 939b722dc8d2 | core, port-0 |
+| ea2a076133d7 | port-1 |
+| fe6e3fa00c5e | PC-M2 |
+
+#### Three calls to one executable
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| port-0 | 20801 | 13031 | 7765 | 5 | 4089130 | 0.95556986 | 0.000128783 | 0.044301352 | 0.95337691 | 1.125 | 0 | 0 |
+| port-1 | 20856 | 13058 | 7793 | 5 | 4074759 | 0.96099063 | 0.00051328115 | 0.038496086 | 0.96152742 | 1.125 | 2.1945608e-11 | 1.1586268e-11 |
+| port-2 | 20767 | 13015 | 7747 | 5 | 4116072 | 0.95417581 | 0.0005163289 | 0.045307861 | 0.95797101 | 1.125 | 3.8097416e-11 | 2.0661336e-11 |
+
+#### All distinct K0 endpoint groups
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| port-2 | 20767 | 13015 | 7747 | 5 | 4116072 | 0.95417581 | 0.0005163289 | 0.045307861 | 0.95797101 | 1.125 | 3.8097416e-11 | 2.0661336e-11 |
+| core | — | — | — | — | — | — | — | — | — | — | 0 | 0 |
+| port-0 | 20801 | 13031 | 7765 | 5 | 4089130 | 0.95556986 | 0.000128783 | 0.044301352 | 0.95337691 | 1.125 | 0 | 0 |
+| port-1 | 20856 | 13058 | 7793 | 5 | 4074759 | 0.96099063 | 0.00051328115 | 0.038496086 | 0.96152742 | 1.125 | 2.1945608e-11 | 1.1586268e-11 |
+| PC-M2 | 20802 | 13032 | 7765 | 5 | 3938296 | 0.96316806 | 0 | 0.036831938 | 0.96167699 | 1.125 | 2.7800445e-11 | 1.4251941e-11 |
+
+### 64-42-cn-0.0001-K0
+
+The three calls used lowering SHA-256 `6367fd8dd9e792d605120eea4cde213b459c590ef3aa5e1bc1560de4bbc35dbd`.
+
+S0.6 recorded the same stream SHA-256 on both calls, `a2b2f9b4b8d0f6924826685e979d4859fac0d7ab9c3eec0c8f322daac094683a`.
+
+| Environment | CPU | Python | JAX | jaxlib | NumPy | SciPy |
+| --- | --- | --- | --- | --- | --- | --- |
+| Frozen D1 | AMD EPYC 9V74 80-Core Processor | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+| Run 3 | AMD EPYC 7763 64-Core Processor | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+
+| Run | Status | Accepted | Rejected | Final time | Endpoint SHA-256 prefix | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| K1-core | 0 | 1559 | 1054 | 100 | c2d974312322 | 421.88831 |
+| K1-port | 0 | 1559 | 1054 | 100 | c2d974312322 | 446.25481 |
+| PC-M2 | 0 | 6360 | 6244 | 100 | 6f95342fe3fd | 987.2521 |
+| core | 0 | 5802 | 5642 | 100 | 0a49a14c10fd | 985.87303 |
+| port-0 | 0 | 5802 | 5642 | 100 | 0a49a14c10fd | 1094.477 |
+| port-1 | 0 | 5924 | 5773 | 100 | 40e9bc70b471 | 978.3487 |
+| port-2 | 0 | 5504 | 5319 | 100 | 67a9b7dcae5f | 1021.7408 |
+| repeat | 0 | 5802 | 5642 | 100 | 0a49a14c10fd | 1100.5372 |
+
+| Five-field comparison | Result |
+| --- | --- |
+| Run 1 against nominal run 2 | Equal |
+| K1 moljax against K1 port | Equal |
+
+#### Run 3 against frozen D1
+
+Different realisation beginning at attempt 57.
+
+| Field | Run 3 | Frozen D1 |
+| --- | --- | --- |
+| h | 0.0002599585110873461 | 0.0002599585110873462 |
+
+#### Run 3 against nominal run 2
+
+Different realisation beginning at attempt 13.
+
+| Field | Run 3 | Nominal run 2 |
+| --- | --- | --- |
+| h | 4.1291101297286427e-7 | 4.129110129728643e-7 |
+
+| Endpoint SHA-256 prefix | Runs that share the endpoint |
+| --- | --- |
+| 0a49a14c10fd | core, port-0, repeat |
+| 40e9bc70b471 | port-1 |
+| 67a9b7dcae5f | port-2 |
+| 6f95342fe3fd | PC-M2 |
+| c2d974312322 | K1-core, K1-port |
+
+#### Three calls to one executable
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| port-0 | 11444 | 5802 | 5638 | 4 | 4389066 | 0.42568287 | 0 | 0.57431713 | 0.99268668 | 1.125 | 0 | 0 |
+| port-1 | 11697 | 5924 | 5769 | 4 | 3991500 | 0.42503033 | 0.0005200208 | 0.57444964 | 0.99587552 | 1.125 | 1.4096364e-11 | 2.4459417e-11 |
+| port-2 | 10823 | 5504 | 5315 | 4 | 4115125 | 0.420508 | 0.0011288805 | 0.57836312 | 0.99388504 | 1.125 | 3.6888019e-12 | 9.2673602e-12 |
+
+#### All distinct K0 endpoint groups
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| core | — | — | — | — | — | — | — | — | — | — | 0 | 0 |
+| port-0 | 11444 | 5802 | 5638 | 4 | 4389066 | 0.42568287 | 0 | 0.57431713 | 0.99268668 | 1.125 | 0 | 0 |
+| port-1 | 11697 | 5924 | 5769 | 4 | 3991500 | 0.42503033 | 0.0005200208 | 0.57444964 | 0.99587552 | 1.125 | 1.4096364e-11 | 2.4459417e-11 |
+| port-2 | 10823 | 5504 | 5315 | 4 | 4115125 | 0.420508 | 0.0011288805 | 0.57836312 | 0.99388504 | 1.125 | 3.6888019e-12 | 9.2673602e-12 |
+| PC-M2 | 12604 | 6360 | 6240 | 4 | 4238293 | 0.43108974 | 0.030608974 | 0.53830128 | 0.99164345 | 1.125 | 1.8993046e-12 | 1.2291605e-11 |
+
+### 64-42-cn-1e-06-K0
+
+The three calls used lowering SHA-256 `649473773a60c3b623ab3a7c803ae0ee7c06b01e280eeca0a214c92580446f42`.
+
+| Environment | CPU | Python | JAX | jaxlib | NumPy | SciPy |
+| --- | --- | --- | --- | --- | --- | --- |
+| Frozen D1 | AMD EPYC 9V45 96-Core Processor | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+| Run 3 | AMD EPYC 7763 64-Core Processor | 3.12.3 | 0.11.2 | 0.11.2 | 2.5.4 | 1.18.1 |
+
+| Run | Status | Accepted | Rejected | Final time | Endpoint SHA-256 prefix | Seconds |
+| --- | --- | --- | --- | --- | --- | --- |
+| K1-core | 0 | 6754 | 991 | 100 | 1164d68ef7c0 | 542.16017 |
+| K1-port | 0 | 6754 | 991 | 100 | 1164d68ef7c0 | 575.0759 |
+| PC-M2 | 0 | 11150 | 5748 | 100 | a5d0519c0569 | 1092.5739 |
+| core | 0 | 10663 | 5224 | 100 | b019f1ed192b | 1105.6309 |
+| port-0 | 0 | 10663 | 5224 | 100 | b019f1ed192b | 1219.6765 |
+| port-1 | 0 | 11167 | 5767 | 100 | e981a26dacd6 | 1167.2946 |
+| port-2 | 0 | 11036 | 5626 | 100 | fa3bb916d5d0 | 1182.047 |
+
+| Five-field comparison | Result |
+| --- | --- |
+| Run 1 against nominal run 2 | Equal |
+| K1 moljax against K1 port | Equal |
+
+#### Run 3 against frozen D1
+
+Different realisation beginning at attempt 4,118.
+
+| Field | Run 3 | Frozen D1 |
+| --- | --- | --- |
+| h | 0.00007963154513839882 | 0.00007963154513839301 |
+
+#### Run 3 against nominal run 2
+
+Different realisation beginning at attempt 13.
+
+| Field | Run 3 | Nominal run 2 |
+| --- | --- | --- |
+| h | 1.7714441019738045e-8 | 1.7714441019738042e-8 |
+
+| Endpoint SHA-256 prefix | Runs that share the endpoint |
+| --- | --- |
+| 1164d68ef7c0 | K1-core, K1-port |
+| a5d0519c0569 | PC-M2 |
+| b019f1ed192b | core, port-0 |
+| e981a26dacd6 | port-1 |
+| fa3bb916d5d0 | port-2 |
+
+#### Three calls to one executable
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| port-0 | 15887 | 10663 | 5219 | 5 | 4368740 | 0.41598007 | 0 | 0.58401993 | 0.98788385 | 1.125 | 0 | 0 |
+| port-1 | 16934 | 11167 | 5762 | 5 | 4282123 | 0.42919125 | 0.0003471017 | 0.57046165 | 0.99284504 | 1.125 | 5.2033375e-12 | 8.4113513e-12 |
+| port-2 | 16662 | 11036 | 5621 | 5 | 4346351 | 0.42376801 | 0.0048034158 | 0.57142857 | 0.99344136 | 1.125 | 1.9307534e-11 | 1.7434462e-11 |
+
+#### All distinct K0 endpoint groups
+
+| Run | Attempts | Accepted | S | E | JVPs | S_aux share | S_pri share | S_both share | Gap-1 share | Median anchor ratio | Endpoint u | Endpoint v |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| PC-M2 | 16898 | 11150 | 5743 | 5 | 4195878 | 0.42782518 | 0.0036566255 | 0.5685182 | 0.9945314 | 1.125 | 5.5186791e-12 | 1.3304222e-11 |
+| core | — | — | — | — | — | — | — | — | — | — | 0 | 0 |
+| port-0 | 15887 | 10663 | 5219 | 5 | 4368740 | 0.41598007 | 0 | 0.58401993 | 0.98788385 | 1.125 | 0 | 0 |
+| port-1 | 16934 | 11167 | 5762 | 5 | 4282123 | 0.42919125 | 0.0003471017 | 0.57046165 | 0.99284504 | 1.125 | 5.2033375e-12 | 8.4113513e-12 |
+| port-2 | 16662 | 11036 | 5621 | 5 | 4346351 | 0.42376801 | 0.0048034158 | 0.57142857 | 0.99344136 | 1.125 | 1.9307534e-11 | 1.7434462e-11 |
+
+### Report-only pre-hook comparison
+
+| Port stream | Attempts | Exact matches | Mismatches |
+| --- | --- | --- | --- |
+| 64-42-bdf2-0.0001-K0/K1-port | 2193 | 2171 | 22 |
+| 64-42-bdf2-0.0001-K0/port-0 | 16088 | 16055 | 33 |
+| 64-42-bdf2-0.0001-K0/port-1 | 15563 | 15520 | 43 |
+| 64-42-bdf2-0.0001-K0/port-2 | 15409 | 15373 | 36 |
+| 64-42-bdf2-1e-06-K0/K1-port | 7709 | 7348 | 361 |
+| 64-42-bdf2-1e-06-K0/port-0 | 20801 | 20427 | 374 |
+| 64-42-bdf2-1e-06-K0/port-1 | 20856 | 20452 | 404 |
+| 64-42-bdf2-1e-06-K0/port-2 | 20767 | 20406 | 361 |
+| 64-42-cn-0.0001-K0/K1-port | 2613 | 2583 | 30 |
+| 64-42-cn-0.0001-K0/port-0 | 11444 | 11406 | 38 |
+| 64-42-cn-0.0001-K0/port-1 | 11697 | 11644 | 53 |
+| 64-42-cn-0.0001-K0/port-2 | 10823 | 10765 | 58 |
+| 64-42-cn-0.0001-K0/repeat | 11444 | 11406 | 38 |
+| 64-42-cn-1e-06-K0/K1-port | 7745 | 7386 | 359 |
+| 64-42-cn-1e-06-K0/port-0 | 15887 | 15532 | 355 |
+| 64-42-cn-1e-06-K0/port-1 | 16934 | 16547 | 387 |
+| 64-42-cn-1e-06-K0/port-2 | 16662 | 16266 | 396 |
+
+The hosted analysis records each mismatch. Its JSON has SHA-256 `09c83525d2e7648bec8557831a3b4bc7c61855d88c26058e5b71a1543927dbef`.
