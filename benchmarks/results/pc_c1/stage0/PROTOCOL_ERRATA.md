@@ -21,3 +21,9 @@ The logged values are adjacent binary64 numbers, `0x1.196ae76fe055cp+6` and `0x1
 > If every context gives one value, the harnesses must differ in input or code at this point. Then STOP: that is a port defect proper.
 
 Equality in the four D1 contexts would show that those evaluations did not reproduce a context-dependent difference. It would leave the cause of the original discrepancy open. The registered STOP still applies.
+
+## Amendment A4 revision 1
+
+> The same harness and the same cell already gave more than one realization within PC-M2's own records (D1 against D4).
+
+PC-M2 D1 and D4 use the same harness, system, grid, method, tolerance and seed. The worker sets `PIDParams.dt_max` from D, so the caps are 1 and 4 respectively. The D4 record corroborates the replay's counts and endpoint. The comparison between records with the D1 cap uses the frozen D1 stream and the A3 replay. This clarification changes no A4 run or gate.
