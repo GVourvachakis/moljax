@@ -1,0 +1,148 @@
+name: PC-C1 Stage 0 waves 2 and 3
+
+on:
+  push:
+    branches: [run/pc-c1-stage0]
+    paths:
+      - .github/workflows/pc-c1-a4-measurements.yml
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  baseline_64_42:
+    if: github.repository == 'GVourvachakis/moljax'
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [cn, bdf2]
+        rtol: ['1e-4', '1e-6']
+        nk: [K0, K1]
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: baseline
+      size: 64
+      seed: 42
+      method: ${{ matrix.method }}
+      rtol: ${{ matrix.rtol }}
+      nk: ${{ matrix.nk }}
+
+  baseline_64_43:
+    if: github.repository == 'GVourvachakis/moljax'
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [cn, bdf2]
+        rtol: ['1e-4', '1e-6']
+        nk: [K0]
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: baseline
+      size: 64
+      seed: 43
+      method: ${{ matrix.method }}
+      rtol: ${{ matrix.rtol }}
+      nk: ${{ matrix.nk }}
+
+  baseline_64_44:
+    if: github.repository == 'GVourvachakis/moljax'
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [cn, bdf2]
+        rtol: ['1e-4', '1e-6']
+        nk: [K0]
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: baseline
+      size: 64
+      seed: 44
+      method: ${{ matrix.method }}
+      rtol: ${{ matrix.rtol }}
+      nk: ${{ matrix.nk }}
+
+  baseline_128_42:
+    if: github.repository == 'GVourvachakis/moljax'
+    strategy:
+      fail-fast: false
+      matrix:
+        method: [cn, bdf2]
+        rtol: ['1e-4', '1e-6']
+        nk: [K0, K1]
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: baseline
+      size: 128
+      seed: 42
+      method: ${{ matrix.method }}
+      rtol: ${{ matrix.rtol }}
+      nk: ${{ matrix.nk }}
+
+  coarse_64_42:
+    if: github.repository == 'GVourvachakis/moljax'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: coarse
+      size: 64
+      seed: 42
+
+  coarse_64_43:
+    if: github.repository == 'GVourvachakis/moljax'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: coarse
+      size: 64
+      seed: 43
+
+  coarse_64_44:
+    if: github.repository == 'GVourvachakis/moljax'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: coarse
+      size: 64
+      seed: 44
+
+  coarse_128_42:
+    if: github.repository == 'GVourvachakis/moljax'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: coarse
+      size: 128
+      seed: 42
+
+  fine_64_42:
+    needs: [coarse_64_42, baseline_64_42]
+    if: always() && !cancelled() && needs.coarse_64_42.result == 'success'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: fine
+      size: 64
+      seed: 42
+
+  fine_64_43:
+    needs: [coarse_64_43, baseline_64_43]
+    if: always() && !cancelled() && needs.coarse_64_43.result == 'success'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: fine
+      size: 64
+      seed: 43
+
+  fine_64_44:
+    needs: [coarse_64_44, baseline_64_44]
+    if: always() && !cancelled() && needs.coarse_64_44.result == 'success'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: fine
+      size: 64
+      seed: 44
+
+  fine_128_42:
+    needs: [coarse_128_42, baseline_128_42]
+    if: always() && !cancelled() && needs.coarse_128_42.result == 'success'
+    uses: ./.github/workflows/pc-c1-stage0-cell.yml
+    with:
+      phase: fine
+      size: 128
+      seed: 42
