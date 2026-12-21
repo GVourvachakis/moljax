@@ -1,0 +1,348 @@
+{
+  "amendment": "A4 revision 1",
+  "fidelity_workflow_run": "50713343962",
+  "waves_workflow_run": "50727216354",
+  "wave_workflow_commit": "f236d0f4a9a8b817f47970fd92cd9ba1a915cb00",
+  "wave_workflow_conclusion": "success",
+  "passed": true,
+  "cells": {
+    "64-42-bdf2-0.0001-K0": {
+      "G2": {
+        "applicable": false
+      },
+      "G4": {
+        "compiled_calls": 3,
+        "lowered_sha256": [
+          "59bf3182ca3051dbe79c574c698781e7aa0d93acd75706fd8f9ffb5980f52f45",
+          "59bf3182ca3051dbe79c574c698781e7aa0d93acd75706fd8f9ffb5980f52f45",
+          "59bf3182ca3051dbe79c574c698781e7aa0d93acd75706fd8f9ffb5980f52f45"
+        ],
+        "passed": true,
+        "python_float_dt0": [
+          0.01,
+          0.010000000000000002,
+          0.010000000000000004
+        ]
+      }
+    },
+    "64-42-bdf2-1e-06-K0": {
+      "G2": {
+        "applicable": false
+      },
+      "G4": {
+        "compiled_calls": 3,
+        "lowered_sha256": [
+          "0869f0eeaedc74e28c03edc4272bd89e65c9d9f05aa1d1731192e858eb4c5336",
+          "0869f0eeaedc74e28c03edc4272bd89e65c9d9f05aa1d1731192e858eb4c5336",
+          "0869f0eeaedc74e28c03edc4272bd89e65c9d9f05aa1d1731192e858eb4c5336"
+        ],
+        "passed": true,
+        "python_float_dt0": [
+          0.01,
+          0.010000000000000002,
+          0.010000000000000004
+        ]
+      }
+    },
+    "64-42-cn-0.0001-K0": {
+      "G2": {
+        "passed": true,
+        "port_sha256": "a2b2f9b4b8d0f6924826685e979d4859fac0d7ab9c3eec0c8f322daac094683a",
+        "repeat_sha256": "a2b2f9b4b8d0f6924826685e979d4859fac0d7ab9c3eec0c8f322daac094683a"
+      },
+      "G4": {
+        "compiled_calls": 3,
+        "lowered_sha256": [
+          "6367fd8dd9e792d605120eea4cde213b459c590ef3aa5e1bc1560de4bbc35dbd",
+          "6367fd8dd9e792d605120eea4cde213b459c590ef3aa5e1bc1560de4bbc35dbd",
+          "6367fd8dd9e792d605120eea4cde213b459c590ef3aa5e1bc1560de4bbc35dbd"
+        ],
+        "passed": true,
+        "python_float_dt0": [
+          0.01,
+          0.010000000000000002,
+          0.010000000000000004
+        ]
+      }
+    },
+    "64-42-cn-1e-06-K0": {
+      "G2": {
+        "applicable": false
+      },
+      "G4": {
+        "compiled_calls": 3,
+        "lowered_sha256": [
+          "649473773a60c3b623ab3a7c803ae0ee7c06b01e280eeca0a214c92580446f42",
+          "649473773a60c3b623ab3a7c803ae0ee7c06b01e280eeca0a214c92580446f42",
+          "649473773a60c3b623ab3a7c803ae0ee7c06b01e280eeca0a214c92580446f42"
+        ],
+        "passed": true,
+        "python_float_dt0": [
+          0.01,
+          0.010000000000000002,
+          0.010000000000000004
+        ]
+      }
+    }
+  },
+  "jobs": {
+    "coarse_64_43 / cell": {
+      "name": "coarse_64_43 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699389",
+      "wall_seconds": 153,
+      "step_seconds": 122
+    },
+    "baseline_64_42 (bdf2, 1e-4, K1) / cell": {
+      "name": "baseline_64_42 (bdf2, 1e-4, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699889",
+      "wall_seconds": 169,
+      "step_seconds": 145
+    },
+    "baseline_64_43 (bdf2, 1e-6, K0) / cell": {
+      "name": "baseline_64_43 (bdf2, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699896",
+      "wall_seconds": 801,
+      "step_seconds": 771
+    },
+    "baseline_64_43 (cn, 1e-6, K0) / cell": {
+      "name": "baseline_64_43 (cn, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699927",
+      "wall_seconds": 977,
+      "step_seconds": 947
+    },
+    "baseline_64_44 (cn, 1e-4, K0) / cell": {
+      "name": "baseline_64_44 (cn, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699950",
+      "wall_seconds": 825,
+      "step_seconds": 795
+    },
+    "baseline_64_43 (cn, 1e-4, K0) / cell": {
+      "name": "baseline_64_43 (cn, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699955",
+      "wall_seconds": 707,
+      "step_seconds": 681
+    },
+    "coarse_64_44 / cell": {
+      "name": "coarse_64_44 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699956",
+      "wall_seconds": 151,
+      "step_seconds": 121
+    },
+    "baseline_64_44 (bdf2, 1e-4, K0) / cell": {
+      "name": "baseline_64_44 (bdf2, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699959",
+      "wall_seconds": 799,
+      "step_seconds": 769
+    },
+    "baseline_64_43 (bdf2, 1e-4, K0) / cell": {
+      "name": "baseline_64_43 (bdf2, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699974",
+      "wall_seconds": 1618,
+      "step_seconds": 1591
+    },
+    "baseline_64_42 (cn, 1e-4, K0) / cell": {
+      "name": "baseline_64_42 (cn, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699975",
+      "wall_seconds": 815,
+      "step_seconds": 787
+    },
+    "baseline_64_44 (cn, 1e-6, K0) / cell": {
+      "name": "baseline_64_44 (cn, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699978",
+      "wall_seconds": 846,
+      "step_seconds": 820
+    },
+    "baseline_64_42 (cn, 1e-6, K0) / cell": {
+      "name": "baseline_64_42 (cn, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532699986",
+      "wall_seconds": 943,
+      "step_seconds": 916
+    },
+    "baseline_64_44 (bdf2, 1e-6, K0) / cell": {
+      "name": "baseline_64_44 (bdf2, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700003",
+      "wall_seconds": 769,
+      "step_seconds": 741
+    },
+    "baseline_64_42 (cn, 1e-6, K1) / cell": {
+      "name": "baseline_64_42 (cn, 1e-6, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700008",
+      "wall_seconds": 409,
+      "step_seconds": 385
+    },
+    "baseline_64_42 (bdf2, 1e-4, K0) / cell": {
+      "name": "baseline_64_42 (bdf2, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700054",
+      "wall_seconds": 1110,
+      "step_seconds": 1077
+    },
+    "baseline_128_42 (cn, 1e-4, K1) / cell": {
+      "name": "baseline_128_42 (cn, 1e-4, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700110",
+      "wall_seconds": 1123,
+      "step_seconds": 1091
+    },
+    "baseline_64_42 (bdf2, 1e-6, K0) / cell": {
+      "name": "baseline_64_42 (bdf2, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700145",
+      "wall_seconds": 1087,
+      "step_seconds": 1060
+    },
+    "baseline_64_42 (cn, 1e-4, K1) / cell": {
+      "name": "baseline_64_42 (cn, 1e-4, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700243",
+      "wall_seconds": 440,
+      "step_seconds": 415
+    },
+    "coarse_64_42 / cell": {
+      "name": "coarse_64_42 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700252",
+      "wall_seconds": 151,
+      "step_seconds": 123
+    },
+    "baseline_128_42 (cn, 1e-6, K0) / cell": {
+      "name": "baseline_128_42 (cn, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700259",
+      "wall_seconds": 3485,
+      "step_seconds": 3451
+    },
+    "baseline_128_42 (cn, 1e-6, K1) / cell": {
+      "name": "baseline_128_42 (cn, 1e-6, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700268",
+      "wall_seconds": 2203,
+      "step_seconds": 2172
+    },
+    "baseline_128_42 (cn, 1e-4, K0) / cell": {
+      "name": "baseline_128_42 (cn, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700286",
+      "wall_seconds": 5301,
+      "step_seconds": 5272
+    },
+    "baseline_128_42 (bdf2, 1e-6, K1) / cell": {
+      "name": "baseline_128_42 (bdf2, 1e-6, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700306",
+      "wall_seconds": 464,
+      "step_seconds": 437
+    },
+    "coarse_128_42 / cell": {
+      "name": "coarse_128_42 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700318",
+      "wall_seconds": 400,
+      "step_seconds": 372
+    },
+    "baseline_64_42 (bdf2, 1e-6, K1) / cell": {
+      "name": "baseline_64_42 (bdf2, 1e-6, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700368",
+      "wall_seconds": 530,
+      "step_seconds": 500
+    },
+    "baseline_128_42 (bdf2, 1e-4, K1) / cell": {
+      "name": "baseline_128_42 (bdf2, 1e-4, K1) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700406",
+      "wall_seconds": 691,
+      "step_seconds": 664
+    },
+    "baseline_128_42 (bdf2, 1e-4, K0) / cell": {
+      "name": "baseline_128_42 (bdf2, 1e-4, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700453",
+      "wall_seconds": 3388,
+      "step_seconds": 3362
+    },
+    "baseline_128_42 (bdf2, 1e-6, K0) / cell": {
+      "name": "baseline_128_42 (bdf2, 1e-6, K0) / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156532700587",
+      "wall_seconds": 1963,
+      "step_seconds": 1934
+    },
+    "fine_64_44 / cell": {
+      "name": "fine_64_44 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156538020184",
+      "wall_seconds": 216,
+      "step_seconds": 188
+    },
+    "fine_64_43 / cell": {
+      "name": "fine_64_43 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156542717193",
+      "wall_seconds": 161,
+      "step_seconds": 138
+    },
+    "fine_64_42 / cell": {
+      "name": "fine_64_42 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156543010251",
+      "wall_seconds": 169,
+      "step_seconds": 144
+    },
+    "fine_128_42 / cell": {
+      "name": "fine_128_42 / cell",
+      "conclusion": "success",
+      "url": "https://github.com/GVourvachakis/moljax/actions/runs/50727216354/job/156566278929",
+      "wall_seconds": 790,
+      "step_seconds": 762
+    }
+  },
+  "artifact_manifest_sha256": {
+    "pc-c1-b-128-42-bdf2-1e-4-K0": "829cdd04b1c812be532e344db98deaabd754d89e6d13e0605241a5f2cf275ec9",
+    "pc-c1-b-128-42-bdf2-1e-4-K1": "40016089ce9c3a975aa39e48250dc459e13ce16229f184181206d4a17806b856",
+    "pc-c1-b-128-42-bdf2-1e-6-K0": "2ec3091209b29655ef158a2fea0292524795d05144cff2061becdfa9f3110bc0",
+    "pc-c1-b-128-42-bdf2-1e-6-K1": "64de484dfba8c26548716e8e1b7613ef7b86c13a29d1171423582db497bc2622",
+    "pc-c1-b-128-42-cn-1e-4-K0": "44ed315ec670584aa6c0d5ad23e065d5d8e496e065132748d3a126ac4397e4e0",
+    "pc-c1-b-128-42-cn-1e-4-K1": "ba2116770602c13bcbf97e651ef4118dd38944c3fdb2d3ecd933579871a58987",
+    "pc-c1-b-128-42-cn-1e-6-K0": "74607b1e019d39f168c65b71a2c812f8c36d9f118267caa38d36cb4b4b44af13",
+    "pc-c1-b-128-42-cn-1e-6-K1": "fffcfa5b01f70a09e462afd5d45ff1f488e574e7122cc9f16143b66e89402cb7",
+    "pc-c1-b-64-42-bdf2-1e-4-K0": "ad4a5cc36630f7a0b2737749d9c0fffd689677a3ac143fd86d2c173b05d2aff2",
+    "pc-c1-b-64-42-bdf2-1e-4-K1": "0a9315b62390d13f99dbc24b6a0dcbf1757fede049dde3a158045899e27fbfc7",
+    "pc-c1-b-64-42-bdf2-1e-6-K0": "1b1c702690c219bb79e037f29fba9acf7298af13c6fe487e83b6b8b10370417d",
+    "pc-c1-b-64-42-bdf2-1e-6-K1": "c11964b5cafea24111d1d951a6e73e65b61ab11876db285f56fac9b579820013",
+    "pc-c1-b-64-42-cn-1e-4-K0": "c93230ae9aacc41bfca8ffcb944184306c827eade1e54dc5d9700aaf5646b896",
+    "pc-c1-b-64-42-cn-1e-4-K1": "d42ff1b8fe462fa2a723b71b59c09e98dafb8798ab1ea260e46de2c88855ea46",
+    "pc-c1-b-64-42-cn-1e-6-K0": "76d06bd1ed060a2bbe0be9cb12c00100af9f50012ff374cac93fac78b9ec23e3",
+    "pc-c1-b-64-42-cn-1e-6-K1": "8ba57b7387717103af72acfdebaf5792d5074f0fd4c03aecfee5e40a276c6eaf",
+    "pc-c1-b-64-43-bdf2-1e-4-K0": "5b7de456a6ffa65bbda3392f9e0b22890bf03dc7fce8b3feed6852bd7691f230",
+    "pc-c1-b-64-43-bdf2-1e-6-K0": "0133748e533dcb978f4a2d885fb4351e5679ac468a7ce6507efa761add0d0587",
+    "pc-c1-b-64-43-cn-1e-4-K0": "869d2a401f789b586f393fbe18af005bc81cfa6f6865388cfa7fe8796d633d38",
+    "pc-c1-b-64-43-cn-1e-6-K0": "e295094a6e118304e251efd10e8506fd964b7a31bb8eaea944ff0b072ede83cc",
+    "pc-c1-b-64-44-bdf2-1e-4-K0": "d5171a3b73e1d42ed3977379d6737e7410542588dd97a8c5d71dac8c4d740ce9",
+    "pc-c1-b-64-44-bdf2-1e-6-K0": "8b6733cd9e74d133f3834d2a6ac3cd19be2e61e7c91c4c5126b32e6d82484a1e",
+    "pc-c1-b-64-44-cn-1e-4-K0": "f44a5573bc9b5456a5c822b5f9187d8ade09792aa089e886dbe01520a0554376",
+    "pc-c1-b-64-44-cn-1e-6-K0": "b9a959a7aa23040db2e06d4d767f766203ede58d0bccff0386f60f5cc14773b9",
+    "pc-c1-ref-128-42-coarse": "d5e272231e3e9aa899b28196f8bd71828fd585d1b25ebda277d0f7d243cf66d0",
+    "pc-c1-ref-128-42-fine": "ad2d121ca7ebc48caed4b7187444b491a7a79d192272613c8f89699b24794792",
+    "pc-c1-ref-64-42-coarse": "1313ffe574d3ae3a5627ab5b5f7165279e247c873bd915370945aefddc1df481",
+    "pc-c1-ref-64-42-fine": "317effee3e1adc4ead147eee5ae43886fa53dfde5318858b21995c500272753c",
+    "pc-c1-ref-64-43-coarse": "68f83f9ef63af10a7c84dc223abe530d52b41bb41ccb771e581c18449bdd7b7a",
+    "pc-c1-ref-64-43-fine": "095819db89da29375dff9184fd0d47f9020421c4c116e04614fa65ace6e05a3c",
+    "pc-c1-ref-64-44-coarse": "731c4c9a0e4e432b0b384592d8d6a6b7493f908a61e342b4f18fd910df447109",
+    "pc-c1-ref-64-44-fine": "d49674bdc74136f4b7e2b72881a404b07b665f8dfa645aafa3c25f3630d3da93"
+  }
+}
