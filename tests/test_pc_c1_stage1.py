@@ -1,6 +1,7 @@
 """Stage 1 planning, instrument pass-through and outcome rules."""
 
 import math
+from types import SimpleNamespace
 
 import jax
 import jax.numpy as jnp
@@ -63,7 +64,7 @@ def test_entry_point_passes_only_registered_static_changes(tmp_path, name):
 
     port.build_driver = capture
     pid = Cell(8, "cn", 1e-4).pid()
-    port.build(None, "cn", 64, 64, pid, None, None, None, instruments=True)
+    port.build(SimpleNamespace(grid=None), "cn", 64, 64, pid, None, None, None, instruments=True)
     assert observed["pid"].dt_max == cap
     assert observed["pid"].rtol == pid.rtol
     assert observed["kwargs"] == (
@@ -106,8 +107,11 @@ def test_carry_compares_coarse_against_fine_on_a_manufactured_problem():
     expected_fine = (1 + (end - start) / (2 * count)) ** (2 * count)
     assert float(fine["u"]) == pytest.approx(expected_fine)
     expected_check = abs(expected_coarse - expected_fine) / expected_fine
-    assert checks["u"] == pytest.approx(expected_check, abs=1e-15)
-    assert checks["v"] == pytest.approx(expected_check, abs=1e-15)
+    # Each difference subtracts two state values near one, so price the
+    # roundoff in state units rather than in units of their difference.
+    state_roundoff = 16 * math.ulp(1.0)
+    assert checks["u"] == pytest.approx(expected_check, abs=state_roundoff)
+    assert checks["v"] == pytest.approx(expected_check, abs=state_roundoff)
 
 
 def test_bind_counts_and_terminal_exclusion():
