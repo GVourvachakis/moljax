@@ -27,3 +27,11 @@ Equality in the four D1 contexts would show that those evaluations did not repro
 > The same harness and the same cell already gave more than one realization within PC-M2's own records (D1 against D4).
 
 PC-M2 D1 and D4 use the same harness, system, grid, method, tolerance and seed. The worker sets `PIDParams.dt_max` from D, so the caps are 1 and 4 respectively. The D4 record corroborates the replay's counts and endpoint. The comparison between records with the D1 cap uses the frozen D1 stream and the A3 replay. This clarification changes no A4 run or gate.
+
+## Amendment A5 revision 1
+
+> ‖u(50) − u(T)‖ is at most 8.99e-11;
+>
+> ‖F(u(100))‖ is 4.23e-9 to 3.37e-8.
+
+The maxima in `reference.json` are 8.990919738246996e-11 and 3.3719209298282556e-8 respectively. At the stated precision, the upper bounds are 9.00e-11 and 3.38e-8. These are descriptive values from Stage 0.
