@@ -1,0 +1,102 @@
+{
+  "base": "228a184c62e329b240eac12ea026ea1e4ad768c7",
+  "fixture": {
+    "diagonal": [
+      0.25,
+      0.75,
+      1.25,
+      1.75,
+      2.25,
+      2.75
+    ],
+    "masked_forward_component": 0,
+    "value": "nan"
+  },
+  "versions": {
+    "jax": "0.11.2",
+    "jaxlib": "0.11.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "rows": [
+    {
+      "steps": 1,
+      "sigma_min": {
+        "returned": {
+          "estimate": "nan",
+          "squared_rayleigh_quotient": "nan",
+          "normal_residual_norm": "nan",
+          "converged": false,
+          "solver": "normal_arnoldi",
+          "arnoldi_steps": 1
+        }
+      },
+      "ritz": {
+        "returned": {
+          "values": [
+            [
+              "nan",
+              "nan"
+            ]
+          ],
+          "completed_steps": 1
+        }
+      },
+      "path_arnoldi_origin": {
+        "returned": {
+          "certified": false,
+          "provisional": true,
+          "verdict": "unresolved",
+          "reason": "the sparse path test exhausted its matrix-free evaluation budget",
+          "epsilon_zero_estimate": "nan",
+          "eps_connect_path_upper": null,
+          "sampled_path_maximum": "inf",
+          "lipschitz_path_upper": "inf",
+          "sigma_min_evaluations": 12
+        }
+      },
+      "path_certification_prerequisites": {
+        "raised": "ValueError",
+        "message": "matrix-free adjoint failed the inner-product check"
+      }
+    },
+    {
+      "steps": 4,
+      "sigma_min": {
+        "raised": "LinAlgError",
+        "message": "Eigenvalues did not converge"
+      },
+      "ritz": {
+        "returned": {
+          "values": [
+            [
+              "nan",
+              "nan"
+            ],
+            [
+              "nan",
+              "nan"
+            ],
+            [
+              "nan",
+              "nan"
+            ],
+            [
+              "nan",
+              "nan"
+            ]
+          ],
+          "completed_steps": 4
+        }
+      },
+      "path_arnoldi_origin": {
+        "raised": "LinAlgError",
+        "message": "Eigenvalues did not converge"
+      },
+      "path_certification_prerequisites": {
+        "raised": "ValueError",
+        "message": "matrix-free adjoint failed the inner-product check"
+      }
+    }
+  ]
+}
