@@ -1,0 +1,62 @@
+name: Tau blend residual option invariance
+
+on:
+  push:
+    branches: [run/tau-blend-residual-invariance]
+    paths: [.github/workflows/tau-blend-residual-invariance.yml]
+
+permissions:
+  contents: write
+
+env:
+  ESTIMATOR_COMMIT: 840e6a4e33cbaf280a86014b520b996b0936cca2
+  JAX_ENABLE_X64: 'true'
+  JAX_PLATFORMS: cpu
+  PYTHONDONTWRITEBYTECODE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  compare:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1 pytest==8.4.2
+      - name: Check both residual settings on the exact estimator tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          tree="$RUNNER_TEMP/estimator"
+          git init -q "$tree"
+          git -C "$tree" fetch -q --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$ESTIMATOR_COMMIT"
+          git -C "$tree" checkout -q --detach FETCH_HEAD
+          test "$(git -C "$tree" rev-parse HEAD)" = "$ESTIMATOR_COMMIT"
+          checker="$GITHUB_WORKSPACE/.github/tau-blend-residual/check.py"
+          (
+            cd "$tree"
+            export PYTHONPATH="$tree:$tree/benchmarks"
+            python -u "$checker" on "$RUNNER_TEMP/on.json"
+            python -u "$checker" off "$RUNNER_TEMP/off.json"
+            test -z "$(git status --porcelain -- benchmarks/results)"
+          )
+          python "$checker" compare tau-blend-residual-invariance.json --on "$RUNNER_TEMP/on.json" --off "$RUNNER_TEMP/off.json"
+      - name: Publish comparison
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tau-blend-residual-invariance.json
+          git commit -m 'test: record the tau-blend residual option invariance check'
+          git push origin "HEAD:$GITHUB_REF"
+          git fetch origin run/tau-blend-residual-invariance
+          read -r ahead behind < <(git rev-list --left-right --count HEAD...FETCH_HEAD)
+          test "$ahead $behind" = "0 0"
+          jq -e '.status == "pass"' tau-blend-residual-invariance.json
