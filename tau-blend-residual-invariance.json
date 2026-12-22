@@ -1,0 +1,446 @@
+{
+  "status": "stop",
+  "run_id": "51167357289",
+  "commit": "840e6a4e33cbaf280a86014b520b996b0936cca2",
+  "wall_seconds": 290.61413968200003,
+  "comparisons": {
+    "archive/0": {
+      "calls": 24,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "archive/1": {
+      "calls": 101,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "archive/2": {
+      "calls": 101,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "archive/3": {
+      "calls": 20,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_arnoldi_reports_every_operator_application[10-breakdown]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_arnoldi_reports_every_operator_application[10-normal]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_arnoldi_reports_every_operator_application[2-normal]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_arnoldi_reports_every_operator_application[5-normal]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_arnoldi_reports_every_operator_application[5-propack_fallback]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_exact_spectrum_paths_give_qualitative_certificate_without_rate": {
+      "calls": 3,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_matrix_free_sigma_min_matches_dense_diagonal_value": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_near_zero_separated_spectrum_is_not_certified": {
+      "calls": 3,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_norm_scale_at_dense_norm_keeps_guarded_path_value[(-0.5+0.25j)]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_norm_scale_at_dense_norm_keeps_guarded_path_value[0j]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_operator_norm_reports_applications_on_each_exit[0.0-2]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_operator_norm_reports_applications_on_each_exit[1.0-48]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_origin_propack_budget_abstains_on_nonnormal_operator": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_pavlovs_truncated_diagonal_is_not_relatively_converged": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_reduced_ritz_mode_is_explicitly_provisional": {
+      "calls": 9,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_robust_refinement_is_matrix_free_and_matches_dense": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_runtime_records_ritz_applications[False-12-48]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_runtime_records_ritz_applications[True-1-4]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_shifted_norm_avoids_cancellation_in_normal_rayleigh_quotient": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_shifted_norm_scale_is_checked_only_in_guarded_paths[False]": {
+      "calls": 2,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_shifted_norm_scale_is_checked_only_in_guarded_paths[True]": {
+      "calls": 2,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_tiny_distinct_shifts_do_not_share_cache_entries": {
+      "calls": 3,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_truncated_arnoldi_does_not_claim_converged": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_truncated_nonnormal_estimate_remains_an_upper_bound": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_well_separated_diagonal_is_relatively_converged[False]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_pseudospectral_criterion_matrix_free.py::test_well_separated_diagonal_is_relatively_converged[True]": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_tau_blend_origin_budget.py::test_default_origin_budget_abstains_on_large_nonnormal_operator": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_tau_blend_origin_budget.py::test_pme_archive_with_default_origin_budget[0]": {
+      "calls": 24,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_tau_blend_origin_budget.py::test_pme_archive_with_default_origin_budget[1]": {
+      "calls": 101,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_tau_blend_origin_budget.py::test_pme_archive_with_default_origin_budget[2]": {
+      "calls": 101,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_tau_blend_origin_budget.py::test_pme_archive_with_default_origin_budget[3]": {
+      "calls": 20,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    },
+    "tests/test_tau_blend_origin_budget.py::test_propack_maxiter_is_independent_of_budget": {
+      "calls": 1,
+      "bit_identical": true,
+      "expected_application_deltas": true
+    }
+  },
+  "mismatches": [],
+  "archived_count_check": false,
+  "archive_replay_mismatches": [
+    [
+      0,
+      "fully_matrix_free_runtime_estimate",
+      "sampled_path_maximum",
+      0.8700104890325626,
+      0.8700104890325625
+    ],
+    [
+      1,
+      "exact_spectrum_sparse_paths",
+      "sampled_path_maximum",
+      0.057984617701331925,
+      0.057984617701331884
+    ],
+    [
+      1,
+      "exact_spectrum_sparse_paths",
+      "lipschitz_path_upper",
+      0.06512355697340905,
+      0.06512355697340903
+    ],
+    [
+      1,
+      "fully_matrix_free_runtime_estimate",
+      "eps_connect_path_upper",
+      0.10347387767081836,
+      0.10347387767081834
+    ],
+    [
+      1,
+      "fully_matrix_free_runtime_estimate",
+      "sampled_path_maximum",
+      0.04155055886650154,
+      0.04155055886650151
+    ],
+    [
+      1,
+      "fully_matrix_free_runtime_estimate",
+      "lipschitz_path_upper",
+      0.10341668101472373,
+      0.10341668101472377
+    ],
+    [
+      2,
+      "exact_spectrum_sparse_paths",
+      "sampled_path_maximum",
+      0.06439134120475482,
+      0.06439134120475472
+    ],
+    [
+      2,
+      "exact_spectrum_sparse_paths",
+      "lipschitz_path_upper",
+      0.08623901807028729,
+      0.08623901807028733
+    ],
+    [
+      2,
+      "fully_matrix_free_runtime_estimate",
+      "sampled_path_maximum",
+      0.07103680358031997,
+      0.07103680358031995
+    ],
+    [
+      2,
+      "fully_matrix_free_runtime_estimate",
+      "lipschitz_path_upper",
+      0.18069837987298173,
+      0.18069837987298193
+    ],
+    [
+      3,
+      "fully_matrix_free_runtime_estimate",
+      "sampled_path_maximum",
+      1.8230426696448276,
+      1.823042669644827
+    ],
+    [
+      3,
+      "fully_matrix_free_runtime_estimate",
+      "lipschitz_path_upper",
+      6.402244586551555,
+      6.4022445865515545
+    ]
+  ],
+  "archive_counts": {
+    "on": [
+      {
+        "m": 2,
+        "method": "tau_blend",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 2642,
+            "forward_adjoint_pairs": 1320,
+            "sigma_min_evaluations": 6,
+            "origin_propack_operator_applications": 1030
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 4894,
+            "forward_adjoint_pairs": 2446,
+            "sigma_min_evaluations": 13,
+            "origin_propack_operator_applications": 1030,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 48
+          }
+        }
+      },
+      {
+        "m": 4,
+        "method": "tau_blend",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 16345,
+            "forward_adjoint_pairs": 8086,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1209
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 16349,
+            "forward_adjoint_pairs": 8081,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1215,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 48
+          }
+        }
+      },
+      {
+        "m": 8,
+        "method": "tau_blend",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 16353,
+            "forward_adjoint_pairs": 8082,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1217
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 16351,
+            "forward_adjoint_pairs": 8081,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1217,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 48
+          }
+        }
+      },
+      {
+        "m": 8,
+        "method": "frozen_mean",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 1354,
+            "forward_adjoint_pairs": 676,
+            "sigma_min_evaluations": 2,
+            "origin_propack_operator_applications": 1030
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 4894,
+            "forward_adjoint_pairs": 2446,
+            "sigma_min_evaluations": 13,
+            "origin_propack_operator_applications": 1030,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 48
+          }
+        }
+      }
+    ],
+    "off": [
+      {
+        "m": 2,
+        "method": "tau_blend",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 1842,
+            "forward_adjoint_pairs": 920,
+            "sigma_min_evaluations": 6,
+            "origin_propack_operator_applications": 1030
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 2974,
+            "forward_adjoint_pairs": 1486,
+            "sigma_min_evaluations": 13,
+            "origin_propack_operator_applications": 1030,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 24
+          }
+        }
+      },
+      {
+        "m": 4,
+        "method": "tau_blend",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 8825,
+            "forward_adjoint_pairs": 4326,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1209
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 8829,
+            "forward_adjoint_pairs": 4321,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1215,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 24
+          }
+        }
+      },
+      {
+        "m": 8,
+        "method": "tau_blend",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 8833,
+            "forward_adjoint_pairs": 4322,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1217
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 8831,
+            "forward_adjoint_pairs": 4321,
+            "sigma_min_evaluations": 48,
+            "origin_propack_operator_applications": 1217,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 24
+          }
+        }
+      },
+      {
+        "m": 8,
+        "method": "frozen_mean",
+        "paths": {
+          "exact_spectrum_sparse_paths": {
+            "operator_applications": 1194,
+            "forward_adjoint_pairs": 596,
+            "sigma_min_evaluations": 2,
+            "origin_propack_operator_applications": 1030
+          },
+          "fully_matrix_free_runtime_estimate": {
+            "operator_applications": 2974,
+            "forward_adjoint_pairs": 1486,
+            "sigma_min_evaluations": 13,
+            "origin_propack_operator_applications": 1030,
+            "ritz_arnoldi_steps": 12,
+            "ritz_operator_applications": 24
+          }
+        }
+      }
+    ]
+  },
+  "pytest_exits": {
+    "on": 0,
+    "off": 0
+  }
+}
