@@ -1,0 +1,36 @@
+name: Generate ghost matched-interior post hoc tables
+
+on:
+  push:
+    branches: [run/ghost-matched-posthoc]
+    paths: [.github/workflows/ghost-matched-posthoc.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: e52d0cceac9ce2eb811dca395026f655ee6e46d7
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: Summarise recorded fields and publish
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -B -m benchmarks.ghost_matched_posthoc
+          git diff --exit-code
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add benchmarks/results/ghost_matched/ghost_matched_posthoc.json benchmarks/results/ghost_matched/GHOST_MATCHED_POSTHOC.md
+          git commit -m 'bench: record matched-interior ghost post hoc tables'
+          git push origin HEAD:experiment/ghost-matched-interior
+          git fetch origin experiment/ghost-matched-interior
+          read -r ahead behind < <(git rev-list --left-right --count HEAD...FETCH_HEAD)
+          test "$ahead $behind" = "0 0"
