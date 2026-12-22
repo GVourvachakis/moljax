@@ -1,8 +1,8 @@
 {
-  "status": "stop",
-  "run_id": "51167357289",
+  "status": "pass",
+  "run_id": "51168750825",
   "commit": "840e6a4e33cbaf280a86014b520b996b0936cca2",
-  "wall_seconds": 290.61413968200003,
+  "wall_seconds": 276.663625098,
   "comparisons": {
     "archive/0": {
       "calls": 24,
@@ -186,20 +186,28 @@
     }
   },
   "mismatches": [],
-  "archived_count_check": false,
-  "archive_replay_mismatches": [
+  "archived_count_check": true,
+  "archive_replay_mismatches": [],
+  "historical_archive_differences": [
     [
       0,
       "fully_matrix_free_runtime_estimate",
       "sampled_path_maximum",
-      0.8700104890325626,
+      0.8700104890325723,
       0.8700104890325625
+    ],
+    [
+      0,
+      "fully_matrix_free_runtime_estimate",
+      "lipschitz_path_upper",
+      3.0199178746068815,
+      3.019917874606878
     ],
     [
       1,
       "exact_spectrum_sparse_paths",
       "sampled_path_maximum",
-      0.057984617701331925,
+      0.05798461770108729,
       0.057984617701331884
     ],
     [
@@ -220,56 +228,70 @@
       1,
       "fully_matrix_free_runtime_estimate",
       "sampled_path_maximum",
-      0.04155055886650154,
+      0.041550558866056554,
       0.04155055886650151
     ],
     [
       1,
       "fully_matrix_free_runtime_estimate",
       "lipschitz_path_upper",
-      0.10341668101472373,
+      0.103416681014683,
       0.10341668101472377
     ],
     [
       2,
       "exact_spectrum_sparse_paths",
       "sampled_path_maximum",
-      0.06439134120475482,
+      0.06439134120475937,
       0.06439134120475472
     ],
     [
       2,
       "exact_spectrum_sparse_paths",
       "lipschitz_path_upper",
-      0.08623901807028729,
+      0.08623901807028185,
       0.08623901807028733
     ],
     [
       2,
       "fully_matrix_free_runtime_estimate",
       "sampled_path_maximum",
-      0.07103680358031997,
+      0.07103680358024629,
       0.07103680358031995
     ],
     [
       2,
       "fully_matrix_free_runtime_estimate",
       "lipschitz_path_upper",
-      0.18069837987298173,
+      0.18069837987299078,
       0.18069837987298193
+    ],
+    [
+      3,
+      "exact_spectrum_sparse_paths",
+      "sampled_path_maximum",
+      1.2975164129731094,
+      1.29751641297302
+    ],
+    [
+      3,
+      "exact_spectrum_sparse_paths",
+      "lipschitz_path_upper",
+      1.2975164129731094,
+      1.29751641297302
     ],
     [
       3,
       "fully_matrix_free_runtime_estimate",
       "sampled_path_maximum",
-      1.8230426696448276,
+      1.8230426696448703,
       1.823042669644827
     ],
     [
       3,
       "fully_matrix_free_runtime_estimate",
       "lipschitz_path_upper",
-      6.402244586551555,
+      6.402244586551498,
       6.4022445865515545
     ]
   ],
