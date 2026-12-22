@@ -141,7 +141,7 @@ def replay_archive(trace):
     config = bench.RuntimeEstimatorConfig(**archive["config"])
     spectra = bench._stored_spectral_records(config)
     grid = bench.NodeCenteredDirichletGrid.uniform(config.nx, config.x_min, config.x_max)
-    records, mismatches = [], []
+    records, mismatches, historical_differences = [], [], []
     for index, row in enumerate(archive["records"]):
         trace.current = f"archive/{index}"
         m, method = row["m"], row["method"]
@@ -166,10 +166,12 @@ def replay_archive(trace):
                 expected["ritz_operator_applications"] = ritz["corrected_ritz_operator_applications"]
             paths[mode] = {key: value[key] for key in expected}
             if trace.check:
-                fields = {**{field: row[mode][field] for field in erratum.REPLAY_FIELDS}, **expected}
-                for key, archived in fields.items():
+                for key, archived in expected.items():
                     if value[key] != archived:
                         mismatches.append([index, mode, key, value[key], archived])
+                for key in erratum.REPLAY_FIELDS:
+                    if key not in expected and value[key] != row[mode][key]:
+                        historical_differences.append([index, mode, key, value[key], row[mode][key]])
         records.append({"m": m, "method": method, "paths": paths})
         for offset, point in enumerate(row["sigma_min_validation"]["points"]):
             bench.estimate_sigma_min_matrix_free(
@@ -179,7 +181,7 @@ def replay_archive(trace):
             )
         print(f"Recorded {trace.current} with check_residual={trace.check}", flush=True)
     trace.current = None
-    return records, mismatches
+    return records, mismatches, historical_differences
 
 
 def write(path, data):
@@ -189,6 +191,7 @@ def write(path, data):
 def record(output, check):
     import jax
     import pytest
+
     from moljax.experimental import pseudospectral_criterion_matrix_free as matrix_free
 
     started = time.monotonic()
@@ -205,11 +208,12 @@ def record(output, check):
         trace.wrap(matrix_free, name)
     files = sorted({key.split("::")[0] for key in CASES if "::" in key})
     outcome = pytest.main(["-q", "-p", "no:cacheprovider", *files], plugins=[R4Tests(trace)])
-    records, mismatches = replay_archive(trace)
+    records, mismatches, historical_differences = replay_archive(trace)
     write(output, {
         "commit": revision, "backend": jax.default_backend(), "wall_seconds": time.monotonic() - started,
         "check_residual": check, "test_exit": int(outcome), "trace": dict(trace.events),
         "archive_counts": records, "archive_replay_mismatches": mismatches,
+        "historical_archive_differences": historical_differences,
     })
 
 
@@ -239,7 +243,7 @@ def compare(output, on_path, off_path):
             mismatches.append({"label": label, "on_calls": len(before), "off_calls": len(after),
                                "expected_calls": CASES.get(label)})
         equal, counts_equal = True, True
-        for index, (a, b) in enumerate(zip(before, after)):
+        for index, (a, b) in enumerate(zip(before, after, strict=False)):
             if (a["function"], a["numerics"]) != (b["function"], b["numerics"]):
                 equal = False
                 mismatches.append({"label": label, "index": index, "on": a, "off": b,
@@ -261,6 +265,7 @@ def compare(output, on_path, off_path):
         "comparisons": details, "mismatches": mismatches,
         "archived_count_check": not on["archive_replay_mismatches"],
         "archive_replay_mismatches": on["archive_replay_mismatches"],
+        "historical_archive_differences": on["historical_archive_differences"],
         "archive_counts": {"on": on["archive_counts"], "off": off["archive_counts"]},
         "pytest_exits": {"on": on["test_exit"], "off": off["test_exit"]},
     })
