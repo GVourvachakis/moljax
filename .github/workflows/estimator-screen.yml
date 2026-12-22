@@ -34,7 +34,7 @@ jobs:
           git add benchmarks/results/estimator_screen/{estimator_screen.json,ESTIMATOR_SCREEN.md}
           git diff --cached --check
           git commit -m 'bench: record the descriptive Stage 0 estimator screen'
-          git push origin HEAD:experiment/estimator-screen
+          git push origin HEAD:refs/heads/experiment/estimator-screen
           git fetch origin experiment/estimator-screen
           read -r ahead behind < <(git rev-list --left-right --count HEAD...FETCH_HEAD)
           test "$ahead $behind" = "0 0"
