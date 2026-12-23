@@ -1,0 +1,53 @@
+name: Replay the tau-blend counts with relative tolerance
+
+on:
+  push:
+    branches: [run/replay-tolerance]
+    paths: [.github/workflows/replay-tolerance.yml]
+
+permissions:
+  contents: write
+
+env:
+  JAX_ENABLE_X64: 'true'
+  JAX_PLATFORMS: cpu
+  PYTHONDONTWRITEBYTECODE: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+  MKL_NUM_THREADS: '1'
+
+jobs:
+  replay:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: Replay the archived cases
+        run: |
+          set -euo pipefail
+          python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+          git apply .github/replay-tolerance.patch
+          cpu=$(awk -F ': ' '/^model name[[:space:]]*: /{print $2; exit}' /proc/cpuinfo)
+          start=$(date +%s.%N)
+          python -m benchmarks.tau_blend_runtime_count_erratum --replay --host "$cpu" --output "$RUNNER_TEMP/replay.json"
+          duration=$(awk -v start="$start" -v end="$(date +%s.%N)" 'BEGIN { printf "%.3f", end-start }')
+          patch_sha=$(sha256sum .github/replay-tolerance.patch | cut -d ' ' -f1)
+          jq --argjson wall "$duration" --arg patch "$patch_sha" '.replay += {wall_seconds:$wall, patch_sha256:$patch}' "$RUNNER_TEMP/replay.json" > replay-tolerance.json
+          jq '.replay' replay-tolerance.json
+          jq -e '(.replay.max_float_relative_difference | length == 4 and all(.[]; . <= 1e-10))' replay-tolerance.json
+          git diff --exit-code -- benchmarks/results
+      - name: Commit the replay evidence
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add replay-tolerance.json
+          git commit -m 'test: record the tau-blend replay with relative tolerance'
+          git push origin HEAD:refs/heads/run/replay-tolerance
+          git fetch origin run/replay-tolerance
+          read -r ahead behind < <(git rev-list --left-right --count HEAD...FETCH_HEAD)
+          test "$ahead $behind" = '0 0'
