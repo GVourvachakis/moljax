@@ -1,0 +1,44 @@
+name: Regenerate the tau-blend residual timing documentation
+
+on:
+  push:
+    branches: [run/tau-blend-residual-docs]
+    paths: [.github/workflows/tau-blend-residual-docs.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: Regenerate and publish the README
+        env:
+          JAX_PLATFORMS: cpu
+          OPENBLAS_NUM_THREADS: '1'
+          PYTHONDONTWRITEBYTECODE: '1'
+        run: |
+          set -euo pipefail
+          cp .github/tau-blend-residual-docs.patch "$RUNNER_TEMP/tau-blend-residual-docs.patch"
+          git switch --detach 5e7f43759d75e6b2051f38587e94be7b900f3e7f
+          git apply "$RUNNER_TEMP/tau-blend-residual-docs.patch"
+          python -m pip install -e . jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+          python -m benchmarks.make_tau_blend_readme
+          test "$(git diff --name-only)" = "$(printf '%s\n' benchmarks/make_tau_blend_readme.py benchmarks/results/TAU_BLEND_README.md)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add benchmarks/make_tau_blend_readme.py benchmarks/results/TAU_BLEND_README.md
+          git diff --cached --check
+          git commit -m 'docs: word the residual timing registration for readers and add its result'
+          git push origin HEAD:refs/heads/follow-up/tau-blend-residual-option
+          git fetch origin follow-up/tau-blend-residual-option
+          read -r ahead behind < <(git rev-list --left-right --count HEAD...FETCH_HEAD)
+          test "$ahead $behind" = "0 0"
