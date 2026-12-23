@@ -64,8 +64,11 @@ def candidates(row, method):
 def read_stream(source):
     path = STREAM_ROOT / source["stream"]
     with path.open("rb") as stream:
-        if hashlib.file_digest(stream, "sha256").hexdigest() != source["sha256"]:
-            raise ValueError(f"Stream checksum differs from the first screen: {path.name}")
+        digest = hashlib.sha256()
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(block)
+    if digest.hexdigest() != source["sha256"]:
+        raise ValueError(f"Stream checksum differs from the first screen: {source['stream']}")
     attempts = []
     seen_acceptance = False
     count = 0
@@ -266,7 +269,7 @@ def format_group(rows):
                     f"{stats['accepted_over_one']} / {stats['accepted_defined']}",
                     percentage(stats["accepted_share_over_one"]),
                 ))
-            for subset, d in zip(("a", "b", "c"), stats.get("accepted_ratio", {}).values()):
+            for subset, d in zip(("a", "b", "c"), stats.get("accepted_ratio", {}).values(), strict=False):
                 ratio_rows.append((cell, name, subset, d["count"], number(d["median"]),
                                    interval(d["iqr"]), interval(d["range"])))
             t = stats["exceedance_time"]
