@@ -1,0 +1,41 @@
+name: Analyse the logged Stage 0 estimator candidates
+
+on:
+  push:
+    branches: [run/estimator-screen]
+    paths: [.github/workflows/estimator-screen-addendum.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  addendum:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: Analyse the committed JSON streams and publish
+        run: |
+          set -euo pipefail
+          git switch --detach 2ca9e46fab19cab77578bf86443aecdc1cf89a4e
+          git diff --exit-code 6badc0d -- benchmarks/results/pc_c1/stage0/streams
+          git diff --exit-code 5dbf7e6 -- benchmarks/results/estimator_screen
+          python -m pip install ruff==0.16.5
+          ruff check benchmarks/estimator_screen_addendum.py
+          time python -B benchmarks/estimator_screen_addendum.py
+          git diff --exit-code
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add benchmarks/results/estimator_screen/{estimator_screen_addendum.json,ESTIMATOR_SCREEN_ADDENDUM.md}
+          git diff --cached --check
+          git commit -m 'bench: record the estimator screen addendum'
+          git push origin HEAD:refs/heads/experiment/estimator-screen
+          git fetch origin experiment/estimator-screen
+          read -r ahead behind < <(git rev-list --left-right --count HEAD...FETCH_HEAD)
+          test "$ahead $behind" = '0 0'
