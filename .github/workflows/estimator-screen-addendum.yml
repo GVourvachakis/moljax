@@ -23,7 +23,7 @@ jobs:
       - name: Analyse the committed JSON streams and publish
         run: |
           set -euo pipefail
-          git switch --detach 2ca9e46fab19cab77578bf86443aecdc1cf89a4e
+          git switch --detach ed53427d0dc0dd2ec356999d32c908939fed88ac
           git diff --exit-code 6badc0d -- benchmarks/results/pc_c1/stage0/streams
           git diff --exit-code 5dbf7e6 -- benchmarks/results/estimator_screen
           python -m pip install ruff==0.16.5
