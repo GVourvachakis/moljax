@@ -32,7 +32,7 @@ Keep the same controller, estimate order (2) and leading-order tolerance scaling
 - for CN, Y − (yₙ + h y′) = (h²/2)·y″ + O(h³);
 - the current estimate is Y − Y_BE = −(h²/2)·y″ + O(h³).
 
-All three have the same leading magnitude, that of the backward-Euler defect. This gives the order 2 used by `_ERROR_ORDER` for CN and BDF2 with the same leading-order tolerance scaling. On the scalar test equation y′ = λy (z = hλ ≤ 0, constant step), the magnitude ratio of either new estimate to the current one is 1 + |z| wherever the current estimate is nonzero.
+All three have the same leading magnitude, that of the backward-Euler defect. This gives the order 2 used by `_ERROR_ORDER` for CN and BDF2 with the same leading-order tolerance scaling. On the scalar test equation y′ = λy with real z = hλ ≤ 0 and exactly solved steps, each new estimate equals −(1 − z) times the current one: for CN, and for BDF2 at every step ratio ω > 0 and every history yₙ₋₁. So the magnitude ratio is 1 + |z| wherever the current estimate is nonzero.
 
 **Measured agreement [measured].** On accepted attempts with current error ratio above 0.1, the median ratio of the new estimate to the current one, by resolution × rtol × NK (pooled over seeds), is:
 - BDF2: 1.0077–1.0813;
@@ -57,7 +57,11 @@ In the other direction, the new estimate is at most 1 on all but one of the auxi
   - It is a direct solve by diagonal division in Fourier space, with no iterative convergence test.
   - It acts on interior values only.
   - It exists only when an FFT preconditioner is passed; with the identity preconditioner, the unfiltered estimate is used.
-- **On diffusion modes [derived, scalar test equation, constant step],** the unfiltered ratio to the current estimate grows like |z| as z → −∞. The filtered ratio stays bounded over all real z ≤ 0: at most 2 for CN, and 1.5 for BDF2 with its history on the dominant root. For |z| small it tends to 1.
+- **On diffusion modes [derived, scalar test equation, real z ≤ 0],** the unfiltered factor −(1 − z) of §2 grows like |z| as z → −∞. With the filter it becomes −(1 − z)/(1 − z/2) for CN and −(1 − z)/(1 − z/α₀) for BDF2, where α₀ = (1 + 2ω)/(1 + ω). Its magnitude increases from 1 at z = 0 towards 2 for CN and α₀ for BDF2 (1.5 at constant step, below 2 for every ω).
+- **The explicit-Euler point evaluates f at the computed yₙ [external, derived].** Hosea and Shampine show that evaluating f at an inexactly computed yₙ excites stiff components through hJ(ŷₙ − yₙ), and that a derivative taken from the previous step's stage equation avoids this (their §6 and Table 2).
+  - In moljax's CN, f(yₙ) already enters the trapezoidal residual, so the CN estimate adds no evaluation point. It does carry hJ(ŷₙ − yₙ) unfiltered.
+  - To first order, ŷₙ − yₙ = (I − (h_prev/2)J)⁻¹ r_prev, with r_prev the previous step's final Newton residual and ω = h/h_prev. For a normal J with spectrum in the closed left half-plane, ‖hJ(I − (h_prev/2)J)⁻¹‖ ≤ 2ω, so the term is at most 2ω‖r_prev‖. The optional filter also damps it in diffusion modes.
+  - The CN analogue of their smoothed derivative is the trapezoidal recurrence ẏₙ₊₁ = 2(yₙ₊₁ − yₙ)/h − ẏₙ ([Gresho, Griffiths and Silvester](https://doi.org/10.1137/070688018), eq. (1.9)). While the primary keeps f(yₙ), an error in ẏₙ would pass to ẏₙ₊₁ with factor −1, undamped, and each step's Newton residual r would add a term of norm 2‖r‖/h, so I do not propose it.
 - **Whether FFT alone suffices [open].** The 165 and 177 early disagreements could come from diffusion modes, which the filter damps, or from reaction transients, which it does not.
   - The test settles this by logging the filtered estimate beside the unfiltered one in the same run.
   - Every accepted exceedance occurred before t = 0.93. At t ≥ 1, the current error ratio exceeds 0.1 on 5,157 accepted attempts in all (0.4–5.7% by method × rtol). The test should report the settled phase separately.
@@ -90,7 +94,8 @@ In the other direction, the new estimate is at most 1 on all but one of the auxi
   - **Reported:** JVPs, attempts, rejections by cause, and the early-window error against the reference.
 - **The same run also logs:**
   - the filtered estimate (one preconditioner application, outside the work counts), to answer §3.1;
-  - the step factor after each zero estimate, to answer §3.3.
+  - the step factor after each zero estimate, to answer §3.3;
+  - the previous step's final Newton residual beside each CN estimate, to bound the term in §3.1.
 - **If E holds up,** a core change would follow your four conditions. It would be an option resolved at trace time, so the default lowers to the same program, tested by lowered-text equality and bitwise runs on main.
 
 ## 5. Scope
