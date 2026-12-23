@@ -1,0 +1,51 @@
+name: Measure work in the frozen estimator screen
+
+on:
+  push:
+    branches: [run/estimator-screen]
+    paths: [.github/workflows/estimator-screen-work.yml]
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+
+jobs:
+  work:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.3'
+      - name: Validate and measure the committed JSON streams
+        run: |
+          set -euo pipefail
+          cp .github/estimator-work-preflight.py "$RUNNER_TEMP/estimator-work-preflight.py"
+          git switch --detach 315b2c54c6b86e24856edd256513c7d0a522981c
+          git diff --exit-code 6badc0d -- benchmarks/results/pc_c1/stage0/streams
+          git diff --exit-code 865e9d8 -- benchmarks/results/estimator_screen
+          python -m pip install ruff==0.16.5 pytest
+          ruff check benchmarks/estimator_screen_work.py tests/test_estimator_screen_work.py
+          python -B -m pytest -q --noconftest -p no:cacheprovider tests/test_estimator_screen_work.py
+          time python -B -m benchmarks.estimator_screen_work
+          git diff --exit-code
+      - name: Check upstream and publish the work tables
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python -B "$RUNNER_TEMP/estimator-work-preflight.py"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add benchmarks/results/estimator_screen/{estimator_screen_work.json,ESTIMATOR_SCREEN_WORK.md}
+          git diff --cached --check
+          git commit -m 'bench: record post hoc estimator work tables'
+          git push origin HEAD:refs/heads/experiment/estimator-screen
+          git fetch origin experiment/estimator-screen
+          read -r ahead behind < <(git rev-list --left-right --count HEAD...FETCH_HEAD)
+          test "$ahead $behind" = '0 0'
