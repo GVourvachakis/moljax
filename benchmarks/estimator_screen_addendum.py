@@ -72,10 +72,11 @@ def read_stream(source):
     attempts = []
     seen_acceptance = False
     count = 0
+    method = source["method"]
     with gzip.open(path, "rt", encoding="utf-8") as stream:
-        for count, line in enumerate(stream, start=1):
+        for line in stream:
+            count += 1
             row = json.loads(line)
-            method = source["method"]
             ready = row["stage"] == "bdf2" if method == "bdf2" else seen_acceptance
             accepted = row["accepted"]
             seen_acceptance |= accepted
