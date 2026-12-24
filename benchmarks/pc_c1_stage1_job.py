@@ -37,6 +37,13 @@ def host_record():
     }
 
 
+def run_provenance():
+    return {
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+    }
+
+
 def bind_count(proposal, arm):
     if proposal.get("attempted_next") is None:
         return 0
@@ -167,8 +174,7 @@ def run_job(plan, job_id, output, job_start):
     report = {
         "id": job_id, "cell": job["cell"], "replicate": job["replicate"],
         "order": job["order"], "host": host, "runs": {},
-        "run_id": os.environ.get("GITHUB_RUN_ID"),
-        "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        **run_provenance(),
     }
     report["G-F"] = {"outcome": "unassessed"}
     report["G-E"] = {"outcome": "unassessed"}
