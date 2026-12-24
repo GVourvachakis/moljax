@@ -188,7 +188,12 @@ def control_analysis(job_artifacts, references):
                 "problem": problem, "method": cell["method"], "job": job["id"], "arm": name,
                 "endpoint_distance": aligned(states["B"], states[name]),
             })
-    return rows
+    return {
+        "rows": rows, "levels": {
+            key: read_json(directory / "reference.json") if directory is not None else None
+            for key, directory in references.items()
+        },
+    }
 
 
 def stage0_available(root, manifest):
@@ -209,9 +214,13 @@ def stage0_available(root, manifest):
 
 
 def precheck(root, manifest, reference_jobs, reference_dirs):
+    levels = {
+        job["id"]: read_json(directory / "reference.json") if directory is not None else None
+        for job in reference_jobs for directory in (reference_dirs.get(job["id"]),)
+    }
     missing = stage0_available(root, manifest)
     if missing:
-        return {"status": "skipped", "reason": "No complete manifest-verified Stage 0 copy", "missing": missing}
+        return {"status": "skipped", "reason": "No complete manifest-verified Stage 0 copy", "missing": missing, "levels": levels}
     baselines = defaultdict(list)
     for directory in sorted((root / "50727216354").glob("pc-c1-b-*")):
         data = read_json(directory / "trajectory.json")
@@ -268,4 +277,4 @@ def precheck(root, manifest, reference_jobs, reference_dirs):
                         "E_B": error[f], "own_increments": field_increments(own, f),
                     } for cell, time, error, own in individual],
                 })
-    return {"status": "complete", "rows": rows}
+    return {"status": "complete", "rows": rows, "levels": levels}

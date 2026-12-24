@@ -1,0 +1,95 @@
+name: PC-C1 Stage 1 worker
+
+on:
+  workflow_call:
+    inputs:
+      task: {type: string, required: true}
+      key: {type: string, required: true}
+      timeout: {type: number, required: true}
+      dependency_status: {type: string, default: '{}'}
+      artifact_pattern: {type: string, default: ''}
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  TZ: Europe/Athens
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  PYTHONPATH: .
+  PYTHONDONTWRITEBYTECODE: '1'
+  MALLOC_ARENA_MAX: '4'
+  OPENBLAS_NUM_THREADS: '1'
+  PC_TASK: ${{ inputs.task }}
+  PC_KEY: ${{ inputs.key }}
+  PC_DEPENDENCIES: ${{ inputs.dependency_status }}
+
+jobs:
+  worker:
+    name: ${{ inputs.task }} ${{ inputs.key }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ inputs.timeout }}
+    steps:
+      - name: Record job start
+        run: printf 'PC_C1_JOB_START=%s\n' "$(date +%s)" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Check the study and plan hashes
+        run: bash .github/pc-c1-stage1/workflow.sh prepare
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - uses: actions/download-artifact@v4
+        if: inputs.artifact_pattern != '' && (inputs.task != 'reference' || github.run_attempt > 1)
+        continue-on-error: true
+        with:
+          pattern: ${{ inputs.artifact_pattern }}
+          path: ${{ runner.temp }}/pc-c1/artifacts
+      - uses: actions/download-artifact@v4
+        if: inputs.task == 'precheck'
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PC_C1_STAGE0_B_RUN }}
+          pattern: pc-c1-b-*
+          path: ${{ runner.temp }}/pc-c1/stage0/50727216354
+      - uses: actions/download-artifact@v4
+        if: inputs.task == 'precheck'
+        continue-on-error: true
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ env.PC_C1_STAGE0_L4_RUN }}
+          pattern: pc-c1-a5-ref-*-L4
+          path: ${{ runner.temp }}/pc-c1/stage0/50797057691
+      - name: Run the registered trajectory job
+        if: inputs.task == 'trajectory'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/pc-c1-stage1/workflow.sh trajectory
+      - name: Run the registered reference job
+        if: inputs.task == 'reference'
+        timeout-minutes: 300
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/pc-c1-stage1/workflow.sh reference
+      - name: Verify the dependency statuses and analyse sealed inputs
+        if: inputs.task != 'trajectory' && inputs.task != 'reference'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/pc-c1-stage1/workflow.sh analyse
+      - name: Seal the available output
+        if: always()
+        run: bash .github/pc-c1-stage1/workflow.sh seal
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ${{ inputs.task == 'trajectory' && format('trajectory-{0}', inputs.key) || inputs.task == 'point' && format('points-{0}', inputs.key) || inputs.key }}-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/pc-c1/output/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 1

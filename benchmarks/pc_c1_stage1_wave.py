@@ -1,6 +1,8 @@
 """Verify the sealed Stage 1 job inputs and assemble the wave report."""
 
 import argparse
+import json
+import os
 from collections import defaultdict
 from pathlib import Path
 
@@ -37,11 +39,16 @@ def artifact(root, name):
 
 
 def trajectories(root, scheduled_jobs, code_commit):
-    pairs = []
+    pairs, missing = [], []
     for scheduled in scheduled_jobs:
-        directory = artifact(root, f"trajectory-{scheduled['id']}")
+        try:
+            directory = artifact(root, f"trajectory-{scheduled['id']}")
+        except WaveHold as error:
+            missing.append(str(error))
+            continue
         if not (directory / "job.json").is_file():
-            raise WaveHold(f"No trajectory report for {scheduled['id']}")
+            missing.append(f"No trajectory report for {scheduled['id']}")
+            continue
         job = read_json(directory / "job.json")
         if (
             read_json(directory / "inputs.json") != scheduled
@@ -54,10 +61,13 @@ def trajectories(root, scheduled_jobs, code_commit):
                 "fidelity" in job["order"] and job["G-F"]["outcome"] != "pass"):
             raise ValueError(f"Trajectory gate failed in {job['id']}: G-E={job['G-E']}; G-F={job['G-F']}")
         if set(job["runs"]) != set(job["order"]):
-            raise WaveHold(f"No final trajectory report for {scheduled['id']}")
+            missing.append(f"No final trajectory report for {scheduled['id']}")
+            continue
         if any(run["state"] in {"worker_error", "program_mismatch"} for run in job["runs"].values()):
             raise ValueError(f"Trajectory execution error in {job['id']}")
         pairs.append((job, directory))
+    if missing:
+        raise WaveHold(". ".join(missing))
     return pairs
 
 
@@ -303,7 +313,9 @@ def assemble(args, plan, plan_sha):
     for name in nicks:
         accuracy[name] = pilot_accuracy[name] + accuracy[name]
     rows = paired_rows(jobs, accuracy)
-    controls = gather_partial(args.artifacts, "controls", plan_sha)
+    control_data = gather_partial(args.artifacts, "controls", plan_sha)
+    controls = control_data["rows"]
+    reference_data["control_levels"] = control_data["levels"]
     by_arm = defaultdict(list)
     for row in controls:
         by_arm[row["arm"]].append(row)
@@ -355,10 +367,16 @@ def main():
     jax.config.update("jax_enable_x64", True)
     plan_sha = sha(args.plan)
     plan = read_json(args.plan)
-    record = {"plan_sha": plan_sha, "status": "complete"}
+    record = {
+        "plan_sha": plan_sha, "status": "complete",
+        "dependencies": {
+            job: value["result"] for job, value in json.loads(os.environ.get("PC_DEPENDENCIES", "{}")).items()
+        },
+    }
     try:
         if args.task == "combine":
             record["status"] = assemble(args, plan, plan_sha)
+            record["publishable"] = True
         else:
             record["result"] = run_partial(
                 args.task, args.group, plan, args.artifacts, args.study_commit, args.stage0, args.exhausted,

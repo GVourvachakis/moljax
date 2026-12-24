@@ -1,0 +1,280 @@
+name: PC-C1 Stage 1
+
+on:
+  push:
+    branches: [run/pc-c1-stage1]
+    paths: [.github/pc-c1-stage1/launch.json]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pc-c1-stage1
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      wave: ${{ steps.plan.outputs.wave }}
+      t6442: ${{ steps.plan.outputs.t6442 }}
+      t6443: ${{ steps.plan.outputs.t6443 }}
+      t6444: ${{ steps.plan.outputs.t6444 }}
+      t12842: ${{ steps.plan.outputs.t12842 }}
+      controls: ${{ steps.plan.outputs.controls }}
+      control_refs: ${{ steps.plan.outputs.control_refs }}
+      seed44: ${{ steps.plan.outputs.seed44 }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Verify the launch record
+        run: bash .github/pc-c1-stage1/workflow.sh prepare
+      - name: Recompute and read the plan
+        id: plan
+        run: bash .github/pc-c1-stage1/workflow.sh plan
+
+  trajectory_6442:
+    name: Trajectories 64-42
+    needs: plan
+    if: needs.plan.result == 'success' && true
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.t6442) }}
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: trajectory
+      key: ${{ matrix.id }}
+      timeout: 355
+
+  ladder_6442:
+    name: Ladder 64-42
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1a'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: reference
+      key: ladder-64-42
+      artifact_pattern: 'ladder-64-42-a*'
+      timeout: 350
+
+  points_6442:
+    name: Point analysis 64-42
+    needs: [plan, trajectory_6442, ladder_6442]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1a'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: point
+      key: 64-42
+      artifact_pattern: '{trajectory-64-42-*-r0*,ladder-64-42}-a*'
+      timeout: 355
+      dependency_status: ${{ toJSON(needs) }}
+
+  trajectory_6443:
+    name: Trajectories 64-43
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.t6443) }}
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: trajectory
+      key: ${{ matrix.id }}
+      timeout: 355
+
+  ladder_6443:
+    name: Ladder 64-43
+    needs: plan
+    if: needs.plan.result == 'success' && true
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: reference
+      key: ladder-64-43
+      artifact_pattern: 'ladder-64-43-a*'
+      timeout: 350
+
+  points_6443:
+    name: Point analysis 64-43
+    needs: [plan, trajectory_6443, ladder_6443]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: point
+      key: 64-43
+      artifact_pattern: '{trajectory-64-43-*-r0*,ladder-64-43}-a*'
+      timeout: 355
+      dependency_status: ${{ toJSON(needs) }}
+
+  trajectory_6444:
+    name: Trajectories 64-44
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.seed44 == 'true'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.t6444) }}
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: trajectory
+      key: ${{ matrix.id }}
+      timeout: 355
+
+  ladder_6444:
+    name: Ladder 64-44
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.seed44 == 'true'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: reference
+      key: ladder-64-44
+      artifact_pattern: 'ladder-64-44-a*'
+      timeout: 350
+
+  points_6444:
+    name: Point analysis 64-44
+    needs: [plan, trajectory_6444, ladder_6444]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.seed44 == 'true'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: point
+      key: 64-44
+      artifact_pattern: '{trajectory-64-44-*-r0*,ladder-64-44}-a*'
+      timeout: 355
+      dependency_status: ${{ toJSON(needs) }}
+
+  trajectory_12842:
+    name: Trajectories 128-42
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.t12842) }}
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: trajectory
+      key: ${{ matrix.id }}
+      timeout: 355
+
+  ladder_12842:
+    name: Ladder 128-42
+    needs: plan
+    if: needs.plan.result == 'success' && true
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: reference
+      key: ladder-128-42
+      artifact_pattern: 'ladder-128-42-a*'
+      timeout: 350
+
+  points_12842:
+    name: Point analysis 128-42
+    needs: [plan, trajectory_12842, ladder_12842]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: point
+      key: 128-42
+      artifact_pattern: '{trajectory-128-42-*-r0*,ladder-128-42}-a*'
+      timeout: 355
+      dependency_status: ${{ toJSON(needs) }}
+
+  controls_trajectories:
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.controls) }}
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: trajectory
+      key: ${{ matrix.id }}
+      timeout: 355
+
+  controls_references:
+    needs: plan
+    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.control_refs) }}
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: reference
+      key: ${{ matrix.id }}
+      artifact_pattern: ${{ format('{0}-a*', matrix.id) }}
+      timeout: 350
+
+  precheck:
+    needs: [plan, ladder_6442, ladder_6443, ladder_6444, ladder_12842]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1a'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: precheck
+      key: precheck
+      artifact_pattern: 'ladder-*-a*'
+      timeout: 355
+      dependency_status: ${{ toJSON(needs) }}
+
+  controls:
+    needs: [plan, controls_trajectories, controls_references]
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: controls
+      key: controls
+      artifact_pattern: '{trajectory-control-*,reference-*}-a*'
+      timeout: 355
+      dependency_status: ${{ toJSON(needs) }}
+
+  combine:
+    needs:
+      - plan
+      - precheck
+      - controls
+      - controls_trajectories
+      - trajectory_6442
+      - trajectory_6443
+      - trajectory_6444
+      - trajectory_12842
+      - points_6442
+      - points_6443
+      - points_6444
+      - points_12842
+    if: always() && needs.plan.result == 'success'
+    uses: ./.github/workflows/pc-c1-stage1-worker.yml
+    with:
+      task: combine
+      key: combine
+      artifact_pattern: '{trajectory-*,points-*,controls,precheck}-a*'
+      timeout: 355
+      dependency_status: ${{ toJSON(needs) }}
+
+  publish:
+    needs: [plan, combine]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the study and plan before publishing
+        run: bash .github/pc-c1-stage1/workflow.sh prepare
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'combine-a*'
+          path: ${{ runner.temp }}/pc-c1/incoming
+      - name: Publish the verified commit
+        env:
+          DEPENDENCY_RESULT: ${{ needs.combine.result }}
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/pc-c1-stage1/workflow.sh publish
