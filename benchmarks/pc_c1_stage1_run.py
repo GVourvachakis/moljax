@@ -16,6 +16,7 @@ from benchmarks.pc_c1_fidelity import lower_python_steps
 from benchmarks.pc_c1_hooks import Arm
 from benchmarks.pc_c1_problem import FIELDS, Cell, Problem, pointwise_reaction_blocks
 from benchmarks.pc_c1_stage1_plan import (
+    ARMS,
     CAPS,
     COMPARATOR_RTOL,
     TREATMENTS,
@@ -31,6 +32,10 @@ from moljax.core.model import create_gray_scott_periodic_fft
 from moljax.core.preconditioners import create_fft_preconditioner
 
 ARM_CONFIG = {"H1": Arm(hold=True), "M": Arm(memory=(0.7, 5, 1.2))}
+
+
+def build_hook_arm(port, build, args, kwargs):
+    return build(*args, **(kwargs | {"arm": ARM_CONFIG[port.name]}))
 
 
 class ProgramMismatch(Exception):
@@ -51,11 +56,13 @@ class TrajectoryPort(SharedPort):
     def build(self, model, method, max_steps, save_every, pid, preconditioner, params, watch, **kwargs):
         if self.name in CAPS:
             pid = replace(pid, dt_max=CAPS[self.name])
-        if self.name in ARM_CONFIG:
-            kwargs["arm"] = ARM_CONFIG[self.name]
-        return super().build(
-            model, method, max_steps, save_every, pid, preconditioner, params, watch, **kwargs
-        )
+        build = super().build
+        args = (model, method, max_steps, save_every, pid, preconditioner, params, watch)
+        spec = ARMS.get(self.name)
+        if spec is not None and spec.builder is not None:
+            builder = globals()[spec.builder]
+            return builder(self, build, args, kwargs)
+        return build(*args, **kwargs)
 
     def run(self, y0, t0, _end, _dt0):
         self.output.mkdir(parents=True, exist_ok=True)

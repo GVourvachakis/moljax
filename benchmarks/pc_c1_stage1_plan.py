@@ -4,6 +4,7 @@ import argparse
 import gzip
 import json
 import math
+from dataclasses import dataclass
 from itertools import combinations, product
 from pathlib import Path
 
@@ -11,10 +12,25 @@ STAGE0 = Path("benchmarks/results/pc_c1/stage0")
 METHODS = ("cn", "bdf2")
 TOLERANCES = (1e-4, 1e-6)
 SETTINGS = ("K0", "K1")
-CAPS = {f"C{sigma}": sigma / 27_700 for sigma in (400, 250, 150, 90)}
-TREATMENTS = ("H1", "M", *CAPS)
+@dataclass(frozen=True)
+class Treatment:
+    builder: str | None = None
+    cap: float | None = None
+    pilot_half: int = 0
+
+
+ARMS = {
+    "H1": Treatment(builder="build_hook_arm"),
+    "M": Treatment(builder="build_hook_arm"),
+    "C400": Treatment(cap=400 / 27_700, pilot_half=1),
+    "C250": Treatment(cap=250 / 27_700, pilot_half=1),
+    "C150": Treatment(cap=150 / 27_700, pilot_half=1),
+    "C90": Treatment(cap=90 / 27_700),
+}
+CAPS = {arm: spec.cap for arm, spec in ARMS.items() if spec.cap is not None}
+TREATMENTS = tuple(ARMS)
 SPLIT_KEY = "64-42-cn-0.0001-K1"
-PILOT_SPLIT = (("H1", "M", "C90"), ("C400", "C250", "C150"))
+PILOT_SPLIT = tuple(tuple(arm for arm, spec in ARMS.items() if spec.pilot_half == half) for half in (0, 1))
 JOB_LIMIT_SECONDS = 270 * 60
 CONTROL_HORIZONS = {"gray-scott": 1.0, "hopf": 50.0, "turing": 200.0}
 CONTROL_DT0 = {"gray-scott": 0.05, "hopf": 0.1, "turing": 0.1}
@@ -33,9 +49,13 @@ def read_json(path):
     return json.loads(path.read_text())
 
 
+def json_bytes(data):
+    return (json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+
+
 def write_json(path, data):
     temporary = path.with_suffix(path.suffix + ".next")
-    temporary.write_text(json.dumps(data, sort_keys=True, indent=2, allow_nan=False) + "\n")
+    temporary.write_bytes(json_bytes(data))
     temporary.replace(path)
 
 
@@ -96,6 +116,49 @@ def prefix_jvps(stage, cell):
     raise ValueError(f"Missing t=2.5 prefix in {path}")
 
 
+def reference_plan(wave, stage=STAGE0, *, drop_seed44=False):
+    stage0 = read_json(stage / "reference_adequacy.json")
+    l4 = {
+        (row["size"], row["seed"]): row for row in stage0["hosted_ladder_records"] if row["level"] == 4
+    }
+    rates = {
+        key: row["seconds"] / round(row["horizon"] / row["dt"]) for key, row in l4.items()
+    }
+    # L4 through L8 each stop at 2; L8g replaces the first 1/64 by 16 finer steps.
+    n_steps = 3_128_000
+    grids = [(64, 42), (64, 43), (64, 44), (128, 42)]
+    if wave == "1b":
+        grids = [key for key in grids if key != (64, 42) and not (drop_seed44 and key == (64, 44))]
+    jobs = [
+        {"id": f"ladder-{n}-{seed}", "size": n, "seed": seed, "horizon": 2.0,
+         "projected_seconds": rates[n, seed] * n_steps}
+        for n, seed in grids
+    ]
+    if wave == "1b":
+        high = max(rate for (n, _), rate in rates.items() if n == 64)
+        jobs.extend(
+            {"id": f"reference-{problem}", "problem": problem, "size": 64, "horizon": horizon,
+             "projected_seconds": high * round(horizon / 3.125e-5) * 1.75}
+            for problem, horizon in CONTROL_HORIZONS.items()
+        )
+    return jobs
+
+
+def precheck_projection(stage=STAGE0):
+    recorded = read_json(stage / "reference_adequacy.json")
+    costs = {
+        (row["size"], row["seed"]): row["seconds"] / round(row["horizon"] / row["dt"])
+        for row in recorded["hosted_ladder_records"] if row["level"] == 4
+    }
+    latest = {}
+    for row in recorded["wave2_errors"]:
+        if row["target"] > 2.0:
+            continue
+        key = row["size"], row["seed"], row["target"]
+        latest[key] = max(latest.get(key, 0), row["time"] - row["target"])
+    return sum(span * 992_000 * costs[n, seed] for (n, seed, _), span in latest.items())
+
+
 def pilot_plan(stage=STAGE0):
     budget = read_budget(stage)
     fidelity = read_json(stage / "fidelity_spread_a4.json")["cells"]
@@ -125,6 +188,7 @@ def pilot_plan(stage=STAGE0):
             "fidelity": fidelity[k0_key]["records"][core_name]["seconds"],
             comparator: b6 if rtol == 1e-4 else 10 * b6,
         }
+        prices.update({arm: seconds for arm, spec in ARMS.items() if spec.cap is None})
         prices.update({
             arm: math.ceil(100 / cap) * seconds / baseline["accepted"]
             for arm, cap in CAPS.items()
@@ -140,7 +204,13 @@ def pilot_plan(stage=STAGE0):
                 jobs.append(make_job(baseline["cell"], 0, treatments, prices, suffix=suffix, **options))
         else:
             jobs.append(full)
-    return {"unsplit_seconds": estimates, "jobs": jobs, "expected_B_sha256": hashes}
+    references = reference_plan("1a", stage)
+    precheck = precheck_projection(stage)
+    return {
+        "wave": "1a", "unsplit_seconds": estimates, "jobs": jobs, "expected_B_sha256": hashes,
+        "reference_jobs": references, "precheck_projected_seconds": precheck,
+        "projected_seconds": sum(job["projected_seconds"] for job in jobs + references) + precheck,
+    }
 
 
 def priced_seconds(run):
@@ -213,7 +283,7 @@ def full_jobs(budget, pilot, trims):
                 p64_k0 = cell_key(64, 42, method, rtol, "K0")
                 baseline = budget[k0]["seconds"] * budget[p64]["seconds"] / budget[p64_k0]["seconds"]
             cell = {"key": key, "size": size, "seed": seed, "method": method, "rtol": rtol, "nk": nk}
-            arms = TREATMENTS if size == 64 else ("H1", "M")
+            arms = TREATMENTS if size == 64 else tuple(arm for arm in ARMS if arm not in CAPS)
             prices = {"B": baseline, **{
                 arm: baseline * pilot[p64][arm]["relative_to_B"] for arm in arms
             }}
@@ -226,8 +296,8 @@ def full_jobs(budget, pilot, trims):
                 bprime = comparator if replicate == 0 and comparator in prices else None
                 if size == 128 and nk == "K0":
                     jobs.extend(
-                        make_job(cell, replicate, (arm,), prices, comparator=bprime, suffix=suffix)
-                        for arm, suffix in (("H1", "-a"), ("M", "-b"))
+                        make_job(cell, replicate, (arm,), prices, comparator=bprime, suffix=f"-{chr(97 + index)}")
+                        for index, arm in enumerate(arms)
                     )
                 else:
                     jobs.extend(split_jobs(cell, replicate, arms, prices, bprime))
@@ -237,11 +307,12 @@ def full_jobs(budget, pilot, trims):
             "key": f"control-{problem}-{method}", "problem": problem, "method": method,
             "size": 64, "rtol": 1e-4, "nk": "K0"
         }
-        jobs.append(make_job(cell, 0, ("H1", "M"), dict.fromkeys(("B", "H1", "M"), expected)))
+        controls = tuple(arm for arm in ARMS if arm not in CAPS)
+        jobs.append(make_job(cell, 0, controls, dict.fromkeys(("B", *controls), expected)))
     return jobs
 
 
-def full_projection(jobs, stage=STAGE0):
+def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
     pilot = pilot_prices(jobs)
     if pilot is None:
         return {"assessable": False, "reason": "A required pilot timing is unassessable"}
@@ -250,13 +321,15 @@ def full_projection(jobs, stage=STAGE0):
     scenarios = []
     for count in range(len(trims) + 1):
         projected = full_jobs(budget, pilot, count)
-        runner_hours = sum(job["projected_seconds"] for job in projected) / 3600
+        references = reference_plan("1b", stage, drop_seed44=count >= 3)
+        runner_hours = sum(job["projected_seconds"] for job in projected + references) / 3600
         scenarios.append({"trimmed": trims[:count], "runner_hours": runner_hours, "jobs": len(projected)})
         if runner_hours <= 250:
             break
     return {
         "assessable": True, "fits": runner_hours <= 250, "scenarios": scenarios,
-        "jobs": projected, "pilot_prices": pilot,
+        "wave": "1b", "jobs": projected, "reference_jobs": references, "pilot_prices": pilot,
+        "expected_B_sha256": expected_B_sha256 or {},
     }
 
 

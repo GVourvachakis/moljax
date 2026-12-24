@@ -122,12 +122,13 @@ def snapshot_state(path):
 
 
 def finite(value):
-    return value if math.isfinite(value) else None
+    return value if value is not None and math.isfinite(value) else None
 
 
 def distances(reference, candidate, states):
     if reference in states and candidate in states:
-        return compare(target=states[reference], candidate=states[candidate])["aligned"]
+        aligned = compare(target=states[reference], candidate=states[candidate])["aligned"]
+        return {field: finite(value) for field, value in aligned.items()}
     return dict.fromkeys(FIELDS)
 
 
