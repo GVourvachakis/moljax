@@ -16,6 +16,9 @@ TREATMENTS = ("H1", "M", *CAPS)
 SPLIT_KEY = "64-42-cn-0.0001-K1"
 PILOT_SPLIT = (("H1", "M", "C90"), ("C400", "C250", "C150"))
 JOB_LIMIT_SECONDS = 270 * 60
+CONTROL_HORIZONS = {"gray-scott": 1.0, "hopf": 50.0, "turing": 200.0}
+CONTROL_DT0 = {"gray-scott": 0.05, "hopf": 0.1, "turing": 0.1}
+COMPARATOR_RTOL = {"B6": 1e-6, "B8": 1e-8}
 
 # A5's yardstick.json files in run 50788290652, verified against each SHA256SUMS.
 K1_BASELINE_HASHES = {
@@ -38,6 +41,14 @@ def write_json(path, data):
 
 def cell_key(size, seed, method, rtol, nk):
     return f"{size}-{seed}-{method}-{rtol:g}-{nk}"
+
+
+def run_horizon(cell, name):
+    return 2.5 if name in COMPARATOR_RTOL else CONTROL_HORIZONS.get(cell.get("problem"), 100.0)
+
+
+def nominal_step(cell):
+    return CONTROL_DT0.get(cell.get("problem"), 0.01)
 
 
 def initial_step(arm, replicate, nominal=0.01):

@@ -15,15 +15,22 @@ from benchmarks.pc_c1_a3 import SharedPort
 from benchmarks.pc_c1_fidelity import lower_python_steps
 from benchmarks.pc_c1_hooks import Arm
 from benchmarks.pc_c1_problem import FIELDS, Cell, Problem, pointwise_reaction_blocks
-from benchmarks.pc_c1_stage1_plan import CAPS, TREATMENTS, initial_step, read_json, write_json
+from benchmarks.pc_c1_stage1_plan import (
+    CAPS,
+    COMPARATOR_RTOL,
+    TREATMENTS,
+    initial_step,
+    nominal_step,
+    read_json,
+    run_horizon,
+    write_json,
+)
 from moljax.core import Grid2D
 from moljax.core.fft_solvers import extract_interior
 from moljax.core.model import create_gray_scott_periodic_fft
 from moljax.core.preconditioners import create_fft_preconditioner
 
 ARM_CONFIG = {"H1": Arm(hold=True), "M": Arm(memory=(0.7, 5, 1.2))}
-COMPARATOR_RTOL = {"B6": 1e-6, "B8": 1e-8}
-CONTROL_HORIZONS = {"gray-scott": 1.0, "hopf": 50.0, "turing": 200.0}
 
 
 class ProgramMismatch(Exception):
@@ -132,11 +139,10 @@ def execute(job, name, output, expected):
     if name not in ("B", *TREATMENTS, *COMPARATOR_RTOL):
         raise ValueError(f"Unknown run {name}")
     problem = config.get("problem")
-    nominal = 0.05 if problem == "gray-scott" else 0.1 if problem else 0.01
-    horizon = CONTROL_HORIZONS[problem] if problem else 100.0
+    nominal = nominal_step(config)
+    horizon = run_horizon(config, name)
     if name in COMPARATOR_RTOL:
         cell = replace(cell, rtol=COMPARATOR_RTOL[name])
-        horizon = 2.5
     port = TrajectoryPort(name, job["replicate"], horizon, output, expected, nominal)
     if problem is None:
         port.record(cell, output)

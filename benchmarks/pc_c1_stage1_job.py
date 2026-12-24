@@ -13,7 +13,14 @@ from collections import Counter
 from importlib.metadata import version
 from pathlib import Path
 
-from benchmarks.pc_c1_stage1_plan import CAPS, initial_step, read_json, write_json
+from benchmarks.pc_c1_stage1_plan import (
+    CAPS,
+    initial_step,
+    nominal_step,
+    read_json,
+    run_horizon,
+    write_json,
+)
 
 FLAGS = ("avx2", "avx512f", "avx512dq", "avx512vl", "fma")
 FIDELITY_FIELDS = ("core_status", "accepted", "rejected", "final_time", "endpoint_sha256")
@@ -54,11 +61,12 @@ def bind_count(proposal, arm):
     return 0
 
 
-def summarize_attempts(rows, arm):
+def summarize_attempts(rows, arm, *, cap_sets_dt0=False):
     costs, outcomes, terminations = Counter(), Counter(), Counter()
     ratios, gaps = [], []
     last_cause, last_s = None, None
     h0, reached = None, 0.0
+    t_bind = None
     for row in rows:
         h = row["h"]
         if h0 is None:
@@ -73,7 +81,10 @@ def summarize_attempts(rows, arm):
         outcomes[cause] += 1
         if row["accepted"]:
             reached = row["t"] + h
-        costs["bind_count"] += bind_count(row["proposal"], arm)
+        bound = bind_count(row["proposal"], arm)
+        costs["bind_count"] += bound
+        if bound and t_bind is None:
+            t_bind = row["t"] + h if row["accepted"] else row["t"]
         for solve in (row["primary"], row["auxiliary"]):
             costs["jvps"] += solve["jvps"]
             costs["residual_evaluations"] += solve["residual_evaluations"] + solve["rhs_setup"]
@@ -84,6 +95,7 @@ def summarize_attempts(rows, arm):
         "S": outcomes["S"], "E": outcomes["E"],
         "jvps": costs["jvps"], "residual_evaluations": costs["residual_evaluations"],
         "bind_count": costs["bind_count"],
+        "t_bind": 0.0 if cap_sets_dt0 and h0 is not None else t_bind,
         "bind_kind": "at_cap" if arm in CAPS else "strict_decrease" if arm in ("H1", "M") else None,
         "termination_cause_shares": {
             name: count / total_solves for name, count in sorted(terminations.items())
@@ -107,10 +119,6 @@ def seal_interrupted_stream(path):
                 target.write(line)
 
 
-def horizon(name):
-    return 2.5 if name in ("B6", "B8") else 100.0
-
-
 def complete(record):
     return record.get("core_status") == 0 and record.get("final_time") == record["horizon"]
 
@@ -125,9 +133,9 @@ def fidelity_gate(baseline, fidelity):
     return {"outcome": "fail" if differences else "pass", "differences": differences}
 
 
-def collect_run(output, name, state, elapsed, host, dt0, expected):
+def collect_run(output, name, state, elapsed, host, dt0, expected, *, horizon, cap_sets_dt0=False):
     record = {
-        "name": name, "state": state, "seconds": elapsed, "horizon": horizon(name),
+        "name": name, "state": state, "seconds": elapsed, "horizon": horizon,
         "core_status": None, "final_time": 0.0, **host,
     }
     if name == "fidelity":
@@ -148,9 +156,9 @@ def collect_run(output, name, state, elapsed, host, dt0, expected):
     attempts = output / "attempts.jsonl.gz"
     if attempts.is_file():
         with gzip.open(attempts, "rt", encoding="utf-8") as stream:
-            record.update(summarize_attempts(map(json.loads, stream), name))
+            record.update(summarize_attempts(map(json.loads, stream), name, cap_sets_dt0=cap_sets_dt0))
     else:
-        record.update(summarize_attempts((), name))
+        record.update(summarize_attempts((), name, cap_sets_dt0=cap_sets_dt0))
     manifest = output / "snapshots.json"
     if manifest.is_file():
         snapshot_end = max(entry["time"] for entry in read_json(manifest).values())
@@ -171,6 +179,7 @@ def run_job(plan, job_id, output, job_start):
     output.mkdir(parents=True, exist_ok=True)
     write_json(output / "inputs.json", job)
     host = host_record()
+    nominal = nominal_step(job["cell"])
     report = {
         "id": job_id, "cell": job["cell"], "replicate": job["replicate"],
         "order": job["order"], "host": host, "runs": {},
@@ -202,9 +211,10 @@ def run_job(plan, job_id, output, job_start):
                 state = "deadline"
             elapsed = time.time() - started
         report["runs"][name] = collect_run(
-            directory, name, state, elapsed, host, initial_step(name, job["replicate"]), expected
+            directory, name, state, elapsed, host, initial_step(name, job["replicate"], nominal), expected,
+            horizon=run_horizon(job["cell"], name), cap_sets_dt0=CAPS.get(name, nominal) < nominal,
         )
-        if name == "B":
+        if name == "B" and expected is not None:
             observed = report["runs"][name]["lowered_sha256"]
             report["G-E"] = {
                 "outcome": "pass" if observed and observed == expected else "fail",

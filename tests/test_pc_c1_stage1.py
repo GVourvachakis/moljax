@@ -48,7 +48,9 @@ def test_short_run_attempts_exact_requested_step(tmp_path):
     port = TrajectoryPort("C90", 2, 0.06, tmp_path)
     record = port.record(Cell(8, "cn", 1e-4), tmp_path, short=True)
     assert record["attempted_dt0"] == record["requested_dt0"] == initial_step("C90", 2)
-    assert next(stage0.read_rows(tmp_path / "attempts.jsonl.gz"))["h"] == port.dt0
+    rows = list(stage0.read_rows(tmp_path / "attempts.jsonl.gz"))
+    assert rows[0]["h"] == port.dt0
+    assert all("h" in row and "h_prev" in row for row in rows)
 
 
 @pytest.mark.parametrize("name", ("B", *TREATMENTS, "B6", "B8"))
