@@ -21,9 +21,13 @@ jobs:
     outputs:
       wave: ${{ steps.plan.outputs.wave }}
       t6442: ${{ steps.plan.outputs.t6442 }}
+      has_t6442: ${{ steps.plan.outputs.has_t6442 }}
       t6443: ${{ steps.plan.outputs.t6443 }}
+      has_t6443: ${{ steps.plan.outputs.has_t6443 }}
       t6444: ${{ steps.plan.outputs.t6444 }}
+      has_t6444: ${{ steps.plan.outputs.has_t6444 }}
       t12842: ${{ steps.plan.outputs.t12842 }}
+      has_t12842: ${{ steps.plan.outputs.has_t12842 }}
       controls: ${{ steps.plan.outputs.controls }}
       control_refs: ${{ steps.plan.outputs.control_refs }}
       seed42: ${{ steps.plan.outputs.seed42 }}
@@ -45,7 +49,7 @@ jobs:
   trajectory_6442:
     name: Trajectories 64-42
     needs: plan
-    if: needs.plan.result == 'success' && true
+    if: needs.plan.result == 'success' && needs.plan.outputs.has_t6442 == 'true'
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.t6442) }}
@@ -69,19 +73,19 @@ jobs:
   points_6442:
     name: Point analysis 64-42
     needs: [plan, trajectory_6442, ladder_6442]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.seed42 == 'true'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.has_t6442 == 'true'
     uses: ./.github/workflows/pc-c1-stage1-worker.yml
     with:
       task: point
       key: 64-42
-      artifact_pattern: '{trajectory-64-42-*-r0*,ladder-64-42}-a*'
+      artifact_pattern: '{trajectory-64-42-*,ladder-64-42}-a*'
       timeout: 355
       dependency_status: ${{ toJSON(needs) }}
 
   trajectory_6443:
     name: Trajectories 64-43
     needs: plan
-    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    if: needs.plan.result == 'success' && needs.plan.outputs.has_t6443 == 'true'
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.t6443) }}
@@ -105,19 +109,19 @@ jobs:
   points_6443:
     name: Point analysis 64-43
     needs: [plan, trajectory_6443, ladder_6443]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.has_t6443 == 'true'
     uses: ./.github/workflows/pc-c1-stage1-worker.yml
     with:
       task: point
       key: 64-43
-      artifact_pattern: '{trajectory-64-43-*-r0*,ladder-64-43}-a*'
+      artifact_pattern: '{trajectory-64-43-*,ladder-64-43}-a*'
       timeout: 355
       dependency_status: ${{ toJSON(needs) }}
 
   trajectory_6444:
     name: Trajectories 64-44
     needs: plan
-    if: needs.plan.result == 'success' && needs.plan.outputs.seed44 == 'true'
+    if: needs.plan.result == 'success' && needs.plan.outputs.has_t6444 == 'true'
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.t6444) }}
@@ -141,19 +145,19 @@ jobs:
   points_6444:
     name: Point analysis 64-44
     needs: [plan, trajectory_6444, ladder_6444]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.seed44 == 'true'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.has_t6444 == 'true'
     uses: ./.github/workflows/pc-c1-stage1-worker.yml
     with:
       task: point
       key: 64-44
-      artifact_pattern: '{trajectory-64-44-*-r0*,ladder-64-44}-a*'
+      artifact_pattern: '{trajectory-64-44-*,ladder-64-44}-a*'
       timeout: 355
       dependency_status: ${{ toJSON(needs) }}
 
   trajectory_12842:
     name: Trajectories 128-42
     needs: plan
-    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    if: needs.plan.result == 'success' && needs.plan.outputs.has_t12842 == 'true'
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.t12842) }}
@@ -177,12 +181,12 @@ jobs:
   points_12842:
     name: Point analysis 128-42
     needs: [plan, trajectory_12842, ladder_12842]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1b'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.has_t12842 == 'true'
     uses: ./.github/workflows/pc-c1-stage1-worker.yml
     with:
       task: point
       key: 128-42
-      artifact_pattern: '{trajectory-128-42-*-r0*,ladder-128-42}-a*'
+      artifact_pattern: '{trajectory-128-42-*,ladder-128-42}-a*'
       timeout: 355
       dependency_status: ${{ toJSON(needs) }}
 

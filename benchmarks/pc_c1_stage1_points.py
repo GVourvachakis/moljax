@@ -12,7 +12,7 @@ from benchmarks.pc_c1_reference import kernels, split
 from benchmarks.pc_c1_stage1_analysis import accuracy_for_job, make_carry, snapshot_state, snapshots
 from benchmarks.pc_c1_stage1_artifact import sha
 from benchmarks.pc_c1_stage1_plan import read_json
-from benchmarks.pc_c1_stage1_reference import LADDER, STEPS, TARGETS, make_problem, march
+from benchmarks.pc_c1_stage1_reference import STEPS, TARGETS, make_problem, march
 from benchmarks.pc_c1_stage1_verdict import (
     accuracy_outcome,
     control_outcome,
@@ -35,9 +35,9 @@ def aligned(target, candidate):
     }
 
 
-def increments(states):
+def increments(states, finest=8):
     return {
-        f"e{k}": aligned(states.get(f"L{k + 1}"), states.get(f"L{k}")) for k in range(4, 8)
+        f"e{k}": aligned(states.get(f"L{k + 1}"), states.get(f"L{k}")) for k in range(4, finest)
     }
 
 
@@ -69,7 +69,7 @@ def march_targets(levels, advance, partial, queries):
     for target, times in sorted(queries.items()):
         states = {
             level: march(levels[level][target], target, times, STEPS[level], advance, partial)
-            for level in LADDER[:-1] if level in levels
+            for level in levels if level != "L8g"
         }
         results[target] = {
             time: {level: values[time] for level, values in states.items()} for time in sorted(times)
@@ -82,6 +82,7 @@ def point_analysis(job_artifacts, reference_job, reference_dir, *, descriptive=F
     problem = make_problem(reference_job)
     advance, partial = kernels(*split(problem))
     levels = load_levels(reference_dir)
+    finest = reference_job.get("finest_level", 8)
     available = {}
     queries = defaultdict(set)
     for job, directory in job_artifacts:
@@ -95,7 +96,7 @@ def point_analysis(job_artifacts, reference_job, reference_dir, *, descriptive=F
                     queries[target].add(files[target]["time"])
     reference = march_targets(levels, advance, partial, queries)
     local_increments = {
-        (target, t): increments(states)
+        (target, t): increments(states, finest)
         for target, times in reference.items() for t, states in times.items()
     }
     run_errors, points, guard_points, verdicts = [], [], [], []
@@ -114,7 +115,7 @@ def point_analysis(job_artifacts, reference_job, reference_dir, *, descriptive=F
                 if item is None:
                     continue
                 actual = item["time"]
-                error = aligned(reference[target][actual].get("L8"), snapshot_state(item["path"]))
+                error = aligned(reference[target][actual].get(f"L{finest}"), snapshot_state(item["path"]))
                 data = {"time": actual, "E": error, "increments": local_increments[target, actual]}
                 errors[name, target] = data
                 run_errors.append(data | {"job": job_id, "run": name, "target": target})
@@ -130,6 +131,7 @@ def point_analysis(job_artifacts, reference_job, reference_dir, *, descriptive=F
                         target, a.get("E", {}).get(field), b.get("E", {}).get(field),
                         field_increments(a.get("increments", {}), field),
                         field_increments(b.get("increments", {}), field), guard.get((name, target, field)),
+                        finest=finest,
                     )
                     is_pre_bind = pre_bind(a.get("time"), run["t_bind"])
                     selected.append(point | {
@@ -157,6 +159,10 @@ def point_analysis(job_artifacts, reference_job, reference_dir, *, descriptive=F
                     run["t_bind"] is None or (target_end is not None and run["t_bind"] > target_end["time"])
                 ),
                 "endpoint_distance": endpoint,
+                "reference_limited": (
+                    all(p["time_A"] is not None and p["time_B"] is not None for p in selected)
+                    and any(p["test"] != "reference" for p in selected)
+                ),
             })
     return {
         "points": points, "verdicts": verdicts, "run_errors": run_errors, "guard_points": guard_points,

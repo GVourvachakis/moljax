@@ -2,12 +2,14 @@ import numpy as np
 
 from benchmarks import pc_c1_stage1_points as points
 from benchmarks.pc_c1_stage1_plan import read_json, write_json
+from benchmarks.pc_c1_stage1_reference import LADDER
+from benchmarks.pc_c1_stage1_wave import main
 
 
 def test_precheck_seals_metadata_instead_of_state_arrays(monkeypatch, tmp_path):
     states = {
         level: {t: {field: np.ones((4, 4)) for field in points.FIELDS} for t in points.TARGETS}
-        for level in points.LADDER
+        for level in LADDER
     }
     job = dict(id="ladder-64-42", size=64, seed=42)
     metadata = dict(job=job, status="complete", levels={"L8": {"seconds": 1.0}})
@@ -32,10 +34,14 @@ def test_precheck_seals_metadata_instead_of_state_arrays(monkeypatch, tmp_path):
     monkeypatch.setattr(points, "split", lambda _: (None, None))
     monkeypatch.setattr(points, "kernels", lambda *_: (None, None))
     monkeypatch.setattr(points, "aligned", lambda *_: dict.fromkeys(points.FIELDS, 1.0))
-    result = points.precheck(tmp_path, None, [job], {job["id"]: reference})
-    output = tmp_path / "partial.json"
-    write_json(output, {"result": result})
-    roundtrip = read_json(output)["result"]
+    from benchmarks import pc_c1_stage1_wave as wave
+
+    monkeypatch.setattr(wave, "reference", lambda *_: reference)
+    plan = tmp_path / "plan.json"
+    write_json(plan, {"reference_jobs": [job]})
+    output = tmp_path / "output"
+    assert main(["precheck", str(plan), str(tmp_path), str(output), "study", "--stage0", str(tmp_path)]) == 0
+    roundtrip = read_json(output / "partial.json")["result"]
     assert roundtrip["status"] == "complete"
     assert roundtrip["levels"] == {job["id"]: metadata}
     assert len(roundtrip["rows"]) == 8

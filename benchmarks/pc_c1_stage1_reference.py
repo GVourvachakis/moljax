@@ -15,10 +15,21 @@ from benchmarks.pc_c1_stage1_artifact import seal_artifact
 from benchmarks.pc_c1_stage1_plan import read_json, write_json
 
 TARGETS = (0.25, 0.5, 1.0, 2.0)
-STEPS = {f"L{level}": 5e-4 / 2**level for level in range(2, 9)}
+STEPS = {f"L{level}": 5e-4 / 2**level for level in range(2, 11)}
 SWITCH = 1 / 64
 LADDER = ("L4", "L5", "L6", "L7", "L8", "L8g")
 CONTROL_LEVELS = ("L2", "L3", "L4")
+
+
+def ladder_levels(job):
+    if job.get("problem"):
+        return CONTROL_LEVELS
+    finest = job.get("finest_level", 8)
+    if finest == 10 and (job["size"], job["seed"]) == (64, 43):
+        return (*LADDER[:-1], "L9", "L10", "L8g")
+    if finest != 8:
+        raise ValueError(f"Unregistered finest reference level: {finest}")
+    return LADDER
 
 
 class Instability(ValueError):
@@ -85,7 +96,7 @@ def run_reference(job, output):
     write_json(filename, metadata)
     problem = make_problem(job)
     control = job.get("problem")
-    levels = CONTROL_LEVELS if control else LADDER
+    levels = ladder_levels(job)
     targets = (job["horizon"],) if control else TARGETS
     operators, reaction = split(problem)
     gate = rhs_identity(problem, job.get("seed", 20260821), operators, reaction)

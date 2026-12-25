@@ -66,6 +66,11 @@ def test_holds_up_distinguishes_failures_and_missing():
     assert holds_up("K0", [record], {"outcome": "not met"})["outcome"] == "does not hold up"
     assert holds_up("K0", [record | {"work": "Unassessable"}], {"outcome": "met"})["outcome"] == "not assessed"
     assert holds_up("K0", [record], {"outcome": "met"}, omitted=True)["outcome"] == "not assessed"
+    assert holds_up("K0", [record | {"accuracy": "FAIL"}], {"outcome": "met"},
+                    omitted=True)["outcome"] == "does not hold up"
+    for verdict in ("PASS-B′", "NOT ASSESSED", "INCONCLUSIVE"):
+        limited = record | {"accuracy": verdict, "accuracy_record": {"reference_limited": True}}
+        assert holds_up("K0", [limited], {"outcome": "met"})["outcome"] == "not assessed"
 
 
 def test_defect_diagnostic_distinguishes_factor_and_dt_clips():

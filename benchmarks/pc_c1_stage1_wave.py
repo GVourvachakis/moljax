@@ -271,13 +271,38 @@ def write_pilot_summary(plan, jobs, accuracy, guard, output, study_commit):
     return "HOLD" if not projection["assessable"] else "STOP" if not projection["fits"] else "complete"
 
 
+def setting_comparison(jobs, errors):
+    """Keep the B snapshot matched to E when a cell was split across jobs."""
+    jobs = {job["id"]: job for job in jobs}
+    settings = defaultdict(dict)
+    for row in sorted(errors, key=lambda row: row["job"]):
+        job = jobs[row["job"]]
+        cell = job["cell"]
+        if row["run"] not in {"B", "E"}:
+            continue
+        configuration = tuple(cell[key] for key in ("size", "seed", "method", "rtol"))
+        matched = "E" in job["runs"]
+        for field, value in row["E"].items():
+            key = (*configuration, job["replicate"], row["target"], field)
+            setting = settings[key].setdefault(cell["nk"], {})
+            if row["run"] not in setting or matched:
+                setting[row["run"]] = {
+                    "error": value, "job": job["id"],
+                    "accepted": job["runs"][row["run"]]["accepted"],
+                }
+    return [
+        dict(zip(("size", "seed", "method", "rtol", "replicate", "target", "field"), key, strict=True)) | rows
+        for key, rows in sorted(settings.items()) if rows.keys() >= {"K0", "K1"}
+    ]
+
+
 def assemble(args, plan, plan_sha):
     pairs = trajectories(args.artifacts, plan["jobs"], args.study_commit)
     jobs = [job for job, _ in pairs]
     pilot_accuracy = None
     if plan["wave"] == "1b":
         pilot, pilot_accuracy = load_pilot(
-            args.pilot, read_json(args.pilot_plan), args.pilot_manifest_sha, args.study_commit,
+            args.pilot, read_json(args.pilot_plan), args.pilot_manifest_sha, args.pilot_study_commit,
         )
         jobs = pilot["jobs"] + jobs
     errors = gate_errors(jobs, plan["expected_B_sha256"])
@@ -285,10 +310,11 @@ def assemble(args, plan, plan_sha):
         write_json(args.output / "gate_differences.json", errors)
         raise ValueError(f"G-E disagreed on {len(errors)} program hashes")
 
+    scheduled_groups = {group_id(job["cell"]) for job in plan["jobs"]}
     point_jobs = [
         gather_partial(args.artifacts, f"points-{job['id'].removeprefix('ladder-')}", plan_sha)
         for job in plan["reference_jobs"] if not job.get("problem")
-        and (plan["wave"] == "1b" or job["id"] == "ladder-64-42")
+        and job["id"].removeprefix("ladder-") in scheduled_groups
     ]
     nicks = ("points", "verdicts", "run_errors")
     accuracy = {name: [row for part in point_jobs for row in part[name]] for name in nicks}
@@ -360,6 +386,8 @@ def assemble(args, plan, plan_sha):
     write_json(args.output / "accuracy_r2.json", accuracy)
     write_json(args.output / "reference_r2.json", reference_data)
     write_json(args.output / "cap_vs_memory.json", cap)
+    comparisons = setting_comparison(jobs, accuracy["run_errors"])
+    write_json(args.output / "step_setting_comparison.json", {"points": comparisons})
     body = [
         "# PC-C1 Stage 1b", "", "## Schnakenberg", "",
         table(("Cell", "Arm", "Paired JVP ratios", "Work", "Accuracy", "Median B′ diagnostic"), (
@@ -374,6 +402,15 @@ def assemble(args, plan, plan_sha):
             (nk, row["C_star"], row["same_gain"].get("M", {}).get("recommendation")) for nk, row in cap.items()
         )), "",
     ]
+    body.extend(["", "## B and E by Krylov setting", "",
+                 "Entries give the error and the total accepted steps in the matched run.", "",
+                 table(("Size", "Seed", "Method", "rtol", "Replicate", "Target", "Field",
+                        "B K0", "E K0", "B K1", "E K1"), (
+                     (*(row[key] for key in ("size", "seed", "method", "rtol", "replicate", "target", "field")),
+                      *(f'{run["error"]}, {run["accepted"]}' if run else None
+                        for nk in ("K0", "K1") for arm in ("B", "E") for run in (row[nk].get(arm),)))
+                     for row in comparisons
+                 )), ""])
     if plan.get("estimator", False):
         refs = reference_spreads(accuracy["points"])
         report_estimator(args.output, pairs, args.pilot, control_rows, rows, refs,
@@ -397,7 +434,7 @@ def assemble(args, plan, plan_sha):
     return "complete"
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("task", choices=("point", "precheck", "controls", "combine"))
     parser.add_argument("plan", type=Path)
@@ -409,8 +446,9 @@ def main():
     parser.add_argument("--pilot", type=Path)
     parser.add_argument("--pilot-plan", type=Path)
     parser.add_argument("--pilot-manifest-sha")
+    parser.add_argument("--pilot-study-commit")
     parser.add_argument("--exhausted", nargs="*", default=())
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     args.output.mkdir(parents=True, exist_ok=True)
     jax.config.update("jax_enable_x64", True)
     plan_sha = sha(args.plan)
