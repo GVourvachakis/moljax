@@ -228,13 +228,14 @@ def stage0_available(root, manifest):
 
 
 def precheck(root, manifest, reference_jobs, reference_dirs):
-    levels = {
+    level_metadata = {
         job["id"]: read_json(directory / "reference.json") if directory is not None else None
         for job in reference_jobs for directory in (reference_dirs.get(job["id"]),)
     }
     missing = stage0_available(root, manifest)
     if missing:
-        return {"status": "skipped", "reason": "No complete manifest-verified Stage 0 copy", "missing": missing, "levels": levels}
+        return {"status": "skipped", "reason": "No complete manifest-verified Stage 0 copy", "missing": missing,
+                "levels": level_metadata}
     baselines = defaultdict(list)
     for directory in sorted((root / "50727216354").glob("pc-c1-b-*")):
         data = read_json(directory / "trajectory.json")
@@ -253,13 +254,13 @@ def precheck(root, manifest, reference_jobs, reference_dirs):
         historical = root / "50797057691" / f"pc-c1-a5-ref-{size}-{seed}-L4"
         old_targets = read_json(historical / "ladder.json")["targets"]
         old_states = load_archive(historical / "states.npz")
-        levels = load_levels(directory)
+        ladder_states = load_levels(directory)
         advance, partial = kernels(*split(make_problem(job)))
         runs = baselines[size, seed]
         queries = {t: {files[t]["time"] for _, files in runs} for t in TARGETS}
-        reference = march_targets(levels, advance, partial, queries)
+        reference = march_targets(ladder_states, advance, partial, queries)
         for t in TARGETS:
-            grid_states = {level: values[t] for level, values in levels.items()}
+            grid_states = {level: values[t] for level, values in ladder_states.items()}
             grid = increments(grid_states)
             graded = aligned(grid_states["L8"], grid_states["L8g"])
             old_l4 = aligned(grid_states["L4"], {
@@ -268,9 +269,10 @@ def precheck(root, manifest, reference_jobs, reference_dirs):
             individual = []
             for cell, files in runs:
                 time = files[t]["time"]
-                states = reference[t][time]
+                snapshot_states = reference[t][time]
                 individual.append((
-                    cell, time, aligned(states["L8"], snapshot_state(files[t]["path"])), increments(states)
+                    cell, time, aligned(snapshot_states["L8"], snapshot_state(files[t]["path"])),
+                    increments(snapshot_states)
                 ))
             for f in FIELDS:
                 errors = [error[f] for _, _, error, _ in individual if error[f] is not None]
@@ -291,4 +293,4 @@ def precheck(root, manifest, reference_jobs, reference_dirs):
                         "E_B": error[f], "own_increments": field_increments(own, f),
                     } for cell, time, error, own in individual],
                 })
-    return {"status": "complete", "rows": rows, "levels": levels}
+    return {"status": "complete", "rows": rows, "levels": level_metadata}
