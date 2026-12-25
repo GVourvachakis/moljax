@@ -26,6 +26,7 @@ jobs:
       t12842: ${{ steps.plan.outputs.t12842 }}
       controls: ${{ steps.plan.outputs.controls }}
       control_refs: ${{ steps.plan.outputs.control_refs }}
+      seed42: ${{ steps.plan.outputs.seed42 }}
       seed44: ${{ steps.plan.outputs.seed44 }}
     steps:
       - uses: actions/checkout@v4
@@ -57,7 +58,7 @@ jobs:
   ladder_6442:
     name: Ladder 64-42
     needs: plan
-    if: needs.plan.result == 'success' && needs.plan.outputs.wave == '1a'
+    if: needs.plan.result == 'success' && needs.plan.outputs.seed42 == 'true'
     uses: ./.github/workflows/pc-c1-stage1-worker.yml
     with:
       task: reference
@@ -68,7 +69,7 @@ jobs:
   points_6442:
     name: Point analysis 64-42
     needs: [plan, trajectory_6442, ladder_6442]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.wave == '1a'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.seed42 == 'true'
     uses: ./.github/workflows/pc-c1-stage1-worker.yml
     with:
       task: point

@@ -68,7 +68,11 @@ Path(sys.argv[2]).write_bytes(json_bytes(read_json(Path(sys.argv[1]))["stage1b_p
 plan_jobs() {
     git fetch --no-tags --depth=1 origin "$experiment"
     test "$(git rev-parse FETCH_HEAD)" = "$PC_C1_EXPECTED_HEAD"
-    python3 -m benchmarks.pc_c1_stage1_plan "$root/recomputed.json"
+    local planner_flags=()
+    if jq -e '.estimator == true' .github/pc-c1-stage1/pilot.json >/dev/null; then
+        planner_flags+=(--estimator)
+    fi
+    python3 -m benchmarks.pc_c1_stage1_plan "$root/recomputed.json" "${planner_flags[@]}"
     cmp .github/pc-c1-stage1/pilot.json "$root/recomputed.json"
     emit() {
         local label="$1"
@@ -83,6 +87,7 @@ plan_jobs() {
     emit t12842 '{include: [.jobs[] | select(.cell.size == 128 and .cell.seed == 42) | {id}]}'
     emit controls '{include: [.jobs[] | select(.cell.problem != null) | {id}]}'
     emit control_refs '{include: [.reference_jobs[] | select(.problem != null) | {id}]}'
+    emit seed42 'any(.reference_jobs[]; .id == "ladder-64-42")'
     emit seed44 'any(.reference_jobs[]; .id == "ladder-64-44")'
     printf 'wave=%s\n' "$PC_C1_WAVE" >> "$GITHUB_OUTPUT"
 }

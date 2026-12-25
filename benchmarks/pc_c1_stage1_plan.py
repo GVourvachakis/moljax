@@ -117,7 +117,7 @@ def prefix_jvps(stage, cell):
     raise ValueError(f"Missing t=2.5 prefix in {path}")
 
 
-def reference_plan(wave, stage=STAGE0, *, drop_seed44=False):
+def reference_plan(wave, stage=STAGE0, *, drop_seed44=False, include_64_42=False):
     stage0 = read_json(stage / "reference_adequacy.json")
     l4 = {
         (row["size"], row["seed"]): row for row in stage0["hosted_ladder_records"] if row["level"] == 4
@@ -129,7 +129,7 @@ def reference_plan(wave, stage=STAGE0, *, drop_seed44=False):
     n_steps = 3_128_000
     grids = [(64, 42), (64, 43), (64, 44), (128, 42)]
     if wave == "1b":
-        grids = [key for key in grids if key != (64, 42) and not (drop_seed44 and key == (64, 44))]
+        grids = [key for key in grids if (include_64_42 or key != (64, 42)) and not (drop_seed44 and key == (64, 44))]
     jobs = [
         {"id": f"ladder-{n}-{seed}", "size": n, "seed": seed, "horizon": 2.0,
          "projected_seconds": rates[n, seed] * n_steps}
@@ -160,7 +160,7 @@ def precheck_projection(stage=STAGE0):
     return math.fsum(span * 992_000 * costs[n, seed] for (n, seed, _), span in latest.items())
 
 
-def pilot_plan(stage=STAGE0):
+def pilot_plan(stage=STAGE0, *, estimator=False):
     budget = read_budget(stage)
     fidelity = read_json(stage / "fidelity_spread_a4.json")["cells"]
     gate = read_json(stage / "gate.json")["cells"]
@@ -207,8 +207,12 @@ def pilot_plan(stage=STAGE0):
             jobs.append(full)
     references = reference_plan("1a", stage)
     precheck = precheck_projection(stage)
+    extra = {}
+    if estimator:
+        jobs, _ = place_estimator(jobs, lambda job: job["projected_seconds_by_run"]["B"])
+        extra["estimator"] = True
     return {
-        "wave": "1a", "unsplit_seconds": estimates, "jobs": jobs, "expected_B_sha256": hashes,
+        **extra, "wave": "1a", "unsplit_seconds": estimates, "jobs": jobs, "expected_B_sha256": hashes,
         "reference_jobs": references, "precheck_projected_seconds": precheck,
         "projected_seconds": math.fsum(job["projected_seconds"] for job in jobs + references) + precheck,
     }
@@ -313,10 +317,93 @@ def full_jobs(budget, pilot, trims):
     return jobs
 
 
+
+def job_slot(job):
+    return job["cell"]["key"], job["replicate"]
+
+
+def place_estimator(jobs, price, *, excluded=()):
+    """Attach E once per slot, after forming the existing splits."""
+    slots = {}
+    projected = {job["id"]: job for job in jobs}
+    added = []
+    for job in jobs:
+        slots.setdefault(job_slot(job), []).append(job)
+    excluded = set(excluded)
+    for slot, parts in slots.items():
+        if slot in excluded:
+            continue
+        job = min(parts, key=lambda row: (row["projected_seconds"], row["id"]))
+        cost = price(job)
+        prices = job["projected_seconds_by_run"] | {"E": cost}
+        subtotal = math.fsum(prices.values())
+        if subtotal <= JOB_LIMIT_SECONDS:
+            projected[job["id"]] = {
+                **job, "order": [*job["order"], "E"], "projected_seconds_by_run": prices,
+                "projected_seconds": subtotal,
+            }
+            added.append(cost)
+            continue
+        order = [run for run in job["order"] if run in ("B", "fidelity", "B6", "B8")] + ["E"]
+        prices = {run: prices[run] for run in order}
+        subtotal = math.fsum(prices.values())
+        job_id = job["id"] + "-E"
+        projected[job_id] = {
+            **job, "id": job_id, "order": order, "projected_seconds_by_run": prices,
+            "projected_seconds": subtotal, "single_treatment_over_limit": subtotal > JOB_LIMIT_SECONDS,
+        }
+        added.append(subtotal)
+    return list(projected.values()), math.fsum(added)
+
+
+def augment_1b(registered, pilot, references):
+    cap = 100.0
+    controls = [job for job in registered if job["cell"].get("problem")]
+    repeats = [
+        {**job, "replicate": replicate, "id": job["id"].removesuffix("-r0") + f"-r{replicate}"}
+        for replicate in (1, 2) for job in controls
+    ]
+    ladder_seconds = next(job["projected_seconds"] for job in references if job["id"] == "ladder-64-42")
+
+    def price(job):
+        b = job["projected_seconds_by_run"]["B"]
+        cell = job["cell"]
+        if cell.get("problem"):
+            return b
+        key = cell_key(64, 42, cell["method"], cell["rtol"], cell["nk"])
+        return b * pilot[key]["E"]["relative_to_B"]
+
+    def exclude(job, level):
+        size, seed = job["cell"]["size"], job["cell"].get("seed")
+        replicate = job["replicate"]
+        return ((level >= 1 and size == 128 and replicate == 2)
+                or (level >= 2 and seed in (43, 44) and replicate == 2)
+                or (level >= 3 and seed == 44))
+
+    trim_labels = ["E at 128² replicate 2", "E at seeds 43 and 44 replicate 2",
+                   "E at seed 44", "control replicate 2"]
+    scenarios = []
+    for count in range(5):
+        extra_controls = [job for job in repeats if count < 4 or job["replicate"] == 1]
+        scheduled = registered + extra_controls
+        jobs, e_seconds = place_estimator(
+            scheduled, price, excluded=(job_slot(job) for job in scheduled if exclude(job, count))
+        )
+        hours = math.fsum([e_seconds, ladder_seconds, *(j["projected_seconds"] for j in extra_controls)]) / 3600
+        scenarios.append({"trimmed": trim_labels[:count], "runner_hours": hours})
+        if hours <= cap:
+            return jobs, {"omitted": False, "scenarios": scenarios, "ceiling_runner_hours": cap}
+    # The added reference serves the registered pilot cell's realizations as well.
+    scenarios.append({"trimmed": trim_labels + ["all E and additional control replicates"],
+                      "runner_hours": ladder_seconds / 3600})
+    return registered, {"omitted": True, "scenarios": scenarios, "ceiling_runner_hours": cap}
+
+
 def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
     pilot = pilot_prices(jobs)
     if pilot is None:
         return {"assessable": False, "reason": "A required pilot timing is unassessable"}
+    estimator = any("E" in job["runs"] for job in jobs)
     budget = read_budget(stage)
     trims = ("128² replicate 2", "seeds 43 and 44 replicate 2", "seed 44")
     scenarios = []
@@ -327,8 +414,13 @@ def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
         scenarios.append({"trimmed": trims[:count], "runner_hours": runner_hours, "jobs": len(projected)})
         if runner_hours <= 250:
             break
+    extra = {}
+    if estimator and runner_hours <= 250:
+        references = reference_plan("1b", stage, drop_seed44=count >= 3, include_64_42=True)
+        projected, allowance = augment_1b(projected, pilot, references)
+        extra = {"estimator": True, "estimator_allowance": allowance}
     return {
-        "assessable": True, "fits": runner_hours <= 250, "scenarios": scenarios,
+        **extra, "assessable": True, "fits": runner_hours <= 250, "scenarios": scenarios,
         "wave": "1b", "jobs": projected, "reference_jobs": references, "pilot_prices": pilot,
         "expected_B_sha256": expected_B_sha256 or {},
     }
@@ -337,8 +429,9 @@ def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--estimator", action="store_true")
     args = parser.parse_args()
-    write_json(args.output, pilot_plan())
+    write_json(args.output, pilot_plan(estimator=args.estimator))
 
 
 if __name__ == "__main__":
