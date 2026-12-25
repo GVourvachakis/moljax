@@ -1,0 +1,642 @@
+{
+  "gate": {
+    "checks": [
+      {
+        "attempt": 2008,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 0.0051938793183396925,
+        "role": "primary"
+      },
+      {
+        "attempt": 2008,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.253069577652556e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 2448,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 9.651233200465823e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 4642,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 0.01637960669788346,
+        "role": "primary"
+      },
+      {
+        "attempt": 4642,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.9884876226205787e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 6872,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 0.003051073159894447,
+        "role": "primary"
+      },
+      {
+        "attempt": 6872,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.20924906333779e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 7132,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 0.008067350801761547,
+        "role": "primary"
+      },
+      {
+        "attempt": 7132,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 9.526846747306354e-10,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 7570,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.047091657297018e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 9116,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 0.018491947783785424,
+        "role": "primary"
+      },
+      {
+        "attempt": 9116,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.6461724798651245e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 10283,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.3041620772384463e-08,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 12220,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.5337054060472456e-07,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 14991,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "passed": false,
+        "relative_distance": 9.68481467879347e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 3402,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 5.761131125110087e-11,
+        "role": "primary"
+      },
+      {
+        "attempt": 3402,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": true,
+        "relative_distance": 3.058647291951671e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 3878,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 6.172327180922419e-11,
+        "role": "primary"
+      },
+      {
+        "attempt": 3878,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": true,
+        "relative_distance": 2.468076777535361e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 5666,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 8.582676225459284e-11,
+        "role": "primary"
+      },
+      {
+        "attempt": 5666,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": true,
+        "relative_distance": 8.205637450613693e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 7262,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 0.0008665057177694208,
+        "role": "primary"
+      },
+      {
+        "attempt": 7262,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 1.692666172597306e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 7611,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 0.001268513883935226,
+        "role": "primary"
+      },
+      {
+        "attempt": 7611,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 5.5972015215382216e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 9701,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 0.005244081669127782,
+        "role": "primary"
+      },
+      {
+        "attempt": 9701,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 4.256229050538138e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 13674,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 7.214437461906121e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 16300,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 3.8811041198776106e-08,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 16731,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 3.3652541423714997e-08,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 20045,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "passed": false,
+        "relative_distance": 1.808816075796785e-09,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 114,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": true,
+        "relative_distance": 2.1274076848312355e-14,
+        "role": "primary"
+      },
+      {
+        "attempt": 114,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": true,
+        "relative_distance": 5.44819310255403e-15,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 2122,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.938160638536665e-11,
+        "role": "primary"
+      },
+      {
+        "attempt": 2122,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 9.721496079628807e-12,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 3759,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.5332689121793875e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 3759,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": true,
+        "relative_distance": 8.392846838027503e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 3859,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 3.4528789288346715e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 3859,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.1487819538042056e-12,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 6110,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.3368327564245087e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 6110,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": true,
+        "relative_distance": 4.5036387951178605e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 8899,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 3.705390221345179e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 8899,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.2448203602323047e-12,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 9287,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.0947703589032428e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 9287,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": true,
+        "relative_distance": 3.5536987367937183e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 9980,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.5770640396684813e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 9980,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": true,
+        "relative_distance": 8.872228645720802e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 10276,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 8.108611106307263e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 10276,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 2.8104534313254113e-12,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 11152,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": false,
+        "relative_distance": 1.1053268119941351e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 11152,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "passed": true,
+        "relative_distance": 3.760453671674376e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 611,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 3.036928152074274e-13,
+        "role": "primary"
+      },
+      {
+        "attempt": 611,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 2.0855238778762215e-14,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 3069,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 5.814033030953441e-13,
+        "role": "primary"
+      },
+      {
+        "attempt": 3069,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 2.089512846037641e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 4394,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 4.910542613430278e-13,
+        "role": "primary"
+      },
+      {
+        "attempt": 4394,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 1.841979453254213e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 7661,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 2.6894657639898454e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 7661,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 9.525472984408056e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 7954,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 1.5235104928311186e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 7954,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 5.24355746767117e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 8774,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 2.8547478883261435e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 8774,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 9.266266553961155e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 11030,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 2.385767350296809e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 11030,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 7.714488006945006e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 14419,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 5.7417129095895325e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 14419,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 1.9221675962567217e-12,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 14686,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 1.0735709123588081e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 14686,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 3.624704555658462e-13,
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 15632,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": false,
+        "relative_distance": 1.1769596012268854e-12,
+        "role": "primary"
+      },
+      {
+        "attempt": 15632,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "passed": true,
+        "relative_distance": 3.9827109592857563e-13,
+        "role": "auxiliary"
+      }
+    ],
+    "mismatches": [
+      {
+        "attempt": 2008,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "observed": {
+          "converged": false,
+          "newton_iters": 9
+        },
+        "recorded": {
+          "converged": false,
+          "newton_iters": 4
+        },
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 16300,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "observed": {
+          "converged": false,
+          "newton_iters": 6
+        },
+        "recorded": {
+          "converged": false,
+          "newton_iters": 5
+        },
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 3859,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "observed": {
+          "converged": false,
+          "newton_iters": 8
+        },
+        "recorded": {
+          "converged": false,
+          "newton_iters": 6
+        },
+        "role": "auxiliary"
+      },
+      {
+        "attempt": 6110,
+        "case": "schnakenberg_64_periodic_cn_0.0001_D1",
+        "observed": {
+          "converged": false,
+          "newton_iters": 6
+        },
+        "recorded": {
+          "converged": false,
+          "newton_iters": 5
+        },
+        "role": "primary"
+      },
+      {
+        "attempt": 7661,
+        "case": "schnakenberg_64_periodic_cn_1e-06_D1",
+        "observed": {
+          "converged": false,
+          "newton_iters": 7
+        },
+        "recorded": {
+          "converged": false,
+          "newton_iters": 5
+        },
+        "role": "primary"
+      }
+    ],
+    "passed": false,
+    "without_first": [
+      {
+        "attempt": 2448,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "predictor_only": false,
+        "role": "primary"
+      },
+      {
+        "attempt": 7570,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "predictor_only": false,
+        "role": "primary"
+      },
+      {
+        "attempt": 10283,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "predictor_only": false,
+        "role": "primary"
+      },
+      {
+        "attempt": 12220,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "predictor_only": false,
+        "role": "primary"
+      },
+      {
+        "attempt": 14991,
+        "case": "schnakenberg_64_periodic_bdf2_0.0001_D1",
+        "predictor_only": true,
+        "role": "primary"
+      },
+      {
+        "attempt": 13674,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "predictor_only": true,
+        "role": "primary"
+      },
+      {
+        "attempt": 16300,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "predictor_only": true,
+        "role": "primary"
+      },
+      {
+        "attempt": 16731,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "predictor_only": false,
+        "role": "primary"
+      },
+      {
+        "attempt": 20045,
+        "case": "schnakenberg_64_periodic_bdf2_1e-06_D1",
+        "predictor_only": false,
+        "role": "primary"
+      }
+    ]
+  },
+  "provenance": {
+    "commit": "4fc4c4c68f8e5594d0d13ee50605bb23df9d4a6f",
+    "cpu_model": "laptop CPU (AMD Ryzen 7 5800H)",
+    "measurement_commit": "c5f180e",
+    "protocol_sha256": "dd4f6d1a2ee4fd3a603b9f55422674382eadcf96faa327448b259b8d3177a03f",
+    "recording_commit": "6cbc061",
+    "script_sha256": "a63e5e915c8c77d8be3c89f979e96e2585d6f199c8c389e88efe9549663c8651",
+    "versions": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "python": "3.12.3",
+      "scipy": "1.18.1"
+    }
+  }
+}
