@@ -1,11 +1,13 @@
 from copy import deepcopy
 from itertools import product
+from pathlib import Path
 
 import jax
 import pytest
 
 from benchmarks import pc_c1_observer as observer
 from benchmarks.pc_c1_problem import Cell, Problem
+from benchmarks.pc_c1_stage1_plan import json_bytes
 from benchmarks.pc_m5 import StudyPort, driver_for, failure_label, study_decision
 from benchmarks.pc_m5_plan import make_plan
 from benchmarks.pc_m5_preconditioner import MeanField
@@ -20,7 +22,7 @@ def float64():
     jax.config.update("jax_enable_x64", previous)
 
 
-@pytest.mark.parametrize("method,arm", product(("cn", "bdf2"), ("F0", "F1")))
+@pytest.mark.parametrize("method,arm", tuple(product(("cn", "bdf2"), ("F0", "F1"))))
 def test_fft_lowering_matches_the_stage0_program(float64, tmp_path, method, arm):
     problem, cell = Problem(4), Cell(4, method, 1e-4, nk="K0" if arm == "F0" else "K1")
     params = NKParams() if arm == "F0" else NKParams(restart=50)
@@ -61,6 +63,8 @@ def test_solver_failure_labels_use_the_worst_solve_and_primary_tie_break():
 
 def test_plan_trims_only_as_registered_and_decision_checks_every_cell():
     plan = make_plan()
+    frozen = Path("benchmarks/results/pc_m5/plan.json")
+    assert frozen.read_bytes() == json_bytes(plan)
     assert not plan["fits_ceiling"]
     assert [row["removed"] for row in plan["projections"]] == [
         [], ["128² rtol 1e-6"], ["128² rtol 1e-6", "P1"],

@@ -1,0 +1,1052 @@
+{
+  "ceiling_runner_hours": 12,
+  "fits_ceiling": false,
+  "jobs": [
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 393.50906074150834,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M0",
+          "estimate_jvps": 1205197,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 193.26896120140415,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "Stage 0 A4 64-42-cn-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1205197,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 193.26896120140415,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "Stage 0 A4 64-42-cn-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 43471,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 6.971138338700013,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-cn-1e-06",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 596.4668977482279,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "estimate_jvps": 1314116,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 286.32750316210166,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1314116,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 286.32750316210166,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 109286,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 23.811891424024548,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 456.2192743997909,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 546908,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 220.52504156084908,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "Stage 0 A4 64-42-bdf2-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 37620,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 15.169191278092736,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 546908,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 220.52504156084908,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "Stage 0 A4 64-42-bdf2-0.0001-K0/K1-port"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 313.3173075846794,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 726437,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 145.4482558563877,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 726437,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 145.4482558563877,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 111980,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 22.42079587190396,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 500.87202040567075,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M1",
+          "estimate_jvps": 43471,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 8.873107362896864,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 1205197,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 245.99945652138695,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "Stage 0 A4 64-42-cn-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1205197,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 245.99945652138695,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "Stage 0 A4 64-42-cn-0.0001-K0/K1-port"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-cn-1e-06",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 567.2753799744862,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "estimate_jvps": 1314116,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 272.3144297975582,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 109286,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 22.646520379369814,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1314116,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 272.3144297975582,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 238.64647553747446,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 546908,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 115.35576616198271,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "Stage 0 A4 64-42-bdf2-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 37620,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 7.934943213509017,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 546908,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 115.35576616198271,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "Stage 0 A4 64-42-bdf2-0.0001-K0/K1-port"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 326.1942087241017,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 726437,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 151.42597482123588,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 726437,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 151.42597482123588,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 111980,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 23.34225908162992,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-43-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 3339.1903801822446,
+      "reference": null,
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M1",
+          "estimate_jvps": 648086,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 648086,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 648086,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 42286,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-43-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 2054.925996487396,
+      "reference": null,
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M1",
+          "estimate_jvps": 346124,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 346124,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 346124,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 34802,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-42-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 1160.4492732842448,
+      "reference": "ladder-128-42",
+      "role": "accuracy",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M1",
+          "estimate_jvps": 42286,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 648086,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        }
+      ],
+      "seed": 42,
+      "size": 128
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 729.401513769396,
+      "reference": "ladder-128-42",
+      "role": "accuracy",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 346124,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 34802,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 42,
+      "size": 128
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-cn-0.0001",
+      "method": "cn",
+      "problem": "gray-scott",
+      "projected_seconds": 3137.518149604,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M0",
+          "estimate_jvps": 7755160,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1568.759074802,
+          "rate_source": "Stage 0 wave 2 64-42-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002022858425618556,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-0.0001-K0"
+        },
+        {
+          "arm": "F0",
+          "estimate_jvps": 7755160,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1568.759074802,
+          "rate_source": "Stage 0 wave 2 64-42-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002022858425618556,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-0.0001-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-cn-1e-06",
+      "method": "cn",
+      "problem": "gray-scott",
+      "projected_seconds": 3657.753656732,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 9079432,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1828.876828366,
+          "rate_source": "Stage 0 wave 2 64-42-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020143075341783493,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-1e-06-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 9079432,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1828.876828366,
+          "rate_source": "Stage 0 wave 2 64-42-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020143075341783493,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-1e-06-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "projected_seconds": 4295.776351132,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 8207190,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2147.888175566,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002617081090563274,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-0.0001-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 8207190,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2147.888175566,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002617081090563274,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-0.0001-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "projected_seconds": 4229.082981252,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "estimate_jvps": 8138688,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2114.541490626,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00025981355847846726,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-1e-06-K0"
+        },
+        {
+          "arm": "F0",
+          "estimate_jvps": 8138688,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2114.541490626,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00025981355847846726,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-1e-06-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-cn-0.0001",
+      "method": "cn",
+      "problem": "hopf",
+      "projected_seconds": 3137.518149604,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M0",
+          "estimate_jvps": 7755160,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1568.759074802,
+          "rate_source": "Stage 0 wave 2 64-42-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002022858425618556,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-0.0001-K0"
+        },
+        {
+          "arm": "F0",
+          "estimate_jvps": 7755160,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1568.759074802,
+          "rate_source": "Stage 0 wave 2 64-42-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002022858425618556,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-0.0001-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-cn-1e-06",
+      "method": "cn",
+      "problem": "hopf",
+      "projected_seconds": 3657.753656732,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 9079432,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1828.876828366,
+          "rate_source": "Stage 0 wave 2 64-42-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020143075341783493,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-1e-06-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 9079432,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1828.876828366,
+          "rate_source": "Stage 0 wave 2 64-42-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020143075341783493,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-1e-06-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "hopf",
+      "projected_seconds": 4295.776351132,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 8207190,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2147.888175566,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002617081090563274,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-0.0001-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 8207190,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2147.888175566,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002617081090563274,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-0.0001-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "hopf",
+      "projected_seconds": 4229.082981252,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "estimate_jvps": 8138688,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2114.541490626,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00025981355847846726,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-1e-06-K0"
+        },
+        {
+          "arm": "F0",
+          "estimate_jvps": 8138688,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2114.541490626,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00025981355847846726,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-1e-06-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-cn-0.0001",
+      "method": "cn",
+      "problem": "turing",
+      "projected_seconds": 3137.518149604,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 7755160,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1568.759074802,
+          "rate_source": "Stage 0 wave 2 64-42-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002022858425618556,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-0.0001-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 7755160,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1568.759074802,
+          "rate_source": "Stage 0 wave 2 64-42-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002022858425618556,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-0.0001-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-cn-1e-06",
+      "method": "cn",
+      "problem": "turing",
+      "projected_seconds": 3657.753656732,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 9079432,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1828.876828366,
+          "rate_source": "Stage 0 wave 2 64-42-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020143075341783493,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-1e-06-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 9079432,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 1828.876828366,
+          "rate_source": "Stage 0 wave 2 64-42-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020143075341783493,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-cn-1e-06-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "turing",
+      "projected_seconds": 4295.776351132,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 8207190,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2147.888175566,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002617081090563274,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-0.0001-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 8207190,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2147.888175566,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002617081090563274,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-0.0001-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "turing",
+      "projected_seconds": 4229.082981252,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "F0",
+          "estimate_jvps": 8138688,
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2114.541490626,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00025981355847846726,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-1e-06-K0"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 8138688,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 2114.541490626,
+          "rate_source": "Stage 0 wave 2 64-42-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00025981355847846726,
+          "work_source": "Stage 1 control proxy, twice Stage 0 64-42-bdf2-1e-06-K0"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    }
+  ],
+  "order_seed": 20261225,
+  "projections": [
+    {
+      "jobs": 28,
+      "removed": [],
+      "runner_hours": 20.441767214215734
+    },
+    {
+      "jobs": 24,
+      "removed": [
+        "128\u00b2 rtol 1e-6"
+      ],
+      "runner_hours": 16.09944153768573
+    },
+    {
+      "jobs": 24,
+      "removed": [
+        "128\u00b2 rtol 1e-6",
+        "P1"
+      ],
+      "runner_hours": 15.732461445833117
+    }
+  ],
+  "runner_hours": 15.732461445833117,
+  "schema": "pc-m5-plan-v1",
+  "study_commit": "f5f9cee01f625433d291978341772950003451da"
+}
