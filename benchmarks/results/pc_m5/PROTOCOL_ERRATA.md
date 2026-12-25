@@ -45,3 +45,25 @@ Old: “Price every cell from Stage 0's seconds per JVP and the runs above, befo
 New: “Price Schnakenberg using the nearest Stage 0 seconds per JVP at the same size, method and tolerance, and the available exploratory work at the corresponding tolerance and Newton setting. Transfer 64² seed-42 K1 work to seeds 43 and 44, and 128² seed-42 rates and F1 work to seed 43. Where an arm has no applicable count, price its work at F1. For controls without matching work counts, use Stage 1's prelaunch proxy for each arm: twice the Stage 0 64² seed-42 K0 work in the same method and tolerance, charged at its Stage 0 rate. Show the sources and provisional prices. If both registered trims are exhausted and the price still exceeds 12 runner-hours, HOLD for a priced plan within the ceiling.”
 
 Reason: Some cells and arms have no matching exploratory counts. The existing control proxy gives a defined estimate while preserving the ceiling and trim order.
+
+## Amendment A1 §3, population of the inverse agreement test
+
+Old: “over the visited steps at both grids”
+
+New: “At each of 64² and 128², use the minimum, 10th percentile, first quartile, median, third quartile, 90th percentile and maximum among the implicit solve steps in the seed-42 Stage 0 wave-2 streams, separately for BE, CN (including start-up) and BDF2. Use the nearest observed step at each selected rank and the mean block at the grid's seed-42 initial state.”
+
+Reason: This fixes a reproducible population of observed steps for both grids without running a confirmatory cell.
+
+## Amendment A1 §6, control price source and number of passes
+
+Old: “The controls are priced from PC-M2's measured trajectories on the same systems, sizes, methods and tolerances (`trajectories.csv` at `456fc1b`, `dt_max` tier D1), not from a Schnakenberg proxy. In total they took 865 s for one FFT K0 pass over the twelve cells. PC-M2 ran Gray–Scott to T = 10,000 and Hopf and Turing to the horizons used here, so this overprices Gray–Scott.”
+
+New: “Price one pass at the measured time in the matching periodic, size-64, D1 row of `trajectories.csv` at `456fc1b`, matched by model family, method and tolerance. The twelve PC-M2 FFT K0 rows total 864.95 s. They are historical proxies: Gray–Scott used different parameters and initial data and ran to T = 10,000, while Hopf and Turing used a different initial perturbation and the same horizons as here. Price five passes per arm under §5, one instrumented, one warm-up and three timed.”
+
+Reason: PC-M2 and PC-M5 use different starts, and the control price includes all five scheduled passes.
+
+Old: “The expected total is about 11.6, with nothing trimmed.”
+
+New: “The regenerated total is 13.94 runner-hours before the registered trims. Dropping the 128² rtol 1e-6 cells gives 6.70 runner-hours using the 1b reference. The controls account for 3.60 runner-hours. P1 remains in the plan.”
+
+Reason: The regenerated plan applies the measured control prices, the rehearsal work where available and the existing conservative prices for counts that have not been measured.
