@@ -88,7 +88,7 @@ def make_job(cell, replicate, treatments, prices, *, suffix="", comparator=None,
     if comparator:
         order.append(comparator)
     order.extend(arm for arm in TREATMENTS if arm in treatments)
-    seconds = sum(prices[name] for name in order)
+    seconds = math.fsum(prices[name] for name in order)
     return {
         "id": f"{key}-r{replicate}{suffix}",
         "cell": cell,
@@ -156,7 +156,7 @@ def precheck_projection(stage=STAGE0):
             continue
         key = row["size"], row["seed"], row["target"]
         latest[key] = max(latest.get(key, 0), row["time"] - row["target"])
-    return sum(span * 992_000 * costs[n, seed] for (n, seed, _), span in latest.items())
+    return math.fsum(span * 992_000 * costs[n, seed] for (n, seed, _), span in latest.items())
 
 
 def pilot_plan(stage=STAGE0):
@@ -209,7 +209,7 @@ def pilot_plan(stage=STAGE0):
     return {
         "wave": "1a", "unsplit_seconds": estimates, "jobs": jobs, "expected_B_sha256": hashes,
         "reference_jobs": references, "precheck_projected_seconds": precheck,
-        "projected_seconds": sum(job["projected_seconds"] for job in jobs + references) + precheck,
+        "projected_seconds": math.fsum(job["projected_seconds"] for job in jobs + references) + precheck,
     }
 
 
@@ -248,7 +248,7 @@ def balance(treatments, prices):
         for chosen in combinations(rest, count):
             left = (first, *chosen)
             right = tuple(arm for arm in rest if arm not in chosen)
-            score = max(sum(prices[arm] for arm in group) for group in (left, right))
+            score = max(math.fsum(prices[arm] for arm in group) for group in (left, right))
             candidates.append((score, left, right))
     _, left, right = min(candidates)
     return left, right
@@ -322,7 +322,7 @@ def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
     for count in range(len(trims) + 1):
         projected = full_jobs(budget, pilot, count)
         references = reference_plan("1b", stage, drop_seed44=count >= 3)
-        runner_hours = sum(job["projected_seconds"] for job in projected + references) / 3600
+        runner_hours = math.fsum(job["projected_seconds"] for job in projected + references) / 3600
         scenarios.append({"trimmed": trims[:count], "runner_hours": runner_hours, "jobs": len(projected)})
         if runner_hours <= 250:
             break
