@@ -467,6 +467,7 @@ def attempt_measurements(problem, ident, args, index, realizations):
         result, *_ = jax.jit(run_reference)(args)
         norm = float(result.stats.final_res_norm)
         reference[role] = (result.solution if np.isfinite(norm) and norm < 1e-9 else None, norm)
+        jax.clear_caches()
     rows = []
     steps = [realize(args, ident["stage"], index, number) for number in realizations]
     for arm, setting in product(ARMS, SETTINGS):
@@ -521,7 +522,7 @@ def attempt_measurements(problem, ident, args, index, realizations):
                                                                 for s in solves.values())))
             if number >= 3:
                 extra_seconds += perf_counter() - realization_start
-    jax.clear_caches()
+        jax.clear_caches()
     elapsed = perf_counter() - begun
     return rows, dict(all=elapsed, first_three=elapsed - extra_seconds)
 
@@ -677,6 +678,9 @@ def structure_gate(data, problems):
         step = p0.replay_args(problem, sample)
         for role in sorted(p0.ROLES):
             checks.append(row | {"role": role} | structure(problem, row["stage"], role, step, rng))
+        # A predictor closure captures each loaded state and must not keep
+        # that attempt's compiled executables alive across the other samples.
+        jax.clear_caches()
     return dict(passed=all(row["passed"] for row in checks), checks=checks)
 
 
