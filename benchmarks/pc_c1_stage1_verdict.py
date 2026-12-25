@@ -17,22 +17,22 @@ def finite_values(*values):
     return all(value is not None and math.isfinite(value) for value in values)
 
 
-def reference_resolved(increments, baseline):
-    e5, e6, e7 = (increments.get(key) for key in ("e5", "e6", "e7"))
+def reference_resolved(increments, baseline, *, finest=8):
+    first, middle, last = (increments.get(f"e{level}") for level in range(finest - 3, finest))
     return (
-        finite_values(e5, e6, e7, baseline)
-        and e5 > e6 > e7
-        and e6 >= 2 * e7
-        and e7 <= baseline / 10
+        finite_values(first, middle, last, baseline)
+        and first > middle > last
+        and middle >= 2 * last
+        and last <= baseline / 10
     )
 
 
-def point_test(target, candidate, baseline, at_candidate, at_baseline, guard):
+def point_test(target, candidate, baseline, at_candidate, at_baseline, guard, *, finest=8):
     tau = 1.38 if target == 2.0 else 1.21
     reference_valid = (
         finite_values(candidate, baseline)
-        and reference_resolved(at_candidate, baseline)
-        and reference_resolved(at_baseline, baseline)
+        and reference_resolved(at_candidate, baseline, finest=finest)
+        and reference_resolved(at_baseline, baseline, finest=finest)
     )
     if reference_valid:
         test, passed = "reference", candidate <= tau * baseline

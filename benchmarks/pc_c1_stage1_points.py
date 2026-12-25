@@ -12,7 +12,7 @@ from benchmarks.pc_c1_reference import kernels, split
 from benchmarks.pc_c1_stage1_analysis import accuracy_for_job, make_carry, snapshot_state, snapshots
 from benchmarks.pc_c1_stage1_artifact import sha
 from benchmarks.pc_c1_stage1_plan import read_json
-from benchmarks.pc_c1_stage1_reference import LADDER, STEPS, TARGETS, make_problem, march
+from benchmarks.pc_c1_stage1_reference import STEPS, TARGETS, make_problem, march
 from benchmarks.pc_c1_stage1_verdict import (
     accuracy_outcome,
     control_outcome,
@@ -35,9 +35,9 @@ def aligned(target, candidate):
     }
 
 
-def increments(states):
+def increments(states, finest=8):
     return {
-        f"e{k}": aligned(states.get(f"L{k + 1}"), states.get(f"L{k}")) for k in range(4, 8)
+        f"e{k}": aligned(states.get(f"L{k + 1}"), states.get(f"L{k}")) for k in range(4, finest)
     }
 
 
@@ -69,7 +69,7 @@ def march_targets(levels, advance, partial, queries):
     for target, times in sorted(queries.items()):
         states = {
             level: march(levels[level][target], target, times, STEPS[level], advance, partial)
-            for level in LADDER[:-1] if level in levels
+            for level in levels if level != "L8g"
         }
         results[target] = {
             time: {level: values[time] for level, values in states.items()} for time in sorted(times)
