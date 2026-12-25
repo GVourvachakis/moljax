@@ -86,6 +86,8 @@ def summarize_attempts(rows, arm, *, cap_sets_dt0=False):
         if bound and t_bind is None:
             t_bind = row["t"] + h if row["accepted"] else row["t"]
         for solve in (row["primary"], row["auxiliary"]):
+            if solve is None:
+                continue
             costs["jvps"] += solve["jvps"]
             costs["residual_evaluations"] += solve["residual_evaluations"] + solve["rhs_setup"]
             terminations[solve["termination_cause"]] += 1
@@ -95,7 +97,7 @@ def summarize_attempts(rows, arm, *, cap_sets_dt0=False):
         "S": outcomes["S"], "E": outcomes["E"],
         "jvps": costs["jvps"], "residual_evaluations": costs["residual_evaluations"],
         "bind_count": costs["bind_count"],
-        "t_bind": 0.0 if cap_sets_dt0 and h0 is not None else t_bind,
+        "t_bind": 0.0 if (cap_sets_dt0 or arm == "E") and h0 is not None else t_bind,
         "bind_kind": "at_cap" if arm in CAPS else "strict_decrease" if arm in ("H1", "M") else None,
         "termination_cause_shares": {
             name: count / total_solves for name, count in sorted(terminations.items())

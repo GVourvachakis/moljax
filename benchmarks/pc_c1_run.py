@@ -102,7 +102,7 @@ def run_core(cell, *, short=False):
     return result_fields(jax.block_until_ready(result))
 
 
-def run_baseline(cell, output, *, short=False, instruments=True):
+def run_baseline(cell, output, *, short=False, instruments=True, observer_factory=None):
     """Run B only. The optional Stage 1 hooks are never enabled by this runner."""
     output.mkdir(parents=True, exist_ok=True)
     p = Problem(cell.size, cell.seed)
@@ -133,12 +133,16 @@ def run_baseline(cell, output, *, short=False, instruments=True):
             causes[row["cause"] or "A"] += 1
             for role in ("primary", "auxiliary"):
                 solve = row[role]
+                if solve is None:
+                    continue
                 counts["jvps"] += solve["jvps"]
                 counts["residual_evaluations"] += solve["residual_evaluations"] + solve["rhs_setup"]
                 if instruments:
                     solve_causes[solve["termination_cause"]] += 1
             if instruments:
-                for key, value in row["shadow"].items():
+                if "estimate" in row:
+                    counts["estimator_attempts"] += 1
+                for key, value in row.get("shadow", {}).items():
                     shadow.setdefault(key, Counter())["defined" if value is not None else "null"] += 1
             if counts["attempts"] % 1000 == 0:
                 progress_log.write(canonical({
@@ -146,7 +150,8 @@ def run_baseline(cell, output, *, short=False, instruments=True):
                     "simulated_time": row["t"] + row["h"] if row["accepted"] else row["t"],
                 }) + "\n")
 
-        watch = observer.Observer(sink, seed=cell.seed, save_snapshot=save_snapshot)
+        factory = observer_factory or observer.Observer
+        watch = factory(sink, seed=cell.seed, save_snapshot=save_snapshot)
         driver = observer.build_driver(
             p.model, cell.method_enum, limit, limit, cell.pid(), p.preconditioner, nk_params(cell),
             watch, rho=lambda y: observer.reaction_radius(p, y), instruments=instruments,
@@ -169,7 +174,7 @@ def run_baseline(cell, output, *, short=False, instruments=True):
         "causes": dict(causes),
         "termination_causes": dict(solve_causes),
         "shadow": shadow,
-        "extra_rhs_evaluations": int(instruments and cell.method == "cn"),
+        "extra_rhs_evaluations": int(instruments and cell.method == "cn" and observer_factory is None),
         "instruments": instruments,
     }
     dump(output / "trajectory.json", metadata)

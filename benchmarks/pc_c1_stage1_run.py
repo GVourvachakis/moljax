@@ -19,7 +19,6 @@ from benchmarks.pc_c1_stage1_plan import (
     ARMS,
     CAPS,
     COMPARATOR_RTOL,
-    TREATMENTS,
     initial_step,
     nominal_step,
     read_json,
@@ -36,6 +35,13 @@ ARM_CONFIG = {"H1": Arm(hold=True), "M": Arm(memory=(0.7, 5, 1.2))}
 
 def build_hook_arm(port, build, args, kwargs):
     return build(*args, **(kwargs | {"arm": ARM_CONFIG[port.name]}))
+
+
+def build_estimator_arm(port, build, args, kwargs):
+    from benchmarks.pc_c1_stage1_estimator import build_driver
+
+    port.build_driver = build_driver
+    return build(*args, **kwargs)
 
 
 class ProgramMismatch(Exception):
@@ -91,7 +97,12 @@ class TrajectoryPort(SharedPort):
 
     def record(self, cell, output, *, short=False):
         with patch.object(stage0.observer, "build_driver", self.build):
-            record = stage0.run_baseline(cell, output, short=short)
+            if self.name == "E":
+                from benchmarks.pc_c1_stage1_estimator import EstimatorObserver
+
+                record = stage0.run_baseline(cell, output, short=short, observer_factory=EstimatorObserver)
+            else:
+                record = stage0.run_baseline(cell, output, short=short)
         record["planned_time"] = self.horizon
         record["complete"] = record["core_status"] == 0 and record["final_time"] == self.horizon
         record["lowered_sha256"] = self.hashes[0]
@@ -143,7 +154,7 @@ def execute(job, name, output, expected):
         values = stage0.run_core(cell)
         write_json(output / "fidelity.json", values | {"seconds": perf_counter() - start})
         return
-    if name not in ("B", *TREATMENTS, *COMPARATOR_RTOL):
+    if name not in ("B", *ARMS, *COMPARATOR_RTOL):
         raise ValueError(f"Unknown run {name}")
     problem = config.get("problem")
     nominal = nominal_step(config)

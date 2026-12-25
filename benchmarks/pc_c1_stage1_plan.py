@@ -26,11 +26,12 @@ ARMS = {
     "C250": Treatment(cap=250 / 27_700, pilot_half=1),
     "C150": Treatment(cap=150 / 27_700, pilot_half=1),
     "C90": Treatment(cap=90 / 27_700),
+    "E": Treatment(builder="build_estimator_arm"),
 }
 CAPS = {arm: spec.cap for arm, spec in ARMS.items() if spec.cap is not None}
-TREATMENTS = tuple(ARMS)
+TREATMENTS = tuple(arm for arm in ARMS if arm != "E")
 SPLIT_KEY = "64-42-cn-0.0001-K1"
-PILOT_SPLIT = tuple(tuple(arm for arm, spec in ARMS.items() if spec.pilot_half == half) for half in (0, 1))
+PILOT_SPLIT = tuple(tuple(arm for arm in TREATMENTS if ARMS[arm].pilot_half == half) for half in (0, 1))
 JOB_LIMIT_SECONDS = 270 * 60
 CONTROL_HORIZONS = {"gray-scott": 1.0, "hopf": 50.0, "turing": 200.0}
 CONTROL_DT0 = {"gray-scott": 0.05, "hopf": 0.1, "turing": 0.1}
@@ -283,7 +284,7 @@ def full_jobs(budget, pilot, trims):
                 p64_k0 = cell_key(64, 42, method, rtol, "K0")
                 baseline = budget[k0]["seconds"] * budget[p64]["seconds"] / budget[p64_k0]["seconds"]
             cell = {"key": key, "size": size, "seed": seed, "method": method, "rtol": rtol, "nk": nk}
-            arms = TREATMENTS if size == 64 else tuple(arm for arm in ARMS if arm not in CAPS)
+            arms = TREATMENTS if size == 64 else tuple(arm for arm in ARMS if arm not in CAPS and arm != "E")
             prices = {"B": baseline, **{
                 arm: baseline * pilot[p64][arm]["relative_to_B"] for arm in arms
             }}
@@ -307,7 +308,7 @@ def full_jobs(budget, pilot, trims):
             "key": f"control-{problem}-{method}", "problem": problem, "method": method,
             "size": 64, "rtol": 1e-4, "nk": "K0"
         }
-        controls = tuple(arm for arm in ARMS if arm not in CAPS)
+        controls = tuple(arm for arm in ARMS if arm not in CAPS and arm != "E")
         jobs.append(make_job(cell, 0, controls, dict.fromkeys(("B", *controls), expected)))
     return jobs
 

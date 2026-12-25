@@ -108,8 +108,8 @@ def update_detail(detail, i, r, iterations, jvps, cycles, relative):
     )
 
 
-@lru_cache(maxsize=2)
-def newton_with_work(instruments):
+@lru_cache(maxsize=3)
+def newton_with_work(instruments, *, return_residual=False):
     """Reuse the executed Newton arithmetic and capture its counters."""
     detail_update = (
         "update_detail(state.work.detail, state.iter_count, r_final, lin_iters, jvps, cycles, relative)"
@@ -155,10 +155,35 @@ def newton_with_work(instruments):
         ("return NKResult(solution=solution, stats=stats)",
          "return NKResult(solution=solution, stats=stats), final_state.work"),
     ]
+    if return_residual:
+        edits.extend(residual_carry_edits())
     return clone(
         nk.newton_krylov_solve, edits, _gmres_solve=gmres_with_work(), Work=Work,
         initial_detail=initial_detail, update_detail=update_detail,
     )
+
+
+def residual_carry_edits():
+    """Track the residual of the very iterate whose norm Newton selects."""
+    return [
+        ("        work: Work", "        work: Work\n        residual_flat: jnp.ndarray"),
+        ("best_x_flat, best_r_norm = carry", "best_x_flat, best_r_norm, accepted_r, best_r = carry"),
+        (
+            "return (new_alpha, new_x_flat, new_r_norm, new_accepted, new_best_x_flat, new_best_r_norm)",
+            "return (new_alpha, new_x_flat, new_r_norm, new_accepted, new_best_x_flat, new_best_r_norm, "
+            "jnp.where(accept, r_new_flat, accepted_r), jnp.where(is_better, r_new_flat, best_r))",
+        ),
+        ("state.x_flat, r_norm)\n", "state.x_flat, r_norm, r_flat, r_flat)\n"),
+        ("best_x_flat, best_r_norm), tried = lax.scan",
+         "best_x_flat, best_r_norm, accepted_r, best_r), tried = lax.scan"),
+        ("r_final = lax.cond(accepted, lambda: r_bt_norm, lambda: best_r_norm)",
+         "r_final = lax.cond(accepted, lambda: r_bt_norm, lambda: best_r_norm)\n"
+         "            r_final_flat = lax.cond(accepted, lambda: accepted_r, lambda: best_r)"),
+        ("            work=Work(", "            residual_flat=r_final_flat,\n            work=Work("),
+        ("        work=Work(jnp.array", "        residual_flat=r0_flat,\n        work=Work(jnp.array"),
+        ("return NKResult(solution=solution, stats=stats), final_state.work",
+         "return NKResult(solution=solution, stats=stats), final_state.work, unravel(final_state.residual_flat)"),
+    ]
 
 
 @lru_cache(maxsize=2)
