@@ -86,7 +86,11 @@ def reference_spreads(points):
 def holds_up(nk, rows, control, *, omitted=False):
     ours = [row for row in rows if row["cell"]["nk"] == nk and row["arm"] == "E"]
     if omitted or not ours:
-        return {"outcome": "not assessed", "failures": [], "missing": ["E omitted or unavailable"]}
+        failures = ["accuracy failure"] if any(row["accuracy"] == "FAIL" for row in ours) else []
+        return {
+            "outcome": "does not hold up" if failures else "not assessed",
+            "failures": failures, "missing": ["E omitted or unavailable"],
+        }
     failures, missing = [], []
     if any(row["accuracy"] == "FAIL" for row in ours):
         failures.append("accuracy failure")
@@ -98,7 +102,10 @@ def holds_up(nk, rows, control, *, omitted=False):
         failures.append("no saving")
     for row in ours:
         if row["cell"]["size"] == 64 and row["work"] == "Saving":
-            if row["accuracy"] == "NOT ASSESSED" and not all(r["complete"] for r in row["replicates"]):
+            reference_limited = (row.get("accuracy_record") or {}).get("reference_limited", False)
+            if reference_limited and row["accuracy"] in {"PASS-B′", "NOT ASSESSED", "INCONCLUSIVE"}:
+                missing.append(f'{row["cell"]["key"]}: reference not resolved')
+            elif row["accuracy"] == "NOT ASSESSED" and not all(r["complete"] for r in row["replicates"]):
                 missing.append(f'{row["cell"]["key"]}: accuracy unavailable')
             elif row["accuracy"] not in ("PASS-R", "PASS-M"):
                 failures.append(f'{row["cell"]["key"]}: accuracy is {row["accuracy"]}')

@@ -38,10 +38,18 @@ prepare() {
         cp .github/pc-c1-stage1/pilot.json "$plan"
     else
         pilot_commit=$(jq -er '.PILOT_COMMIT' "$launch")
+        pilot_study=$(jq -er '.PILOT_STUDY_COMMIT' "$launch")
         pilot_manifest=$(jq -er '.PILOT_MANIFEST_SHA256' "$launch")
         check_sha "$pilot_commit"
+        check_sha "$pilot_study"
         check_digest "$pilot_manifest"
-        expected="$pilot_commit"
+        test "$pilot_study" = f5f9cee01f625433d291978341772950003451da
+        git fetch --no-tags --depth=1 origin "$pilot_study"
+        test "$(git rev-parse FETCH_HEAD)" = "$pilot_study"
+        git diff --exit-code "$pilot_study" "$study" -- moljax benchmarks/__init__.py \
+            benchmarks/pc_c1_{a3,fidelity,hook_check,hooks,observer,problem,reference,run}.py \
+            benchmarks/pc_c1_stage1_{artifact,job,run,estimator}.py
+        git diff "$pilot_study" "$study" -- benchmarks/pc_c1_stage1_plan.py
         git fetch --no-tags --depth=1 origin "$pilot_commit"
         test "$(git rev-parse FETCH_HEAD)" = "$pilot_commit"
         mkdir -p "$root/pilot"
@@ -55,13 +63,10 @@ prepare() {
             tar -xf - -C "$root/pilot" --strip-components=4
         printf '%s  %s\n' "$pilot_manifest" "$root/pilot/SHA256SUMS" | sha256sum --strict -c -
         (cd "$root/pilot" && sha256sum --strict -c SHA256SUMS)
-        jq -e --arg study "$study" '.study_commit == $study and .all_gates_passed and .stage1b_projection.fits' \
+        jq -e --arg study "$pilot_study" '.study_commit == $study and .all_gates_passed and .stage1b_projection.fits' \
             "$root/pilot/pilot.json" >/dev/null
-        python3 -c 'from pathlib import Path; import sys
-from benchmarks.pc_c1_stage1_plan import json_bytes, read_json
-Path(sys.argv[2]).write_bytes(json_bytes(read_json(Path(sys.argv[1]))["stage1b_projection"]))' \
-            "$root/pilot/pilot.json" "$plan"
-        printf 'PILOT_MANIFEST_SHA256=%s\n' "$pilot_manifest" >> "$GITHUB_ENV"
+        cp .github/pc-c1-stage1/1b.json "$plan"
+        printf '%s\n' "PILOT_MANIFEST_SHA256=$pilot_manifest" "PILOT_STUDY_COMMIT=$pilot_study" >> "$GITHUB_ENV"
     fi
     printf '%s  %s\n' "$digest" "$plan" | sha256sum --strict -c -
     printf '%s\n' "PC_C1_WAVE=$wave" "STUDY_COMMIT=$study" "PLAN_SHA256=$digest" \
@@ -77,17 +82,25 @@ plan_jobs() {
     fi
     python3 -m benchmarks.pc_c1_stage1_plan "$root/recomputed.json" "${planner_flags[@]}"
     cmp .github/pc-c1-stage1/pilot.json "$root/recomputed.json"
+    if [[ "$PC_C1_WAVE" == 1b ]]; then
+        python3 -m benchmarks.pc_c1_stage1_plan "$root/recomputed-1b.json" --pilot "$root/pilot"
+        cmp "$plan" "$root/recomputed-1b.json"
+    fi
     emit() {
         local label="$1"
         local query="$2"
+        local has_matrix="${3:-}"
         local matrix
         matrix=$(jq -c "$query" "$plan")
         printf '%s=%s\n' "$label" "$matrix" >> "$GITHUB_OUTPUT"
+        if [[ "$has_matrix" == matrix ]]; then
+            printf 'has_%s=%s\n' "$label" "$(jq -r '.include | length > 0' <<< "$matrix")" >> "$GITHUB_OUTPUT"
+        fi
     }
-    emit t6442 '{include: [.jobs[] | select(.cell.problem == null and .cell.size == 64 and .cell.seed == 42) | {id}]}'
-    emit t6443 '{include: [.jobs[] | select(.cell.size == 64 and .cell.seed == 43) | {id}]}'
-    emit t6444 '{include: [.jobs[] | select(.cell.size == 64 and .cell.seed == 44) | {id}]}'
-    emit t12842 '{include: [.jobs[] | select(.cell.size == 128 and .cell.seed == 42) | {id}]}'
+    emit t6442 '{include: [.jobs[] | select(.cell.problem == null and .cell.size == 64 and .cell.seed == 42) | {id}]}' matrix
+    emit t6443 '{include: [.jobs[] | select(.cell.size == 64 and .cell.seed == 43) | {id}]}' matrix
+    emit t6444 '{include: [.jobs[] | select(.cell.size == 64 and .cell.seed == 44) | {id}]}' matrix
+    emit t12842 '{include: [.jobs[] | select(.cell.size == 128 and .cell.seed == 42) | {id}]}' matrix
     emit controls '{include: [.jobs[] | select(.cell.problem != null) | {id}]}'
     emit control_refs '{include: [.reference_jobs[] | select(.problem != null) | {id}]}'
     emit seed42 'any(.reference_jobs[]; .id == "ladder-64-42")'
@@ -127,7 +140,7 @@ publish() {
     else
         results="$results/1b"
         files=(stage1b.json accuracy.json accuracy_r2.json reference_r2.json controls.json controls_verdict.json
-               cap_vs_memory.json STAGE1_TABLES.md status.json SHA256SUMS manifests)
+               cap_vs_memory.json step_setting_comparison.json STAGE1_TABLES.md status.json SHA256SUMS manifests)
         message='bench: record the PC-C1 Stage 1b and analysis'
     fi
     if jq -e '.estimator == true' "$plan" >/dev/null; then
@@ -205,7 +218,7 @@ analyse() {
     if [[ "$PC_TASK" == precheck ]]; then arguments+=(--stage0 "$root/stage0"); fi
     if [[ "$PC_TASK" == combine && "$PC_C1_WAVE" == 1b ]]; then
         arguments+=(--pilot "$root/pilot" --pilot-plan .github/pc-c1-stage1/pilot.json
-                    --pilot-manifest-sha "$PILOT_MANIFEST_SHA256")
+                    --pilot-manifest-sha "$PILOT_MANIFEST_SHA256" --pilot-study-commit "$PILOT_STUDY_COMMIT")
     fi
     if (( GITHUB_RUN_ATTEMPT > 1 )); then
         while read -r job; do

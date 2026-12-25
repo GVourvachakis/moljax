@@ -117,7 +117,7 @@ def prefix_jvps(stage, cell):
     raise ValueError(f"Missing t=2.5 prefix in {path}")
 
 
-def reference_plan(wave, stage=STAGE0, *, drop_seed44=False, include_64_42=False):
+def reference_plan(wave, stage=STAGE0, *, drop_seed44=False, include_64_42=False, seed43_l8_seconds=None):
     stage0 = read_json(stage / "reference_adequacy.json")
     l4 = {
         (row["size"], row["seed"]): row for row in stage0["hosted_ladder_records"] if row["level"] == 4
@@ -136,6 +136,11 @@ def reference_plan(wave, stage=STAGE0, *, drop_seed44=False, include_64_42=False
         for n, seed in grids
     ]
     if wave == "1b":
+        if seed43_l8_seconds is not None:
+            seed43 = next(job for job in jobs if job["id"] == "ladder-64-43")
+            seed43["finest_level"] = 10
+            # L9 and L10 take two and four times L8's number of steps.
+            seed43["projected_seconds"] = math.fsum([seed43["projected_seconds"], 6 * seed43_l8_seconds])
         high = max(rate for (n, _), rate in rates.items() if n == 64)
         jobs.extend(
             {"id": f"reference-{problem}", "problem": problem, "size": 64, "horizon": horizon,
@@ -399,7 +404,7 @@ def augment_1b(registered, pilot, references):
     return registered, {"omitted": True, "scenarios": scenarios, "ceiling_runner_hours": cap}
 
 
-def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
+def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None, seed43_l8_seconds=None):
     pilot = pilot_prices(jobs)
     if pilot is None:
         return {"assessable": False, "reason": "A required pilot timing is unassessable"}
@@ -409,14 +414,18 @@ def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
     scenarios = []
     for count in range(len(trims) + 1):
         projected = full_jobs(budget, pilot, count)
-        references = reference_plan("1b", stage, drop_seed44=count >= 3)
+        references = reference_plan(
+            "1b", stage, drop_seed44=count >= 3, seed43_l8_seconds=seed43_l8_seconds,
+        )
         runner_hours = math.fsum(job["projected_seconds"] for job in projected + references) / 3600
         scenarios.append({"trimmed": trims[:count], "runner_hours": runner_hours, "jobs": len(projected)})
         if runner_hours <= 250:
             break
     extra = {}
     if estimator and runner_hours <= 250:
-        references = reference_plan("1b", stage, drop_seed44=count >= 3, include_64_42=True)
+        references = reference_plan(
+            "1b", stage, drop_seed44=count >= 3, include_64_42=True, seed43_l8_seconds=seed43_l8_seconds,
+        )
         projected, allowance = augment_1b(projected, pilot, references)
         extra = {"estimator": True, "estimator_allowance": allowance}
     return {
@@ -426,12 +435,25 @@ def full_projection(jobs, stage=STAGE0, *, expected_B_sha256=None):
     }
 
 
+def one_b_plan(pilot_dir):
+    pilot = read_json(pilot_dir / "pilot.json")
+    reference = read_json(pilot_dir / "reference_r2.json")["precheck"]["levels"]["ladder-64-43"]
+    seconds = float(reference["levels"]["L8"]["seconds"])
+    if not math.isfinite(seconds) or seconds <= 0:
+        raise ValueError("The sealed seed-43 L8 run has no valid timing")
+    return full_projection(
+        pilot["jobs"], expected_B_sha256=pilot["prelaunch"]["expected_B_sha256"], seed43_l8_seconds=seconds,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--estimator", action="store_true")
+    parser.add_argument("--pilot", type=Path, help="Verified pilot directory for the wave 1b plan")
     args = parser.parse_args()
-    write_json(args.output, pilot_plan(estimator=args.estimator))
+    plan = one_b_plan(args.pilot) if args.pilot is not None else pilot_plan(estimator=args.estimator)
+    write_json(args.output, plan)
 
 
 if __name__ == "__main__":

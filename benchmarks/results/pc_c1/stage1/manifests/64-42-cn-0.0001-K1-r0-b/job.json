@@ -1,0 +1,312 @@
+{
+  "G-E": {
+    "expected": "ca1f988acf2cd97f4ff18bf55c8d9d96e97c5fed5bfa9925f869f4a78c9a15da",
+    "observed": "ca1f988acf2cd97f4ff18bf55c8d9d96e97c5fed5bfa9925f869f4a78c9a15da",
+    "outcome": "pass"
+  },
+  "G-F": {
+    "differences": {},
+    "outcome": "pass"
+  },
+  "cell": {
+    "key": "64-42-cn-0.0001-K1",
+    "method": "cn",
+    "nk": "K1",
+    "rtol": 0.0001,
+    "seed": 42,
+    "size": 64
+  },
+  "code_commit": "f5f9cee01f625433d291978341772950003451da",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": true,
+      "avx512f": true,
+      "avx512vl": true,
+      "fma": true
+    },
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "64-42-cn-0.0001-K1-r0-b",
+  "order": [
+    "B",
+    "fidelity",
+    "B6",
+    "C400",
+    "C250",
+    "C150"
+  ],
+  "replicate": 0,
+  "run_id": "51792925635",
+  "runs": {
+    "B": {
+      "E": 4,
+      "S": 1197,
+      "accepted": 1690,
+      "attempted_dt0": 0.01,
+      "attempts": 2891,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "eb0f40a0a836aa3ce003c42cdefa0f2d2d28c5acf829f59d3da7f9fb6bfd50b8",
+      "expected_lowered_sha256": "ca1f988acf2cd97f4ff18bf55c8d9d96e97c5fed5bfa9925f869f4a78c9a15da",
+      "final_time": 100.0,
+      "gap_1_share": 0.9626865671641791,
+      "horizon": 100.0,
+      "jvps": 1341118,
+      "lowered_sha256": "ca1f988acf2cd97f4ff18bf55c8d9d96e97c5fed5bfa9925f869f4a78c9a15da",
+      "median_anchor_ratio": 1.125,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 1201,
+      "requested_dt0": 0.01,
+      "residual_evaluations": 79059,
+      "s_episode_pairs": 1072,
+      "seconds": 870.542292897,
+      "simulated_time_per_second": 0.11487092679577797,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "Newton limit": 0.08768592182635766,
+        "converged": 0.6769283984780353,
+        "stagnation": 0.23538567969560706
+      }
+    },
+    "B6": {
+      "E": 5,
+      "S": 1,
+      "accepted": 5811,
+      "attempted_dt0": 0.01,
+      "attempts": 5817,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "bbdbf525ed270b9538cf92393f81f2315a199cad3662b4f5e62a7c9d90b285e8",
+      "expected_lowered_sha256": null,
+      "final_time": 2.5,
+      "gap_1_share": null,
+      "horizon": 2.5,
+      "jvps": 126250,
+      "lowered_sha256": "743c473d2ca451692566ee93555bcf6fd2fded8cb02c17140005a2db22beb99c",
+      "median_anchor_ratio": null,
+      "name": "B6",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 6,
+      "requested_dt0": 0.01,
+      "residual_evaluations": 55799,
+      "s_episode_pairs": 0,
+      "seconds": 103.26801038000008,
+      "simulated_time_per_second": 0.024208852197312936,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "Newton limit": 0.00017190991920233798,
+        "converged": 0.9998280900807976
+      }
+    },
+    "C150": {
+      "E": 5,
+      "S": 0,
+      "accepted": 18906,
+      "attempted_dt0": 0.005415162454873646,
+      "attempts": 18911,
+      "bind_count": 18400,
+      "bind_kind": "at_cap",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "3e89588469db5c09f21592c05f63b58c6c968533701153815b9a7a38c8b2dd8e",
+      "expected_lowered_sha256": null,
+      "final_time": 100.0,
+      "gap_1_share": null,
+      "horizon": 100.0,
+      "jvps": 1113694,
+      "lowered_sha256": "98cc0666a89faae592a23b40ae8821e159fb75a67c02a5b3c0f1c8f50cacc1ed",
+      "median_anchor_ratio": null,
+      "name": "C150",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 5,
+      "requested_dt0": 0.005415162454873646,
+      "residual_evaluations": 173295,
+      "s_episode_pairs": 0,
+      "seconds": 787.0667203780004,
+      "simulated_time_per_second": 0.1270540316480076,
+      "state": "finished",
+      "t_bind": 0.0,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "C250": {
+      "E": 4,
+      "S": 1,
+      "accepted": 11550,
+      "attempted_dt0": 0.009025270758122744,
+      "attempts": 11555,
+      "bind_count": 11028,
+      "bind_kind": "at_cap",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "8a977bd55355808a91828b3da291bf66b9e9bd2ef97ffbb40ed9acfba4cd0ad7",
+      "expected_lowered_sha256": null,
+      "final_time": 100.0,
+      "gap_1_share": null,
+      "horizon": 100.0,
+      "jvps": 873669,
+      "lowered_sha256": "3f01dc30d3c17e1ffb8e4ffb480751befe533b204e7761988ac9e94f8eeebe38",
+      "median_anchor_ratio": null,
+      "name": "C250",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 5,
+      "requested_dt0": 0.009025270758122744,
+      "residual_evaluations": 106841,
+      "s_episode_pairs": 0,
+      "seconds": 616.6729940750001,
+      "simulated_time_per_second": 0.16216049828807313,
+      "state": "finished",
+      "t_bind": 0.0,
+      "termination_cause_shares": {
+        "Newton limit": 4.327131112072696e-05,
+        "converged": 0.9999567286888793
+      }
+    },
+    "C400": {
+      "E": 4,
+      "S": 1,
+      "accepted": 7417,
+      "attempted_dt0": 0.01,
+      "attempts": 7422,
+      "bind_count": 6879,
+      "bind_kind": "at_cap",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "f9ce89cf12ef4530c499b1ea3ab02fc3c7556e82bc7ca9d228f158427f6f5d4c",
+      "expected_lowered_sha256": null,
+      "final_time": 100.0,
+      "gap_1_share": null,
+      "horizon": 100.0,
+      "jvps": 675224,
+      "lowered_sha256": "95f6bc5a37e1f5d418549ccec8a7650f87a08c074c98a8f9413d6d884252eaf7",
+      "median_anchor_ratio": null,
+      "name": "C400",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 5,
+      "requested_dt0": 0.01,
+      "residual_evaluations": 69454,
+      "s_episode_pairs": 0,
+      "seconds": 474.04982400400013,
+      "simulated_time_per_second": 0.21094829053065142,
+      "state": "finished",
+      "t_bind": 0.6672397673796661,
+      "termination_cause_shares": {
+        "Newton limit": 0.00013473457289140393,
+        "converged": 0.9998652654271086
+      }
+    },
+    "fidelity": {
+      "accepted": 1690,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "eb0f40a0a836aa3ce003c42cdefa0f2d2d28c5acf829f59d3da7f9fb6bfd50b8",
+      "final_time": 100.0,
+      "horizon": 100.0,
+      "name": "fidelity",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 1201,
+      "seconds": 875.7980067249999,
+      "state": "finished"
+    }
+  }
+}
