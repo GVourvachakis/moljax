@@ -53,7 +53,7 @@ def rejection(accepted, primary, nonfinite, raw, status):
 
 class EstimatorObserver(obs.Observer):
     def scalar(self, t, h, h_prev, stage, accept, ratio, raw, status,
-               stats, work, finite, h_rho, trace, logged):
+               stats, work, finite, h_rho, trace, logged, guard_fallbacks=None):
         if self.pending is not None:
             self.pending["proposal"]["attempted_next"] = obs.number(h)
             self.sink(self.pending)
@@ -65,6 +65,8 @@ class EstimatorObserver(obs.Observer):
         primary.update(finite=bool(finite), rhs_setup=0 if stage == 2 else 2,
                        krylov_budget_exhausted=primary["exhausted_corrections"] > 0)
         primary.update(obs.solve_detail(primary, work.detail, self.max_newton_iters))
+        if guard_fallbacks is not None:
+            primary["guard_fallbacks"] = int(guard_fallbacks)
         d, fh, fm, nonfinite, fallback, e_norm, d_norm, r_int, prior, has_prior = logged
         proposal = dict(zip(("controller", "implicit_limiter", "clipped", "halved", "pre_hook", "hook"),
                             map(obs.number, trace), strict=True))
@@ -106,30 +108,35 @@ def primary_steps():
 
 
 def build_driver(model, method, max_steps, save_every, pid, preconditioner, params, observer,
-                 max_rejections=st._DEFAULT_MAX_REJECTIONS_PER_STEP, *, rho=None, instruments=True):
-    if method not in (st.IntegratorType.CN, st.IntegratorType.BDF2) or not instruments:
-        raise ValueError("Arm E requires instrumented CN or BDF2")
+                 max_rejections=st._DEFAULT_MAX_REJECTIONS_PER_STEP, *, rho=None, instruments=True,
+                 primary_inverse=None):
+    if method not in (st.IntegratorType.CN, st.IntegratorType.BDF2) or (observer is not None and not instruments):
+        raise ValueError("Arm E requires CN or BDF2, with instruments when recording attempts")
     cn, bdf = primary_steps()
     grid = model.grid
     startup_stage = int(method == st.IntegratorType.BDF2)
 
     def primary(state, h):
+        inverse = primary_inverse.attempt(state.y) if primary_inverse is not None else None
+
         def cn_step():
-            y, stats, work, residual = cn(model, state.y, state.t, h, preconditioner, params)
-            return y, stats, work, residual, jnp.int32(startup_stage)
+            prepared = inverse.cn(h) if inverse is not None else preconditioner
+            y, stats, work, residual = cn(model, state.y, state.t, h, prepared, params)
+            return y, stats, work, residual, jnp.int32(startup_stage), getattr(prepared, "fallbacks", None)
 
         def bdf_step():
+            prepared = inverse.bdf2(h, state.dt_prev) if inverse is not None else preconditioner
             y, stats, work, residual = bdf(
-                model, state.y, state.y_prev, state.t, h, state.dt_prev, preconditioner, params
+                model, state.y, state.y_prev, state.t, h, state.dt_prev, prepared, params
             )
-            return y, stats, work, residual, jnp.int32(2)
+            return y, stats, work, residual, jnp.int32(2), getattr(prepared, "fallbacks", None)
 
         if method == st.IntegratorType.CN:
             return cn_step()
         return jax.lax.cond(state.step_count == 0, cn_step, bdf_step)
 
     def observe(state, candidate, h, ratio, raw, accept, meta, new_state, proposal, derived):
-        stats, work, residual, stage, nonfinite = meta
+        stats, work, residual, stage, nonfinite, fallback_counts = meta
         error, defect, fh, fm = derived
         r_int = jnp.linalg.norm(interior_vector(residual, grid))
 
@@ -144,7 +151,7 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
                r_int, state.extra, state.step_count > 0)
         io_callback(observer.scalar, (), state.t, h, state.dt_prev, stage, accept, ratio, raw, new_state.status,
                     stats, work._replace(predictor=None, fallback=None), st.is_finite(candidate),
-                    h_rho, trace, log, ordered=True)
+                    h_rho, trace, log, *(() if fallback_counts is None else (fallback_counts,)), ordered=True)
         targets = jnp.asarray(TIMES)
 
         def snapshot():
@@ -157,7 +164,7 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
     source = inspect.getsource(st._build_adaptive_driver)
     implicit = source[source.index("            def implicit_step():"):source.index("            # Compute error ratio")]
     edits = [
-        (implicit, """            y_new, primary_stats, work, residual, stage = primary(state, dt_clamped)
+        (implicit, """            y_new, primary_stats, work, residual, stage, fallback_counts = primary(state, dt_clamped)
             y_new = _to_state_dtype(y_new, dtype)
             omega = dt_clamped / state.dt_prev
             derived = estimates(y_new, work.predictor, residual, dt_clamped, omega, stage == 2,
@@ -168,6 +175,13 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
         ("err_ratio = jnp.maximum(err_ratio, 1e-10)",
          "raw = err_ratio\n            err_ratio, converged, nonfinite = controller_input(raw, err, y_new, "
          "primary_stats, model.grid)\n            nk_stats = primary_stats._replace(converged=converged)"),
+    ]
+    proposal = st.propose_dt
+    state_class = st.AdaptiveState
+    if observer is not None:
+        proposal = obs.traced_proposal()
+        state_class = obs.StageState
+        edits.extend([
         ("dt_new, new_controller = propose_dt(", "dt_new, new_controller, trace = propose_dt("),
         ("status=jnp.array(StatusCode.RUNNING, dtype=jnp.int32)\n        )",
          "status=jnp.array(StatusCode.RUNNING, dtype=jnp.int32), extra=jnp.array(0., dtype=dtype)\n        )"),
@@ -175,11 +189,11 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
         ("status=new_status\n                )", "status=new_status, extra=state.extra\n                )"),
         ("            return new_state\n",
          "            return observe(state, y_new, dt_clamped, err_ratio, raw, accept,\n"
-         "                           (primary_stats, work, residual, stage, nonfinite), new_state, trace, derived)\n"),
-    ]
+         "                           (primary_stats, work, residual, stage, nonfinite, fallback_counts),\n"
+         "                           new_state, trace, derived)\n"),
+        ])
     builder = obs.clone(st._build_adaptive_driver, edits, primary=primary, estimates=estimates, observe=observe,
-                        controller_input=controller_input, propose_dt=obs.traced_proposal(),
-                        AdaptiveState=obs.StageState)
+                        controller_input=controller_input, propose_dt=proposal, AdaptiveState=state_class)
     return builder(model, method, max_steps, save_every, st.CFLParams(), pid, preconditioner, params, max_rejections)
 
 

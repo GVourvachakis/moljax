@@ -3,6 +3,7 @@
 import argparse
 import math
 from collections import Counter, namedtuple
+from functools import partial
 from pathlib import Path
 from statistics import median
 from time import perf_counter
@@ -12,16 +13,19 @@ import jax
 
 from benchmarks import pc_c1_observer as observer
 from benchmarks import pc_c1_run as stage0
+from benchmarks.pc_c1_a3 import SharedPort
 from benchmarks.pc_c1_problem import FIELDS, Cell, Problem
 from benchmarks.pc_c1_reference import kernels, split
 from benchmarks.pc_c1_stage1_analysis import snapshot_state, snapshots
 from benchmarks.pc_c1_stage1_artifact import seal_artifact, sha, verify_artifact
+from benchmarks.pc_c1_stage1_estimator import build_driver as estimator_driver
 from benchmarks.pc_c1_stage1_plan import read_json, write_json
 from benchmarks.pc_c1_stage1_points import aligned, load_levels
 from benchmarks.pc_c1_stage1_reference import STEPS, TARGETS, march
 from benchmarks.pc_c1_stage1_run import TrajectoryPort, control_problem
 from benchmarks.pc_m5_preconditioner import SOURCE_COMMIT, MeanField
 from moljax.core import newton_krylov as nk
+from moljax.core import stepping as st
 from moljax.core.preconditioners import PrecondContext
 
 ModalWork = namedtuple("ModalWork", (*observer.Work._fields, "guard_fallbacks"))
@@ -67,14 +71,19 @@ def driver_for(arm):
 
 class StudyPort(TrajectoryPort):
     def __init__(self, spec, job, output, problem):
-        super().__init__("B", 0, job["horizon"], output, nominal=job["dt0"])
+        self.estimator = spec["arm"] in {"X0", "X1"}
+        super().__init__("E" if self.estimator else "B", 0, job["horizon"], output, nominal=job["dt0"])
         self.problem = problem
         self.newton_tol = spec["newton_tol"]
-        self.build_driver = driver_for(spec["arm"])
         self.inverse = (problem.preconditioner if spec["arm"] in ("F0", "F1")
                         else MeanField(problem, at_mean=spec["arm"] == "P1"))
+        self.build_driver = (partial(estimator_driver, primary_inverse=self.inverse) if self.estimator
+                             else driver_for(spec["arm"]))
 
     def build(self, model, method, max_steps, save_every, pid, preconditioner, params, watch, **kwargs):
+        if self.estimator:
+            return SharedPort.build(self, model, method, max_steps, save_every, pid, self.problem.preconditioner,
+                                    params._replace(newton_tol=self.newton_tol), watch, **kwargs)
         return super().build(model, method, max_steps, save_every, pid, self.inverse,
                              params._replace(newton_tol=self.newton_tol), watch, **kwargs)
 
@@ -87,12 +96,48 @@ def failure_label(row, newton_tol):
         value = abs(float(solve["final_res_norm"]))
         return value if math.isfinite(value) else math.inf
 
-    candidates = [row[role] for role in ("primary", "auxiliary")
-                  if not row[role]["converged"] or not row[role]["finite"]]
+    candidates = [solve for role in ("primary", "auxiliary") if (solve := row[role]) is not None
+                  and (not solve["converged"] or not solve["finite"])]
     worst = max(candidates, key=magnitude)
     if magnitude(worst) <= 10 * newton_tol:
         return "Floor"
     return "Budget" if worst["krylov_budget_exhausted"] else "Other"
+
+
+def callback_free_driver(problem, cell, port, steps):
+    """Keep the instrumented arm's method and solve settings without its observer."""
+    method = cell.method_enum
+    pid = cell.pid()
+    params = stage0.nk_params(cell)._replace(newton_tol=port.newton_tol)
+    if port.estimator:
+        return estimator_driver(
+            problem.model, method, steps, steps, pid, problem.preconditioner, params, None,
+            instruments=False, primary_inverse=port.inverse,
+        )
+    builder = st._build_adaptive_driver
+    if isinstance(port.inverse, MeanField):
+        def be(model, y, t, h, attempt, params):
+            return st.be_step(model, y, t, h, attempt.at(h), params)
+
+        def cn(model, y, t, h, attempt, params):
+            return st.cn_step(model, y, t, h, attempt.at(h / 2), params)
+
+        def bdf2(model, y, previous, t, h, previous_h, attempt, params):
+            c = h / st.bdf2_alpha0(h, previous_h)
+            return st.bdf2_step(model, y, previous, t, h, previous_h, attempt.at(c), params)
+
+        unmodified = observer._DRIVER_EDITS[0][0]
+        if unmodified.count("preconditioner, nk_params") != 6:
+            raise ValueError("The core implicit solve dispatch differs from the registered program")
+        modified = (
+            "                attempt_inverse = preconditioner.attempt(state.y)\n"
+            + unmodified.replace("preconditioner, nk_params", "attempt_inverse, nk_params")
+        )
+        builder = observer.clone(builder, [(unmodified, modified)], be_step=be, cn_step=cn, bdf2_step=bdf2)
+    return builder(
+        problem.model, method, steps, steps, st.CFLParams(), pid, port.inverse, params,
+        st._DEFAULT_MAX_REJECTIONS_PER_STEP,
+    )
 
 
 def apply_time(problem, inverse, step):
