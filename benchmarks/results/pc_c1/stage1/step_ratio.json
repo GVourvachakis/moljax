@@ -1,0 +1,580 @@
+{
+  "runs": [
+    {
+      "arm": "B",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 296,
+        "log_maximum": 1.6419611041396607,
+        "longest_run": 2,
+        "maximum": 5.165289256198348,
+        "share": 0.03682508086588704,
+        "steps": 8038,
+        "window_length": 2,
+        "window_start": 45.672364417843745
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "B6",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.5353238983688836,
+        "longest_run": 0,
+        "maximum": 0.5854796235350216,
+        "share": 0.0,
+        "steps": 5818,
+        "window_length": 1,
+        "window_start": 1.1809777882692443e-08
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 159,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.022009966777408636,
+        "steps": 7224,
+        "window_length": 1,
+        "window_start": 10.176535242074694
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 76,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.012017710309930424,
+        "steps": 6324,
+        "window_length": 1,
+        "window_start": 24.608556956701523
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.67117410315849,
+        "longest_run": 0,
+        "maximum": 0.5111081316909427,
+        "share": 0.0,
+        "steps": 7420,
+        "window_length": 1,
+        "window_start": 0.0012258962674185163
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.6710574449470461,
+        "longest_run": 0,
+        "maximum": 0.5111677601294461,
+        "share": 0.0,
+        "steps": 11552,
+        "window_length": 1,
+        "window_start": 0.0012075602868614548
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.5562877163035982,
+        "longest_run": 0,
+        "maximum": 0.5733334947491353,
+        "share": 0.0,
+        "steps": 18908,
+        "window_length": 1,
+        "window_start": 1.3068498193115371e-07
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.37446165764065176,
+        "longest_run": 0,
+        "maximum": 0.6876593753332559,
+        "share": 0.0,
+        "steps": 31188,
+        "window_length": 1,
+        "window_start": 1.1290486853743797e-07
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "diagnostic": {
+        "at_or_above": 49,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.03206806282722513,
+        "steps": 1528,
+        "window_length": 1,
+        "window_start": 28.873488844384095
+      },
+      "job": "64-42-bdf2-0.0001-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "B",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 44,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.03216374269005848,
+        "steps": 1368,
+        "window_length": 1,
+        "window_start": 65.59234168616042
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "B6",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.5353238983688836,
+        "longest_run": 0,
+        "maximum": 0.5854796235350216,
+        "share": 0.0,
+        "steps": 5818,
+        "window_length": 1,
+        "window_start": 1.1809777882692443e-08
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 35,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.01926252063841497,
+        "steps": 1817,
+        "window_length": 1,
+        "window_start": 13.403447867045703
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 5,
+        "log_maximum": 0.8209805520698303,
+        "longest_run": 1,
+        "maximum": 2.272727272727273,
+        "share": 0.0032916392363396972,
+        "steps": 1519,
+        "window_length": 1,
+        "window_start": 48.09610886000007
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.67117410315849,
+        "longest_run": 0,
+        "maximum": 0.5111081316909427,
+        "share": 0.0,
+        "steps": 7420,
+        "window_length": 1,
+        "window_start": 0.0012258962674185163
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.6710574449470461,
+        "longest_run": 0,
+        "maximum": 0.5111677601294461,
+        "share": 0.0,
+        "steps": 11552,
+        "window_length": 1,
+        "window_start": 0.0012075602868614548
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.6713321310030775,
+        "longest_run": 0,
+        "maximum": 0.5110273687561048,
+        "share": 0.0,
+        "steps": 18908,
+        "window_length": 1,
+        "window_start": 0.001241263610606117
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.37446165764065176,
+        "longest_run": 0,
+        "maximum": 0.6876593753332559,
+        "share": 0.0,
+        "steps": 31188,
+        "window_length": 1,
+        "window_start": 1.1290486853743797e-07
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.3707500651330524,
+        "longest_run": 0,
+        "maximum": 0.6902164291539447,
+        "share": 0.0,
+        "steps": 706,
+        "window_length": 1,
+        "window_start": 3.7552201025783396
+      },
+      "job": "64-42-bdf2-0.0001-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "B",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 312,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.02403512826438641,
+        "steps": 12981,
+        "window_length": 1,
+        "window_start": 69.1866018749302
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "B8",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.5140893322502179,
+        "longest_run": 0,
+        "maximum": 0.5980449669737846,
+        "share": 0.0,
+        "steps": 58253,
+        "window_length": 1,
+        "window_start": 1.1532769647097055e-09
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 153,
+        "log_maximum": 1.6419611041396607,
+        "longest_run": 2,
+        "maximum": 5.165289256198348,
+        "share": 0.012229238270322117,
+        "steps": 12511,
+        "window_length": 2,
+        "window_start": 36.90640524561466
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 111,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.009319899244332493,
+        "steps": 11910,
+        "window_length": 1,
+        "window_start": 23.699443606100864
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.5353238983688836,
+        "longest_run": 0,
+        "maximum": 0.5854796235350216,
+        "share": 0.0,
+        "steps": 12580,
+        "window_length": 1,
+        "window_start": 1.1809777882692443e-08
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.49029794110035635,
+        "longest_run": 0,
+        "maximum": 0.6124438947908105,
+        "share": 0.0,
+        "steps": 16658,
+        "window_length": 1,
+        "window_start": 1.1423130966714773e-08
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.2734103759378037,
+        "longest_run": 0,
+        "maximum": 0.7607805175409029,
+        "share": 0.0,
+        "steps": 23929,
+        "window_length": 1,
+        "window_start": 9.708027394942211e-09
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -1.0367700769639563,
+        "longest_run": 0,
+        "maximum": 0.3545981590556435,
+        "share": 0.0,
+        "steps": 36081,
+        "window_length": 1,
+        "window_start": 0.0011362538773234297
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "diagnostic": {
+        "at_or_above": 41,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.006011730205278593,
+        "steps": 6820,
+        "window_length": 1,
+        "window_start": 2.8949364430305535
+      },
+      "job": "64-42-bdf2-1e-06-K0-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "B",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 54,
+        "log_maximum": 0.8209805520698304,
+        "longest_run": 1,
+        "maximum": 2.2727272727272734,
+        "share": 0.007895891212165522,
+        "steps": 6839,
+        "window_length": 1,
+        "window_start": 7.14320973078673
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "B8",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.5140893322502179,
+        "longest_run": 0,
+        "maximum": 0.5980449669737846,
+        "share": 0.0,
+        "steps": 58253,
+        "window_length": 1,
+        "window_start": 1.1532769647097055e-09
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 25,
+        "log_maximum": 0.8209805520698303,
+        "longest_run": 1,
+        "maximum": 2.272727272727273,
+        "share": 0.0036132389073565544,
+        "steps": 6919,
+        "window_length": 1,
+        "window_start": 16.23927042185794
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 8,
+        "log_maximum": 0.8209805520698303,
+        "longest_run": 1,
+        "maximum": 2.272727272727273,
+        "share": 0.001194921583271098,
+        "steps": 6695,
+        "window_length": 1,
+        "window_start": 42.398224608465114
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.5353238983688836,
+        "longest_run": 0,
+        "maximum": 0.5854796235350216,
+        "share": 0.0,
+        "steps": 12580,
+        "window_length": 1,
+        "window_start": 1.1809777882692443e-08
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.49029794110035635,
+        "longest_run": 0,
+        "maximum": 0.6124438947908105,
+        "share": 0.0,
+        "steps": 16658,
+        "window_length": 1,
+        "window_start": 1.1423130966714773e-08
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.570743514514565,
+        "longest_run": 0,
+        "maximum": 0.5651051186039174,
+        "share": 0.0,
+        "steps": 23928,
+        "window_length": 1,
+        "window_start": 1.2121674785038832e-08
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -1.0367700769639563,
+        "longest_run": 0,
+        "maximum": 0.3545981590556435,
+        "share": 0.0,
+        "steps": 36081,
+        "window_length": 1,
+        "window_start": 0.0011362538773234297
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "diagnostic": {
+        "at_or_above": 0,
+        "log_maximum": -0.382100448143652,
+        "longest_run": 0,
+        "maximum": 0.682426501287258,
+        "share": 0.0,
+        "steps": 5971,
+        "window_length": 1,
+        "window_start": 4.8619412867244725
+      },
+      "job": "64-42-bdf2-1e-06-K1-r0",
+      "replicate": 0
+    }
+  ]
+}

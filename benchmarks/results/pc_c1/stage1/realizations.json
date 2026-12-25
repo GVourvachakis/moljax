@@ -1,0 +1,7174 @@
+{
+  "controls": [],
+  "reference": [
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9885291308286234,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9877610644582028,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0365259624339047,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.039802154452727,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.8261442070646601,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.8231647735578191,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.4794103551258081,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.4794269089076094,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0008192681825892,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0008776237372043,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0075872049665104,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0079852144220092,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.8505599799110558,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.849786504158349,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.5361553145110756,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.5361694560951266,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9307235387761745,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9303396806264341,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.6682071975056558,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.6682175370910652,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9942555860552154,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9947809274485326,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0610803321930045,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0669655055523934,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.8208914293410356,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.817828999811522,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.4621489442150651,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.46216672453021646,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.089160727950974,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.089281608562031,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.1264709285061065,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.1298950061412634,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0609337229822786,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0607711421889015,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.896281826513286,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.8963038620825892,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9886335128552178,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9878719158302431,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.009420994189618,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0098297563668768,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9536119857538095,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 0.9533114086516885,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0489509075985726,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0489505317620689,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0004773988062305,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0005113500392366,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0010459624734638,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0010909078033614,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0019757177149646,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0019891803432583,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0005368121412508,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K0-r0",
+          "ratio": 1.0005377398021376,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9993253162815888,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9992775741269834,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.030768117178289,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0338010454165079,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.8213564739445163,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.818412255109101,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.10762946662759339,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.10763338826757782,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0008192689483015,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0008776244370634,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0075872029166935,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0079852139664014,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.850559861509335,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.8497863854055306,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.12107254293975256,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.1210759343909387,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9307235803078863,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9303397231039042,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.15089199014037705,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.15089457178511284,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9942555862906264,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9947809275905642,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0610803334435037,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0669655076783104,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.8208913156599222,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.8178288861304174,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.10436089860930149,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.10436500507111197,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.089160729111537,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0892816095205897,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.1264709291055788,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.1298950087545006,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0609337783084583,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0607711935348436,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.812785218046006,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.812812750690768,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9886335134321239,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9878719163536787,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0094209961404277,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0098297569354437,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9536119747238804,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9533113990703631,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9462120052404688,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 0.9462531578848049,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0004773988068016,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0005113500457716,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0010459625943002,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.00109090724007,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0019757267226548,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0019891862824404,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0022328112811503,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-0.0001-K1-r0",
+          "ratio": 1.0022305057143848,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0002442991166416,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0002623862380737,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.000659548091334,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0006509408042148,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.994383309519448,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9943489462192365,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.48347616433590235,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.48347223122043864,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0000440776152622,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0000473572156912,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0001201071679848,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0001185468008613,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0002413725007593,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0002428670151928,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.790773496547733,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.7907675663007324,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.000659983691383,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0007049511961759,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0016878043839712,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0016664634937904,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.996411754127271,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9963896730474489,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.28340083983720665,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.2833963807612563,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0050206639422705,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0050544701604058,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0038470022078385,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0039171736973584,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9956451716512632,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9956032775280439,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9729662557643955,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9729659280850603,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0007783054424104,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0008320739237822,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0020080260142061,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0019825188179246,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9970548363621802,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9970367086581822,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9976646620048418,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9976684332182936,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.000504475860761,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.000537877025071,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.001268056034193,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0012521769022926,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9955688348112981,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 0.9955415945359231,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0019933805147294,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K0-r0",
+          "ratio": 1.0019909133206146,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0012844650796255,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0013761067230582,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9999039410310372,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9999052048296865,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.999806351852218,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9998051784998168,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.48200949766503104,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.48200608852956883,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0000440776152622,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0000473572156912,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0001201071679848,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0001185468008613,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0002414292119033,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0002429283651844,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.7907734880082571,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.7907675600804892,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.000659983691383,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0007049511961759,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0016878043839712,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0016664634937904,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.996411568434077,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9963894720186901,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.2834313414935845,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.2834334557792168,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0050206639422705,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0050544701604058,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0038470022078385,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0039171736973584,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.995645247798704,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9956033591390314,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9729660162906405,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9729661809732667,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0007783054424104,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0008320739237822,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0020080260142061,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0019825188179246,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9970546093059638,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9970364641637963,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9976649661195813,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9976681245708952,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.000504475860761,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.000537877025071,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.001268056034193,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0012521769022926,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9955686083869737,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 0.9955413503245066,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.0019932668856157,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-bdf2-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-bdf2-1e-06-K1-r0",
+          "ratio": 1.001991033063824,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0042832273201974,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.004566956161777,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0183107801735125,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0206250151438003,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.8417927049387385,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.8387423489411683,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.5300712126717521,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.5300946662409461,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0008039566751072,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0008579337058834,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0084813850229168,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0089630378583618,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.8765187727792256,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.8759390051759214,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.5933789602783184,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.5933915343323031,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.9012841366873192,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.900818989417007,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.7132070365204863,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.7132156607627198,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.9965370351911059,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.9971179805714928,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.045762376564412,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0497020938322625,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.841560486953013,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.8386466284371249,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.5165820869674647,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.5166096166596492,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0918020733041596,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0915497232707578,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.1148261894506966,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.1170648962213265,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0311213766273266,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0307716726688743,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 2.5633382004241483,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 2.5632899695619145,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.004405170811958,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0046969411917193,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0095999314675623,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0100284272876687,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.9518865754765105,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 0.9515998042740479,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0906586490069055,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0906560108454715,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0004677889475169,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0004992537660706,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0010313966399236,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0010784695271107,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0020818859398446,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0020951328427683,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0449417803376682,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K0-r0",
+          "ratio": 1.0449481506051732,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.9993496886114539,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.9993056979531861,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0306580726501728,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.033521537384634,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.8368073436898805,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.8337886671606315,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.12076193806882574,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.12076280690490834,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0008039565866718,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0008579336338557,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0084813854591754,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.008963038490728,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.8765186823368293,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.8759388780219208,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.1334714231276066,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.13347082379871097,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.9012840321366977,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.9008188552336936,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.16042124619812503,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-b",
+          "ratio": 0.16041765194505078,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.9965370349565216,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.9971179803334639,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0457623805872514,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0497020981281617,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.8415604031543776,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.8386465097277129,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.1161912249904875,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.11618942083137912,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0918020731424236,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0915497230961266,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.1148261935935901,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.1170649008455515,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0311215161299467,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.030771811948245,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.8192209191447565,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.8192214917696581,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0044051708291617,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0046969412236997,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0095999306863102,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0100284267155164,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.9518865490021882,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 0.9515997747443237,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0219915094391525,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.021979298836281,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0004677889158091,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0004992537391402,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.00103139655028,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0010784694550756,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.002081895698356,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0020951115011645,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.0024754773815474,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-0.0001-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-0.0001-K1-r0-a",
+          "ratio": 1.002474174280486,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0002892668315133,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.000306681251448,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9972139405109144,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9972504973311487,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0013764103345624,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0013835738542811,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.4706661266653899,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.4709101079847773,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0000443149242544,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0000475926153514,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0001199940646628,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0001184212102756,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0002466385377877,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.00024844039133,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.7815122129242523,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.7815146193328025,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0006569135859664,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0007017231691844,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9982118581936099,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9982349518699363,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0033746677152802,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0033949744504127,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.2770347504050026,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.2768521500060048,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0049491452118433,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0049765423475425,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0036049916407852,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0036752099910082,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.002110370629693,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0021074018242773,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9719453646735292,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9719461349135544,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0007767689676323,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0008305298998046,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9985373079280515,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9985562047099349,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0040937414173614,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0041197224814504,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9977621691491734,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9977670381400566,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0005040960811495,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0005375004872465,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9977972662671738,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9978258373014581,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0025471952367027,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 1.0025632081230103,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9966290430025924,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K0",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K0-r0",
+          "ratio": 0.9966352010105615,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9999644392776293,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9999618125693692,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9999035658993642,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9999048288999834,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0067936394770247,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.006833456742026,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.4701494367894441,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C150",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.47033484613788135,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0000443149242544,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0000475926153514,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0001199940646628,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0001184212102756,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0002267017681146,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.000229859211549,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.7814992562122226,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C250",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.7813897303636717,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C400",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0006569135859664,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0007017231691844,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9982118581936099,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9982349518699363,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0033921085448434,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0034138275845714,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.2773255100318086,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "C90",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.27760035268953515,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0049491452118433,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0049765423475425,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0036049916407852,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0036752099910082,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0020904786803204,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0020888728826778,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9719430204389073,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "E",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9719418732311326,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0007767689676323,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0008305298998046,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9985373079280515,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9985562047099349,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0040575461303578,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0040823562871777,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9977581571516937,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "H1",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9977597645893002,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0005040960811495,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.0005375004872465,
+          "replicate": 0
+        }
+      ],
+      "target": 0.25
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9977972662671738,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9978258373014581,
+          "replicate": 0
+        }
+      ],
+      "target": 0.5
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.002527399213722,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 1.002544833706082,
+          "replicate": 0
+        }
+      ],
+      "target": 1.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "u",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9966265910012038,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    },
+    {
+      "arm": "M",
+      "cell": "64-42-cn-1e-06-K1",
+      "defined": 1,
+      "field": "v",
+      "maximum": null,
+      "minimum": null,
+      "records": [
+        {
+          "job": "64-42-cn-1e-06-K1-r0",
+          "ratio": 0.9966309197632786,
+          "replicate": 0
+        }
+      ],
+      "target": 2.0
+    }
+  ],
+  "work": null
+}
