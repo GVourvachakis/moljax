@@ -1,0 +1,1457 @@
+{
+  "ceiling_runner_hours": 12,
+  "fits_ceiling": true,
+  "jobs": [
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 278.6904625633551,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "X1",
+          "estimate_jvps": 21412,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 3.4336917510120464,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 376238,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 60.334640249265384,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 32678,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 5.24034088546477,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 42380,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 6.7961823467163525,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1205197,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 193.26896120140415,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "Stage 0 A4 64-42-cn-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "P1",
+          "estimate_jvps": 59968,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 9.61664612949236,
+          "rate_source": "Stage 0 wave 2 64-43-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0001603629624048219,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-cn-1e-06",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 769.0940683026357,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "X0",
+          "estimate_jvps": 107894,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 23.508594086193153,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "M1 price at the same tolerance (107894 JVPs)"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 50146,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 10.92611228656127,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "P1",
+          "estimate_jvps": 1314116,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 286.32750316210166,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 107894,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 23.508594086193153,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1314116,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 286.32750316210166,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 635634,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 138.49576151948483,
+          "rate_source": "Stage 0 wave 2 64-43-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00021788601855703886,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 283.3622672491908,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "X0",
+          "estimate_jvps": 16860,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 6.798313794488132,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 36510,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 14.721615458882663,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 45080,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 18.177223360351423,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "P1",
+          "estimate_jvps": 42048,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 16.954655897428054,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 546908,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 220.52504156084908,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "Stage 0 A4 64-42-bdf2-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 15340,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 6.1854171771914555,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0004032214587478133,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-43-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 368.82109098566383,
+      "reference": "ladder-64-43",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "P1",
+          "estimate_jvps": 116212,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 23.268132968973948,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 51638,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 10.33903426713142,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 110671,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 22.158706018391523,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 110671,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 22.158706018391523,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "M1 price at the same tolerance (110671 JVPs)"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 726437,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 145.4482558563877,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 726437,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 145.4482558563877,
+          "rate_source": "Stage 0 wave 2 64-43-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020022143125472368,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        }
+      ],
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 354.72691477259923,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "X0",
+          "estimate_jvps": 32678,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 6.670088160031831,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1205197,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 245.99945652138695,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "Stage 0 A4 64-42-cn-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 376238,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 76.79602880084632,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 21412,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 4.370522298873908,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "P1",
+          "estimate_jvps": 59968,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 12.240401700862623,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 42380,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 8.650417290597618,
+          "rate_source": "Stage 0 wave 2 64-44-cn-0.0001-K0",
+          "seconds_per_jvp": 0.0002041155566445875,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-cn-1e-06",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 731.4540529903151,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M1",
+          "estimate_jvps": 107894,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 22.35806663078278,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 107894,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 22.35806663078278,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "M1 price at the same tolerance (107894 JVPs)"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 50146,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 10.391380514831532,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 635634,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 131.7176796188016,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 1314116,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 272.3144297975582,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "P1",
+          "estimate_jvps": 1314116,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 272.3144297975582,
+          "rate_source": "Stage 0 wave 2 64-44-cn-1e-06-K0",
+          "seconds_per_jvp": 0.00020722252053666357,
+          "work_source": "Stage 0 A4 64-42-cn-1e-06-K0/K1-port"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 148.2256672918822,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 546908,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 115.35576616198271,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "Stage 0 A4 64-42-bdf2-0.0001-K0/K1-port"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 45080,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 9.508432750265458,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 15340,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 3.235566956279328,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "P1",
+          "estimate_jvps": 42048,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 8.868912606103859,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 36510,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 7.700818094769118,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 16860,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 3.5561707224817125,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-0.0001-K0",
+          "seconds_per_jvp": 0.0002109235303963056,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-64-44-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 383.9791196415583,
+      "reference": "ladder-64-44",
+      "role": "confirmatory",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "X1",
+          "estimate_jvps": 51638,
+          "id": "X1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 10.763954049448166,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 110671,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 23.06939770336725,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 110671,
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 23.06939770336725,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "M1 price at the same tolerance (110671 JVPs)"
+        },
+        {
+          "arm": "P1",
+          "estimate_jvps": 116212,
+          "id": "P1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 24.224420542903875,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "PC-M5 A1 \u00a71 rehearsal"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 726437,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 151.42597482123588,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        },
+        {
+          "arm": "M0",
+          "estimate_jvps": 726437,
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "projected_seconds": 151.42597482123588,
+          "rate_source": "Stage 0 wave 2 64-44-bdf2-1e-06-K0",
+          "seconds_per_jvp": 0.00020845025077361956,
+          "work_source": "Stage 0 A4 64-42-bdf2-1e-06-K0/K1-port"
+        }
+      ],
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-43-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 3481.347819852734,
+      "reference": null,
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 648086,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 42286,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 648086,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 42286,
+          "id": "X0-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K0",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "M1 price at the same tolerance (42286 JVPs)"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 648086,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 42286,
+          "id": "X1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "M1 price at the same tolerance (42286 JVPs)"
+        }
+      ],
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-43-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 2188.204541308188,
+      "reference": null,
+      "role": "confirmatory",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M1",
+          "estimate_jvps": 34802,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 34802,
+          "id": "X0-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K0",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "M1 price at the same tolerance (34802 JVPs)"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 346124,
+          "id": "F1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 346124,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 34802,
+          "id": "X1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "M1 price at the same tolerance (34802 JVPs)"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 346124,
+          "id": "M1-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        }
+      ],
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-42-cn-0.0001",
+      "method": "cn",
+      "problem": "schnakenberg",
+      "projected_seconds": 1302.6067129547341,
+      "reference": "ladder-128-42",
+      "role": "accuracy",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F1",
+          "estimate_jvps": 648086,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 1089.370553449,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "Stage 0 wave 2 128-42-cn-0.0001-K1"
+        },
+        {
+          "arm": "X1",
+          "estimate_jvps": 42286,
+          "id": "X1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "M1 price at the same tolerance (42286 JVPs)"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 42286,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 42286,
+          "id": "X0-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K0",
+          "projected_seconds": 71.07871983524473,
+          "rate_source": "Stage 0 wave 2 128-42-cn-0.0001-K1",
+          "seconds_per_jvp": 0.0016809043143178528,
+          "work_source": "M1 price at the same tolerance (42286 JVPs)"
+        }
+      ],
+      "seed": 42,
+      "size": 128
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "schnakenberg-128-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "projected_seconds": 862.6800585901881,
+      "reference": "ladder-128-42",
+      "role": "accuracy",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "X1",
+          "estimate_jvps": 34802,
+          "id": "X1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "M1 price at the same tolerance (34802 JVPs)"
+        },
+        {
+          "arm": "F1",
+          "estimate_jvps": 346124,
+          "id": "F1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 662.762241359,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1"
+        },
+        {
+          "arm": "X0",
+          "estimate_jvps": 34802,
+          "id": "X0-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K0",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "M1 price at the same tolerance (34802 JVPs)"
+        },
+        {
+          "arm": "M1",
+          "estimate_jvps": 34802,
+          "id": "M1-1e-07",
+          "newton_tol": 1e-07,
+          "nk": "K1",
+          "projected_seconds": 66.63927241039603,
+          "rate_source": "Stage 0 wave 2 128-42-bdf2-0.0001-K1",
+          "seconds_per_jvp": 0.001914811574346188,
+          "work_source": "PC-M5 protocol \u00a71 exploratory count"
+        }
+      ],
+      "seed": 42,
+      "size": 128
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-cn-0.0001",
+      "method": "cn",
+      "problem": "gray-scott",
+      "projected_seconds": 219.54328936500005,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 73.18109645500002,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_cn_0.0001_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 73.18109645500002,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_cn_0.0001_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 73.18109645500002,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_cn_0.0001_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-cn-1e-06",
+      "method": "cn",
+      "problem": "gray-scott",
+      "projected_seconds": 422.2458415799994,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 140.7486138599998,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_cn_1e-06_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 140.7486138599998,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_cn_1e-06_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 140.7486138599998,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_cn_1e-06_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "projected_seconds": 189.49727570999988,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 63.165758569999966,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_bdf2_0.0001_D1"
+        },
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 63.165758569999966,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_bdf2_0.0001_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 63.165758569999966,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_bdf2_0.0001_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.05,
+      "horizon": 1.0,
+      "id": "gray-scott-64-42-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "projected_seconds": 460.7363919450006,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 153.5787973150002,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_bdf2_1e-06_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 153.5787973150002,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_bdf2_1e-06_D1"
+        },
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 153.5787973150002,
+          "rate_source": "PC-M2 456fc1b gray_scott_64_periodic_bdf2_1e-06_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-cn-0.0001",
+      "method": "cn",
+      "problem": "hopf",
+      "projected_seconds": 559.7449747650002,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 186.58165825500006,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_cn_0.0001_D1"
+        },
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 186.58165825500006,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_cn_0.0001_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 186.58165825500006,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_cn_0.0001_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-cn-1e-06",
+      "method": "cn",
+      "problem": "hopf",
+      "projected_seconds": 4125.456054015,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 1375.152018005,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_cn_1e-06_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 1375.152018005,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_cn_1e-06_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 1375.152018005,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_cn_1e-06_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "hopf",
+      "projected_seconds": 824.64241158,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 274.88080386,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_bdf2_0.0001_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 274.88080386,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_bdf2_0.0001_D1"
+        },
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 274.88080386,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_bdf2_0.0001_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 50.0,
+      "id": "hopf-64-42-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "hopf",
+      "projected_seconds": 5370.868035404999,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 1790.2893451349998,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_bdf2_1e-06_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 1790.2893451349998,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_bdf2_1e-06_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 1790.2893451349998,
+          "rate_source": "PC-M2 456fc1b hopf_64_periodic_bdf2_1e-06_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-cn-0.0001",
+      "method": "cn",
+      "problem": "turing",
+      "projected_seconds": 174.22290607500003,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 58.07430202500001,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_cn_0.0001_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 58.07430202500001,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_cn_0.0001_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 58.07430202500001,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_cn_0.0001_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-cn-1e-06",
+      "method": "cn",
+      "problem": "turing",
+      "projected_seconds": 243.9376966200001,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 81.31256554000004,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_cn_1e-06_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 81.31256554000004,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_cn_1e-06_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 81.31256554000004,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_cn_1e-06_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-bdf2-0.0001",
+      "method": "bdf2",
+      "problem": "turing",
+      "projected_seconds": 125.78381698499967,
+      "reference": null,
+      "role": "control",
+      "rtol": 0.0001,
+      "runs": [
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 41.92793899499989,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_bdf2_0.0001_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 41.92793899499989,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_bdf2_0.0001_D1"
+        },
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 41.92793899499989,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_bdf2_0.0001_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.1,
+      "horizon": 200.0,
+      "id": "turing-64-42-bdf2-1e-06",
+      "method": "bdf2",
+      "problem": "turing",
+      "projected_seconds": 257.53591696500007,
+      "reference": null,
+      "role": "control",
+      "rtol": 1e-06,
+      "runs": [
+        {
+          "arm": "M0",
+          "id": "M0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 85.84530565500003,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_bdf2_1e-06_D1"
+        },
+        {
+          "arm": "F0",
+          "id": "F0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 85.84530565500003,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_bdf2_1e-06_D1"
+        },
+        {
+          "arm": "X0",
+          "id": "X0-1e-08",
+          "newton_tol": 1e-08,
+          "nk": "K0",
+          "passes": 5,
+          "projected_seconds": 85.84530565500003,
+          "rate_source": "PC-M2 456fc1b turing_64_periodic_bdf2_1e-06_D1"
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    }
+  ],
+  "order_seed": 20261225,
+  "projections": [
+    {
+      "jobs": 28,
+      "removed": [],
+      "runner_hours": 13.939267068525846
+    },
+    {
+      "jobs": 24,
+      "removed": [
+        "128\u00b2 rtol 1e-6"
+      ],
+      "runner_hours": 6.702057607642511
+    }
+  ],
+  "reference_jobs": [],
+  "runner_hours": 6.702057607642511,
+  "schema": "pc-m5-plan-a1",
+  "study_commit": "f5f9cee01f625433d291978341772950003451da"
+}

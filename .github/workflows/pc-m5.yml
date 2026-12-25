@@ -1,0 +1,200 @@
+name: PC-M5 A1
+
+on:
+  push:
+    branches: [run/pc-m5]
+    paths: [.github/pc-m5/launch.json]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: pc-m5-a1
+  cancel-in-progress: false
+
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  OPENBLAS_NUM_THREADS: '1'
+  MALLOC_ARENA_MAX: '4'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  plan:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      study: ${{ steps.verify.outputs.study }}
+      digest: ${{ steps.verify.outputs.digest }}
+      matrix: ${{ steps.verify.outputs.matrix }}
+      own_ladder: ${{ steps.verify.outputs.own_ladder }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Verify the study, launch record and regenerated plan
+        id: verify
+        run: |
+          set -euo pipefail
+          launch="$RUNNER_TEMP/launch.json"
+          cp .github/pc-m5/launch.json "$launch"
+          study=$(jq -er '.STUDY_COMMIT' "$launch")
+          digest=$(jq -er '.PLAN_SHA256' "$launch")
+          [[ "$study" =~ ^[0-9a-f]{40}$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+          git fetch --no-tags --depth=1 origin experiment/mean-field-driver
+          test "$(git rev-parse FETCH_HEAD)" = "$study"
+          git switch --detach "$study"
+          plan=benchmarks/results/pc_m5/plan_a1.json
+          printf '%s  %s\n' "$digest" "$plan" | sha256sum --strict -c -
+          jq -e '.schema == "pc-m5-plan-a1" and .fits_ceiling and .runner_hours <= 12' "$plan"
+          own_ladder=$(jq -r '.reference_jobs | length == 1' "$plan")
+          options=(--a1)
+          if [[ "$own_ladder" == true ]]; then
+            jq -e '.reference_jobs[0].id == "ladder-64-43" and .reference_jobs[0].finest_level == 10' "$plan"
+            options+=(--own-ladder)
+          else
+            jq -e '.REFERENCE_43_ARTIFACT_ID and .REFERENCE_43_STUDY_COMMIT and .REFERENCE_43_SHA256' "$launch"
+          fi
+          python -m benchmarks.pc_m5_plan "$RUNNER_TEMP/recomputed.json" "${options[@]}"
+          cmp "$plan" "$RUNNER_TEMP/recomputed.json"
+          matrix=$(jq -c '{include: [.jobs[] | {id}]}' "$plan")
+          printf '%s\n' "study=$study" "digest=$digest" "matrix=$matrix" "own_ladder=$own_ladder" >> "$GITHUB_OUTPUT"
+
+  trajectories:
+    name: Cell ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Run and seal one planned cell
+        env:
+          STUDY: ${{ needs.plan.outputs.study }}
+          PLAN_DIGEST: ${{ needs.plan.outputs.digest }}
+          CELL: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          plan=benchmarks/results/pc_m5/plan_a1.json
+          test "$(git rev-parse HEAD)" = "$STUDY"
+          printf '%s  %s\n' "$PLAN_DIGEST" "$plan" | sha256sum --strict -c -
+          python -u -m benchmarks.pc_m5_a1 run "$plan" "$RUNNER_TEMP/cell" "$STUDY" --job "$CELL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m5-cell-${{ matrix.id }}
+          path: ${{ runner.temp }}/cell/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 1
+
+  ladder:
+    needs: plan
+    if: needs.plan.outputs.own_ladder == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Run the replacement L10 ladder
+        timeout-minutes: 300
+        env:
+          STUDY: ${{ needs.plan.outputs.study }}
+          PLAN_DIGEST: ${{ needs.plan.outputs.digest }}
+        run: |
+          set -euo pipefail
+          plan=benchmarks/results/pc_m5/plan_a1.json
+          test "$(git rev-parse HEAD)" = "$STUDY"
+          printf '%s  %s\n' "$PLAN_DIGEST" "$plan" | sha256sum --strict -c -
+          python -u -m benchmarks.pc_c1_stage1_reference "$plan" ladder-64-43 "$RUNNER_TEMP/reference"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ladder-64-43
+          path: ${{ runner.temp }}/reference/
+          if-no-files-found: error
+          retention-days: 90
+          compression-level: 1
+
+  summary:
+    needs: [plan, trajectories, ladder]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Verify the planned producers succeeded
+        env:
+          CELLS: ${{ needs.trajectories.result }}
+          LADDER: ${{ needs.ladder.result }}
+          OWN_LADDER: ${{ needs.plan.outputs.own_ladder }}
+        run: |
+          printf 'Cells %s; replacement ladder %s\n' "$CELLS" "$LADDER"
+          test "$CELLS" = success
+          if [[ "$OWN_LADDER" == true ]]; then test "$LADDER" = success; else test "$LADDER" = skipped; fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-m5-cell-*
+          path: ${{ runner.temp }}/download
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        if: needs.plan.outputs.own_ladder == 'true'
+        with:
+          pattern: ladder-64-43
+          path: ${{ runner.temp }}/ladder
+      - name: Verify all sealed inputs and summarize the study
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STUDY: ${{ needs.plan.outputs.study }}
+          PLAN_DIGEST: ${{ needs.plan.outputs.digest }}
+        run: |
+          set -euo pipefail
+          plan=benchmarks/results/pc_m5/plan_a1.json
+          test "$(git rev-parse HEAD)" = "$STUDY"
+          printf '%s  %s\n' "$PLAN_DIGEST" "$plan" | sha256sum --strict -c -
+          git fetch --no-tags --depth=1 origin "$GITHUB_SHA"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git show "$GITHUB_SHA:.github/pc-m5/launch.json" > "$RUNNER_TEMP/launch.json"
+          test "$(jq -er '.STUDY_COMMIT' "$RUNNER_TEMP/launch.json")" = "$STUDY"
+          bash .github/pc-m5/references.sh "$RUNNER_TEMP/launch.json" "$RUNNER_TEMP" "$STUDY"
+          mkdir "$RUNNER_TEMP/cells"
+          for directory in "$RUNNER_TEMP"/download/pc-m5-cell-*; do
+            name=${directory##*/pc-m5-cell-}
+            mv "$directory" "$RUNNER_TEMP/cells/$name"
+          done
+          python -u -m benchmarks.pc_m5_a1 summarize "$plan" "$RUNNER_TEMP/results" "$STUDY" \
+            --artifacts "$RUNNER_TEMP/cells" --references "$RUNNER_TEMP/references.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m5-a1-results
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 90
