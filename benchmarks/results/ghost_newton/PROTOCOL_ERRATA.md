@@ -15,3 +15,11 @@ Old: “Two short runs of the PC-C1 Stage 0 B setup (64², seed 42, CN, rtol 1e-
 New: “Two T = 2 runs use the PC-C1 Stage 0 B initial state, CN, rtol 1e-4, and the K0 input of §4. Use the Stage 0 initial-state builder and periodic alignment at ec9aaf9. The Stage 0 K0 input of 60 and this study's input of 50 both permit three cycles of 20.”
 
 Reason: This identifies the existing Stage 0 program and distinguishes its stored parameter from the same effective Krylov budget in this study.
+
+## Amendment G1 §1, the recorded distances and the Newton start
+
+Old: “The other solves start from y + h·f(y). Their distances are at most 1.5e-7 on the BDF2 trajectories and 2.9e-11 on the CN trajectories.”
+
+New: “The other solves use y + h·f(y) when the start guard accepts it, and y otherwise. The largest recorded distances for those solves were approximately 1.53e-7 on the BDF2 trajectories and 2.94e-11 on the CN trajectories.”
+
+Reason: This states the guard and quotes the two observed maxima in loading_v2.json.
