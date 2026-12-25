@@ -1,4 +1,6 @@
+import json
 from itertools import product
+from pathlib import Path
 
 import jax
 import jax.numpy as jnp
@@ -6,7 +8,14 @@ import numpy as np
 import pytest
 
 from benchmarks.pc_c1_problem import FIELDS, Problem
-from benchmarks.pc_m5_preconditioner import MeanField, PreparedInverse, mean_block, modal_inverse
+from benchmarks.pc_m5_preconditioner import (
+    MeanField,
+    PreparedInverse,
+    guarded_inverse,
+    mean_block,
+    modal_inverse,
+    modal_matrices,
+)
 from moljax.core.preconditioners import PrecondContext
 
 
@@ -77,3 +86,31 @@ def test_singular_mode_falls_back_to_diffusion(float64):
                                   jnp.array((1.0, 40.0)), 1.0, 4)
     assert int(count) == 1
     np.testing.assert_array_equal(inverse[0, 0], np.eye(2))
+
+
+def legacy_inverse(diffusion_blocks, modal):
+    singular = jnp.linalg.svd(modal, compute_uv=False)
+    fallback = singular[..., -1] < 1e-10 * jnp.maximum(1, singular[..., 0])
+    safe = jnp.where(fallback[..., None, None], diffusion_blocks, modal)
+    return jnp.linalg.solve(safe, jnp.broadcast_to(jnp.eye(2), safe.shape)), fallback
+
+
+@pytest.mark.parametrize("size", (64, 128))
+def test_closed_form_matches_legacy_over_visited_step_samples(float64, size):
+    data = json.loads((Path(__file__).parent / "fixtures/pc_m5_inverse_steps.json").read_text())
+    problem = Problem(size, 42)
+    attempt = MeanField(problem).attempt(problem.y0)
+    for steps in data[str(size)]["steps"].values():
+        for step in steps:
+            matrices = modal_matrices(attempt.block, attempt.symbol, attempt.diffusion, step)
+            actual, mask = guarded_inverse(*matrices)
+            expected, legacy_mask = legacy_inverse(*matrices)
+            np.testing.assert_array_equal(mask, legacy_mask)
+            assert float(jnp.max(jnp.abs(actual - expected))) <= 1e-12 * float(jnp.max(jnp.abs(expected)))
+
+    matrices = modal_matrices(jnp.eye(2), attempt.symbol, attempt.diffusion, 1.0)
+    actual, mask = guarded_inverse(*matrices)
+    expected, legacy_mask = legacy_inverse(*matrices)
+    np.testing.assert_array_equal(mask, legacy_mask)
+    assert int(mask.sum()) == 1
+    np.testing.assert_array_equal(actual[0, 0], expected[0, 0])
