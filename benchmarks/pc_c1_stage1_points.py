@@ -77,8 +77,8 @@ def march_targets(levels, advance, partial, queries):
     return results
 
 
-def point_analysis(job_artifacts, reference_job, reference_dir):
-    """Analyse all replicate-0 jobs of one resolution and seed."""
+def point_analysis(job_artifacts, reference_job, reference_dir, *, descriptive=False):
+    """March references to each snapshot time and judge replicate 0 only."""
     problem = make_problem(reference_job)
     advance, partial = kernels(*split(problem))
     levels = load_levels(reference_dir)
@@ -101,7 +101,8 @@ def point_analysis(job_artifacts, reference_job, reference_dir):
     run_errors, points, guard_points, verdicts = [], [], [], []
     for job, directory in job_artifacts:
         job_id = job["id"]
-        guard = accuracy_for_job(job, directory, make_carry(partial))
+        judge = job["replicate"] == 0 and not descriptive
+        guard = accuracy_for_job(job, directory, make_carry(partial)) if judge else ()
         guard_points.extend(point | {"job": job_id, "cell": job["cell"]["key"]} for point in guard)
         guard = {(row["arm"], row["target"], row["field"]): row for row in guard}
         errors = {}
@@ -133,10 +134,13 @@ def point_analysis(job_artifacts, reference_job, reference_dir):
                     is_pre_bind = pre_bind(a.get("time"), run["t_bind"])
                     selected.append(point | {
                         "arm": name, "job": job_id, "cell": job["cell"]["key"], "field": field,
+                        "replicate": job["replicate"],
                         "time_A": a.get("time"), "time_B": b.get("time"), "pre_bind": is_pre_bind,
                         "design_warning": is_pre_bind and point["passed"] is False,
                     })
             points.extend(selected)
+            if not judge:
+                continue
             endpoint = aligned(*(
                 snapshot_state(item["path"]) if (item := available[job_id, arm].get(run["horizon"])) else None
                 for arm in ("B", name)
@@ -184,8 +188,18 @@ def control_analysis(job_artifacts, references):
             fields = {
                 f: {"e2": e2[f], "e3": e3[f], "E_B": b[f], "E_A": a[f]} for f in FIELDS
             }
-            rows.append(control_outcome(job["runs"][name], job["runs"]["B"], fields) | {
+            arm = job["runs"][name]
+            baseline = job["runs"]["B"]
+            if job["replicate"] == 0:
+                decision = control_outcome(arm, baseline, fields)
+            else:
+                complete = arm["complete"] and baseline["complete"]
+                decision = {"r": ratio(arm["jvps"], baseline["jvps"]) if complete else None,
+                            "JVP_B": baseline["jvps"], "B_complete": baseline["complete"], "fields": fields}
+            rows.append(decision | {
                 "problem": problem, "method": cell["method"], "job": job["id"], "arm": name,
+                "reference_ratios": {f: ratio(a[f], b[f]) for f in FIELDS},
+                "replicate": job["replicate"],
                 "endpoint_distance": aligned(states["B"], states[name]),
             })
     return {

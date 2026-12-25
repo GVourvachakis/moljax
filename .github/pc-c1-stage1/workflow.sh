@@ -45,10 +45,13 @@ prepare() {
         git fetch --no-tags --depth=1 origin "$pilot_commit"
         test "$(git rev-parse FETCH_HEAD)" = "$pilot_commit"
         mkdir -p "$root/pilot"
-        git archive "$pilot_commit" -- \
-            "$results/pilot.json" "$results/accuracy.json" "$results/accuracy_r2.json" \
-            "$results/reference_r2.json" "$results/STAGE1_TABLES.md" "$results/status.json" \
-            "$results/SHA256SUMS" "$results/manifests" |
+        pilot_files=("$results/pilot.json" "$results/accuracy.json" "$results/accuracy_r2.json"
+                     "$results/reference_r2.json" "$results/STAGE1_TABLES.md" "$results/status.json"
+                     "$results/SHA256SUMS" "$results/manifests")
+        if jq -e '.estimator == true' .github/pc-c1-stage1/pilot.json >/dev/null; then
+            pilot_files+=("$results/estimator_arm.json" "$results/step_ratio.json" "$results/realizations.json")
+        fi
+        git archive "$pilot_commit" -- "${pilot_files[@]}" |
             tar -xf - -C "$root/pilot" --strip-components=4
         printf '%s  %s\n' "$pilot_manifest" "$root/pilot/SHA256SUMS" | sha256sum --strict -c -
         (cd "$root/pilot" && sha256sum --strict -c SHA256SUMS)
@@ -126,6 +129,9 @@ publish() {
         files=(stage1b.json accuracy.json accuracy_r2.json reference_r2.json controls.json controls_verdict.json
                cap_vs_memory.json STAGE1_TABLES.md status.json SHA256SUMS manifests)
         message='bench: record the PC-C1 Stage 1b and analysis'
+    fi
+    if jq -e '.estimator == true' "$plan" >/dev/null; then
+        files+=(estimator_arm.json step_ratio.json realizations.json)
     fi
     mkdir -p "$results"
     for file in "${files[@]}"; do

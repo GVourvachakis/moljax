@@ -10,6 +10,14 @@ import jax
 
 from benchmarks.pc_c1_stage1_analysis import accuracy_verdict, table, work_ratio, work_verdict
 from benchmarks.pc_c1_stage1_artifact import seal_artifact, sha, verify_artifact
+from benchmarks.pc_c1_stage1_diagnostics import (
+    baseline_spreads,
+    disagreement,
+    reference_spreads,
+    report_estimator,
+    spread,
+    spread_table,
+)
 from benchmarks.pc_c1_stage1_plan import full_projection, read_json, write_json
 from benchmarks.pc_c1_stage1_points import control_analysis, point_analysis, precheck
 from benchmarks.pc_c1_stage1_verdict import (
@@ -166,6 +174,7 @@ def paired_rows(jobs, accuracy):
             groups[key, arm].append({
                 "job": job["id"], "replicate": job["replicate"], "complete": run["complete"],
                 "jvps": run["jvps"], "jvps_B": baseline["jvps"], "r": work_ratio(run, baseline),
+                "complete_B": baseline["complete"],
                 "cpu_model": job["host"]["cpu_model"], "host_class": host_class(job["host"]),
             })
     rows = []
@@ -178,6 +187,7 @@ def paired_rows(jobs, accuracy):
         rows.append({
             "cell": cells[key], "arm": arm, "replicates": pairs,
             "work": work_verdict([row["r"] for row in pairs]),
+            "spread": spread([row["r"] for row in pairs]), "baseline_spread": baseline_spreads(pairs),
             "accuracy": verdict["verdict"] if verdict else "NOT ASSESSED", "accuracy_record": verdict,
         })
     return rows
@@ -231,10 +241,12 @@ def run_partial(task, group, plan, artifacts, study_commit, stage0, exhausted):
             for job in references if job.get("problem")
         })
     pairs = trajectories(artifacts, (
-        job for job in plan["jobs"] if group_id(job["cell"]) == group and job["replicate"] == 0
+        job for job in plan["jobs"] if group_id(job["cell"]) == group
+        and (job["replicate"] == 0 or plan.get("estimator", False))
     ), study_commit)
     job, = (job for job in references if job["id"] == f"ladder-{group}")
-    return point_analysis(pairs, job, reference(artifacts, job, study_commit, job["id"] in exhausted))
+    return point_analysis(pairs, job, reference(artifacts, job, study_commit, job["id"] in exhausted),
+                          descriptive=plan["wave"] == "1b" and group == "64-42")
 
 
 def write_pilot_summary(plan, jobs, accuracy, guard, output, study_commit):
@@ -308,13 +320,30 @@ def assemble(args, plan, plan_sha):
     if plan["wave"] == "1a":
         write_json(args.output / "accuracy_r2.json", accuracy)
         write_json(args.output / "reference_r2.json", reference_data)
+        if plan.get("estimator", False):
+            report_estimator(args.output, pairs, None, [], None, reference_spreads(accuracy["points"]), False)
         return write_pilot_summary(plan, jobs, accuracy, guard, args.output, args.study_commit)
 
     for name in nicks:
         accuracy[name] = pilot_accuracy[name] + accuracy[name]
     rows = paired_rows(jobs, accuracy)
     control_data = gather_partial(args.artifacts, "controls", plan_sha)
-    controls = control_data["rows"]
+    control_rows = control_data["rows"]
+    controls = [r for r in control_rows if r["replicate"] == 0]
+    control_groups = defaultdict(list)
+    for row in control_rows:
+        control_groups[row["problem"], row["method"], row["arm"]].append(row)
+    for row in controls:
+        variants = sorted(control_groups[row["problem"], row["method"], row["arm"]], key=lambda v: v["replicate"])
+        row["replicates"] = [
+            {key: v[key] for key in ("replicate", "r", "reference_ratios", "job")}
+            for v in variants
+        ]
+        row["spread"] = spread([v["r"] for v in variants])
+        row["baseline_spread"] = baseline_spreads([
+            {"job": v["job"], "complete": v["B_complete"], "jvps_B": v["JVP_B"]} for v in variants
+        ])
+        row["replicates_disagree"] = disagreement(row["replicates"])
     reference_data["control_levels"] = control_data["levels"]
     by_arm = defaultdict(list)
     for row in controls:
@@ -345,6 +374,25 @@ def assemble(args, plan, plan_sha):
             (nk, row["C_star"], row["same_gain"].get("M", {}).get("recommendation")) for nk, row in cap.items()
         )), "",
     ]
+    if plan.get("estimator", False):
+        refs = reference_spreads(accuracy["points"])
+        report_estimator(args.output, pairs, args.pilot, control_rows, rows, refs,
+                         plan["estimator_allowance"]["omitted"])
+        e_outcomes = read_json(args.output / "estimator_arm.json")["summary"]
+        body.extend(["", "## Estimator summary", "", table(("Setting", "Outcome", "Failed", "Unavailable"), (
+                         (setting, row["outcome"], row["failures"], row["missing"])
+                         for setting, row in e_outcomes.items()
+                     )), "", "## Work spreads", "", spread_table(rows), "", "## Control realization spreads", "",
+                     table(("Problem", "Method", "Arm", "Defined", "Min", "Max", "B max/min by part", "Disagree"), (
+                         (r["problem"], r["method"], r["arm"], r["spread"]["defined"],
+                          r["spread"]["minimum"], r["spread"]["maximum"],
+                          {part: s["max_over_min"] for part, s in r["baseline_spread"].items()},
+                          r["replicates_disagree"]) for r in controls
+                     )), "", "## Reference ratio spreads", "",
+                     table(("Cell", "Arm", "Target", "Field", "Defined", "Min", "Max"), (
+                         (r["cell"], r["arm"], r["target"], r["field"], r["defined"], r["minimum"], r["maximum"])
+                         for r in refs
+                     )), ""])
     (args.output / "STAGE1_TABLES.md").write_text("\n".join(body))
     return "complete"
 

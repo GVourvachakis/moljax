@@ -96,7 +96,7 @@ def summarize_attempts(rows, arm, *, cap_sets_dt0=False):
         "attempts": sum(outcomes.values()), "accepted": outcomes["A"],
         "S": outcomes["S"], "E": outcomes["E"],
         "jvps": costs["jvps"], "residual_evaluations": costs["residual_evaluations"],
-        "bind_count": costs["bind_count"],
+        "bind_count": None if arm == "E" else costs["bind_count"],
         "t_bind": 0.0 if (cap_sets_dt0 or arm == "E") and h0 is not None else t_bind,
         "bind_kind": "at_cap" if arm in CAPS else "strict_decrease" if arm in ("H1", "M") else None,
         "termination_cause_shares": {

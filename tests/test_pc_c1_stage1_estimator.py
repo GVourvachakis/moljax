@@ -15,7 +15,7 @@ from benchmarks.pc_c1_stage1_estimator import (
     rejection,
     zero_followups,
 )
-from benchmarks.pc_c1_stage1_run import TrajectoryPort
+from benchmarks.pc_c1_stage1_run import TrajectoryPort, control_problem
 from moljax.core import Grid2D
 from moljax.core import newton_krylov as nk
 from moljax.core import stepping as st
@@ -160,3 +160,16 @@ def test_interior_residual_and_zero_estimate_followup():
         "attempted": 2, "accepted": 1, "factor_count": 1, "below_one": 1, "minimum": .5,
         "followups": [{"t": .25, "ratio": .5, "intervening_rejections": 1}],
     }
+
+
+def test_control_replicates_attempt_the_requested_binary64_step(tmp_path):
+    cell = Cell(8, "cn", 1e-4)
+    for replicate in (1, 2):
+        output = tmp_path / str(replicate)
+        port = TrajectoryPort("E", replicate, 0.125, output, nominal=0.05)
+        with patch.object(stage0, "Problem", lambda size, _seed: control_problem("gray-scott", size)):
+            result = port.record(cell, output, short=True)
+        requested = 0.05
+        for _ in range(replicate):
+            requested = float(np.nextafter(requested, 0.0))
+        assert result["attempted_dt0"] == requested
