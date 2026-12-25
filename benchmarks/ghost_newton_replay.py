@@ -12,6 +12,7 @@ from importlib.metadata import version
 from itertools import product
 from pathlib import Path
 from statistics import median
+from time import perf_counter
 
 import jax
 import jax.numpy as jnp
@@ -28,6 +29,10 @@ ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "benchmarks/results"
 PROTOCOL = RESULTS / "ghost_newton/GHOST_NEWTON_REPLAY_PROTOCOL.md"
 PROTOCOL_SHA = "dd4f6d1a2ee4fd3a603b9f55422674382eadcf96faa327448b259b8d3177a03f"
+AMENDMENT = RESULTS / "ghost_newton/GHOST_NEWTON_REPLAY_AMENDMENT_G1.md"
+AMENDMENT_SHA = "730cbef03bf38d1f10fabf7d3a918fb3c24b601e1d9d5176b67360be177724cb"
+EPS64 = 2 ** -52
+PRICE_LIMIT_SECONDS = 6 * 3600
 ARMS = ("N0", "N1", "N2", "N3")
 SETTINGS = {"K0": nk.NKParams(), "K1": nk.NKParams()._replace(restart=50)}
 TARGETS = (0.5, 1.0, 2.0)
@@ -63,11 +68,13 @@ def provenance():
     versions = {name: version(name) for name in ("jax", "jaxlib", "numpy", "scipy")}
     versions["python"] = ".".join(map(str, sys.version_info[:3]))
     archive = read(RESULTS / "ghost_matched/ghost_matched.json")["provenance"]
-    if versions != archive["versions"] or sha(PROTOCOL.read_bytes()) != PROTOCOL_SHA:
+    if (versions != archive["versions"] or sha(PROTOCOL.read_bytes()) != PROTOCOL_SHA
+            or sha(AMENDMENT.read_bytes()) != AMENDMENT_SHA):
         raise ValueError("The package stack or registered protocol differs")
     return dict(
         commit=git("rev-parse", "HEAD").decode().strip(),
         script_sha256=sha(Path(__file__).read_bytes()), protocol_sha256=PROTOCOL_SHA,
+        amendment_sha256=AMENDMENT_SHA,
         versions=versions, cpu_model="laptop CPU (AMD Ryzen 7 5800H)",
         recording_commit="6cbc061", measurement_commit="c5f180e",
     )
@@ -86,6 +93,57 @@ def ghost_values(state, grid):
     flat, _ = ravel_pytree(state)
     mask, _ = ravel_pytree(ghost_zero(jax.tree.map(lambda x: jnp.ones_like(x, dtype=bool), state), grid))
     return np.asarray(flat)[~np.asarray(mask)]
+
+
+def split_norms(state, grid):
+    flat = np.asarray(ravel_pytree(state)[0])
+    selected = np.asarray(ravel_pytree(interior(state, grid))[0])
+    return dict(padded=float(np.linalg.norm(flat)), interior=float(np.linalg.norm(selected)),
+                ghost=float(np.linalg.norm(ghost_values(state, grid))))
+
+
+def norm(state):
+    return float(np.linalg.norm(np.asarray(ravel_pytree(state)[0])))
+
+
+def norm_distance(actual, expected, grid, scale):
+    parts = split_norms(jax.tree.map(lambda a, b: np.asarray(a) - np.asarray(b), actual, expected), grid)
+    distance = parts["padded"]
+    ratio = distance / (EPS64 * scale) if scale else (0.0 if distance == 0 else float("inf"))
+    return dict(distance=distance, interior=parts["interior"], ghost=parts["ghost"],
+                scale=scale, distance_over_eps_scale=ratio, passed=distance <= 4 * EPS64 * scale)
+
+
+def loading_identity(case, attempt, archived, row, source):
+    expected = case, attempt, archived["cohort"], row["stage"], row["h"], row["t"]
+    observed = tuple(source[name] for name in ("case", "attempt", "cohort", "stage", "h", "t"))
+    if row["id"] != attempt or observed != expected or not source["matches"]:
+        raise ValueError(f"Replay identifier mismatch in {case}, attempt {attempt}")
+
+
+def loading_distances(problem, stage, role, args, start, stored, rhs, rebuilt, laplace_bound):
+    y, previous, t, h, h_prev = args
+    grid = problem.grid
+    spec = system(problem, stage, role, args, "N0")
+
+    def rhs_scale(value, time, step):
+        reaction = problem.model.rhs(value, time)
+        return (abs(step) * float(np.linalg.norm(ghost_values(reaction, grid)))
+                + abs(step) * laplace_bound * norm(interior(value, grid)))
+
+    if stage == "bdf2" and role == "primary":
+        omega = float(h / h_prev)
+        s0 = (1 + omega) * norm(y) + omega * norm(previous)
+    else:
+        s0 = (norm(y) + float(h) * norm(problem.model.rhs(y, t))
+              + float(h) * laplace_bound * norm(interior(y, grid)))
+    s1 = sum(norm(term) for term in spec.terms(stored))
+    if role == "primary" and stage != "bdf2":
+        s1 += rhs_scale(stored, t + h, float(h) / 2) + rhs_scale(y, t, float(h) / 2)
+    else:
+        s1 += rhs_scale(stored, t + h, float(h))
+    return dict(start=norm_distance(start, stored, grid, s0),
+                rhs=norm_distance(rhs, rebuilt, grid, s1))
 
 
 class ZeroGhostRHS:
@@ -182,7 +240,8 @@ def tracked_solver(norm, capture=None):
     edits += [(f"jnp.linalg.norm({name})", f"trial_norm({name})")
               for name in ("r_flat", "r_new_flat", "r_final_flat", "r0_flat")]
     if capture is not None:
-        edits.append(("        # Solve J @ dx", "        jax.debug.callback(capture, state.iter_count, -r_flat, ordered=True)\n        # Solve J @ dx"))
+        edits.append(("    # Run Newton iteration",
+                      "    jax.debug.callback(capture, -r0_flat, ordered=True)\n    # Run Newton iteration"))
     return gpu.clone(nk.newton_krylov_solve, edits, _gmres_solve=gmres, trial_norm=norm, capture=capture)
 
 
@@ -256,10 +315,7 @@ def inputs(stage_a, history, journal):
             path = journal / f"replay-{p0.key_for(*key)}.json"
             source = read(path)
             row = sample["record"]
-            if ((source["case"], source["attempt"], source["cohort"], source["stage"], source["h"], source["t"])
-                    != (case, attempt, archived[key]["cohort"], row["stage"], row["h"], row["t"])
-                    or not source["matches"]):
-                raise ValueError(f"Replay identifier mismatch in {case}, attempt {attempt}")
+            loading_identity(case, attempt, archived[key], row, source)
             samples[key], files[key] = sample, path.with_suffix(".npz")
     if len(chosen_set) != 40 or set(samples) != chosen_set or set(archived) != chosen_set:
         raise ValueError("Sample inventory differs from the 40 selected attempts")
@@ -272,7 +328,8 @@ def inputs(stage_a, history, journal):
 
 def metadata(case, attempt, row):
     return dict(case=case, attempt=attempt, stage=row["stage"], method=case.split("_")[3],
-                rtol=float(case.split("_")[4]), cohort=row["cohort"])
+                rtol=float(case.split("_")[4]), cohort=row["cohort"],
+                t=row["t"], h=row["h"], h_prev=row["h_prev"])
 
 
 def load_gate(data, problems):
@@ -284,20 +341,33 @@ def load_gate(data, problems):
         stage = sample["record"]["stage"]
         problem = problems[case.split("_")[3]]
         args = p0.replay_args(problem, sample)
+        found = {role: [] for role in p0.ROLES}
+
+        def capture(role):
+            def save(rhs):
+                found[role].append(np.asarray(rhs))
+            return save
+
+        callbacks = {role: capture(role) for role in p0.ROLES}
+
+        @jax.jit
+        def pair(step):
+            order = ("auxiliary", "primary") if stage == "bdf2_startup" else p0.ROLES
+            results = {}
+            for role in order:
+                spec = system(problem, stage, role, step, "N0")
+                result, *_ = solve(problem, spec, step, SETTINGS["K0"], "N0", capture=callbacks[role])
+                results[role] = (result.stats, spec.start)
+            return results
+
+        outcomes = jax.block_until_ready(pair(args))
+        jax.effects_barrier()
         for role in p0.ROLES:
             full_key = *key, role
             identity = dict(case=case, attempt=attempt, role=role)
-            found = []
-            def capture(index, rhs):
-                if int(index) == 0:
-                    found.append(np.asarray(rhs))
-            def run(step):
-                spec = system(problem, stage, role, step, "N0")
-                return solve(problem, spec, step, SETTINGS["K0"], "N0", capture=capture)
-            result, *_ = jax.jit(run)(args)
-            jax.effects_barrier()
+            result, start = outcomes[role]
             old = archived[key][role]
-            stats = dict(converged=bool(result.stats.converged), newton_iters=int(result.stats.newton_iters))
+            stats = dict(converged=bool(result.converged), newton_iters=int(result.newton_iters))
             expected = {name: old[name] for name in stats}
             if stats != expected:
                 mismatches.append(identity | dict(recorded=expected, observed=stats))
@@ -307,19 +377,44 @@ def load_gate(data, problems):
                 with np.load(files[key], allow_pickle=False) as archive:
                     x = jnp.asarray(archive[f"{role}_1_iterate"])
                 evaluate, _, _ = p0.linear_system(problem, stage, role, args, x)
-                rhs = -np.asarray(jax.jit(evaluate)(x))
-                discrepancy = relative_change(rhs, found[0]) if found else float("inf")
-                checks.append(identity | dict(relative_distance=discrepancy, passed=discrepancy <= 1e-12))
-            jax.clear_caches()
+                rebuilt = -np.asarray(jax.jit(evaluate)(x))
+                _, unravel = ravel_pytree(start)
+                rhs = found[role][0] if found[role] else np.full_like(rebuilt, np.inf)
+                distances = loading_distances(
+                    problem, stage, role, args, start, unravel(x), unravel(rhs), unravel(rebuilt), 1_310_720
+                )
+                checks.append(identity | distances | {
+                    "passed": all(check["passed"] for check in distances.values())
+                })
+        jax.clear_caches()
     return dict(passed=len(checks) == 71 and all(r["passed"] for r in checks),
                 checks=checks, mismatches=mismatches, without_first=without_first)
 
 
-def ghost_growth(arm):
+def perturb_state(state, rng):
+    return {
+        name: jnp.asarray(np.asarray(state[name]) * (1 + EPS64 * rng.integers(-1, 2, state[name].shape)))
+        for name in sorted(state)
+    }
+
+
+def realize(args, stage, attempt_index, number):
+    if number == 0:
+        return args
+    y, previous, *time = args
+    rng = np.random.default_rng([20261225, attempt_index, number])
+    return (perturb_state(y, rng),
+            perturb_state(previous, rng) if stage == "bdf2" else previous, *time)
+
+
+def ghost_growth(arm, number):
     from benchmarks.pc_c1_problem import Problem
 
     baseline = Problem(64, 42)
     model = ZeroGhostRHS(baseline.model) if arm == "N3" else baseline.model
+    y0 = baseline.y0 if number == 0 else perturb_state(
+        baseline.y0, np.random.default_rng([20261225, 1000, number])
+    )
     points = {}
     failures = 0
 
@@ -344,7 +439,7 @@ def ghost_growth(arm):
     ),), observe_step=observe_step)
     run = build(model, st.IntegratorType.CN, 2_000_000, 2_000_000, st.CFLParams(), baseline_cell_pid(),
                 baseline.preconditioner, SETTINGS["K0"], st._DEFAULT_MAX_REJECTIONS_PER_STEP)
-    output = jax.block_until_ready(run(baseline.y0, 0.0, 2.0, 0.01))
+    output = jax.block_until_ready(run(y0, 0.0, 2.0, 0.01))
     jax.effects_barrier()
     return dict(status=int(output.status), final_time=float(output.t_final),
                 attempts=int(output.n_accepted + output.n_rejected), acceptances=int(output.n_accepted),
@@ -358,7 +453,9 @@ def baseline_cell_pid():
     return Cell(64, "cn", 1e-4).pid()
 
 
-def attempt_measurements(problem, ident, args):
+def attempt_measurements(problem, ident, args, index, realizations):
+    begun = perf_counter()
+    extra_seconds = 0.0
     ref_params = nk.NKParams()._replace(newton_tol=1e-12, krylov_tol=1e-12, max_krylov_iters=1000, restart=1000)
     grid = problem.grid
     rtol = ident["rtol"]
@@ -371,41 +468,65 @@ def attempt_measurements(problem, ident, args):
         norm = float(result.stats.final_res_norm)
         reference[role] = (result.solution if np.isfinite(norm) and norm < 1e-9 else None, norm)
     rows = []
+    steps = [realize(args, ident["stage"], index, number) for number in realizations]
     for arm, setting in product(ARMS, SETTINGS):
-        solves, states = {}, {}
-        for role in p0.ROLES:
-            spec = system(problem, ident["stage"], role, args, arm)
-            def run_arm(step):
-                current = system(problem, ident["stage"], role, step, arm)
-                return solve(problem, current, step, SETTINGS[setting], arm)
-            result, jvps, trials, stagnated = jax.jit(run_arm)(args)
-            returned = result.solution
-            residual = spec.residual(returned)
-            full, _ = ravel_pytree(residual)
-            selected, _ = ravel_pytree(interior(residual, grid))
-            ref, ref_norm = reference[role]
-            error = None
-            if ref is not None and bool(st.is_finite(returned)):
-                ref_padded = {name: field.at[grid.interior_slice].set(ref[name]) for name, field in returned.items()}
-                error = float(scaled_error_norm(st.tree_sub(returned, ref_padded), returned, grid, 0.01 * rtol, rtol))
-            solves[role] = dict(
-                converged=bool(result.stats.converged), finite=bool(st.is_finite(returned)),
-                newton_iterations=int(result.stats.newton_iters), arnoldi_iterations=int(result.stats.lin_iters),
-                jvps=int(jvps), candidates=int(trials), stagnated=bool(stagnated),
-                padded_residual=float(jnp.linalg.norm(full)), interior_residual=float(jnp.linalg.norm(selected)),
-                ghost_maximum=float(np.max(ghost_values(returned, grid))),
-                reference_residual=ref_norm, wrms_error=error,
-            )
-            states[role] = returned
-        primary, auxiliary = (states[role] for role in p0.ROLES)
-        ratio = float(jnp.maximum(scaled_error_norm(st.tree_sub(primary, auxiliary), primary, grid, 0.01 * rtol, rtol), 1e-10))
-        rows.append(ident | dict(arm=arm, setting=setting, solves=solves, ratio=ratio,
-                                 jvps=sum(s["jvps"] for s in solves.values()),
-                                 accepted=ratio <= 1 and all(s["converged"] and s["finite"] for s in solves.values())))
-    return rows
+        @jax.jit
+        def run_arm(step):
+            stage = ident["stage"]
+            order = ("auxiliary", "primary") if stage == "bdf2_startup" else p0.ROLES
+            results = {}
+            for role in order:
+                spec = system(problem, stage, role, step, arm)
+                result, jvps, trials, stagnated = solve(problem, spec, step, SETTINGS[setting], arm)
+                first = spec.residual(spec.start) if arm == "N0" else None
+                results[role] = (result, jvps, trials, stagnated, first, spec.residual(result.solution))
+            return results
+
+        for number, step in zip(realizations, steps, strict=True):
+            realization_start = perf_counter()
+            solves, states = {}, {}
+            results = jax.block_until_ready(run_arm(step))
+            stored_ghost_size = float(np.max(np.abs(ghost_values(step[0], grid))))
+            for role in p0.ROLES:
+                result, jvps, trials, stagnated, first, residual = results[role]
+                returned = result.solution
+                last = split_norms(residual, grid)
+                ref, ref_norm = reference[role]
+                error = None
+                finite = bool(st.is_finite(returned))
+                if ref is not None and finite:
+                    ref_padded = {name: field.at[grid.interior_slice].set(ref[name])
+                                  for name, field in returned.items()}
+                    error = float(scaled_error_norm(st.tree_sub(returned, ref_padded),
+                                                    returned, grid, 0.01 * rtol, rtol))
+                solves[role] = dict(
+                    converged=bool(result.stats.converged), finite=finite,
+                    newton_iterations=int(result.stats.newton_iters), arnoldi_iterations=int(result.stats.lin_iters),
+                    jvps=int(jvps), candidates=int(trials), stagnated=bool(stagnated),
+                    padded_residual=last["padded"], interior_residual=last["interior"],
+                    ghost_maximum=float(np.max(ghost_values(returned, grid))),
+                    reference_residual=ref_norm, wrms_error=error,
+                )
+                if arm == "N0":
+                    solves[role].update(first_residual=split_norms(first, grid), last_residual=last,
+                                        saved_ghost_size=stored_ghost_size,
+                                        saved_ghost_epsilon64=EPS64 * stored_ghost_size)
+                states[role] = returned
+            primary, auxiliary = (states[role] for role in p0.ROLES)
+            ratio = float(jnp.maximum(scaled_error_norm(st.tree_sub(primary, auxiliary),
+                                                        primary, grid, 0.01 * rtol, rtol), 1e-10))
+            rows.append(ident | dict(arm=arm, setting=setting, realization=number, solves=solves, ratio=ratio,
+                                     jvps=sum(s["jvps"] for s in solves.values()),
+                                     accepted=ratio <= 1 and all(s["converged"] and s["finite"]
+                                                                for s in solves.values())))
+            if number >= 3:
+                extra_seconds += perf_counter() - realization_start
+    jax.clear_caches()
+    elapsed = perf_counter() - begun
+    return rows, dict(all=elapsed, first_three=elapsed - extra_seconds)
 
 
-def summary(rows):
+def realization_summary(rows):
     groups = sorted({(row["method"], row["rtol"], row["cohort"]) for row in rows})
     baseline = {(r["case"], r["attempt"], r["setting"]): r for r in rows if r["arm"] == "N0"}
     table = []
@@ -432,16 +553,205 @@ def summary(rows):
     return dict(groups=table, differences_from_n0=differences, n2_n3_disagreements=mask_vs_rhs)
 
 
+def interval(values):
+    values = [value for value in values if value is not None]
+    return [min(values), median(values), max(values)] if values else [None] * 3
+
+
+def summary(rows):
+    numbers = sorted({row["realization"] for row in rows})
+    tables = [realization_summary([row for row in rows if row["realization"] == number])
+              for number in numbers]
+    groups = []
+    for copies in zip(*(table["groups"] for table in tables), strict=True):
+        baseline = copies[0]
+        groups.append(baseline | dict(
+            accepts_range=interval([row["accepts"] for row in copies]),
+            differences_ranges={
+                field: [interval([row["differences"][field][i] for row in copies]) for i in range(3)]
+                for field in baseline["differences"]
+            },
+            error_ranges=[interval([row["error"][i] for row in copies]) for i in range(3)],
+        ))
+    acceptance = {(row["group"], row["setting"]): row["accepts_range"]
+                  for row in groups if row["arm"] == "N0"}
+    for row in groups:
+        low, _, high = row["accepts_range"]
+        base_low, _, base_high = acceptance[row["group"], row["setting"]]
+        row["accepts_separated_from_n0"] = high < base_low or low > base_high
+    return dict(
+        groups=groups,
+        differences_from_n0=[change | {"realization": number} for number, table in zip(numbers, tables, strict=True)
+                             for change in table["differences_from_n0"]],
+        n2_n3_disagreements=[change | {"realization": number} for number, table in zip(numbers, tables, strict=True)
+                             for change in table["n2_n3_disagreements"]],
+        n2_n3_same_decision=all(not table["n2_n3_disagreements"] for table in tables),
+    )
+
+
 def render(result):
     rows = result["summary"]["groups"]
-    out = ["| Group | Setting | Arm | Accepted | Δ JVPs | Δ Newton | Δ Arnoldi | WRMS n, median, maximum |",
-           "| --- | --- | --- | --- | --- | --- | --- | --- |"]
+    out = ["## Realization 0 and acceptance ranges", "",
+           "| Group | Setting | Arm | Accepted | Accepted min/median/max | Separated | Δ JVPs | Δ Newton | Δ Arnoldi | WRMS n, median, maximum |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
     for row in rows:
         group = "all" if row["group"] is None else " ".join(map(str, row["group"]))
         changes = row["differences"]
         out.append("| " + " | ".join(map(str, [group, row["setting"], row["arm"], f'{row["accepts"]}/{row["n"]}',
-                    changes["jvps"], changes["newton_iterations"], changes["arnoldi_iterations"], row["error"]])) + " |")
+                    row["accepts_range"], row["accepts_separated_from_n0"], changes["jvps"],
+                    changes["newton_iterations"], changes["arnoldi_iterations"], row["error"]])) + " |")
+    out += ["", "## Across realizations", "",
+            "Each triple is min, median, max across realizations for the corresponding statistic above.", "",
+            "| Group | Setting | Arm | Δ JVPs | Δ Newton | Δ Arnoldi | WRMS |",
+            "| --- | --- | --- | --- | --- | --- | --- |"]
+    for row in rows:
+        group = "all" if row["group"] is None else " ".join(map(str, row["group"]))
+        ranges = row["differences_ranges"]
+        out.append("| " + " | ".join(map(str, [group, row["setting"], row["arm"], ranges["jvps"],
+                    ranges["newton_iterations"], ranges["arnoldi_iterations"], row["error_ranges"]])) + " |")
+    for title, key in (("Changed decisions against N0", "differences_from_n0"),
+                       ("N2 and N3 disagreements", "n2_n3_disagreements")):
+        out.extend(("", "## " + title, "", "| Case | Attempt | Setting | Realization | Decisions |",
+                    "| --- | --- | --- | --- | --- |"))
+        changes = result["summary"][key]
+        if not changes:
+            out.append("| None | | | | |")
+        for row in changes:
+            details = (f'{row["arm"]} accepted={row["accepted"]}' if "arm" in row
+                       else f'N2 accepted={row["n2"]}, N3 accepted={row["n3"]}')
+            out.append(f'| {row["case"]} | {row["attempt"]} | {row["setting"]} | {row["realization"]} | {details} |')
+    out.extend(("", "## Ghost growth", "",
+                "| Realization | Arm | Attempts | Accepted | Solver failures | Ghost at 0.5 | Ghost at 1 | Ghost at 2 | Aligned distance at 2 |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"))
+    for row in result["ghost_growth"]["realizations"]:
+        for arm in ("N0", "N3"):
+            run = row[arm]
+            measurements = [run["measurements"][str(t)] for t in TARGETS]
+            out.append("| " + " | ".join(map(str, [row["realization"], arm, run["attempts"], run["acceptances"],
+                       run["solver_failure_rejections"], *measurements, row["aligned_distance_at_2"]])) + " |")
+    out.extend(("", "| Arm | Solver failures min/median/max |", "| --- | --- |"))
+    for arm, values in result["ghost_growth"]["solver_failure_ranges"].items():
+        out.append(f"| {arm} | {values} |")
+    out.extend(("", "## N0 residual decomposition", "",
+                "| Case | Attempt | Setting | Realization | Solve | Stored ghost size | ε₆₄ × size | First interior | First ghost | Last interior | Last ghost |",
+                "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |"))
+    for row in result["attempts"]:
+        if row["arm"] != "N0":
+            continue
+        for role, solve_data in row["solves"].items():
+            first, last = solve_data["first_residual"], solve_data["last_residual"]
+            out.append("| " + " | ".join(map(str, [row["case"], row["attempt"], row["setting"], row["realization"],
+                       role, solve_data["saved_ghost_size"], solve_data["saved_ghost_epsilon64"],
+                       first["interior"], first["ghost"], last["interior"], last["ghost"]])) + " |")
     return "\n".join(out) + "\n"
+
+
+def checkpoint(path, identity, compute):
+    if path.exists():
+        saved = read(path)
+        if saved["identity"] != identity:
+            raise ValueError(f"Checkpoint identity mismatch in {path.name}")
+        return saved["payload"]
+    payload = p0.clean_numbers(compute())
+    p0.dump(path, dict(identity=identity, payload=payload))
+    return payload
+
+
+def price_check(records, attempts):
+    projected = {key: sum(record["seconds"][key] for record in records) * attempts / len(records)
+                 for key in ("all", "first_three")}
+    count = 5 if projected["all"] <= PRICE_LIMIT_SECONDS else 3
+    passed = projected["all" if count == 5 else "first_three"] <= PRICE_LIMIT_SECONDS
+    return dict(passed=passed, realization_count=count, projected_seconds=projected,
+                limit_seconds=PRICE_LIMIT_SECONDS, priced_attempts=len(records))
+
+
+def structure_gate(data, problems):
+    chosen, samples, _, archived, _, _ = data
+    rng = np.random.default_rng(20261225)
+    checks = []
+    for key in chosen:
+        sample = samples[key]
+        row = metadata(*key, sample["record"] | {"cohort": archived[key]["cohort"]})
+        problem = problems[row["method"]]
+        step = p0.replay_args(problem, sample)
+        for role in sorted(p0.ROLES):
+            checks.append(row | {"role": role} | structure(problem, row["stage"], role, step, rng))
+    return dict(passed=all(row["passed"] for row in checks), checks=checks)
+
+
+def measure(data, problems, meta, output):
+    from benchmarks.pc_c1_alignment import compare
+
+    loading = read(output / "loading.json")
+    if loading["provenance"] != meta or not loading["gate"]["passed"]:
+        raise ValueError("G-L is absent, failed, or from a different checked program")
+    gates = {"G-L": loading["gate"]}
+    result = dict(provenance=meta, gates=gates)
+    file = output / "ghost_newton.json"
+    chosen, samples, _, archived, _, _ = data
+    gates["G-S"] = checkpoint(output / "structure.json", meta, lambda: structure_gate(data, problems))
+    p0.dump(file, p0.clean_numbers(result))
+    print(f'G-S: {sum(row["passed"] for row in gates["G-S"]["checks"])}/80', flush=True)
+    if not gates["G-S"]["passed"]:
+        return 1
+
+    journal = output / "attempts"
+    journal.mkdir(exist_ok=True)
+
+    def attempt(index, count):
+        key = chosen[index]
+        sample = samples[key]
+        row = metadata(*key, sample["record"] | {"cohort": archived[key]["cohort"]})
+        problem = problems[row["method"]]
+
+        def replay():
+            rows, seconds = attempt_measurements(
+                problem, row, p0.replay_args(problem, sample), index, range(count)
+            )
+            return dict(rows=rows, seconds=seconds)
+
+        saved = checkpoint(journal / f"{index:02}.json", dict(provenance=meta, attempt=row,
+                                                               realization_count=count), replay)
+        print(f"Attempt {index + 1}/{len(chosen)} recorded", flush=True)
+        return saved
+
+    sampled = [attempt(index, 5) for index in range(2)]
+    price = price_check(sampled, len(chosen))
+    gates["price"] = price
+    p0.dump(file, p0.clean_numbers(result))
+    count = price["realization_count"]
+    print(f'Price check: {price["projected_seconds"]}, {count} realizations', flush=True)
+    if not price["passed"]:
+        return 1
+    rows = [row for record in sampled for row in record["rows"] if row["realization"] < count]
+    for index in range(2, len(chosen)):
+        rows.extend(attempt(index, count)["rows"])
+    result["attempts"], result["summary"] = rows, summary(rows)
+    p0.dump(file, p0.clean_numbers(result))
+
+    def growth_pair(number):
+        states, growth = {}, {"realization": number}
+        for arm in ("N0", "N3"):
+            growth[arm], states[arm] = ghost_growth(arm, number)
+            jax.clear_caches()
+        growth["aligned_distance_at_2"] = (compare(states["N0"], states["N3"])
+                                           if all(state is not None for state in states.values()) else None)
+        return growth
+
+    growth_rows = [
+        checkpoint(output / f"growth-{number}.json", dict(provenance=meta, realization=number),
+                   lambda number=number: growth_pair(number))
+        for number in range(5)
+    ]
+    result["ghost_growth"] = dict(
+        realizations=growth_rows,
+        solver_failure_ranges={arm: interval([row[arm]["solver_failure_rejections"] for row in growth_rows])
+                               for arm in ("N0", "N3")},
+    )
+    p0.dump(file, p0.clean_numbers(result))
+    (output / "GHOST_NEWTON.md").write_text(render(read(file)))
+    return 0
 
 
 def main():
@@ -455,56 +765,28 @@ def main():
     meta = provenance()
     args.output.mkdir(parents=True, exist_ok=True)
     data = inputs(args.stage_a, args.history, args.journal)
+    chosen, _, files, _, _, _ = data
+    meta["inputs_sha256"] = sha(json.dumps({
+        "stage_a": sha(args.stage_a.read_bytes()),
+        "trajectories": [sha((args.history / f"pc-m2-trajectory-{case}" / "SHA256SUMS").read_bytes())
+                         for case in sorted({case for case, _ in chosen})],
+        "replay": [[sha(files[key].read_bytes()), sha(files[key].with_suffix(".json").read_bytes())]
+                   for key in chosen],
+    }, sort_keys=True).encode())
     problems = {method: gpu.Problem(gpu.CONFIGS[i]) for i, method in enumerate(("cn", "bdf2"))}
     if args.phase == "loading":
-        loading = load_gate(data, problems)
-        p0.dump(args.output / "loading.json", p0.clean_numbers(dict(provenance=meta, gate=loading)))
+        path = args.output / "loading.json"
+        if path.exists():
+            saved = read(path)
+            if saved["provenance"] != meta:
+                raise ValueError("The loading checkpoint is from a different program")
+            loading = saved["gate"]
+        else:
+            loading = load_gate(data, problems)
+            p0.dump(path, p0.clean_numbers(dict(provenance=meta, gate=loading)))
         print(f'G-L: {sum(item["passed"] for item in loading["checks"])}/71', flush=True)
         return 0 if loading["passed"] else 1
-
-    from benchmarks.pc_c1_alignment import compare
-
-    loading = read(args.output / "loading.json")
-    if loading["provenance"] != meta or not loading["gate"]["passed"]:
-        raise ValueError("G-L is absent, failed, or from a different checked program")
-    gates = {"G-L": loading["gate"]}
-    result = dict(provenance=meta, gates=gates)
-    file = args.output / "ghost_newton.json"
-    chosen, samples, _, archived, _, _ = data
-    rng = np.random.default_rng(20261225)
-    checks = []
-    for case, attempt in chosen:
-        key = case, attempt
-        sample = samples[key]
-        row = metadata(case, attempt, sample["record"] | {"cohort": archived[key]["cohort"]})
-        problem = problems[row["method"]]
-        step = p0.replay_args(problem, sample)
-        for role in sorted(p0.ROLES):
-            checks.append(row | {"role": role} | structure(problem, row["stage"], role, step, rng))
-    gates["G-S"] = dict(passed=all(r["passed"] for r in checks), checks=checks)
-    p0.dump(file, p0.clean_numbers(result))
-    print(f'G-S: {sum(row["passed"] for row in checks)}/80', flush=True)
-    if not gates["G-S"]["passed"]:
-        return 1
-    rows = []
-    for index, (case, attempt) in enumerate(chosen, 1):
-        key = case, attempt
-        sample = samples[key]
-        row = metadata(case, attempt, sample["record"] | {"cohort": archived[key]["cohort"]})
-        problem = problems[row["method"]]
-        rows.extend(attempt_measurements(problem, row, p0.replay_args(problem, sample)))
-        jax.clear_caches()
-        print(f"Attempts measured: {index}/40", flush=True)
-    result["attempts"], result["summary"] = rows, summary(rows)
-    states, growth = {}, {}
-    for arm in ("N0", "N3"):
-        growth[arm], states[arm] = ghost_growth(arm)
-        jax.clear_caches()
-    growth["aligned_distance_at_2"] = compare(states["N0"], states["N3"]) if all(s is not None for s in states.values()) else None
-    result["ghost_growth"] = growth
-    p0.dump(file, p0.clean_numbers(result))
-    (args.output / "GHOST_NEWTON.md").write_text(render(read(file)))
-    return 0
+    return measure(data, problems, meta, args.output)
 
 
 if __name__ == "__main__":
