@@ -1,0 +1,139 @@
+{
+  "G-E": {
+    "outcome": "unassessed"
+  },
+  "G-F": {
+    "outcome": "unassessed"
+  },
+  "cell": {
+    "key": "128-42-cn-1e-06-K0",
+    "method": "cn",
+    "nk": "K0",
+    "rtol": 1e-06,
+    "seed": 42,
+    "size": 128
+  },
+  "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": true,
+      "avx512f": true,
+      "avx512vl": true,
+      "fma": true
+    },
+    "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "128-42-cn-1e-06-K0-r2-a",
+  "order": [
+    "B",
+    "H1"
+  ],
+  "replicate": 2,
+  "run_id": "51856456304",
+  "runs": {
+    "B": {
+      "E": 6,
+      "S": 6401,
+      "accepted": 11401,
+      "attempted_dt0": 0.009999999999999997,
+      "attempts": 17808,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "endpoint_sha256": "5b5f63c1ad3453d8e53f30ff309e59b7c0072dc9a3cbae7eb69fc55530eb2410",
+      "expected_lowered_sha256": null,
+      "final_time": 100.0,
+      "gap_1_share": 0.9897993879632778,
+      "horizon": 100.0,
+      "jvps": 4415844,
+      "lowered_sha256": "d22c09956ab19d90a76bacca3c3e37a07db0525ab24d1b9e5e552d4df571a636",
+      "median_anchor_ratio": 1.125,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 6407,
+      "requested_dt0": 0.009999999999999997,
+      "residual_evaluations": 322163,
+      "s_episode_pairs": 5882,
+      "seconds": 6218.287648955,
+      "simulated_time_per_second": 0.016081597643171953,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "Newton limit": 0.010641284815813118,
+        "converged": 0.7178234501347709,
+        "stagnation": 0.271535265049416
+      }
+    },
+    "H1": {
+      "E": 6,
+      "S": 3329,
+      "accepted": 11655,
+      "attempted_dt0": 0.009999999999999997,
+      "attempts": 14990,
+      "bind_count": 3104,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+      "endpoint_sha256": "87932df0a53d4996ee7762d82bbd850f3a4337d274c1646ea3d327bc87de1269",
+      "expected_lowered_sha256": null,
+      "final_time": 100.0,
+      "gap_1_share": 0.012890750886239123,
+      "horizon": 100.0,
+      "jvps": 3011732,
+      "lowered_sha256": "c9063915df71373c9b4fb23d0e38d19d8bf6f6c34b13695aca73a43e70077768",
+      "median_anchor_ratio": 1.125,
+      "name": "H1",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 3335,
+      "requested_dt0": 0.009999999999999997,
+      "residual_evaluations": 229097,
+      "s_episode_pairs": 3103,
+      "seconds": 4159.883772024999,
+      "simulated_time_per_second": 0.024039133177829335,
+      "state": "finished",
+      "t_bind": 2.2170086338237734e-09,
+      "termination_cause_shares": {
+        "Newton limit": 0.007004669779853236,
+        "converged": 0.8261507671781188,
+        "stagnation": 0.16684456304202802
+      }
+    }
+  }
+}

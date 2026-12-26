@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "controls": "success",
+    "controls_trajectories": "success",
+    "plan": "success",
+    "points_12842": "success",
+    "points_6442": "success",
+    "points_6443": "success",
+    "points_6444": "success",
+    "precheck": "skipped",
+    "trajectory_12842": "success",
+    "trajectory_6442": "success",
+    "trajectory_6443": "success",
+    "trajectory_6444": "success"
+  },
+  "plan_sha": "fd856c306ad315195f011417500b50e09581fe2ce477a42e9babdca0f3d23f37",
+  "publishable": true,
+  "status": "complete"
+}

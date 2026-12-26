@@ -1,0 +1,433 @@
+{
+  "control_levels": {
+    "gray-scott": {
+      "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+      "host": {
+        "cpu_flags": {
+          "avx2": true,
+          "avx512dq": true,
+          "avx512f": true,
+          "avx512vl": true,
+          "fma": true
+        },
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "packages": {
+          "jax": "0.11.2",
+          "jaxlib": "0.11.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1"
+        },
+        "python": "3.12.3"
+      },
+      "job": {
+        "horizon": 1.0,
+        "id": "reference-gray-scott",
+        "problem": "gray-scott",
+        "projected_seconds": 22.872731385875,
+        "size": 64
+      },
+      "levels": {
+        "L2": {
+          "seconds": 2.868519054999979
+        },
+        "L3": {
+          "seconds": 5.175792915999978
+        },
+        "L4": {
+          "seconds": 10.293935753000028
+        }
+      },
+      "rhs_identity": {
+        "max_relative_inf_difference": {
+          "u": 4.472065989054628e-14,
+          "v": 1.3918099583971986e-14
+        },
+        "passed": true,
+        "seed": 20260821,
+        "states": 11,
+        "tolerance": 1e-12
+      },
+      "run_id": "51856456304",
+      "status": "complete",
+      "targets": [
+        1.0
+      ]
+    },
+    "hopf": {
+      "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+      "host": {
+        "cpu_flags": {
+          "avx2": true,
+          "avx512dq": true,
+          "avx512f": true,
+          "avx512vl": true,
+          "fma": true
+        },
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "packages": {
+          "jax": "0.11.2",
+          "jaxlib": "0.11.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1"
+        },
+        "python": "3.12.3"
+      },
+      "job": {
+        "horizon": 50.0,
+        "id": "reference-hopf",
+        "problem": "hopf",
+        "projected_seconds": 1143.63656929375,
+        "size": 64
+      },
+      "levels": {
+        "L2": {
+          "seconds": 132.00507836699998
+        },
+        "L3": {
+          "seconds": 264.26552395299996
+        },
+        "L4": {
+          "seconds": 525.022045199
+        }
+      },
+      "rhs_identity": {
+        "max_relative_inf_difference": {
+          "u": 2.1186928821552022e-13,
+          "v": 3.1979460651821097e-13
+        },
+        "passed": true,
+        "seed": 20260821,
+        "states": 11,
+        "tolerance": 1e-12
+      },
+      "run_id": "51856456304",
+      "status": "complete",
+      "targets": [
+        50.0
+      ]
+    },
+    "turing": {
+      "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+      "host": {
+        "cpu_flags": {
+          "avx2": true,
+          "avx512dq": true,
+          "avx512f": true,
+          "avx512vl": true,
+          "fma": true
+        },
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "packages": {
+          "jax": "0.11.2",
+          "jaxlib": "0.11.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1"
+        },
+        "python": "3.12.3"
+      },
+      "job": {
+        "horizon": 200.0,
+        "id": "reference-turing",
+        "problem": "turing",
+        "projected_seconds": 4574.546277175,
+        "size": 64
+      },
+      "levels": {
+        "L2": {
+          "seconds": 518.465834176
+        },
+        "L3": {
+          "seconds": 1037.977463454
+        },
+        "L4": {
+          "seconds": 2071.908559794
+        }
+      },
+      "rhs_identity": {
+        "max_relative_inf_difference": {
+          "u": 1.7717351235512318e-13,
+          "v": 1.543934044367232e-13
+        },
+        "passed": true,
+        "seed": 20260821,
+        "states": 11,
+        "tolerance": 1e-12
+      },
+      "run_id": "51856456304",
+      "status": "complete",
+      "targets": [
+        200.0
+      ]
+    }
+  },
+  "levels": [
+    {
+      "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+      "host": {
+        "cpu_flags": {
+          "avx2": true,
+          "avx512dq": true,
+          "avx512f": true,
+          "avx512vl": true,
+          "fma": true
+        },
+        "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+        "packages": {
+          "jax": "0.11.2",
+          "jaxlib": "0.11.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1"
+        },
+        "python": "3.12.3"
+      },
+      "job": {
+        "horizon": 2.0,
+        "id": "ladder-64-42",
+        "projected_seconds": 775.4521715293745,
+        "seed": 42,
+        "size": 64
+      },
+      "levels": {
+        "L4": {
+          "seconds": 19.80883403499999
+        },
+        "L5": {
+          "seconds": 38.90964975900005
+        },
+        "L6": {
+          "seconds": 77.97792537800001
+        },
+        "L7": {
+          "seconds": 155.687469196
+        },
+        "L8": {
+          "seconds": 311.214280971
+        },
+        "L8g": {
+          "seconds": 347.2842204399999
+        }
+      },
+      "rhs_identity": {
+        "max_relative_inf_difference": {
+          "u": 1.2563394273758832e-14,
+          "v": 8.930714588255731e-15
+        },
+        "passed": true,
+        "seed": 42,
+        "states": 11,
+        "tolerance": 1e-12
+      },
+      "run_id": "51856456304",
+      "status": "complete",
+      "targets": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+      "host": {
+        "cpu_flags": {
+          "avx2": true,
+          "avx512dq": true,
+          "avx512f": true,
+          "avx512vl": true,
+          "fma": true
+        },
+        "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+        "packages": {
+          "jax": "0.11.2",
+          "jaxlib": "0.11.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1"
+        },
+        "python": "3.12.3"
+      },
+      "job": {
+        "finest_level": 10,
+        "horizon": 2.0,
+        "id": "ladder-64-43",
+        "projected_seconds": 3084.1900276259585,
+        "seed": 43,
+        "size": 64
+      },
+      "levels": {
+        "L10": {
+          "seconds": 1367.6867598410001
+        },
+        "L4": {
+          "seconds": 21.35026605200001
+        },
+        "L5": {
+          "seconds": 42.451983694000006
+        },
+        "L6": {
+          "seconds": 85.79422700400002
+        },
+        "L7": {
+          "seconds": 169.16207511500005
+        },
+        "L8": {
+          "seconds": 336.38443212100003
+        },
+        "L8g": {
+          "seconds": 373.99585814500006
+        },
+        "L9": {
+          "seconds": 677.243866959
+        }
+      },
+      "rhs_identity": {
+        "max_relative_inf_difference": {
+          "u": 1.70945503823463e-14,
+          "v": 8.381404340289344e-15
+        },
+        "passed": true,
+        "seed": 43,
+        "states": 11,
+        "tolerance": 1e-12
+      },
+      "run_id": "51856456304",
+      "status": "complete",
+      "targets": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+      "host": {
+        "cpu_flags": {
+          "avx2": true,
+          "avx512dq": true,
+          "avx512f": true,
+          "avx512vl": true,
+          "fma": true
+        },
+        "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+        "packages": {
+          "jax": "0.11.2",
+          "jaxlib": "0.11.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1"
+        },
+        "python": "3.12.3"
+      },
+      "job": {
+        "horizon": 2.0,
+        "id": "ladder-64-44",
+        "projected_seconds": 1277.605424553875,
+        "seed": 44,
+        "size": 64
+      },
+      "levels": {
+        "L4": {
+          "seconds": 27.376663554999993
+        },
+        "L5": {
+          "seconds": 54.06815929199996
+        },
+        "L6": {
+          "seconds": 107.39007230499999
+        },
+        "L7": {
+          "seconds": 215.33104242699994
+        },
+        "L8": {
+          "seconds": 433.58035305099986
+        },
+        "L8g": {
+          "seconds": 481.77196868199985
+        }
+      },
+      "rhs_identity": {
+        "max_relative_inf_difference": {
+          "u": 1.6451230057320257e-14,
+          "v": 7.234532584526726e-15
+        },
+        "passed": true,
+        "seed": 44,
+        "states": 11,
+        "tolerance": 1e-12
+      },
+      "run_id": "51856456304",
+      "status": "complete",
+      "targets": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ]
+    },
+    {
+      "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+      "host": {
+        "cpu_flags": {
+          "avx2": true,
+          "avx512dq": false,
+          "avx512f": false,
+          "avx512vl": false,
+          "fma": true
+        },
+        "cpu_model": "AMD EPYC 7763 64-Core Processor",
+        "packages": {
+          "jax": "0.11.2",
+          "jaxlib": "0.11.2",
+          "numpy": "2.5.4",
+          "scipy": "1.18.1"
+        },
+        "python": "3.12.3"
+      },
+      "job": {
+        "horizon": 2.0,
+        "id": "ladder-128-42",
+        "projected_seconds": 4816.403703086083,
+        "seed": 42,
+        "size": 128
+      },
+      "levels": {
+        "L4": {
+          "seconds": 111.09229536100008
+        },
+        "L5": {
+          "seconds": 222.23876537
+        },
+        "L6": {
+          "seconds": 435.887277672
+        },
+        "L7": {
+          "seconds": 870.3416541290003
+        },
+        "L8": {
+          "seconds": 1735.6257539890003
+        },
+        "L8g": {
+          "seconds": 1957.2006506139996
+        }
+      },
+      "rhs_identity": {
+        "max_relative_inf_difference": {
+          "u": 1.2800520673496149e-14,
+          "v": 9.260178407784966e-15
+        },
+        "passed": true,
+        "seed": 42,
+        "states": 11,
+        "tolerance": 1e-12
+      },
+      "run_id": "51856456304",
+      "status": "complete",
+      "targets": [
+        0.25,
+        0.5,
+        1.0,
+        2.0
+      ]
+    }
+  ],
+  "precheck": null
+}

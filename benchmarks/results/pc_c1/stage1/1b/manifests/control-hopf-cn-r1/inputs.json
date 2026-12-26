@@ -1,0 +1,26 @@
+{
+  "cell": {
+    "key": "control-hopf-cn",
+    "method": "cn",
+    "nk": "K0",
+    "problem": "hopf",
+    "rtol": 0.0001,
+    "size": 64
+  },
+  "id": "control-hopf-cn-r1",
+  "order": [
+    "B",
+    "H1",
+    "M",
+    "E"
+  ],
+  "projected_seconds": 6275.036299208,
+  "projected_seconds_by_run": {
+    "B": 1568.759074802,
+    "E": 1568.759074802,
+    "H1": 1568.759074802,
+    "M": 1568.759074802
+  },
+  "replicate": 1,
+  "single_treatment_over_limit": false
+}

@@ -1,0 +1,35 @@
+{
+  "E": {
+    "outcome": "partly met",
+    "verdicts": [
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED"
+    ]
+  },
+  "H1": {
+    "outcome": "partly met",
+    "verdicts": [
+      "NO LOSS (inert)",
+      "NO LOSS (inert)",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED",
+      "NO WORK LOSS, ACCURACY NOT ASSESSED"
+    ]
+  },
+  "M": {
+    "outcome": "met",
+    "verdicts": [
+      "NO LOSS (inert)",
+      "NO LOSS (inert)",
+      "NO LOSS (inert)",
+      "NO LOSS (inert)",
+      "NO LOSS (inert)",
+      "NO LOSS (inert)"
+    ]
+  }
+}

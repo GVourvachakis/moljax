@@ -1,0 +1,229 @@
+{
+  "G-E": {
+    "outcome": "unassessed"
+  },
+  "G-F": {
+    "outcome": "unassessed"
+  },
+  "cell": {
+    "key": "control-hopf-cn",
+    "method": "cn",
+    "nk": "K0",
+    "problem": "hopf",
+    "rtol": 0.0001,
+    "size": 64
+  },
+  "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": false,
+      "avx512f": false,
+      "avx512vl": false,
+      "fma": true
+    },
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "control-hopf-cn-r1",
+  "order": [
+    "B",
+    "H1",
+    "M",
+    "E"
+  ],
+  "replicate": 1,
+  "run_id": "51856456304",
+  "runs": {
+    "B": {
+      "E": 2,
+      "S": 0,
+      "accepted": 6240,
+      "attempted_dt0": 0.09999999999999999,
+      "attempts": 6242,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "7a9c5a2f069111c6f779f109d3aa6e0a8ddd097567aeadc3780b44d7514e6738",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 153891,
+      "lowered_sha256": "7b4f2382cd096fb4f921827d38851d5d893b58f8135744b77150120079b6c5dd",
+      "median_anchor_ratio": null,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.09999999999999999,
+      "residual_evaluations": 81140,
+      "s_episode_pairs": 0,
+      "seconds": 79.042348597,
+      "simulated_time_per_second": 0.6325722968446527,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "E": {
+      "E": 3,
+      "S": 0,
+      "accepted": 6320,
+      "attempted_dt0": 0.09999999999999999,
+      "attempts": 6323,
+      "bind_count": null,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "8739c4ef6455ffc6b972c3eaf878dbeefb9ad9cff4745f12ff16ebd45353ae91",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 74527,
+      "lowered_sha256": "1e5de464d5a61b74061ab89f9092df921aa98435b13c3092d0a01afac25efe46",
+      "median_anchor_ratio": null,
+      "name": "E",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 3,
+      "requested_dt0": 0.09999999999999999,
+      "residual_evaluations": 44259,
+      "s_episode_pairs": 0,
+      "seconds": 44.68239652500006,
+      "simulated_time_per_second": 1.1190089137681931,
+      "state": "finished",
+      "t_bind": 0.0,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "H1": {
+      "E": 1,
+      "S": 0,
+      "accepted": 6240,
+      "attempted_dt0": 0.09999999999999999,
+      "attempts": 6241,
+      "bind_count": 1,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "0546aa7a8c861a01b1cd966706ab9349c7e7c8434264d703694e0ba5c40b17cc",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 153847,
+      "lowered_sha256": "712f813aa650983662d4ed5cf741ac1bec09530209ecc6ebfe7caf12158f2643",
+      "median_anchor_ratio": null,
+      "name": "H1",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 1,
+      "requested_dt0": 0.09999999999999999,
+      "residual_evaluations": 81127,
+      "s_episode_pairs": 0,
+      "seconds": 79.42080138099993,
+      "simulated_time_per_second": 0.629557988972416,
+      "state": "finished",
+      "t_bind": 2.891337484225687,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "M": {
+      "E": 2,
+      "S": 0,
+      "accepted": 6240,
+      "attempted_dt0": 0.09999999999999999,
+      "attempts": 6242,
+      "bind_count": 0,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "7a9c5a2f069111c6f779f109d3aa6e0a8ddd097567aeadc3780b44d7514e6738",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 153891,
+      "lowered_sha256": "08cfb447a7a5e7a01118708bbc941fcf660b23c451462440b81cd418c4f80fb3",
+      "median_anchor_ratio": null,
+      "name": "M",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.09999999999999999,
+      "residual_evaluations": 81140,
+      "s_episode_pairs": 0,
+      "seconds": 77.68859712100004,
+      "simulated_time_per_second": 0.6435950944271135,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    }
+  }
+}

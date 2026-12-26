@@ -1,0 +1,229 @@
+{
+  "G-E": {
+    "outcome": "unassessed"
+  },
+  "G-F": {
+    "outcome": "unassessed"
+  },
+  "cell": {
+    "key": "control-turing-cn",
+    "method": "cn",
+    "nk": "K0",
+    "problem": "turing",
+    "rtol": 0.0001,
+    "size": 64
+  },
+  "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": true,
+      "avx512f": true,
+      "avx512vl": true,
+      "fma": true
+    },
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "control-turing-cn-r2",
+  "order": [
+    "B",
+    "H1",
+    "M",
+    "E"
+  ],
+  "replicate": 2,
+  "run_id": "51856456304",
+  "runs": {
+    "B": {
+      "E": 2,
+      "S": 0,
+      "accepted": 318,
+      "attempted_dt0": 0.09999999999999998,
+      "attempts": 320,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "2dc9ef6fe686ba2cda17ba2047ce3ff2a23f7420418ca6ab650d29abfee71ca6",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 14074,
+      "lowered_sha256": "d72ef50bc06cf71002e8a3e2d2fbc342fd555667f49354de1bca27aace72362e",
+      "median_anchor_ratio": null,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.09999999999999998,
+      "residual_evaluations": 3888,
+      "s_episode_pairs": 0,
+      "seconds": 10.698734159000004,
+      "simulated_time_per_second": 18.693800315783687,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "E": {
+      "E": 2,
+      "S": 0,
+      "accepted": 322,
+      "attempted_dt0": 0.09999999999999998,
+      "attempts": 324,
+      "bind_count": null,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "5a4d8c5ad9036f311fe2276617ea8d0e9a885cfa677fc6615cf85cac57d260b8",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 5648,
+      "lowered_sha256": "ec1a1f06a296e8b49de6f218e032e07a56666df116cf8c927ead7a545b32b45a",
+      "median_anchor_ratio": null,
+      "name": "E",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.09999999999999998,
+      "residual_evaluations": 2092,
+      "s_episode_pairs": 0,
+      "seconds": 5.0424063039999965,
+      "simulated_time_per_second": 39.66360264172796,
+      "state": "finished",
+      "t_bind": 0.0,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "H1": {
+      "E": 2,
+      "S": 0,
+      "accepted": 318,
+      "attempted_dt0": 0.09999999999999998,
+      "attempts": 320,
+      "bind_count": 1,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "f71e3b35bef31b9fcd3181d0b0b8d50acc166996781656956fb0f9b33df0602d",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 14169,
+      "lowered_sha256": "88f9146158959658c76fd9ef7550449fe28770a531a763db18c43ddf2229f46c",
+      "median_anchor_ratio": null,
+      "name": "H1",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.09999999999999998,
+      "residual_evaluations": 3900,
+      "s_episode_pairs": 0,
+      "seconds": 10.475748156999998,
+      "simulated_time_per_second": 19.091715169418045,
+      "state": "finished",
+      "t_bind": 0.012912651042262463,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "M": {
+      "E": 2,
+      "S": 0,
+      "accepted": 318,
+      "attempted_dt0": 0.09999999999999998,
+      "attempts": 320,
+      "bind_count": 0,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "2dc9ef6fe686ba2cda17ba2047ce3ff2a23f7420418ca6ab650d29abfee71ca6",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 14074,
+      "lowered_sha256": "dea1b9b14cee395859b2bc09c1603852546e30cd709b7ec962cd511cf68ba1a1",
+      "median_anchor_ratio": null,
+      "name": "M",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.09999999999999998,
+      "residual_evaluations": 3888,
+      "s_episode_pairs": 0,
+      "seconds": 10.295795176999988,
+      "simulated_time_per_second": 19.425405863432925,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    }
+  }
+}

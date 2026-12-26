@@ -1,0 +1,188 @@
+{
+  "G-E": {
+    "outcome": "unassessed"
+  },
+  "G-F": {
+    "outcome": "unassessed"
+  },
+  "cell": {
+    "key": "128-42-cn-0.0001-K0",
+    "method": "cn",
+    "nk": "K0",
+    "rtol": 0.0001,
+    "seed": 42,
+    "size": 128
+  },
+  "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": true,
+      "avx512f": true,
+      "avx512vl": true,
+      "fma": true
+    },
+    "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "128-42-cn-0.0001-K0-r0-a",
+  "order": [
+    "B",
+    "B6",
+    "H1"
+  ],
+  "replicate": 0,
+  "run_id": "51856456304",
+  "runs": {
+    "B": {
+      "E": 5,
+      "S": 5483,
+      "accepted": 5630,
+      "attempted_dt0": 0.01,
+      "attempts": 11118,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+      "endpoint_sha256": "2e4c8d0bf1b553429e12381abd396224f92e081f51bb6cfb3270b66b4a9578bc",
+      "expected_lowered_sha256": null,
+      "final_time": 100.0,
+      "gap_1_share": 0.9918860083118939,
+      "horizon": 100.0,
+      "jvps": 4422419,
+      "lowered_sha256": "a32ab72363a84ec56f8a508731e27df22d3d9abc49e478edf65e23ca446ab19a",
+      "median_anchor_ratio": 1.125,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 5488,
+      "requested_dt0": 0.01,
+      "residual_evaluations": 259379,
+      "s_episode_pairs": 5053,
+      "seconds": 5037.569292263,
+      "simulated_time_per_second": 0.019850843571240992,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "Newton limit": 0.016144990106134197,
+        "converged": 0.6114858787551718,
+        "stagnation": 0.372369131138694
+      }
+    },
+    "B6": {
+      "E": 6,
+      "S": 5,
+      "accepted": 5463,
+      "attempted_dt0": 0.01,
+      "attempts": 5474,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+      "endpoint_sha256": "414df27d40fc65d2e1cacb9752899a602fe1970ca9b8f39fb8dcb387fb1a8f40",
+      "expected_lowered_sha256": null,
+      "final_time": 2.5,
+      "gap_1_share": 0.5,
+      "horizon": 2.5,
+      "jvps": 127847,
+      "lowered_sha256": "d22c09956ab19d90a76bacca3c3e37a07db0525ab24d1b9e5e552d4df571a636",
+      "median_anchor_ratio": 1.1210508160047188,
+      "name": "B6",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 11,
+      "requested_dt0": 0.01,
+      "residual_evaluations": 52435,
+      "s_episode_pairs": 4,
+      "seconds": 172.22588396900028,
+      "simulated_time_per_second": 0.014515820400434039,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "Newton limit": 9.134088417975886e-05,
+        "converged": 0.9994519546949214,
+        "stagnation": 0.0004567044208987943
+      }
+    },
+    "H1": {
+      "E": 6,
+      "S": 3059,
+      "accepted": 6210,
+      "attempted_dt0": 0.01,
+      "attempts": 9275,
+      "bind_count": 2828,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+      "endpoint_sha256": "950d60d3c4b35344f17a3024b91533c142f9f0c3617a026e70f2137a7f57e2cf",
+      "expected_lowered_sha256": null,
+      "final_time": 100.0,
+      "gap_1_share": 0.01132342533616419,
+      "horizon": 100.0,
+      "jvps": 3132634,
+      "lowered_sha256": "148d0be9abe6e7e90d6b6a0cab4e91b22447bb583df99535a952c82246ec1dcf",
+      "median_anchor_ratio": 1.125,
+      "name": "H1",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 3065,
+      "requested_dt0": 0.01,
+      "residual_evaluations": 185714,
+      "s_episode_pairs": 2826,
+      "seconds": 3511.0692415559997,
+      "simulated_time_per_second": 0.028481352294745126,
+      "state": "finished",
+      "t_bind": 3.016390551926803e-08,
+      "termination_cause_shares": {
+        "Newton limit": 0.010673854447439353,
+        "converged": 0.7418867924528302,
+        "stagnation": 0.24743935309973045
+      }
+    }
+  }
+}

@@ -1,0 +1,229 @@
+{
+  "G-E": {
+    "outcome": "unassessed"
+  },
+  "G-F": {
+    "outcome": "unassessed"
+  },
+  "cell": {
+    "key": "control-turing-cn",
+    "method": "cn",
+    "nk": "K0",
+    "problem": "turing",
+    "rtol": 0.0001,
+    "size": 64
+  },
+  "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": true,
+      "avx512f": true,
+      "avx512vl": true,
+      "fma": true
+    },
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "control-turing-cn-r0",
+  "order": [
+    "B",
+    "H1",
+    "M",
+    "E"
+  ],
+  "replicate": 0,
+  "run_id": "51856456304",
+  "runs": {
+    "B": {
+      "E": 2,
+      "S": 0,
+      "accepted": 318,
+      "attempted_dt0": 0.1,
+      "attempts": 320,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "endpoint_sha256": "93a7b1156ccbefd2d26465ec7ad06e4b92cb414673693da2f09422ff45b0aaac",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 14074,
+      "lowered_sha256": "d72ef50bc06cf71002e8a3e2d2fbc342fd555667f49354de1bca27aace72362e",
+      "median_anchor_ratio": null,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 3888,
+      "s_episode_pairs": 0,
+      "seconds": 8.278794523000002,
+      "simulated_time_per_second": 24.15810652678521,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "E": {
+      "E": 2,
+      "S": 0,
+      "accepted": 322,
+      "attempted_dt0": 0.1,
+      "attempts": 324,
+      "bind_count": null,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "endpoint_sha256": "5a4d8c5ad9036f311fe2276617ea8d0e9a885cfa677fc6615cf85cac57d260b8",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 5648,
+      "lowered_sha256": "ec1a1f06a296e8b49de6f218e032e07a56666df116cf8c927ead7a545b32b45a",
+      "median_anchor_ratio": null,
+      "name": "E",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 2092,
+      "s_episode_pairs": 0,
+      "seconds": 4.412511711999997,
+      "simulated_time_per_second": 45.32565872994563,
+      "state": "finished",
+      "t_bind": 0.0,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "H1": {
+      "E": 2,
+      "S": 0,
+      "accepted": 318,
+      "attempted_dt0": 0.1,
+      "attempts": 320,
+      "bind_count": 1,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "endpoint_sha256": "c92a96d1fb2b6db8895adc19d238529432ea735038743ce11a8f017b8355d52b",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 14169,
+      "lowered_sha256": "88f9146158959658c76fd9ef7550449fe28770a531a763db18c43ddf2229f46c",
+      "median_anchor_ratio": null,
+      "name": "H1",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 3900,
+      "s_episode_pairs": 0,
+      "seconds": 8.276708673999991,
+      "simulated_time_per_second": 24.164194715257924,
+      "state": "finished",
+      "t_bind": 0.012912651042262465,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "M": {
+      "E": 2,
+      "S": 0,
+      "accepted": 318,
+      "attempted_dt0": 0.1,
+      "attempts": 320,
+      "bind_count": 0,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+      "endpoint_sha256": "93a7b1156ccbefd2d26465ec7ad06e4b92cb414673693da2f09422ff45b0aaac",
+      "expected_lowered_sha256": null,
+      "final_time": 200.0,
+      "gap_1_share": null,
+      "horizon": 200.0,
+      "jvps": 14074,
+      "lowered_sha256": "dea1b9b14cee395859b2bc09c1603852546e30cd709b7ec962cd511cf68ba1a1",
+      "median_anchor_ratio": null,
+      "name": "M",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 3888,
+      "s_episode_pairs": 0,
+      "seconds": 8.309180338000004,
+      "simulated_time_per_second": 24.06976282430036,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    }
+  }
+}

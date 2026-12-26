@@ -1,0 +1,26 @@
+{
+  "cell": {
+    "key": "control-turing-bdf2",
+    "method": "bdf2",
+    "nk": "K0",
+    "problem": "turing",
+    "rtol": 0.0001,
+    "size": 64
+  },
+  "id": "control-turing-bdf2-r1",
+  "order": [
+    "B",
+    "H1",
+    "M",
+    "E"
+  ],
+  "projected_seconds": 8591.552702264,
+  "projected_seconds_by_run": {
+    "B": 2147.888175566,
+    "E": 2147.888175566,
+    "H1": 2147.888175566,
+    "M": 2147.888175566
+  },
+  "replicate": 1,
+  "single_treatment_over_limit": false
+}

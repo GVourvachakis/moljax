@@ -1,0 +1,3463 @@
+{
+  "K0": {
+    "C_star": null,
+    "deferred_128": [],
+    "eligibility": {
+      "C150": {
+        "dt_max": 0.005415162454873646,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r0",
+            "jvps": 1205310,
+            "jvps_B": 4172682,
+            "r": 0.288857382374214,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r1",
+            "jvps": 1205310,
+            "jvps_B": 3913598,
+            "r": 0.3079800224754816,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-bdf2-0.0001-K0-r2",
+            "jvps": 1199726,
+            "jvps_B": 4084250,
+            "r": 0.29374450633531246,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r0",
+            "jvps": 1268291,
+            "jvps_B": 4069344,
+            "r": 0.3116696450336959,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r1",
+            "jvps": 1268291,
+            "jvps_B": 4015238,
+            "r": 0.315869445347947,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r2",
+            "jvps": 1273477,
+            "jvps_B": 4015238,
+            "r": 0.3171610250749769,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K0-r0",
+            "jvps": 1524507,
+            "jvps_B": 4389066,
+            "r": 0.3473420085275546,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r1",
+            "jvps": 1531537,
+            "jvps_B": 4249800,
+            "r": 0.3603786060520495,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r2",
+            "jvps": 1531537,
+            "jvps_B": 4249800,
+            "r": 0.3603786060520495,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r0",
+            "jvps": 1582872,
+            "jvps_B": 4539716,
+            "r": 0.34867203146628556,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-1e-06-K0-r1",
+            "jvps": 1581764,
+            "jvps_B": 4140970,
+            "r": 0.3819791015148625,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r2",
+            "jvps": 1580988,
+            "jvps_B": 4082110,
+            "r": 0.38729676564325805,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r0",
+            "jvps": 1220557,
+            "jvps_B": 3939173,
+            "r": 0.30985107787852934,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r1",
+            "jvps": 1220557,
+            "jvps_B": 3857485,
+            "r": 0.316412636730927,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r2",
+            "jvps": 1224425,
+            "jvps_B": 3857485,
+            "r": 0.31741536260024344,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K0-r0",
+            "jvps": 1276947,
+            "jvps_B": 3843675,
+            "r": 0.3322203360065562,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r1",
+            "jvps": 1287519,
+            "jvps_B": 3764540,
+            "r": 0.3420123042921579,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r2",
+            "jvps": 1279683,
+            "jvps_B": 3764540,
+            "r": 0.33993077507477676,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r0",
+            "jvps": 1551045,
+            "jvps_B": 4240996,
+            "r": 0.36572658875415115,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r1",
+            "jvps": 1551045,
+            "jvps_B": 4359384,
+            "r": 0.35579453427364965,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r2",
+            "jvps": 1554370,
+            "jvps_B": 4359384,
+            "r": 0.3565572567133338,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-cn-1e-06-K0-r0",
+            "jvps": 1587177,
+            "jvps_B": 4346677,
+            "r": 0.3651472147573882,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r1",
+            "jvps": 1599918,
+            "jvps_B": 4271502,
+            "r": 0.3745563036140449,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r2",
+            "jvps": 1612229,
+            "jvps_B": 4271502,
+            "r": 0.37743842798153904,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r0",
+            "jvps": 1222133,
+            "jvps_B": 3511042,
+            "r": 0.34808270593174334,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K0-r1",
+            "jvps": 1219985,
+            "jvps_B": 3518835,
+            "r": 0.34670139406934397,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r2",
+            "jvps": 1222544,
+            "jvps_B": 3719643,
+            "r": 0.3286724021633259,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r0",
+            "jvps": 1280871,
+            "jvps_B": 3540823,
+            "r": 0.36174386576228185,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K0-r1",
+            "jvps": 1285590,
+            "jvps_B": 3429305,
+            "r": 0.3748835405424714,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r2",
+            "jvps": 1277741,
+            "jvps_B": 3491580,
+            "r": 0.36594922642471317,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r0",
+            "jvps": 1558686,
+            "jvps_B": 3886020,
+            "r": 0.40110086926984423,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r1",
+            "jvps": 1555360,
+            "jvps_B": 4242252,
+            "r": 0.36663545682811866,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r2",
+            "jvps": 1543324,
+            "jvps_B": 4242252,
+            "r": 0.3637982844960648,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r0",
+            "jvps": 1613231,
+            "jvps_B": 3947501,
+            "r": 0.40867146075453814,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r1",
+            "jvps": 1613231,
+            "jvps_B": 3797831,
+            "r": 0.4247769318855947,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r2",
+            "jvps": 1591836,
+            "jvps_B": 3797831,
+            "r": 0.4191434531973645,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-43-bdf2-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K0",
+            "reason": "FAIL"
+          }
+        ],
+        "selection_median": null
+      },
+      "C250": {
+        "dt_max": 0.009025270758122744,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r0",
+            "jvps": 1003913,
+            "jvps_B": 4172682,
+            "r": 0.24059178245550464,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r1",
+            "jvps": 1004353,
+            "jvps_B": 3913598,
+            "r": 0.25663162133668305,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-bdf2-0.0001-K0-r2",
+            "jvps": 1005215,
+            "jvps_B": 4084250,
+            "r": 0.2461198506457734,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r0",
+            "jvps": 1079683,
+            "jvps_B": 4069344,
+            "r": 0.2653211426706614,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r1",
+            "jvps": 1077001,
+            "jvps_B": 4015238,
+            "r": 0.26822843378150935,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r2",
+            "jvps": 1077001,
+            "jvps_B": 4015238,
+            "r": 0.26822843378150935,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K0-r0",
+            "jvps": 1253464,
+            "jvps_B": 4389066,
+            "r": 0.28558786766934013,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r1",
+            "jvps": 1234022,
+            "jvps_B": 4249800,
+            "r": 0.2903717822015154,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r2",
+            "jvps": 1234022,
+            "jvps_B": 4249800,
+            "r": 0.2903717822015154,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r0",
+            "jvps": 1313267,
+            "jvps_B": 4539716,
+            "r": 0.2892839552077707,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-1e-06-K0-r1",
+            "jvps": 1304053,
+            "jvps_B": 4140970,
+            "r": 0.31491486294274046,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r2",
+            "jvps": 1315822,
+            "jvps_B": 4082110,
+            "r": 0.3223386924899133,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r0",
+            "jvps": 1002129,
+            "jvps_B": 3939173,
+            "r": 0.25440086028209474,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r1",
+            "jvps": 1017052,
+            "jvps_B": 3857485,
+            "r": 0.26365676081695716,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r2",
+            "jvps": 1017052,
+            "jvps_B": 3857485,
+            "r": 0.26365676081695716,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K0-r0",
+            "jvps": 1080099,
+            "jvps_B": 3843675,
+            "r": 0.28100684891412514,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r1",
+            "jvps": 1067463,
+            "jvps_B": 3764540,
+            "r": 0.2835573536208939,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r2",
+            "jvps": 1067463,
+            "jvps_B": 3764540,
+            "r": 0.2835573536208939,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r0",
+            "jvps": 1257565,
+            "jvps_B": 4240996,
+            "r": 0.2965258632641955,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r1",
+            "jvps": 1248329,
+            "jvps_B": 4359384,
+            "r": 0.28635444824314626,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r2",
+            "jvps": 1248329,
+            "jvps_B": 4359384,
+            "r": 0.28635444824314626,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-cn-1e-06-K0-r0",
+            "jvps": 1304394,
+            "jvps_B": 4346677,
+            "r": 0.3000899307678026,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r1",
+            "jvps": 1306326,
+            "jvps_B": 4271502,
+            "r": 0.3058235721298972,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r2",
+            "jvps": 1306326,
+            "jvps_B": 4271502,
+            "r": 0.3058235721298972,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r0",
+            "jvps": 1013826,
+            "jvps_B": 3511042,
+            "r": 0.2887535950865868,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K0-r1",
+            "jvps": 1010846,
+            "jvps_B": 3518835,
+            "r": 0.28726723475241095,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r2",
+            "jvps": 1008249,
+            "jvps_B": 3719643,
+            "r": 0.27106069050174975,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r0",
+            "jvps": 1077138,
+            "jvps_B": 3540823,
+            "r": 0.3042055476932905,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K0-r1",
+            "jvps": 1069945,
+            "jvps_B": 3429305,
+            "r": 0.31200053655186694,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r2",
+            "jvps": 1067283,
+            "jvps_B": 3491580,
+            "r": 0.30567336277559154,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r0",
+            "jvps": 1231391,
+            "jvps_B": 3886020,
+            "r": 0.31687716481129796,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r1",
+            "jvps": 1237332,
+            "jvps_B": 4242252,
+            "r": 0.29166867031944355,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r2",
+            "jvps": 1237332,
+            "jvps_B": 4242252,
+            "r": 0.29166867031944355,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r0",
+            "jvps": 1293171,
+            "jvps_B": 3947501,
+            "r": 0.32759231726603744,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r1",
+            "jvps": 1296447,
+            "jvps_B": 3797831,
+            "r": 0.3413651107698052,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r2",
+            "jvps": 1296447,
+            "jvps_B": 3797831,
+            "r": 0.3413651107698052,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-43-bdf2-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K0",
+            "reason": "FAIL"
+          }
+        ],
+        "selection_median": null
+      },
+      "C400": {
+        "dt_max": 0.01444043321299639,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r0",
+            "jvps": 736019,
+            "jvps_B": 4172682,
+            "r": 0.17638990941557492,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r1",
+            "jvps": 757405,
+            "jvps_B": 3913598,
+            "r": 0.1935316299732369,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-bdf2-0.0001-K0-r2",
+            "jvps": 747490,
+            "jvps_B": 4084250,
+            "r": 0.18301768990634756,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r0",
+            "jvps": 833620,
+            "jvps_B": 4069344,
+            "r": 0.2048536570022097,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r1",
+            "jvps": 833865,
+            "jvps_B": 4015238,
+            "r": 0.20767511166212313,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r2",
+            "jvps": 833865,
+            "jvps_B": 4015238,
+            "r": 0.20767511166212313,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K0-r0",
+            "jvps": 1020112,
+            "jvps_B": 4389066,
+            "r": 0.2324212030532236,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r1",
+            "jvps": 1154352,
+            "jvps_B": 4249800,
+            "r": 0.2716250176478893,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r2",
+            "jvps": 1154352,
+            "jvps_B": 4249800,
+            "r": 0.2716250176478893,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r0",
+            "jvps": 1175355,
+            "jvps_B": 4539716,
+            "r": 0.258904962336851,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-1e-06-K0-r1",
+            "jvps": 1059026,
+            "jvps_B": 4140970,
+            "r": 0.25574346107313023,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r2",
+            "jvps": 1165397,
+            "jvps_B": 4082110,
+            "r": 0.285488877075826,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r0",
+            "jvps": 732179,
+            "jvps_B": 3939173,
+            "r": 0.18587124759435547,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r1",
+            "jvps": 731740,
+            "jvps_B": 3857485,
+            "r": 0.18969354385046217,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r2",
+            "jvps": 731740,
+            "jvps_B": 3857485,
+            "r": 0.18969354385046217,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K0-r0",
+            "jvps": 812870,
+            "jvps_B": 3843675,
+            "r": 0.21148250047155392,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r1",
+            "jvps": 797125,
+            "jvps_B": 3764540,
+            "r": 0.21174565816806304,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r2",
+            "jvps": 797125,
+            "jvps_B": 3764540,
+            "r": 0.21174565816806304,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r0",
+            "jvps": 1047639,
+            "jvps_B": 4240996,
+            "r": 0.24702664185488504,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r1",
+            "jvps": 1008859,
+            "jvps_B": 4359384,
+            "r": 0.2314223752713686,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r2",
+            "jvps": 1008859,
+            "jvps_B": 4359384,
+            "r": 0.2314223752713686,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-cn-1e-06-K0-r0",
+            "jvps": 1556227,
+            "jvps_B": 4346677,
+            "r": 0.3580268329116702,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r1",
+            "jvps": 1042618,
+            "jvps_B": 4271502,
+            "r": 0.24408697455836378,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r2",
+            "jvps": 1042618,
+            "jvps_B": 4271502,
+            "r": 0.24408697455836378,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r0",
+            "jvps": 718198,
+            "jvps_B": 3511042,
+            "r": 0.20455408964062521,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K0-r1",
+            "jvps": 723198,
+            "jvps_B": 3518835,
+            "r": 0.20552199804764928,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r2",
+            "jvps": 716908,
+            "jvps_B": 3719643,
+            "r": 0.19273570071106286,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r0",
+            "jvps": 784150,
+            "jvps_B": 3540823,
+            "r": 0.22145981315643284,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K0-r1",
+            "jvps": 790397,
+            "jvps_B": 3429305,
+            "r": 0.23048314454386531,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r2",
+            "jvps": 787208,
+            "jvps_B": 3491580,
+            "r": 0.2254589612725471,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r0",
+            "jvps": 942076,
+            "jvps_B": 3886020,
+            "r": 0.24242695611448217,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r1",
+            "jvps": 942546,
+            "jvps_B": 4242252,
+            "r": 0.2221805776743107,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r2",
+            "jvps": 942546,
+            "jvps_B": 4242252,
+            "r": 0.2221805776743107,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r0",
+            "jvps": 988860,
+            "jvps_B": 3947501,
+            "r": 0.25050278644641255,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r1",
+            "jvps": 1021747,
+            "jvps_B": 3797831,
+            "r": 0.26903435144955107,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r2",
+            "jvps": 1021747,
+            "jvps_B": 3797831,
+            "r": 0.26903435144955107,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-43-cn-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K0",
+            "reason": "FAIL"
+          }
+        ],
+        "selection_median": null
+      },
+      "C90": {
+        "dt_max": 0.003249097472924188,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r0",
+            "jvps": 1247597,
+            "jvps_B": 4172682,
+            "r": 0.2989916317610592,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K0-r1",
+            "jvps": 1248166,
+            "jvps_B": 3913598,
+            "r": 0.3189305595515942,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-bdf2-0.0001-K0-r2",
+            "jvps": 1238400,
+            "jvps_B": 4084250,
+            "r": 0.3032135643018914,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r0",
+            "jvps": 1300191,
+            "jvps_B": 4069344,
+            "r": 0.31950874637287974,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r1",
+            "jvps": 1290288,
+            "jvps_B": 4015238,
+            "r": 0.32134782545891427,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K0-r2",
+            "jvps": 1290288,
+            "jvps_B": 4015238,
+            "r": 0.32134782545891427,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K0-r0",
+            "jvps": 1764586,
+            "jvps_B": 4389066,
+            "r": 0.4020413454707676,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r1",
+            "jvps": 1764870,
+            "jvps_B": 4249800,
+            "r": 0.4152830721445715,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K0-r2",
+            "jvps": 1764870,
+            "jvps_B": 4249800,
+            "r": 0.4152830721445715,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r0",
+            "jvps": 1816520,
+            "jvps_B": 4539716,
+            "r": 0.40013956820206376,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-1e-06-K0-r1",
+            "jvps": 1815834,
+            "jvps_B": 4140970,
+            "r": 0.438504504983132,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K0-r2",
+            "jvps": 1812312,
+            "jvps_B": 4082110,
+            "r": 0.443964518349579,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r0",
+            "jvps": 1255753,
+            "jvps_B": 3939173,
+            "r": 0.31878594821806505,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r1",
+            "jvps": 1261023,
+            "jvps_B": 3857485,
+            "r": 0.326902891391671,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K0-r2",
+            "jvps": 1261023,
+            "jvps_B": 3857485,
+            "r": 0.326902891391671,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K0-r0",
+            "jvps": 1306654,
+            "jvps_B": 3843675,
+            "r": 0.3399491372189376,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r1",
+            "jvps": 1319732,
+            "jvps_B": 3764540,
+            "r": 0.3505692594579949,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K0-r2",
+            "jvps": 1319732,
+            "jvps_B": 3764540,
+            "r": 0.3505692594579949,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r0",
+            "jvps": 1774412,
+            "jvps_B": 4240996,
+            "r": 0.4183951128461333,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r1",
+            "jvps": 1773698,
+            "jvps_B": 4359384,
+            "r": 0.40686895212718127,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K0-r2",
+            "jvps": 1773698,
+            "jvps_B": 4359384,
+            "r": 0.40686895212718127,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-cn-1e-06-K0-r0",
+            "jvps": 1819627,
+            "jvps_B": 4346677,
+            "r": 0.41862484836117336,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r1",
+            "jvps": 1817873,
+            "jvps_B": 4271502,
+            "r": 0.4255816806359917,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K0-r2",
+            "jvps": 1817873,
+            "jvps_B": 4271502,
+            "r": 0.4255816806359917,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r0",
+            "jvps": 1261734,
+            "jvps_B": 3511042,
+            "r": 0.3593616937649849,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K0-r1",
+            "jvps": 1257937,
+            "jvps_B": 3518835,
+            "r": 0.35748678184683286,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-0.0001-K0-r2",
+            "jvps": 1254567,
+            "jvps_B": 3719643,
+            "r": 0.33728156169825974,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r0",
+            "jvps": 1322558,
+            "jvps_B": 3540823,
+            "r": 0.37351711734814197,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K0-r1",
+            "jvps": 1310435,
+            "jvps_B": 3429305,
+            "r": 0.38212844876731583,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K0-r2",
+            "jvps": 1326365,
+            "jvps_B": 3491580,
+            "r": 0.37987530000744646,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r0",
+            "jvps": 1771182,
+            "jvps_B": 3886020,
+            "r": 0.4557830376580666,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r1",
+            "jvps": 1769718,
+            "jvps_B": 4242252,
+            "r": 0.417164751174612,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K0-r2",
+            "jvps": 1769718,
+            "jvps_B": 4242252,
+            "r": 0.417164751174612,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r0",
+            "jvps": 1815238,
+            "jvps_B": 3947501,
+            "r": 0.45984484867768244,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r1",
+            "jvps": 1813688,
+            "jvps_B": 3797831,
+            "r": 0.47755890138344753,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K0-r2",
+            "jvps": 1813688,
+            "jvps_B": 3797831,
+            "r": 0.47755890138344753,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-43-bdf2-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K0",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K0",
+            "reason": "FAIL"
+          }
+        ],
+        "selection_median": null
+      }
+    },
+    "same_gain": {}
+  },
+  "K1": {
+    "C_star": null,
+    "deferred_128": [],
+    "eligibility": {
+      "C150": {
+        "dt_max": 0.005415162454873646,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r0",
+            "jvps": 851320,
+            "jvps_B": 546908,
+            "r": 1.5566054985482018,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r1",
+            "jvps": 851320,
+            "jvps_B": 690613,
+            "r": 1.2327019618802426,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r2",
+            "jvps": 851320,
+            "jvps_B": 690613,
+            "r": 1.2327019618802426,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r0",
+            "jvps": 925862,
+            "jvps_B": 783349,
+            "r": 1.181927850804686,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r1",
+            "jvps": 925862,
+            "jvps_B": 669547,
+            "r": 1.3828185325302031,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r2",
+            "jvps": 925407,
+            "jvps_B": 669547,
+            "r": 1.3821389685862233,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r0-b",
+            "jvps": 1113694,
+            "jvps_B": 1341118,
+            "r": 0.8304220806819385,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r1",
+            "jvps": 1113694,
+            "jvps_B": 1320484,
+            "r": 0.8433983297033512,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K1-r2",
+            "jvps": 1115332,
+            "jvps_B": 1622041,
+            "r": 0.6876102391986393,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r0",
+            "jvps": 1180227,
+            "jvps_B": 1367445,
+            "r": 0.8630891918870595,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r1",
+            "jvps": 1180227,
+            "jvps_B": 1732137,
+            "r": 0.68137046896406,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r2",
+            "jvps": 1175264,
+            "jvps_B": 1732137,
+            "r": 0.6785052221619884,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r0",
+            "jvps": 860855,
+            "jvps_B": 427200,
+            "r": 2.015110018726592,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r1",
+            "jvps": 859164,
+            "jvps_B": 496793,
+            "r": 1.7294205031069279,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r2",
+            "jvps": 860855,
+            "jvps_B": 496793,
+            "r": 1.7328243352865278,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r0",
+            "jvps": 924111,
+            "jvps_B": 515009,
+            "r": 1.7943589335332004,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K1-r1",
+            "jvps": 932746,
+            "jvps_B": 635993,
+            "r": 1.4665979028071063,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r2",
+            "jvps": 926868,
+            "jvps_B": 557374,
+            "r": 1.6629193324410538,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r0",
+            "jvps": 1121314,
+            "jvps_B": 1144377,
+            "r": 0.9798466764012209,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r1",
+            "jvps": 1123099,
+            "jvps_B": 1059413,
+            "r": 1.0601144218543666,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r2",
+            "jvps": 1121314,
+            "jvps_B": 1059413,
+            "r": 1.058429526539697,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r0",
+            "jvps": 1185735,
+            "jvps_B": 974449,
+            "r": 1.2168261243020415,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r1",
+            "jvps": 1185735,
+            "jvps_B": 1155760,
+            "r": 1.0259353152903716,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r2",
+            "jvps": 1188447,
+            "jvps_B": 1155760,
+            "r": 1.0282818232158926,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r0",
+            "jvps": 863111,
+            "jvps_B": 374453,
+            "r": 2.3049915476708693,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r1",
+            "jvps": 863111,
+            "jvps_B": 420415,
+            "r": 2.052997633290915,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r2",
+            "jvps": 863111,
+            "jvps_B": 420415,
+            "r": 2.052997633290915,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K1-r0",
+            "jvps": 921825,
+            "jvps_B": 550043,
+            "r": 1.6759144285083165,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r1",
+            "jvps": 914987,
+            "jvps_B": 372135,
+            "r": 2.4587501847447837,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r2",
+            "jvps": 919147,
+            "jvps_B": 372135,
+            "r": 2.4699289236433013,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r0",
+            "jvps": 1121923,
+            "jvps_B": 1040145,
+            "r": 1.0786217306240957,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r1",
+            "jvps": 1121923,
+            "jvps_B": 850909,
+            "r": 1.3184993930020719,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r2",
+            "jvps": 1121923,
+            "jvps_B": 850909,
+            "r": 1.3184993930020719,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r0",
+            "jvps": 1172873,
+            "jvps_B": 1249429,
+            "r": 0.9387272105897975,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r1",
+            "jvps": 1172873,
+            "jvps_B": 927412,
+            "r": 1.264673090277029,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-cn-1e-06-K1-r2",
+            "jvps": 1177157,
+            "jvps_B": 1525780,
+            "r": 0.7715116202860176,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-42-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-42-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K1",
+            "reason": "FAIL"
+          }
+        ],
+        "selection_median": null
+      },
+      "C250": {
+        "dt_max": 0.009025270758122744,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r0",
+            "jvps": 677230,
+            "jvps_B": 546908,
+            "r": 1.238288706692899,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r1",
+            "jvps": 679734,
+            "jvps_B": 690613,
+            "r": 0.9842473280983706,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r2",
+            "jvps": 679734,
+            "jvps_B": 690613,
+            "r": 0.9842473280983706,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r0",
+            "jvps": 765401,
+            "jvps_B": 783349,
+            "r": 0.9770881178121118,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r1",
+            "jvps": 763831,
+            "jvps_B": 669547,
+            "r": 1.1408175975697001,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r2",
+            "jvps": 763831,
+            "jvps_B": 669547,
+            "r": 1.1408175975697001,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r0-b",
+            "jvps": 873669,
+            "jvps_B": 1341118,
+            "r": 0.6514482692798098,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r1",
+            "jvps": 881598,
+            "jvps_B": 1320484,
+            "r": 0.6676324741534164,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K1-r2",
+            "jvps": 874963,
+            "jvps_B": 1622041,
+            "r": 0.5394210134022506,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r0",
+            "jvps": 936097,
+            "jvps_B": 1367445,
+            "r": 0.6845591596005689,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r1",
+            "jvps": 942977,
+            "jvps_B": 1732137,
+            "r": 0.5444009336443941,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r2",
+            "jvps": 942977,
+            "jvps_B": 1732137,
+            "r": 0.5444009336443941,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r0",
+            "jvps": 679193,
+            "jvps_B": 427200,
+            "r": 1.589871254681648,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r1",
+            "jvps": 682671,
+            "jvps_B": 496793,
+            "r": 1.3741558355290835,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r2",
+            "jvps": 682671,
+            "jvps_B": 496793,
+            "r": 1.3741558355290835,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r0",
+            "jvps": 755172,
+            "jvps_B": 515009,
+            "r": 1.4663277729127064,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K1-r1",
+            "jvps": 756527,
+            "jvps_B": 635993,
+            "r": 1.1895209538469762,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r2",
+            "jvps": 763009,
+            "jvps_B": 557374,
+            "r": 1.3689354006466035,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r0",
+            "jvps": 883019,
+            "jvps_B": 1144377,
+            "r": 0.771615472873013,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r1",
+            "jvps": 878045,
+            "jvps_B": 1059413,
+            "r": 0.8288033090022494,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r2",
+            "jvps": 878045,
+            "jvps_B": 1059413,
+            "r": 0.8288033090022494,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r0",
+            "jvps": 952973,
+            "jvps_B": 974449,
+            "r": 0.9779608784041033,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r1",
+            "jvps": 964467,
+            "jvps_B": 1155760,
+            "r": 0.8344872637917907,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r2",
+            "jvps": 964467,
+            "jvps_B": 1155760,
+            "r": 0.8344872637917907,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r0",
+            "jvps": 680587,
+            "jvps_B": 374453,
+            "r": 1.8175498660713094,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r1",
+            "jvps": 675720,
+            "jvps_B": 420415,
+            "r": 1.607269008003996,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r2",
+            "jvps": 675720,
+            "jvps_B": 420415,
+            "r": 1.607269008003996,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K1-r0",
+            "jvps": 747374,
+            "jvps_B": 550043,
+            "r": 1.358755588199468,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r1",
+            "jvps": 747017,
+            "jvps_B": 372135,
+            "r": 2.0073817297486127,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r2",
+            "jvps": 747017,
+            "jvps_B": 372135,
+            "r": 2.0073817297486127,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r0",
+            "jvps": 871721,
+            "jvps_B": 1040145,
+            "r": 0.8380764220373121,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r1",
+            "jvps": 871594,
+            "jvps_B": 850909,
+            "r": 1.024309297468942,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r2",
+            "jvps": 871594,
+            "jvps_B": 850909,
+            "r": 1.024309297468942,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r0",
+            "jvps": 931096,
+            "jvps_B": 1249429,
+            "r": 0.7452172152239143,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r1",
+            "jvps": 927234,
+            "jvps_B": 927412,
+            "r": 0.9998080680431135,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-cn-1e-06-K1-r2",
+            "jvps": 934348,
+            "jvps_B": 1525780,
+            "r": 0.6123739988727077,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-43-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K1",
+            "reason": "FAIL"
+          }
+        ],
+        "selection_median": null
+      },
+      "C400": {
+        "dt_max": 0.01444043321299639,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r0",
+            "jvps": 540841,
+            "jvps_B": 546908,
+            "r": 0.9889067265426726,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r1",
+            "jvps": 535180,
+            "jvps_B": 690613,
+            "r": 0.774934731897604,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r2",
+            "jvps": 535180,
+            "jvps_B": 690613,
+            "r": 0.774934731897604,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r0",
+            "jvps": 625262,
+            "jvps_B": 783349,
+            "r": 0.7981908446937445,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r1",
+            "jvps": 623186,
+            "jvps_B": 669547,
+            "r": 0.9307576615233882,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r2",
+            "jvps": 623186,
+            "jvps_B": 669547,
+            "r": 0.9307576615233882,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r0-b",
+            "jvps": 675224,
+            "jvps_B": 1341118,
+            "r": 0.5034784411215121,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r1",
+            "jvps": 680777,
+            "jvps_B": 1320484,
+            "r": 0.5155511161059126,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K1-r2",
+            "jvps": 678598,
+            "jvps_B": 1622041,
+            "r": 0.4183605716501617,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r0",
+            "jvps": 757817,
+            "jvps_B": 1367445,
+            "r": 0.5541846289978756,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r1",
+            "jvps": 759706,
+            "jvps_B": 1732137,
+            "r": 0.43859463772207397,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r2",
+            "jvps": 759706,
+            "jvps_B": 1732137,
+            "r": 0.43859463772207397,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r0",
+            "jvps": 536699,
+            "jvps_B": 427200,
+            "r": 1.256317883895131,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r1",
+            "jvps": 535493,
+            "jvps_B": 496793,
+            "r": 1.0778996483444816,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r2",
+            "jvps": 535493,
+            "jvps_B": 496793,
+            "r": 1.0778996483444816,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r0",
+            "jvps": 621960,
+            "jvps_B": 515009,
+            "r": 1.2076682155069134,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K1-r1",
+            "jvps": 619280,
+            "jvps_B": 635993,
+            "r": 0.9737214088834311,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r2",
+            "jvps": 622588,
+            "jvps_B": 557374,
+            "r": 1.1170022283063077,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r0",
+            "jvps": 686991,
+            "jvps_B": 1144377,
+            "r": 0.600318776067677,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r1",
+            "jvps": 687271,
+            "jvps_B": 1059413,
+            "r": 0.6487281164191868,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r2",
+            "jvps": 687271,
+            "jvps_B": 1059413,
+            "r": 0.6487281164191868,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r0",
+            "jvps": 753979,
+            "jvps_B": 974449,
+            "r": 0.7737490622905868,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r1",
+            "jvps": 755329,
+            "jvps_B": 1155760,
+            "r": 0.6535344708243926,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r2",
+            "jvps": 755329,
+            "jvps_B": 1155760,
+            "r": 0.6535344708243926,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r0",
+            "jvps": 535466,
+            "jvps_B": 374453,
+            "r": 1.4299952196937933,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r1",
+            "jvps": 538564,
+            "jvps_B": 420415,
+            "r": 1.2810294589869533,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r2",
+            "jvps": 538564,
+            "jvps_B": 420415,
+            "r": 1.2810294589869533,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K1-r0",
+            "jvps": 608973,
+            "jvps_B": 550043,
+            "r": 1.1071370783738725,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r1",
+            "jvps": 612498,
+            "jvps_B": 372135,
+            "r": 1.6459026966020396,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r2",
+            "jvps": 612498,
+            "jvps_B": 372135,
+            "r": 1.6459026966020396,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r0",
+            "jvps": 681880,
+            "jvps_B": 1040145,
+            "r": 0.6555624456205625,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r1",
+            "jvps": 673922,
+            "jvps_B": 850909,
+            "r": 0.7920024350429952,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r2",
+            "jvps": 673922,
+            "jvps_B": 850909,
+            "r": 0.7920024350429952,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r0",
+            "jvps": 746935,
+            "jvps_B": 1249429,
+            "r": 0.5978210846714779,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r1",
+            "jvps": 745866,
+            "jvps_B": 927412,
+            "r": 0.804244499747685,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-cn-1e-06-K1-r2",
+            "jvps": 752095,
+            "jvps_B": 1525780,
+            "r": 0.49292493019963557,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-43-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K1",
+            "reason": "FAIL"
+          }
+        ],
+        "selection_median": null
+      },
+      "C90": {
+        "dt_max": 0.003249097472924188,
+        "eligible": false,
+        "ratios": [
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r0",
+            "jvps": 1102071,
+            "jvps_B": 546908,
+            "r": 2.01509394633101,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r1",
+            "jvps": 1112497,
+            "jvps_B": 690613,
+            "r": 1.6108833746251519,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-0.0001-K1-r2",
+            "jvps": 1112497,
+            "jvps_B": 690613,
+            "r": 1.6108833746251519,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r0",
+            "jvps": 1173587,
+            "jvps_B": 783349,
+            "r": 1.4981662068886281,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r1",
+            "jvps": 1175311,
+            "jvps_B": 669547,
+            "r": 1.7553823704683913,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-42-bdf2-1e-06-K1-r2",
+            "jvps": 1175311,
+            "jvps_B": 669547,
+            "r": 1.7553823704683913,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r0-a",
+            "jvps": 1501352,
+            "jvps_B": 1341118,
+            "r": 1.1194779281166907,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-0.0001-K1-r1",
+            "jvps": 1500969,
+            "jvps_B": 1320484,
+            "r": 1.136680944259832,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-42-cn-0.0001-K1-r2",
+            "jvps": 1501114,
+            "jvps_B": 1622041,
+            "r": 0.925447630485296,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r0",
+            "jvps": 1559660,
+            "jvps_B": 1367445,
+            "r": 1.1405650684305402,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r1",
+            "jvps": 1560044,
+            "jvps_B": 1732137,
+            "r": 0.9006470042496638,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+            "host_class": "AVX-512",
+            "job": "64-42-cn-1e-06-K1-r2",
+            "jvps": 1560044,
+            "jvps_B": 1732137,
+            "r": 0.9006470042496638,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r0",
+            "jvps": 1119674,
+            "jvps_B": 427200,
+            "r": 2.6209597378277154,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r1",
+            "jvps": 1121726,
+            "jvps_B": 496793,
+            "r": 2.257934391185061,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-0.0001-K1-r2",
+            "jvps": 1121726,
+            "jvps_B": 496793,
+            "r": 2.257934391185061,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r0",
+            "jvps": 1180842,
+            "jvps_B": 515009,
+            "r": 2.2928570180326946,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-43-bdf2-1e-06-K1-r1",
+            "jvps": 1175761,
+            "jvps_B": 635993,
+            "r": 1.8487011649499288,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-bdf2-1e-06-K1-r2",
+            "jvps": 1171475,
+            "jvps_B": 557374,
+            "r": 2.1017754685363865,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r0",
+            "jvps": 1509999,
+            "jvps_B": 1144377,
+            "r": 1.319494362434757,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r1",
+            "jvps": 1510665,
+            "jvps_B": 1059413,
+            "r": 1.4259453112242346,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-0.0001-K1-r2",
+            "jvps": 1510665,
+            "jvps_B": 1059413,
+            "r": 1.4259453112242346,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r0",
+            "jvps": 1568223,
+            "jvps_B": 974449,
+            "r": 1.6093433314621903,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r1",
+            "jvps": 1568810,
+            "jvps_B": 1155760,
+            "r": 1.3573838859278744,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-43-cn-1e-06-K1-r2",
+            "jvps": 1568810,
+            "jvps_B": 1155760,
+            "r": 1.3573838859278744,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r0",
+            "jvps": 1113719,
+            "jvps_B": 374453,
+            "r": 2.9742557810993637,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r1",
+            "jvps": 1128280,
+            "jvps_B": 420415,
+            "r": 2.6837291723654007,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-0.0001-K1-r2",
+            "jvps": 1128280,
+            "jvps_B": 420415,
+            "r": 2.6837291723654007,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-bdf2-1e-06-K1-r0",
+            "jvps": 1178511,
+            "jvps_B": 550043,
+            "r": 2.142579761945884,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r1",
+            "jvps": 1169013,
+            "jvps_B": 372135,
+            "r": 3.1413680519166434,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-bdf2-1e-06-K1-r2",
+            "jvps": 1169013,
+            "jvps_B": 372135,
+            "r": 3.1413680519166434,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r0",
+            "jvps": 1512957,
+            "jvps_B": 1040145,
+            "r": 1.4545635464286228,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r1",
+            "jvps": 1514176,
+            "jvps_B": 850909,
+            "r": 1.7794805319957834,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-0.0001-K1-r2",
+            "jvps": 1514176,
+            "jvps_B": 850909,
+            "r": 1.7794805319957834,
+            "replicate": 2
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r0",
+            "jvps": 1557017,
+            "jvps_B": 1249429,
+            "r": 1.246182856328771,
+            "replicate": 0
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+            "host_class": "AVX-512",
+            "job": "64-44-cn-1e-06-K1-r1",
+            "jvps": 1558000,
+            "jvps_B": 927412,
+            "r": 1.6799437574670157,
+            "replicate": 1
+          },
+          {
+            "complete": true,
+            "complete_B": true,
+            "cpu_model": "AMD EPYC 7763 64-Core Processor",
+            "host_class": "Other",
+            "job": "64-44-cn-1e-06-K1-r2",
+            "jvps": 1558845,
+            "jvps_B": 1525780,
+            "r": 1.021670883089305,
+            "replicate": 2
+          }
+        ],
+        "reasons": [
+          {
+            "cell": "64-42-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-42-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-43-cn-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-43-cn-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-bdf2-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "cell": "64-44-bdf2-1e-06-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K1",
+            "reason": "Cost"
+          },
+          {
+            "cell": "64-44-cn-0.0001-K1",
+            "reason": "FAIL"
+          },
+          {
+            "reason": "no Saving"
+          }
+        ],
+        "selection_median": null
+      }
+    },
+    "same_gain": {}
+  }
+}

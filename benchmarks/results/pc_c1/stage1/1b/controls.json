@@ -1,0 +1,1550 @@
+[
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 618,
+    "JVP_B": 618,
+    "arm": "H1",
+    "baseline_spread": {
+      "control-gray-scott-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 618,
+        "minimum": 618
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 5.8723863788535325e-06,
+        "E_B": 5.8723863788535325e-06,
+        "e2": 8.82892903033203e-14,
+        "e3": 1.075990845163083e-13,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 4.6697391836916155e-05,
+        "E_B": 4.6697391836916155e-05,
+        "e2": 8.694696224748209e-13,
+        "e3": 1.2642218203522168e-12,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-gray-scott-cn-r0",
+    "method": "cn",
+    "problem": "gray-scott",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-gray-scott-cn-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-gray-scott-cn-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-gray-scott-cn-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 618,
+    "JVP_B": 618,
+    "arm": "M",
+    "baseline_spread": {
+      "control-gray-scott-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 618,
+        "minimum": 618
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 5.8723863788535325e-06,
+        "E_B": 5.8723863788535325e-06,
+        "e2": 8.82892903033203e-14,
+        "e3": 1.075990845163083e-13,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 4.6697391836916155e-05,
+        "E_B": 4.6697391836916155e-05,
+        "e2": 8.694696224748209e-13,
+        "e3": 1.2642218203522168e-12,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-gray-scott-cn-r0",
+    "method": "cn",
+    "problem": "gray-scott",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-gray-scott-cn-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-gray-scott-cn-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-gray-scott-cn-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 316,
+    "JVP_B": 618,
+    "arm": "E",
+    "baseline_spread": {
+      "control-gray-scott-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 618,
+        "minimum": 618
+      }
+    },
+    "bind_count": null,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 1.6344199674947672e-07,
+      "v": 1.3052935308775923e-06
+    },
+    "fields": {
+      "u": {
+        "E_A": 5.708944225354774e-06,
+        "E_B": 5.8723863788535325e-06,
+        "e2": 8.82892903033203e-14,
+        "e3": 1.075990845163083e-13,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 4.5392159260045e-05,
+        "E_B": 4.6697391836916155e-05,
+        "e2": 8.694696224748209e-13,
+        "e3": 1.2642218203522168e-12,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-gray-scott-cn-r0",
+    "method": "cn",
+    "problem": "gray-scott",
+    "r": 0.511326860841424,
+    "reference_ratios": {
+      "u": 0.9721676771665921,
+      "v": 0.9720491332486086
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-gray-scott-cn-r0",
+        "r": 0.511326860841424,
+        "reference_ratios": {
+          "u": 0.9721676771665921,
+          "v": 0.9720491332486086
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-gray-scott-cn-r1",
+        "r": 0.511326860841424,
+        "reference_ratios": {
+          "u": 0.9721676771671213,
+          "v": 0.9720491332108288
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-gray-scott-cn-r2",
+        "r": 0.511326860841424,
+        "reference_ratios": {
+          "u": 0.9721676771665921,
+          "v": 0.9720491332359343
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.511326860841424,
+      "minimum": 0.511326860841424
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 626,
+    "JVP_B": 626,
+    "arm": "H1",
+    "baseline_spread": {
+      "control-gray-scott-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 626,
+        "minimum": 626
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 2.3546726157210732e-05,
+        "E_B": 2.3546726157210732e-05,
+        "e2": 8.82892903033203e-14,
+        "e3": 1.075990845163083e-13,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.00018590413398527651,
+        "E_B": 0.00018590413398527651,
+        "e2": 8.694696224748209e-13,
+        "e3": 1.2642218203522168e-12,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-gray-scott-bdf2-r0",
+    "method": "bdf2",
+    "problem": "gray-scott",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-gray-scott-bdf2-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-gray-scott-bdf2-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-gray-scott-bdf2-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 626,
+    "JVP_B": 626,
+    "arm": "M",
+    "baseline_spread": {
+      "control-gray-scott-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 626,
+        "minimum": 626
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 2.3546726157210732e-05,
+        "E_B": 2.3546726157210732e-05,
+        "e2": 8.82892903033203e-14,
+        "e3": 1.075990845163083e-13,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.00018590413398527651,
+        "E_B": 0.00018590413398527651,
+        "e2": 8.694696224748209e-13,
+        "e3": 1.2642218203522168e-12,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-gray-scott-bdf2-r0",
+    "method": "bdf2",
+    "problem": "gray-scott",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-gray-scott-bdf2-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-gray-scott-bdf2-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-gray-scott-bdf2-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 316,
+    "JVP_B": 626,
+    "arm": "E",
+    "baseline_spread": {
+      "control-gray-scott-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 626,
+        "minimum": 626
+      }
+    },
+    "bind_count": null,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 6.746749482219211e-07,
+      "v": 5.322612607462807e-06
+    },
+    "fields": {
+      "u": {
+        "E_A": 2.2872048689763983e-05,
+        "E_B": 2.3546726157210732e-05,
+        "e2": 8.82892903033203e-14,
+        "e3": 1.075990845163083e-13,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.00018058251087410993,
+        "E_B": 0.00018590413398527651,
+        "e2": 8.694696224748209e-13,
+        "e3": 1.2642218203522168e-12,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-gray-scott-bdf2-r0",
+    "method": "bdf2",
+    "problem": "gray-scott",
+    "r": 0.5047923322683706,
+    "reference_ratios": {
+      "u": 0.9713472920633537,
+      "v": 0.9713743691596011
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-gray-scott-bdf2-r0",
+        "r": 0.5047923322683706,
+        "reference_ratios": {
+          "u": 0.9713472920633537,
+          "v": 0.9713743691596011
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-gray-scott-bdf2-r1",
+        "r": 0.5047923322683706,
+        "reference_ratios": {
+          "u": 0.9713472917005277,
+          "v": 0.9713743692237319
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-gray-scott-bdf2-r2",
+        "r": 0.5047923322683706,
+        "reference_ratios": {
+          "u": 0.971347292067958,
+          "v": 0.971374369163843
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.5047923322683706,
+      "minimum": 0.5047923322683706
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 153847,
+    "JVP_B": 153891,
+    "arm": "H1",
+    "baseline_spread": {
+      "control-hopf-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 153891,
+        "minimum": 153891
+      }
+    },
+    "bind_count": 1,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.000578447563152881,
+      "v": 0.0005115599149606874
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.41409969712343864,
+        "E_B": 0.41455394012780467,
+        "e2": 4.4416770420316225e-09,
+        "e3": 2.760654547335074e-09,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.3846139338811818,
+        "E_B": 0.38503907343847354,
+        "e2": 6.330390177622383e-09,
+        "e3": 3.909606686394216e-09,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-hopf-cn-r0",
+    "method": "cn",
+    "problem": "hopf",
+    "r": 0.999714083344705,
+    "reference_ratios": {
+      "u": 0.9989042607960112,
+      "v": 0.9988958534688567
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-hopf-cn-r0",
+        "r": 0.999714083344705,
+        "reference_ratios": {
+          "u": 0.9989042607960112,
+          "v": 0.9988958534688567
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-hopf-cn-r1",
+        "r": 0.999714083344705,
+        "reference_ratios": {
+          "u": 0.9989042685393127,
+          "v": 0.9988958616081512
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-hopf-cn-r2",
+        "r": 0.999714083344705,
+        "reference_ratios": {
+          "u": 0.9989042640431846,
+          "v": 0.9988958568819628
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.999714083344705,
+      "minimum": 0.999714083344705
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 153891,
+    "JVP_B": 153891,
+    "arm": "M",
+    "baseline_spread": {
+      "control-hopf-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 153891,
+        "minimum": 153891
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.41455394012780467,
+        "E_B": 0.41455394012780467,
+        "e2": 4.4416770420316225e-09,
+        "e3": 2.760654547335074e-09,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.38503907343847354,
+        "E_B": 0.38503907343847354,
+        "e2": 6.330390177622383e-09,
+        "e3": 3.909606686394216e-09,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-hopf-cn-r0",
+    "method": "cn",
+    "problem": "hopf",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-hopf-cn-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-hopf-cn-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-hopf-cn-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 74527,
+    "JVP_B": 153891,
+    "arm": "E",
+    "baseline_spread": {
+      "control-hopf-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 153891,
+        "minimum": 153891
+      }
+    },
+    "bind_count": null,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.03764733251230536,
+      "v": 0.033338094898233556
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.44272539286299656,
+        "E_B": 0.41455394012780467,
+        "e2": 4.4416770420316225e-09,
+        "e3": 2.760654547335074e-09,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.41154067808125067,
+        "E_B": 0.38503907343847354,
+        "e2": 6.330390177622383e-09,
+        "e3": 3.909606686394216e-09,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-hopf-cn-r0",
+    "method": "cn",
+    "problem": "hopf",
+    "r": 0.48428433111747926,
+    "reference_ratios": {
+      "u": 1.0679560607396634,
+      "v": 1.0688283513829198
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-hopf-cn-r0",
+        "r": 0.48428433111747926,
+        "reference_ratios": {
+          "u": 1.0679560607396634,
+          "v": 1.0688283513829198
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-hopf-cn-r1",
+        "r": 0.48428433111747926,
+        "reference_ratios": {
+          "u": 1.0679560642828214,
+          "v": 1.0688283551109108
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-hopf-cn-r2",
+        "r": 0.48428433111747926,
+        "reference_ratios": {
+          "u": 1.0679560594806319,
+          "v": 1.0688283500588285
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.48428433111747926,
+      "minimum": 0.48428433111747926
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 153437,
+    "JVP_B": 153562,
+    "arm": "H1",
+    "baseline_spread": {
+      "control-hopf-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 153562,
+        "minimum": 153562
+      }
+    },
+    "bind_count": 2,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.003625155748916022,
+      "v": 0.0032922922438022493
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.4893855326505637,
+        "E_B": 0.4873640023225769,
+        "e2": 4.4416770420316225e-09,
+        "e3": 2.760654547335074e-09,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.46400191222561693,
+        "E_B": 0.4620469406847353,
+        "e2": 6.330390177622383e-09,
+        "e3": 3.909606686394216e-09,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-hopf-bdf2-r0",
+    "method": "bdf2",
+    "problem": "hopf",
+    "r": 0.9991859965356013,
+    "reference_ratios": {
+      "u": 1.0041478860120014,
+      "v": 1.0042311102373807
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-hopf-bdf2-r0",
+        "r": 0.9991859965356013,
+        "reference_ratios": {
+          "u": 1.0041478860120014,
+          "v": 1.0042311102373807
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-hopf-bdf2-r1",
+        "r": 0.9991859965356013,
+        "reference_ratios": {
+          "u": 1.0041478828196038,
+          "v": 1.0042311068499261
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-hopf-bdf2-r2",
+        "r": 0.9991859965356013,
+        "reference_ratios": {
+          "u": 1.0041478827975006,
+          "v": 1.0042311068260497
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.9991859965356013,
+      "minimum": 0.9991859965356013
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 153562,
+    "JVP_B": 153562,
+    "arm": "M",
+    "baseline_spread": {
+      "control-hopf-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 153562,
+        "minimum": 153562
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.4873640023225769,
+        "E_B": 0.4873640023225769,
+        "e2": 4.4416770420316225e-09,
+        "e3": 2.760654547335074e-09,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.4620469406847353,
+        "E_B": 0.4620469406847353,
+        "e2": 6.330390177622383e-09,
+        "e3": 3.909606686394216e-09,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-hopf-bdf2-r0",
+    "method": "bdf2",
+    "problem": "hopf",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-hopf-bdf2-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-hopf-bdf2-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-hopf-bdf2-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 74906,
+    "JVP_B": 153562,
+    "arm": "E",
+    "baseline_spread": {
+      "control-hopf-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 153562,
+        "minimum": 153562
+      }
+    },
+    "bind_count": null,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.08464502136813991,
+      "v": 0.08347698853124765
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.4641179440185834,
+        "E_B": 0.4873640023225769,
+        "e2": 4.4416770420316225e-09,
+        "e3": 2.760654547335074e-09,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.4399031778925376,
+        "E_B": 0.4620469406847353,
+        "e2": 6.330390177622383e-09,
+        "e3": 3.909606686394216e-09,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-hopf-bdf2-r0",
+    "method": "bdf2",
+    "problem": "hopf",
+    "r": 0.4877899480340188,
+    "reference_ratios": {
+      "u": 0.9523024716778172,
+      "v": 0.9520746468759613
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-hopf-bdf2-r0",
+        "r": 0.4877899480340188,
+        "reference_ratios": {
+          "u": 0.9523024716778172,
+          "v": 0.9520746468759613
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-hopf-bdf2-r1",
+        "r": 0.4877899480340188,
+        "reference_ratios": {
+          "u": 0.9523024709946343,
+          "v": 0.9520746461704793
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-hopf-bdf2-r2",
+        "r": 0.4877899480340188,
+        "reference_ratios": {
+          "u": 0.9523024711718748,
+          "v": 0.9520746463549802
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.4877899480340188,
+      "minimum": 0.4877899480340188
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 14169,
+    "JVP_B": 14074,
+    "arm": "H1",
+    "baseline_spread": {
+      "control-turing-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 14074,
+        "minimum": 14074
+      }
+    },
+    "bind_count": 1,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 1.9994962715445337e-07,
+      "v": 1.044710543023927e-07
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.00032101483161839806,
+        "E_B": 0.00032092045595247926,
+        "e2": 1.2325803062312189e-10,
+        "e3": 4.5229498948941547e-10,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.00015146345491405178,
+        "E_B": 0.00015142252676875523,
+        "e2": 5.783266319424243e-11,
+        "e3": 2.0497390452873033e-10,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-turing-cn-r0",
+    "method": "cn",
+    "problem": "turing",
+    "r": 1.0067500355265027,
+    "reference_ratios": {
+      "u": 1.0002940780625489,
+      "v": 1.0002702909941468
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-turing-cn-r0",
+        "r": 1.0067500355265027,
+        "reference_ratios": {
+          "u": 1.0002940780625489,
+          "v": 1.0002702909941468
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-turing-cn-r1",
+        "r": 1.0067500355265027,
+        "reference_ratios": {
+          "u": 1.0002940787895038,
+          "v": 1.0002702917259494
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-turing-cn-r2",
+        "r": 1.0067500355265027,
+        "reference_ratios": {
+          "u": 1.0002940787895038,
+          "v": 1.0002702917259494
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0067500355265027,
+      "minimum": 1.0067500355265027
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 14074,
+    "JVP_B": 14074,
+    "arm": "M",
+    "baseline_spread": {
+      "control-turing-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 14074,
+        "minimum": 14074
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.00032092045595247926,
+        "E_B": 0.00032092045595247926,
+        "e2": 1.2325803062312189e-10,
+        "e3": 4.5229498948941547e-10,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.00015142252676875523,
+        "E_B": 0.00015142252676875523,
+        "e2": 5.783266319424243e-11,
+        "e3": 2.0497390452873033e-10,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-turing-cn-r0",
+    "method": "cn",
+    "problem": "turing",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-turing-cn-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-turing-cn-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-turing-cn-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 5648,
+    "JVP_B": 14074,
+    "arm": "E",
+    "baseline_spread": {
+      "control-turing-cn": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 14074,
+        "minimum": 14074
+      }
+    },
+    "bind_count": null,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 7.834589337598972e-06,
+      "v": 3.615423698492e-06
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.0003280140837597804,
+        "E_B": 0.00032092045595247926,
+        "e2": 1.2325803062312189e-10,
+        "e3": 4.5229498948941547e-10,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.00015478429570559915,
+        "E_B": 0.00015142252676875523,
+        "e2": 5.783266319424243e-11,
+        "e3": 2.0497390452873033e-10,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-turing-cn-r0",
+    "method": "cn",
+    "problem": "turing",
+    "r": 0.4013073753019753,
+    "reference_ratios": {
+      "u": 1.022104006384534,
+      "v": 1.0222012471234074
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-turing-cn-r0",
+        "r": 0.4013073753019753,
+        "reference_ratios": {
+          "u": 1.022104006384534,
+          "v": 1.0222012471234074
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-turing-cn-r1",
+        "r": 0.4013073753019753,
+        "reference_ratios": {
+          "u": 1.0221040065920126,
+          "v": 1.0222012473325728
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-turing-cn-r2",
+        "r": 0.4013073753019753,
+        "reference_ratios": {
+          "u": 1.0221040065920126,
+          "v": 1.0222012473325728
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.4013073753019753,
+      "minimum": 0.4013073753019753
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 15049,
+    "JVP_B": 15045,
+    "arm": "H1",
+    "baseline_spread": {
+      "control-turing-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 15045,
+        "minimum": 15045
+      }
+    },
+    "bind_count": 1,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 3.829681956603805e-07,
+      "v": 2.061842710572099e-07
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.0012115924460960148,
+        "E_B": 0.0012115910972481062,
+        "e2": 1.2325803062312189e-10,
+        "e3": 4.5229498948941547e-10,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.000571632568854808,
+        "E_B": 0.0005716222938341544,
+        "e2": 5.783266319424243e-11,
+        "e3": 2.0497390452873033e-10,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-turing-bdf2-r0",
+    "method": "bdf2",
+    "problem": "turing",
+    "r": 1.000265869059488,
+    "reference_ratios": {
+      "u": 1.0000011132864146,
+      "v": 1.0000179751922982
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-turing-bdf2-r0",
+        "r": 1.000265869059488,
+        "reference_ratios": {
+          "u": 1.0000011132864146,
+          "v": 1.0000179751922982
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-turing-bdf2-r1",
+        "r": 1.000265869059488,
+        "reference_ratios": {
+          "u": 1.0000011133257922,
+          "v": 1.0000179752323641
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-turing-bdf2-r2",
+        "r": 1.000265869059488,
+        "reference_ratios": {
+          "u": 1.0000011132424635,
+          "v": 1.0000179751502702
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.000265869059488,
+      "minimum": 1.000265869059488
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 15045,
+    "JVP_B": 15045,
+    "arm": "M",
+    "baseline_spread": {
+      "control-turing-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 15045,
+        "minimum": 15045
+      }
+    },
+    "bind_count": 0,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 0.0,
+      "v": 0.0
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.0012115910972481062,
+        "E_B": 0.0012115910972481062,
+        "e2": 1.2325803062312189e-10,
+        "e3": 4.5229498948941547e-10,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.0005716222938341544,
+        "E_B": 0.0005716222938341544,
+        "e2": 5.783266319424243e-11,
+        "e3": 2.0497390452873033e-10,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-turing-bdf2-r0",
+    "method": "bdf2",
+    "problem": "turing",
+    "r": 1.0,
+    "reference_ratios": {
+      "u": 1.0,
+      "v": 1.0
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-turing-bdf2-r0",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-turing-bdf2-r1",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-turing-bdf2-r2",
+        "r": 1.0,
+        "reference_ratios": {
+          "u": 1.0,
+          "v": 1.0
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 1.0,
+      "minimum": 1.0
+    },
+    "tau": 1.21,
+    "verdict": "NO LOSS (inert)",
+    "work_limit": 1.1764705882352942
+  },
+  {
+    "A_complete": true,
+    "B_complete": true,
+    "JVP_A": 6728,
+    "JVP_B": 15045,
+    "arm": "E",
+    "baseline_spread": {
+      "control-turing-bdf2": {
+        "defined": 3,
+        "max_over_min": 1.0,
+        "maximum": 15045,
+        "minimum": 15045
+      }
+    },
+    "bind_count": null,
+    "design_warning": false,
+    "endpoint_distance": {
+      "u": 3.0167027187817008e-05,
+      "v": 1.4917549573858267e-05
+    },
+    "fields": {
+      "u": {
+        "E_A": 0.0012389068361009007,
+        "E_B": 0.0012115910972481062,
+        "e2": 1.2325803062312189e-10,
+        "e3": 4.5229498948941547e-10,
+        "failed": false,
+        "valid": false
+      },
+      "v": {
+        "E_A": 0.0005845696247469074,
+        "E_B": 0.0005716222938341544,
+        "e2": 5.783266319424243e-11,
+        "e3": 2.0497390452873033e-10,
+        "failed": false,
+        "valid": false
+      }
+    },
+    "job": "control-turing-bdf2-r0",
+    "method": "bdf2",
+    "problem": "turing",
+    "r": 0.44719175805915584,
+    "reference_ratios": {
+      "u": 1.0225453446421295,
+      "v": 1.0226501503744874
+    },
+    "replicate": 0,
+    "replicates": [
+      {
+        "job": "control-turing-bdf2-r0",
+        "r": 0.44719175805915584,
+        "reference_ratios": {
+          "u": 1.0225453446421295,
+          "v": 1.0226501503744874
+        },
+        "replicate": 0
+      },
+      {
+        "job": "control-turing-bdf2-r1",
+        "r": 0.44719175805915584,
+        "reference_ratios": {
+          "u": 1.0225453447520612,
+          "v": 1.022650150487119
+        },
+        "replicate": 1
+      },
+      {
+        "job": "control-turing-bdf2-r2",
+        "r": 0.44719175805915584,
+        "reference_ratios": {
+          "u": 1.0225453446695054,
+          "v": 1.0226501504046133
+        },
+        "replicate": 2
+      }
+    ],
+    "replicates_disagree": false,
+    "spread": {
+      "defined": 3,
+      "maximum": 0.44719175805915584,
+      "minimum": 0.44719175805915584
+    },
+    "tau": 1.21,
+    "verdict": "NO WORK LOSS, ACCURACY NOT ASSESSED",
+    "work_limit": 1.1764705882352942
+  }
+]

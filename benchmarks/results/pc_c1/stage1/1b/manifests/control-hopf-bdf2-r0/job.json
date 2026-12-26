@@ -1,0 +1,229 @@
+{
+  "G-E": {
+    "outcome": "unassessed"
+  },
+  "G-F": {
+    "outcome": "unassessed"
+  },
+  "cell": {
+    "key": "control-hopf-bdf2",
+    "method": "bdf2",
+    "nk": "K0",
+    "problem": "hopf",
+    "rtol": 0.0001,
+    "size": 64
+  },
+  "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": true,
+      "avx512f": true,
+      "avx512vl": true,
+      "fma": true
+    },
+    "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "control-hopf-bdf2-r0",
+  "order": [
+    "B",
+    "H1",
+    "M",
+    "E"
+  ],
+  "replicate": 0,
+  "run_id": "51856456304",
+  "runs": {
+    "B": {
+      "E": 4,
+      "S": 0,
+      "accepted": 6177,
+      "attempted_dt0": 0.1,
+      "attempts": 6181,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "95297b62dd1168b629a23966f26815b4a9909c5bc98962aa6ca092d5e424a4e0",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 153562,
+      "lowered_sha256": "9db48cb641147cc88e4819577d6d6afd01a54330d1b9d32811efb8fcb14e5617",
+      "median_anchor_ratio": null,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 4,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 67993,
+      "s_episode_pairs": 0,
+      "seconds": 73.95282468799996,
+      "simulated_time_per_second": 0.6761066965453356,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "E": {
+      "E": 3,
+      "S": 0,
+      "accepted": 6222,
+      "attempted_dt0": 0.1,
+      "attempts": 6225,
+      "bind_count": null,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "e06314cb8a51e92bf2e9d3091220496173843ff7eec0c91be8e326cdc1bdb4de",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 74906,
+      "lowered_sha256": "0afbc32bdf740c8dda7ff9971ca82ee0ff4a9090d44f2597fd3718b0600fff3c",
+      "median_anchor_ratio": null,
+      "name": "E",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 3,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 31129,
+      "s_episode_pairs": 0,
+      "seconds": 42.27398276999975,
+      "simulated_time_per_second": 1.1827605710120863,
+      "state": "finished",
+      "t_bind": 0.0,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "H1": {
+      "E": 2,
+      "S": 0,
+      "accepted": 6176,
+      "attempted_dt0": 0.1,
+      "attempts": 6178,
+      "bind_count": 2,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "4f9dd017033da5f1edc554a9065132c27ce9b8d2bb90bdb21d2e74c7f6dff561",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 153437,
+      "lowered_sha256": "b4244f2da68aea71bbb9e5d0dd69f75445c3051a1188c08886005cbf189a0bfc",
+      "median_anchor_ratio": null,
+      "name": "H1",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 2,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 67960,
+      "s_episode_pairs": 0,
+      "seconds": 73.26272601899996,
+      "simulated_time_per_second": 0.682475287461089,
+      "state": "finished",
+      "t_bind": 2.651260214939786,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "M": {
+      "E": 4,
+      "S": 0,
+      "accepted": 6177,
+      "attempted_dt0": 0.1,
+      "attempts": 6181,
+      "bind_count": 0,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": true,
+        "avx512f": true,
+        "avx512vl": true,
+        "fma": true
+      },
+      "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "endpoint_sha256": "95297b62dd1168b629a23966f26815b4a9909c5bc98962aa6ca092d5e424a4e0",
+      "expected_lowered_sha256": null,
+      "final_time": 50.0,
+      "gap_1_share": null,
+      "horizon": 50.0,
+      "jvps": 153562,
+      "lowered_sha256": "73a09fde296ef5d66643d87f819cfe6380a2d3cb3a15032ad90b90288ec212e6",
+      "median_anchor_ratio": null,
+      "name": "M",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 4,
+      "requested_dt0": 0.1,
+      "residual_evaluations": 67993,
+      "s_episode_pairs": 0,
+      "seconds": 73.22386075700001,
+      "simulated_time_per_second": 0.6828375270450368,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    }
+  }
+}

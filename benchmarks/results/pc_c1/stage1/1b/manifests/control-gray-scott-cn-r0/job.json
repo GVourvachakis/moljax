@@ -1,0 +1,229 @@
+{
+  "G-E": {
+    "outcome": "unassessed"
+  },
+  "G-F": {
+    "outcome": "unassessed"
+  },
+  "cell": {
+    "key": "control-gray-scott-cn",
+    "method": "cn",
+    "nk": "K0",
+    "problem": "gray-scott",
+    "rtol": 0.0001,
+    "size": 64
+  },
+  "code_commit": "cd9de5d163e905285877f627e6c4b5d5d516b94d",
+  "host": {
+    "cpu_flags": {
+      "avx2": true,
+      "avx512dq": false,
+      "avx512f": false,
+      "avx512vl": false,
+      "fma": true
+    },
+    "cpu_model": "AMD EPYC 7763 64-Core Processor",
+    "packages": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "scipy": "1.18.1"
+    },
+    "python": "3.12.3"
+  },
+  "id": "control-gray-scott-cn-r0",
+  "order": [
+    "B",
+    "H1",
+    "M",
+    "E"
+  ],
+  "replicate": 0,
+  "run_id": "51856456304",
+  "runs": {
+    "B": {
+      "E": 1,
+      "S": 0,
+      "accepted": 75,
+      "attempted_dt0": 0.05,
+      "attempts": 76,
+      "bind_count": 0,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "1d370c9ae072692e3aa5b368fb7033ccb2d7d6b307dad263d8d7c9915b1030fa",
+      "expected_lowered_sha256": null,
+      "final_time": 1.0,
+      "gap_1_share": null,
+      "horizon": 1.0,
+      "jvps": 618,
+      "lowered_sha256": "269e16be6a19827bc32ab96d68d214c28dbc038c2f52134564ee97825509af9d",
+      "median_anchor_ratio": null,
+      "name": "B",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 1,
+      "requested_dt0": 0.05,
+      "residual_evaluations": 688,
+      "s_episode_pairs": 0,
+      "seconds": 6.697662836000006,
+      "simulated_time_per_second": 0.14930581375714969,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "E": {
+      "E": 1,
+      "S": 0,
+      "accepted": 77,
+      "attempted_dt0": 0.05,
+      "attempts": 78,
+      "bind_count": null,
+      "bind_kind": null,
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "9ba6e31a4f307d03e8a31deefa45164e7c48dcd4428e27edd4d5f1a920750d22",
+      "expected_lowered_sha256": null,
+      "final_time": 1.0,
+      "gap_1_share": null,
+      "horizon": 1.0,
+      "jvps": 316,
+      "lowered_sha256": "d426b95cf8ff19c35c17808625d6ca56cfc578be3bf0ec5930f73fb7156fae0d",
+      "median_anchor_ratio": null,
+      "name": "E",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 1,
+      "requested_dt0": 0.05,
+      "residual_evaluations": 392,
+      "s_episode_pairs": 0,
+      "seconds": 3.317340255999966,
+      "simulated_time_per_second": 0.3014463162744106,
+      "state": "finished",
+      "t_bind": 0.0,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "H1": {
+      "E": 1,
+      "S": 0,
+      "accepted": 75,
+      "attempted_dt0": 0.05,
+      "attempts": 76,
+      "bind_count": 0,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "1d370c9ae072692e3aa5b368fb7033ccb2d7d6b307dad263d8d7c9915b1030fa",
+      "expected_lowered_sha256": null,
+      "final_time": 1.0,
+      "gap_1_share": null,
+      "horizon": 1.0,
+      "jvps": 618,
+      "lowered_sha256": "eae6ed6914784b4db1e03523d0042abc59b8592c9120d523eb74272853f67b26",
+      "median_anchor_ratio": null,
+      "name": "H1",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 1,
+      "requested_dt0": 0.05,
+      "residual_evaluations": 688,
+      "s_episode_pairs": 0,
+      "seconds": 6.808723762,
+      "simulated_time_per_second": 0.14687040258279757,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    },
+    "M": {
+      "E": 1,
+      "S": 0,
+      "accepted": 75,
+      "attempted_dt0": 0.05,
+      "attempts": 76,
+      "bind_count": 0,
+      "bind_kind": "strict_decrease",
+      "complete": true,
+      "core_status": 0,
+      "cpu_flags": {
+        "avx2": true,
+        "avx512dq": false,
+        "avx512f": false,
+        "avx512vl": false,
+        "fma": true
+      },
+      "cpu_model": "AMD EPYC 7763 64-Core Processor",
+      "endpoint_sha256": "1d370c9ae072692e3aa5b368fb7033ccb2d7d6b307dad263d8d7c9915b1030fa",
+      "expected_lowered_sha256": null,
+      "final_time": 1.0,
+      "gap_1_share": null,
+      "horizon": 1.0,
+      "jvps": 618,
+      "lowered_sha256": "f122e172f1acc581fcdb4320e5ccfb4456fa02a59527f69507cf9dfc610cd6b7",
+      "median_anchor_ratio": null,
+      "name": "M",
+      "packages": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      },
+      "python": "3.12.3",
+      "rejected": 1,
+      "requested_dt0": 0.05,
+      "residual_evaluations": 688,
+      "s_episode_pairs": 0,
+      "seconds": 6.914499343000045,
+      "simulated_time_per_second": 0.14462363077846827,
+      "state": "finished",
+      "t_bind": null,
+      "termination_cause_shares": {
+        "converged": 1.0
+      }
+    }
+  }
+}

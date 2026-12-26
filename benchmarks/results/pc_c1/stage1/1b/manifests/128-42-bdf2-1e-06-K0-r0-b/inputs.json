@@ -1,0 +1,24 @@
+{
+  "cell": {
+    "key": "128-42-bdf2-1e-06-K0",
+    "method": "bdf2",
+    "nk": "K0",
+    "rtol": 1e-06,
+    "seed": 42,
+    "size": 128
+  },
+  "id": "128-42-bdf2-1e-06-K0-r0-b",
+  "order": [
+    "B",
+    "M",
+    "E"
+  ],
+  "projected_seconds": 2967.2921587250835,
+  "projected_seconds_by_run": {
+    "B": 1931.7216298219998,
+    "E": 236.52693174244334,
+    "M": 799.0435971606402
+  },
+  "replicate": 0,
+  "single_treatment_over_limit": false
+}

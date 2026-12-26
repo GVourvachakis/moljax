@@ -1,0 +1,24 @@
+{
+  "cell": {
+    "key": "128-42-cn-0.0001-K0",
+    "method": "cn",
+    "nk": "K0",
+    "rtol": 0.0001,
+    "seed": 42,
+    "size": 128
+  },
+  "id": "128-42-cn-0.0001-K0-r2-b",
+  "order": [
+    "B",
+    "M",
+    "E"
+  ],
+  "projected_seconds": 9107.393446691554,
+  "projected_seconds_by_run": {
+    "B": 5270.394910058,
+    "E": 1398.8226001329565,
+    "M": 2438.1759365005983
+  },
+  "replicate": 2,
+  "single_treatment_over_limit": false
+}
