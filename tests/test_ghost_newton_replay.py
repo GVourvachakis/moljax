@@ -11,6 +11,7 @@ from benchmarks.ghost_newton_replay import (
     SETTINGS,
     checkpoint,
     configured_norm,
+    ghost_extrema,
     ghost_values,
     loading_distances,
     loading_identity,
@@ -39,6 +40,20 @@ def float64():
     jax.config.update("jax_enable_x64", True)
     yield
     jax.config.update("jax_enable_x64", previous)
+
+
+def test_ghost_extrema_include_the_magnitude_of_negative_entries():
+    grid = Periodic.grid
+    fields = {
+        "u": jnp.ones((5, 5)).at[grid.interior_slice].set(500).at[0, 0].set(-3),
+        "v": jnp.full((5, 5), -2.0).at[grid.interior_slice].set(-600).at[0, 1].set(-9),
+    }
+    stats = jax.tree.map(float, jax.jit(lambda y: ghost_extrema(y, grid))(fields))
+    assert stats == {
+        "ghost_maximum": 9.0, "ghost_signed_maximum": 1.0,
+        "signed_by_field": {"u": {"minimum": -3.0, "maximum": 1.0},
+                            "v": {"minimum": -9.0, "maximum": -2.0}},
+    }
 
 
 def test_padded_replay_arms_and_gate():

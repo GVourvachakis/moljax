@@ -5,8 +5,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import subprocess
 import sys
+from collections import defaultdict
 from dataclasses import dataclass
 from importlib.metadata import version
 from itertools import product
@@ -93,6 +95,24 @@ def ghost_values(state, grid):
     flat, _ = ravel_pytree(state)
     mask, _ = ravel_pytree(ghost_zero(jax.tree.map(lambda x: jnp.ones_like(x, dtype=bool), state), grid))
     return np.asarray(flat)[~np.asarray(mask)]
+
+
+def ghost_extrema(state, grid):
+    """Measure only ghost entries, retaining both magnitude and sign."""
+    masks = ghost_zero(jax.tree.map(lambda x: jnp.ones_like(x, dtype=bool), state), grid)
+    flat, _ = ravel_pytree(state)
+    mask, _ = ravel_pytree(masks)
+    return {
+        "ghost_maximum": jnp.max(jnp.where(mask, -jnp.inf, jnp.abs(flat))),
+        "ghost_signed_maximum": jnp.max(jnp.where(mask, -jnp.inf, flat)),
+        "signed_by_field": {
+            field: {
+                "minimum": jnp.min(jnp.where(masks[field], jnp.inf, array)),
+                "maximum": jnp.max(jnp.where(masks[field], -jnp.inf, array)),
+            }
+            for field, array in state.items()
+        },
+    }
 
 
 def split_norms(state, grid):
@@ -418,21 +438,18 @@ def ghost_growth(arm, number):
     points = {}
     failures = 0
 
-    def observe(accepted, converged, t, ghost_maximum):
+    def observe(accepted, converged, t, extrema):
         nonlocal failures
         if not bool(accepted):
             failures += not bool(converged)
             return
         for target in TARGETS:
             if target not in points and float(t) >= target:
-                points[target] = dict(t=float(t), ghost_maximum=float(ghost_maximum))
+                points[target] = dict(t=float(t), **jax.tree.map(float, extrema))
 
     def observe_step(accepted, converged, state):
-        fields = state.y
-        flat, _ = ravel_pytree(fields)
-        mask, _ = ravel_pytree(ghost_zero(jax.tree.map(lambda x: jnp.ones_like(x, dtype=bool), fields), model.grid))
-        value = jnp.max(jnp.where(mask, -jnp.inf, flat))
-        jax.debug.callback(observe, accepted, converged, state.t, value, ordered=True)
+        jax.debug.callback(observe, accepted, converged, state.t,
+                           ghost_extrema(state.y, model.grid), ordered=True)
 
     build = gpu.clone(st._build_adaptive_driver, ((
         "            return new_state", "            observe_step(accept, nk_stats.converged, new_state)\n            return new_state"
@@ -451,6 +468,105 @@ def baseline_cell_pid():
     from benchmarks.pc_c1_problem import Cell
 
     return Cell(64, "cn", 1e-4).pid()
+
+
+def correct_growth(output, meta):
+    source = RESULTS / "ghost_newton/ghost_newton.json"
+    archive = read(source)
+    original = archive["ghost_growth"]["realizations"]
+    corrected = {"provenance": meta, "original_sha256": sha(source.read_bytes()), "runs": []}
+    report = output / "ghost_growth_correction.json"
+    for row in original:
+        for arm in ("N0", "N3"):
+            number = row["realization"]
+            replay, _ = ghost_growth(arm, number)
+            saved = row[arm]
+            counters = ("attempts", "acceptances", "solver_failure_rejections")
+            saved_counts = {key: saved[key] for key in counters}
+            mismatches = [key for key in counters if saved[key] != replay[key]]
+            differences = {}
+            failures = []
+            for target, values in saved["measurements"].items():
+                new = replay["measurements"][target]
+                if values is None or new is None:
+                    failures.append(f"signed maximum at {target}")
+                    continue
+                before, after = values["ghost_maximum"], new["ghost_signed_maximum"]
+                if not math.isclose(before, after, rel_tol=1e-6):
+                    failures.append(f"signed maximum at {target}")
+                if before != after:
+                    differences[target] = {"recorded": before, "replayed": after}
+            if replay["status"] != saved["status"] or replay["final_time"] != saved["final_time"]:
+                failures.append("completion")
+            corrected["runs"].append({"arm": arm, "realization": number, **replay, "recorded_counts": saved_counts,
+                                      "count_differences": mismatches, "signed_maximum_differences": differences,
+                                      "failed_checks": failures})
+            p0.dump(report, p0.clean_numbers(corrected))
+            print(f"{arm} realization {number}: {'mismatch ' + ', '.join(failures) if failures else 'verified'}",
+                  flush=True)
+            if failures:
+                return 1
+            jax.clear_caches()
+    totals = defaultdict(list)
+    for row in archive["attempts"]:
+        totals[row["setting"], row["arm"], row["realization"]].append(row["jvps"])
+    corrected["recorded_total_jvps"] = [
+        {"setting": setting, "arm": arm, "realization": number, "attempts": len(values), "jvps": sum(values)}
+        for (setting, arm, number), values in sorted(totals.items())
+    ]
+    if any(row["attempts"] != 40 for row in corrected["recorded_total_jvps"]):
+        raise ValueError("The archived JVP totals require 40 attempts in every group")
+    p0.dump(report, p0.clean_numbers(corrected))
+    changed = [row for row in corrected["runs"] if row["count_differences"] or row["signed_maximum_differences"]]
+    lines = [
+        "# Ghost-growth correction", "",
+        "The original growth table used the largest signed ghost value. The `v` entries",
+        "with the largest magnitude were negative. The corrected measure is the largest",
+        "absolute ghost value across both fields. The original measurements are retained",
+        "in `ghost_newton.json`. Its per-attempt `ghost_maximum` is signed and",
+        "`saved_ghost_size` is absolute. No gate, decision or acceptance count uses the affected values.",
+        "",
+    ]
+    if changed:
+        lines += [
+            "The rerun reproduced the signed maxima to a relative tolerance of 1e-6.",
+            "The original counts remain in the archive. The pairs below show recorded and replayed",
+            "attempts, acceptances and solver-failure rejections for each affected run.", "",
+            "| Arm | Realization | Recorded counts | Replayed counts |",
+            "| --- | ---: | --- | --- |",
+        ]
+        for row in changed:
+            recorded = tuple(row["recorded_counts"].values())
+            replayed = tuple(row[key] for key in row["recorded_counts"])
+            lines.append(f'| {row["arm"]} | {row["realization"]} | {recorded} | {replayed} |')
+        lines.append("")
+    else:
+        lines += [
+            "The rerun exactly reproduced the recorded attempts, acceptances, solver-failure",
+            "rejections and signed maxima for both arms in all five realizations.", "",
+        ]
+    lines += [
+        "| Arm | Realization | Target | Observed time | Largest absolute | u min | u max | v min | v max |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+    ]
+    for row in corrected["runs"]:
+        for target, values in row["measurements"].items():
+            u, v = (values["signed_by_field"][field] for field in ("u", "v"))
+            fields = (
+                row["arm"], row["realization"], target, values["t"], values["ghost_maximum"],
+                u["minimum"], u["maximum"], v["minimum"], v["maximum"],
+            )
+            lines.append("| " + " | ".join(map(str, fields)) + " |")
+    lines += [
+        "", "## JVP totals from the original Newton replay", "",
+        "| Setting | Arm | Realization | Attempts | Total JVPs |",
+        "| --- | --- | ---: | ---: | ---: |",
+    ]
+    for row in corrected["recorded_total_jvps"]:
+        values = (row["setting"], row["arm"], row["realization"], row["attempts"], row["jvps"])
+        lines.append("| " + " | ".join(map(str, values)) + " |")
+    (output / "GHOST_GROWTH_CORRECTION.md").write_text("\n".join(lines) + "\n")
+    return 0
 
 
 def attempt_measurements(problem, ident, args, index, realizations):
@@ -505,7 +621,7 @@ def attempt_measurements(problem, ident, args, index, realizations):
                     newton_iterations=int(result.stats.newton_iters), arnoldi_iterations=int(result.stats.lin_iters),
                     jvps=int(jvps), candidates=int(trials), stagnated=bool(stagnated),
                     padded_residual=last["padded"], interior_residual=last["interior"],
-                    ghost_maximum=float(np.max(ghost_values(returned, grid))),
+                    ghost_maximum=float(np.max(np.abs(ghost_values(returned, grid)))),
                     reference_residual=ref_norm, wrms_error=error,
                 )
                 if arm == "N0":
@@ -760,14 +876,19 @@ def measure(data, problems, meta, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--phase", choices=("loading", "measurement"), required=True)
-    for field in ("stage-a", "history", "journal", "output"):
-        parser.add_argument(f"--{field}", required=True, type=Path)
+    parser.add_argument("--phase", choices=("loading", "measurement", "growth-correction"), required=True)
+    parser.add_argument("--output", required=True, type=Path)
+    for field in ("stage-a", "history", "journal"):
+        parser.add_argument(f"--{field}", type=Path)
     args = parser.parse_args()
     jax.config.update("jax_enable_x64", True)
     verify_core("6cbc061" if args.phase == "loading" else "c5f180e")
     meta = provenance()
     args.output.mkdir(parents=True, exist_ok=True)
+    if args.phase == "growth-correction":
+        return correct_growth(args.output, meta)
+    if any(path is None for path in (args.stage_a, args.history, args.journal)):
+        parser.error("loading and measurement require --stage-a, --history and --journal")
     data = inputs(args.stage_a, args.history, args.journal)
     chosen, _, files, _, _, _ = data
     meta["inputs_sha256"] = sha(json.dumps({

@@ -1,0 +1,943 @@
+{
+  "original_sha256": "4f6b81ddeed7db41e9823fffa332ce5689b46d4702f24987bd9c623dab48a9f8",
+  "provenance": {
+    "amendment_sha256": "730cbef03bf38d1f10fabf7d3a918fb3c24b601e1d9d5176b67360be177724cb",
+    "commit": "6d8ce7b0da88eb03f9e4751489b3acbfe6058894",
+    "cpu_model": "laptop CPU (AMD Ryzen 7 5800H)",
+    "measurement_commit": "c5f180e",
+    "protocol_sha256": "dd4f6d1a2ee4fd3a603b9f55422674382eadcf96faa327448b259b8d3177a03f",
+    "recording_commit": "6cbc061",
+    "script_sha256": "205113f5e1e6398b9a69b8425b220dd8a96cbd00c0e3cd407d95fb4969a8f165",
+    "versions": {
+      "jax": "0.11.2",
+      "jaxlib": "0.11.2",
+      "numpy": "2.5.4",
+      "python": "3.12.3",
+      "scipy": "1.18.1"
+    }
+  },
+  "recorded_total_jvps": [
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 11959,
+      "realization": 0,
+      "setting": "K0"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 11703,
+      "realization": 1,
+      "setting": "K0"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 11639,
+      "realization": 2,
+      "setting": "K0"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 12215,
+      "realization": 3,
+      "setting": "K0"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 12856,
+      "realization": 4,
+      "setting": "K0"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 12471,
+      "realization": 0,
+      "setting": "K0"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 11575,
+      "realization": 1,
+      "setting": "K0"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 11959,
+      "realization": 2,
+      "setting": "K0"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 11703,
+      "realization": 3,
+      "setting": "K0"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 12536,
+      "realization": 4,
+      "setting": "K0"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 12946,
+      "realization": 0,
+      "setting": "K0"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 12690,
+      "realization": 1,
+      "setting": "K0"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 13074,
+      "realization": 2,
+      "setting": "K0"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 13204,
+      "realization": 3,
+      "setting": "K0"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 12754,
+      "realization": 4,
+      "setting": "K0"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 12882,
+      "realization": 0,
+      "setting": "K0"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 13266,
+      "realization": 1,
+      "setting": "K0"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 13778,
+      "realization": 2,
+      "setting": "K0"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 13204,
+      "realization": 3,
+      "setting": "K0"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 12562,
+      "realization": 4,
+      "setting": "K0"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 5453,
+      "realization": 0,
+      "setting": "K1"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 5505,
+      "realization": 1,
+      "setting": "K1"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 5558,
+      "realization": 2,
+      "setting": "K1"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 5504,
+      "realization": 3,
+      "setting": "K1"
+    },
+    {
+      "arm": "N0",
+      "attempts": 40,
+      "jvps": 5608,
+      "realization": 4,
+      "setting": "K1"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 5245,
+      "realization": 0,
+      "setting": "K1"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 5401,
+      "realization": 1,
+      "setting": "K1"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 5454,
+      "realization": 2,
+      "setting": "K1"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 5296,
+      "realization": 3,
+      "setting": "K1"
+    },
+    {
+      "arm": "N1",
+      "attempts": 40,
+      "jvps": 5452,
+      "realization": 4,
+      "setting": "K1"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 4417,
+      "realization": 0,
+      "setting": "K1"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 4417,
+      "realization": 1,
+      "setting": "K1"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 4365,
+      "realization": 2,
+      "setting": "K1"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 4419,
+      "realization": 3,
+      "setting": "K1"
+    },
+    {
+      "arm": "N2",
+      "attempts": 40,
+      "jvps": 4418,
+      "realization": 4,
+      "setting": "K1"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 4417,
+      "realization": 0,
+      "setting": "K1"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 4417,
+      "realization": 1,
+      "setting": "K1"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 4365,
+      "realization": 2,
+      "setting": "K1"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 4419,
+      "realization": 3,
+      "setting": "K1"
+    },
+    {
+      "arm": "N3",
+      "attempts": 40,
+      "jvps": 4418,
+      "realization": 4,
+      "setting": "K1"
+    }
+  ],
+  "runs": [
+    {
+      "acceptances": 615,
+      "arm": "N0",
+      "attempts": 662,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1739.6836575994107,
+          "ghost_signed_maximum": 492.32654021374765,
+          "signed_by_field": {
+            "u": {
+              "maximum": 492.32654021374765,
+              "minimum": -146.36649045126896
+            },
+            "v": {
+              "maximum": 433.38192377749334,
+              "minimum": -1739.6836575994107
+            }
+          },
+          "t": 0.5064707422972723
+        },
+        "1.0": {
+          "ghost_maximum": 4001.799567616563,
+          "ghost_signed_maximum": 1105.5127009111013,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1105.5127009111013,
+              "minimum": -301.8220838674455
+            },
+            "v": {
+              "maximum": 875.2722406058257,
+              "minimum": -4001.799567616563
+            }
+          },
+          "t": 1.0061898914735297
+        },
+        "2.0": {
+          "ghost_maximum": 8506.904289916703,
+          "ghost_signed_maximum": 2363.5896757282517,
+          "signed_by_field": {
+            "u": {
+              "maximum": 2363.5896757282517,
+              "minimum": -608.8761493955939
+            },
+            "v": {
+              "maximum": 1754.2641372682433,
+              "minimum": -8506.904289916703
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 0,
+      "recorded_counts": {
+        "acceptances": 615,
+        "attempts": 662,
+        "solver_failure_rejections": 43
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 43,
+      "status": 0
+    },
+    {
+      "acceptances": 622,
+      "arm": "N3",
+      "attempts": 676,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006065,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 0.5064707299613409
+        },
+        "1.0": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006065,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 1.006189862193867
+        },
+        "2.0": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006065,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 0,
+      "recorded_counts": {
+        "acceptances": 622,
+        "attempts": 676,
+        "solver_failure_rejections": 50
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 50,
+      "status": 0
+    },
+    {
+      "acceptances": 610,
+      "arm": "N0",
+      "attempts": 651,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1739.683657599765,
+          "ghost_signed_maximum": 492.32654021383996,
+          "signed_by_field": {
+            "u": {
+              "maximum": 492.32654021383996,
+              "minimum": -146.36649045129218
+            },
+            "v": {
+              "maximum": 433.3819237775607,
+              "minimum": -1739.683657599765
+            }
+          },
+          "t": 0.5064707422973488
+        },
+        "1.0": {
+          "ghost_maximum": 4001.799581528852,
+          "ghost_signed_maximum": 1105.512704813916,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1105.512704813916,
+              "minimum": -301.8220848194147
+            },
+            "v": {
+              "maximum": 875.2722433243617,
+              "minimum": -4001.799581528852
+            }
+          },
+          "t": 1.0061898945472532
+        },
+        "2.0": {
+          "ghost_maximum": 8506.904283903472,
+          "ghost_signed_maximum": 2363.589665370175,
+          "signed_by_field": {
+            "u": {
+              "maximum": 2363.589665370175,
+              "minimum": -608.8761536310466
+            },
+            "v": {
+              "maximum": 1754.264137156088,
+              "minimum": -8506.904283903472
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 1,
+      "recorded_counts": {
+        "acceptances": 610,
+        "attempts": 651,
+        "solver_failure_rejections": 37
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 37,
+      "status": 0
+    },
+    {
+      "acceptances": 622,
+      "arm": "N3",
+      "attempts": 677,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051459
+            },
+            "v": {
+              "maximum": 0.9299281057006067,
+              "minimum": 0.867584861746709
+            }
+          },
+          "t": 0.5064707299612744
+        },
+        "1.0": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051459
+            },
+            "v": {
+              "maximum": 0.9299281057006067,
+              "minimum": 0.867584861746709
+            }
+          },
+          "t": 1.006189864638275
+        },
+        "2.0": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051459
+            },
+            "v": {
+              "maximum": 0.9299281057006067,
+              "minimum": 0.867584861746709
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 1,
+      "recorded_counts": {
+        "acceptances": 622,
+        "attempts": 677,
+        "solver_failure_rejections": 51
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 51,
+      "status": 0
+    },
+    {
+      "acceptances": 611,
+      "arm": "N0",
+      "attempts": 653,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1739.6836575997088,
+          "ghost_signed_maximum": 492.32654021382416,
+          "signed_by_field": {
+            "u": {
+              "maximum": 492.32654021382416,
+              "minimum": -146.36649045129047
+            },
+            "v": {
+              "maximum": 433.3819237775562,
+              "minimum": -1739.6836575997088
+            }
+          },
+          "t": 0.5064707422973439
+        },
+        "1.0": {
+          "ghost_maximum": 4001.7995598385774,
+          "ghost_signed_maximum": 1105.512698728927,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1105.512698728927,
+              "minimum": -301.82208333523096
+            },
+            "v": {
+              "maximum": 875.2722390859013,
+              "minimum": -4001.7995598385774
+            }
+          },
+          "t": 1.006189889755032
+        },
+        "2.0": {
+          "ghost_maximum": 8506.904288796586,
+          "ghost_signed_maximum": 2363.5896805136495,
+          "signed_by_field": {
+            "u": {
+              "maximum": 2363.5896805136495,
+              "minimum": -608.876152193674
+            },
+            "v": {
+              "maximum": 1754.2641372591993,
+              "minimum": -8506.904288796586
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 2,
+      "recorded_counts": {
+        "acceptances": 611,
+        "attempts": 653,
+        "solver_failure_rejections": 38
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 38,
+      "status": 0
+    },
+    {
+      "acceptances": 628,
+      "arm": "N3",
+      "attempts": 689,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1.0281465444447253,
+          "ghost_signed_maximum": 1.0281465444447253,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447253,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006062,
+              "minimum": 0.867584861746709
+            }
+          },
+          "t": 0.5064707299614838
+        },
+        "1.0": {
+          "ghost_maximum": 1.0281465444447253,
+          "ghost_signed_maximum": 1.0281465444447253,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447253,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006062,
+              "minimum": 0.867584861746709
+            }
+          },
+          "t": 1.0061898615857454
+        },
+        "2.0": {
+          "ghost_maximum": 1.0281465444447253,
+          "ghost_signed_maximum": 1.0281465444447253,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447253,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006062,
+              "minimum": 0.867584861746709
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 2,
+      "recorded_counts": {
+        "acceptances": 628,
+        "attempts": 689,
+        "solver_failure_rejections": 57
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 57,
+      "status": 0
+    },
+    {
+      "acceptances": 610,
+      "arm": "N0",
+      "attempts": 650,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1739.6836576001874,
+          "ghost_signed_maximum": 492.3265402139529,
+          "signed_by_field": {
+            "u": {
+              "maximum": 492.3265402139529,
+              "minimum": -146.36649045132364
+            },
+            "v": {
+              "maximum": 433.38192377764693,
+              "minimum": -1739.6836576001874
+            }
+          },
+          "t": 0.5064707422974463
+        },
+        "1.0": {
+          "ghost_maximum": 4001.7995794733174,
+          "ghost_signed_maximum": 1105.5127042371685,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1105.5127042371685,
+              "minimum": -301.8220846787272
+            },
+            "v": {
+              "maximum": 875.2722429226479,
+              "minimum": -4001.7995794733174
+            }
+          },
+          "t": 1.006189894093047
+        },
+        "2.0": {
+          "ghost_maximum": 8506.904291970239,
+          "ghost_signed_maximum": 2363.5896989560815,
+          "signed_by_field": {
+            "u": {
+              "maximum": 2363.5896989560815,
+              "minimum": -608.8761538283733
+            },
+            "v": {
+              "maximum": 1754.264137342092,
+              "minimum": -8506.904291970239
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 3,
+      "recorded_counts": {
+        "acceptances": 610,
+        "attempts": 650,
+        "solver_failure_rejections": 36
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 36,
+      "status": 0
+    },
+    {
+      "acceptances": 624,
+      "arm": "N3",
+      "attempts": 681,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006062,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 0.5064707299613389
+        },
+        "1.0": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006062,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 1.0061898623281644
+        },
+        "2.0": {
+          "ghost_maximum": 1.0281465444447255,
+          "ghost_signed_maximum": 1.0281465444447255,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447255,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006062,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 3,
+      "recorded_counts": {
+        "acceptances": 624,
+        "attempts": 681,
+        "solver_failure_rejections": 53
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 53,
+      "status": 0
+    },
+    {
+      "acceptances": 610,
+      "arm": "N0",
+      "attempts": 651,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1739.683657599702,
+          "ghost_signed_maximum": 492.3265402138241,
+          "signed_by_field": {
+            "u": {
+              "maximum": 492.3265402138241,
+              "minimum": -146.36649045128988
+            },
+            "v": {
+              "maximum": 433.381923777553,
+              "minimum": -1739.683657599702
+            }
+          },
+          "t": 0.5064707422973402
+        },
+        "1.0": {
+          "ghost_maximum": 4001.7995729136514,
+          "ghost_signed_maximum": 1105.512702397416,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1105.512702397416,
+              "minimum": -301.82208422991476
+            },
+            "v": {
+              "maximum": 875.2722416409091,
+              "minimum": -4001.7995729136514
+            }
+          },
+          "t": 1.0061898926438495
+        },
+        "2.0": {
+          "ghost_maximum": 8506.904283380816,
+          "ghost_signed_maximum": 2363.589665994834,
+          "signed_by_field": {
+            "u": {
+              "maximum": 2363.589665994834,
+              "minimum": -608.8761544420014
+            },
+            "v": {
+              "maximum": 1754.264137149922,
+              "minimum": -8506.904283380816
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 4,
+      "recorded_counts": {
+        "acceptances": 610,
+        "attempts": 651,
+        "solver_failure_rejections": 37
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 37,
+      "status": 0
+    },
+    {
+      "acceptances": 624,
+      "arm": "N3",
+      "attempts": 681,
+      "count_differences": [],
+      "failed_checks": [],
+      "final_time": 2.0,
+      "measurements": {
+        "0.5": {
+          "ghost_maximum": 1.0281465444447253,
+          "ghost_signed_maximum": 1.0281465444447253,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447253,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006065,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 0.5064707299614138
+        },
+        "1.0": {
+          "ghost_maximum": 1.0281465444447253,
+          "ghost_signed_maximum": 1.0281465444447253,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447253,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006065,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 1.0061898647012402
+        },
+        "2.0": {
+          "ghost_maximum": 1.0281465444447253,
+          "ghost_signed_maximum": 1.0281465444447253,
+          "signed_by_field": {
+            "u": {
+              "maximum": 1.0281465444447253,
+              "minimum": 0.9716092134051457
+            },
+            "v": {
+              "maximum": 0.9299281057006065,
+              "minimum": 0.8675848617467088
+            }
+          },
+          "t": 2.0
+        }
+      },
+      "realization": 4,
+      "recorded_counts": {
+        "acceptances": 624,
+        "attempts": 681,
+        "solver_failure_rejections": 53
+      },
+      "signed_maximum_differences": {},
+      "solver_failure_rejections": 53,
+      "status": 0
+    }
+  ]
+}
