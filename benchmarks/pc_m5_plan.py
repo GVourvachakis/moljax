@@ -6,6 +6,7 @@ import random
 from itertools import product
 from pathlib import Path
 
+from benchmarks.pc_c1_stage1_artifact import sha
 from benchmarks.pc_c1_stage1_plan import (
     CONTROL_DT0,
     CONTROL_HORIZONS,
@@ -20,6 +21,8 @@ from benchmarks.pc_c1_stage1_plan import (
 )
 
 CEILING_HOURS = 12
+A2_CEILING_HOURS = 4
+FROZEN_A1 = Path("benchmarks/results/pc_m5/plan_a1.json")
 ORDER_SEED = 20261225
 EXPLORATORY_WORK = {
     (64, "cn", 1e-4, "M1", 1e-8): 43_471,
@@ -173,13 +176,45 @@ def make_plan(stage=STAGE0, *, a1=False, own_ladder=False):
                 runner_hours=hours, study_commit="f5f9cee01f625433d291978341772950003451da", **extra)
 
 
+def make_a2_plan(a1_path=FROZEN_A1):
+    a1 = read_json(a1_path)
+    if a1["schema"] != "pc-m5-plan-a1" or not a1["fits_ceiling"]:
+        raise ValueError("A2 requires the frozen, admissible A1 plan")
+    jobs = []
+    realizations = [1, 2, 3, 4]
+    for cell in a1["jobs"]:
+        if cell["role"] != "confirmatory":
+            continue
+        small = cell["size"] == 64
+        arms = {"M0", "M1", "X0", "X1"} if small else {"M1", "X0", "X1"}
+        tolerance = 1e-8 if small else 1e-7
+        runs = [spec for spec in cell["runs"] if spec["arm"] in arms and spec["newton_tol"] == tolerance]
+        if {spec["arm"] for spec in runs} != arms:
+            raise ValueError(f"Missing A2 arm in {cell['id']}")
+        jobs.append(cell | {
+            "runs": runs, "realizations": realizations,
+            "projected_seconds": len(realizations) * math.fsum(spec["projected_seconds"] for spec in runs),
+        })
+    if len(jobs) != 10 or sum(len(job["runs"]) for job in jobs) * len(realizations) != 152:
+        raise ValueError("Wrong set of registered A2 runs")
+    hours = math.fsum(job["projected_seconds"] for job in jobs) / 3600
+    return {
+        "schema": "pc-m5-plan-a2", "a1_plan_sha256": sha(a1_path), "jobs": jobs,
+        "runner_hours": hours, "ceiling_runner_hours": A2_CEILING_HOURS,
+        "fits_ceiling": hours <= A2_CEILING_HOURS and a1["runner_hours"] + hours <= CEILING_HOURS,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--a1", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--a1", action="store_true")
+    mode.add_argument("--a2", action="store_true")
     parser.add_argument("--own-ladder", action="store_true")
     args = parser.parse_args()
-    write_json(args.output, make_plan(a1=args.a1, own_ladder=args.own_ladder))
+    plan = make_a2_plan() if args.a2 else make_plan(a1=args.a1, own_ladder=args.own_ladder)
+    write_json(args.output, plan)
 
 
 if __name__ == "__main__":
