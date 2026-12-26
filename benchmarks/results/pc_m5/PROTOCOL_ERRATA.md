@@ -67,3 +67,11 @@ Old: “The expected total is about 11.6, with nothing trimmed.”
 New: “The regenerated total is 13.94 runner-hours before the registered trims. Dropping the 128² rtol 1e-6 cells gives 6.70 runner-hours using the 1b reference. The controls account for 3.60 runner-hours. P1 remains in the plan.”
 
 Reason: The regenerated plan applies the measured control prices, the rehearsal work where available and the existing conservative prices for counts that have not been measured.
+
+## Amendment A2 §3, population for verdict 3
+
+Old: “A1 §4 applies to each realization against F1's realization 0, and every realization must pass.”
+
+New: “A1 §4 applies to each realization against F1's realization 0, and every realization must pass. Use all five realizations in the eight 64² confirmatory cells. Keep the two 128² seed-42 accuracy cells at A1's realization 0, using the recorded X1 comparison for X1. The 128² seed-43 cells have no reference and do not enter verdict 3.”
+
+Reason: This names the existing runs that supply accuracy where A2 adds no reference or no realizations.
