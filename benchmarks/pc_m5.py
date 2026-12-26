@@ -14,7 +14,7 @@ import jax
 from benchmarks import pc_c1_observer as observer
 from benchmarks import pc_c1_run as stage0
 from benchmarks.pc_c1_a3 import SharedPort
-from benchmarks.pc_c1_problem import FIELDS, Cell, Problem
+from benchmarks.pc_c1_problem import FIELDS, TIMES, Cell, Problem
 from benchmarks.pc_c1_reference import kernels, split
 from benchmarks.pc_c1_stage1_analysis import snapshot_state, snapshots
 from benchmarks.pc_c1_stage1_artifact import seal_artifact, sha, verify_artifact
@@ -70,14 +70,17 @@ def driver_for(arm):
 
 
 class StudyPort(TrajectoryPort):
-    def __init__(self, spec, job, output, problem, realization=0, expected=None):
+    def __init__(self, spec, job, output, problem, realization=0, expected=None, *, targets=TIMES):
         if type(realization) is not int or realization not in range(5):
             raise ValueError(f"Unregistered PC-M5 realization: {realization}")
         nominal = job["dt0"]
         for _ in range(realization):
             nominal = math.nextafter(nominal, 0.0)
         self.estimator = spec["arm"] in {"X0", "X1"}
-        super().__init__("E" if self.estimator else "B", 0, job["horizon"], output, expected, nominal=nominal)
+        super().__init__(
+            "E" if self.estimator else "B", 0, job["horizon"], output, expected,
+            nominal=nominal, targets=targets,
+        )
         self.problem = problem
         self.newton_tol = spec["newton_tol"]
         self.inverse = (problem.preconditioner if spec["arm"] in ("F0", "F1")

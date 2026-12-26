@@ -1,0 +1,392 @@
+{
+  "control_reference_seconds": {
+    "gray-scott": {
+      "L2": 2.868519054999979,
+      "L3": 5.175792915999978
+    },
+    "hopf": {
+      "L2": 132.00507836699998,
+      "L3": 264.26552395299996
+    },
+    "turing": {
+      "L2": 518.465834176,
+      "L3": 1037.977463454
+    }
+  },
+  "controls": [
+    {
+      "cell": "gray-scott-64-42-bdf2-0.0001",
+      "jvpsB": 626,
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "rtol": 0.0001,
+      "secondsB": 7.348924446000012
+    },
+    {
+      "cell": "gray-scott-64-42-bdf2-1e-06",
+      "jvpsB": 5994,
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "rtol": 0.000001,
+      "secondsB": 8.538371048000002
+    },
+    {
+      "cell": "gray-scott-64-42-cn-0.0001",
+      "jvpsB": 618,
+      "method": "cn",
+      "problem": "gray-scott",
+      "rtol": 0.0001,
+      "secondsB": 5.318843474999994
+    },
+    {
+      "cell": "gray-scott-64-42-cn-1e-06",
+      "jvpsB": 5986,
+      "method": "cn",
+      "problem": "gray-scott",
+      "rtol": 0.000001,
+      "secondsB": 13.602629852000007
+    },
+    {
+      "cell": "hopf-64-42-bdf2-0.0001",
+      "jvpsB": 153562,
+      "method": "bdf2",
+      "problem": "hopf",
+      "rtol": 0.0001,
+      "secondsB": 64.70122131500003
+    },
+    {
+      "cell": "hopf-64-42-bdf2-1e-06",
+      "jvpsB": 633520,
+      "method": "bdf2",
+      "problem": "hopf",
+      "rtol": 0.000001,
+      "secondsB": 488.15972947500006
+    },
+    {
+      "cell": "hopf-64-42-cn-0.0001",
+      "jvpsB": 153891,
+      "method": "cn",
+      "problem": "hopf",
+      "rtol": 0.0001,
+      "secondsB": 57.44334884900002
+    },
+    {
+      "cell": "hopf-64-42-cn-1e-06",
+      "jvpsB": 631854,
+      "method": "cn",
+      "problem": "hopf",
+      "rtol": 0.000001,
+      "secondsB": 442.81876123000006
+    },
+    {
+      "cell": "turing-64-42-bdf2-0.0001",
+      "jvpsB": 15045,
+      "method": "bdf2",
+      "problem": "turing",
+      "rtol": 0.0001,
+      "secondsB": 7.927864642000031
+    },
+    {
+      "cell": "turing-64-42-bdf2-1e-06",
+      "jvpsB": 29103,
+      "method": "bdf2",
+      "problem": "turing",
+      "rtol": 0.000001,
+      "secondsB": 21.782342955000004
+    },
+    {
+      "cell": "turing-64-42-cn-0.0001",
+      "jvpsB": 14074,
+      "method": "cn",
+      "problem": "turing",
+      "rtol": 0.0001,
+      "secondsB": 9.282095226000003
+    },
+    {
+      "cell": "turing-64-42-cn-1e-06",
+      "jvpsB": 28723,
+      "method": "cn",
+      "problem": "turing",
+      "rtol": 0.000001,
+      "secondsB": 12.749093059000003
+    }
+  ],
+  "fan_in_allowance_seconds": 180,
+  "fft": [
+    {
+      "b": {
+        "jvps": 618,
+        "seconds": 6.697662836000006
+      },
+      "e": {
+        "jvps": 316,
+        "seconds": 3.317340255999966
+      },
+      "id": "control-gray-scott-cn-r0",
+      "method": "cn",
+      "problem": "gray-scott",
+      "rtol": 0.0001
+    },
+    {
+      "b": {
+        "jvps": 626,
+        "seconds": 4.873236849999998
+      },
+      "e": {
+        "jvps": 316,
+        "seconds": 2.815758130000006
+      },
+      "id": "control-gray-scott-bdf2-r0",
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "rtol": 0.0001
+    },
+    {
+      "b": {
+        "jvps": 153891,
+        "seconds": 81.61037406100007
+      },
+      "e": {
+        "jvps": 74527,
+        "seconds": 45.87126733800005
+      },
+      "id": "control-hopf-cn-r0",
+      "method": "cn",
+      "problem": "hopf",
+      "rtol": 0.0001
+    },
+    {
+      "b": {
+        "jvps": 153562,
+        "seconds": 73.95282468799996
+      },
+      "e": {
+        "jvps": 74906,
+        "seconds": 42.27398276999975
+      },
+      "id": "control-hopf-bdf2-r0",
+      "method": "bdf2",
+      "problem": "hopf",
+      "rtol": 0.0001
+    },
+    {
+      "b": {
+        "jvps": 14074,
+        "seconds": 8.278794523000002
+      },
+      "e": {
+        "jvps": 5648,
+        "seconds": 4.412511711999997
+      },
+      "id": "control-turing-cn-r0",
+      "method": "cn",
+      "problem": "turing",
+      "rtol": 0.0001
+    },
+    {
+      "b": {
+        "jvps": 15045,
+        "seconds": 12.242238880000059
+      },
+      "e": {
+        "jvps": 6728,
+        "seconds": 6.779425004999894
+      },
+      "id": "control-turing-bdf2-r0",
+      "method": "bdf2",
+      "problem": "turing",
+      "rtol": 0.0001
+    }
+  ],
+  "graded_reference_seconds": {
+    "ladder-64-42": 347.2842204399999,
+    "ladder-64-43": 373.99585814500006,
+    "ladder-64-44": 481.77196868199985
+  },
+  "main": [
+    {
+      "archive_id": "schnakenberg-64-43-bdf2-0.0001",
+      "arm": "M1",
+      "cell": "schnakenberg-64-43-bdf2-0.0001",
+      "full_jvps": 35835,
+      "full_seconds": 18.12825207200001,
+      "jvps": 24034,
+      "method": "bdf2",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.0005058811796288548
+    },
+    {
+      "archive_id": "schnakenberg-64-43-bdf2-0.0001",
+      "arm": "X1",
+      "cell": "schnakenberg-64-43-bdf2-0.0001",
+      "full_jvps": 14571,
+      "full_seconds": 9.533877813000004,
+      "jvps": 11886,
+      "method": "bdf2",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.0006543049765287217
+    },
+    {
+      "archive_id": "schnakenberg-64-43-bdf2-1e-06",
+      "arm": "M1",
+      "cell": "schnakenberg-64-43-bdf2-1e-06",
+      "full_jvps": 113269,
+      "full_seconds": 55.38348732299997,
+      "jvps": 95312,
+      "method": "bdf2",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0004889553834058742
+    },
+    {
+      "archive_id": "schnakenberg-64-43-bdf2-1e-06",
+      "arm": "X1",
+      "cell": "schnakenberg-64-43-bdf2-1e-06",
+      "full_jvps": 52446,
+      "full_seconds": 31.34235264,
+      "jvps": 46758,
+      "method": "bdf2",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0005976118796476376
+    },
+    {
+      "archive_id": "schnakenberg-64-43-cn-0.0001",
+      "arm": "M1",
+      "cell": "schnakenberg-64-43-cn-0.0001",
+      "full_jvps": 41002,
+      "full_seconds": 18.739051203999992,
+      "jvps": 23330,
+      "method": "cn",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.0004570277353299837
+    },
+    {
+      "archive_id": "schnakenberg-64-43-cn-0.0001",
+      "arm": "X1",
+      "cell": "schnakenberg-64-43-cn-0.0001",
+      "full_jvps": 20346,
+      "full_seconds": 10.454828220000003,
+      "jvps": 11050,
+      "method": "cn",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.000513851775287526
+    },
+    {
+      "archive_id": "schnakenberg-64-43-cn-1e-06",
+      "arm": "M1",
+      "cell": "schnakenberg-64-43-cn-1e-06",
+      "full_jvps": 109767,
+      "full_seconds": 84.36091954800008,
+      "jvps": 85757,
+      "method": "cn",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0007685453692639872
+    },
+    {
+      "archive_id": "schnakenberg-64-43-cn-1e-06",
+      "arm": "X1",
+      "cell": "schnakenberg-64-43-cn-1e-06",
+      "full_jvps": 49159,
+      "full_seconds": 41.554575709000005,
+      "jvps": 37407,
+      "method": "cn",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0008453096220224171
+    },
+    {
+      "archive_id": "schnakenberg-64-44-bdf2-0.0001",
+      "arm": "M1",
+      "cell": "schnakenberg-64-44-bdf2-0.0001",
+      "full_jvps": 33248,
+      "full_seconds": 26.62948703199993,
+      "jvps": 22080,
+      "method": "bdf2",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.0008009350045717014
+    },
+    {
+      "archive_id": "schnakenberg-64-44-bdf2-0.0001",
+      "arm": "X1",
+      "cell": "schnakenberg-64-44-bdf2-0.0001",
+      "full_jvps": 13214,
+      "full_seconds": 12.438087831999951,
+      "jvps": 10922,
+      "method": "bdf2",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.00094128105282276
+    },
+    {
+      "archive_id": "schnakenberg-64-44-bdf2-1e-06",
+      "arm": "M1",
+      "cell": "schnakenberg-64-44-bdf2-1e-06",
+      "full_jvps": 95691,
+      "full_seconds": 66.59708285800002,
+      "jvps": 82584,
+      "method": "bdf2",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0006959597334963583
+    },
+    {
+      "archive_id": "schnakenberg-64-44-bdf2-1e-06",
+      "arm": "X1",
+      "cell": "schnakenberg-64-44-bdf2-1e-06",
+      "full_jvps": 45022,
+      "full_seconds": 38.09508149999999,
+      "jvps": 41779,
+      "method": "bdf2",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0008461436964150858
+    },
+    {
+      "archive_id": "schnakenberg-64-44-cn-0.0001",
+      "arm": "M1",
+      "cell": "schnakenberg-64-44-cn-0.0001",
+      "full_jvps": 38818,
+      "full_seconds": 13.273933557999953,
+      "jvps": 21219,
+      "method": "cn",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.00034195305162553337
+    },
+    {
+      "archive_id": "schnakenberg-64-44-cn-0.0001",
+      "arm": "X1",
+      "cell": "schnakenberg-64-44-cn-0.0001",
+      "full_jvps": 19094,
+      "full_seconds": 7.1358272989999705,
+      "jvps": 10076,
+      "method": "cn",
+      "rtol": 0.0001,
+      "seconds_per_jvp": 0.0003737209227506007
+    },
+    {
+      "archive_id": "schnakenberg-64-44-cn-1e-06",
+      "arm": "M1",
+      "cell": "schnakenberg-64-44-cn-1e-06",
+      "full_jvps": 95188,
+      "full_seconds": 69.60511066499998,
+      "jvps": 74649,
+      "method": "cn",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0007312382933247887
+    },
+    {
+      "archive_id": "schnakenberg-64-44-cn-1e-06",
+      "arm": "X1",
+      "cell": "schnakenberg-64-44-cn-1e-06",
+      "full_jvps": 44089,
+      "full_seconds": 39.36174289600012,
+      "jvps": 33683,
+      "method": "cn",
+      "rtol": 0.000001,
+      "seconds_per_jvp": 0.0008927792169475408
+    }
+  ],
+  "per_job_allowance_seconds": 120,
+  "per_run_allowance_seconds": 10,
+  "provenance": {
+    "allowances": "10 s per trajectory for setup and snapshots, 120 s per cell for runner setup and alignment, 180 s for the plan and summary jobs",
+    "controls": "PC-M5 A1 run 51866941027, F0 instrumented times and work; wave 1b run 51856456304, B and E realization 0 at rtol 1e-4",
+    "main": "PC-M5 A1 run 51866941027, M1 and X1 attempt streams through the first acceptance at or above 2; instrumented whole-run seconds per JVP",
+    "references": "Wave 1b run 51856456304, 64x64 L8g and control L2 and L3 reference times"
+  }
+}

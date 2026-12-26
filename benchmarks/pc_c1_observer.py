@@ -243,10 +243,13 @@ def rejection(accepted, error, primary, auxiliary, status=st.StatusCode.RUNNING)
 class Observer:
     """One scalar callback per attempt. Only admitted reservoir/S states cross devices."""
 
-    def __init__(self, sink: Callable, *, seed=42, sample_size=100, save_snapshot=None, max_newton_iters=10):
+    def __init__(
+        self, sink: Callable, *, seed=42, sample_size=100, save_snapshot=None, max_newton_iters=10, targets=TIMES,
+    ):
         if not 0 <= sample_size <= 100:
             raise ValueError("sampling cap must be in [0, 100]")
         self.sink = sink
+        self.targets = tuple(targets)
         self.save_snapshot = save_snapshot
         self.max_newton_iters = max_newton_iters
         self.snapshots = set()
@@ -356,7 +359,7 @@ class Observer:
         return np.bool_(retain)
 
     def snapshot(self, start, end, state):
-        for target in TIMES:
+        for target in self.targets:
             if target not in self.snapshots and float(start) < target <= float(end):
                 if self.save_snapshot is not None:
                     self.save_snapshot(target, float(end), state)
@@ -539,7 +542,7 @@ def build_driver(
 
         jax.lax.cond(keep, copy, lambda: None)
         if instruments:
-            targets = jnp.asarray(TIMES)
+            targets = jnp.asarray(getattr(observer, "targets", TIMES))
             crosses = accept & jnp.any((state.t < targets) & (new_state.t >= targets))
 
             def snapshot():

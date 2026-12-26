@@ -152,7 +152,7 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
         io_callback(observer.scalar, (), state.t, h, state.dt_prev, stage, accept, ratio, raw, new_state.status,
                     stats, work._replace(predictor=None, fallback=None), st.is_finite(candidate),
                     h_rho, trace, log, *(() if fallback_counts is None else (fallback_counts,)), ordered=True)
-        targets = jnp.asarray(TIMES)
+        targets = jnp.asarray(getattr(observer, "targets", TIMES))
 
         def snapshot():
             fields = jax.tree.map(lambda v: extract_interior(v, grid), candidate)

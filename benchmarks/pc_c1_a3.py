@@ -66,6 +66,8 @@ class SharedPort:
 
     def build(self, model, method, max_steps, save_every, pid, preconditioner, params, watch, **kwargs):
         self.current = watch
+        if hasattr(self, "targets"):
+            watch.targets = self.targets
         self.grid = model.grid
         if self.driver is None:
             self.driver = self.build_driver(

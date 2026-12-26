@@ -14,7 +14,7 @@ from benchmarks import pc_c1_run as stage0
 from benchmarks.pc_c1_a3 import SharedPort
 from benchmarks.pc_c1_fidelity import lower_python_steps
 from benchmarks.pc_c1_hooks import Arm
-from benchmarks.pc_c1_problem import FIELDS, Cell, Problem, pointwise_reaction_blocks
+from benchmarks.pc_c1_problem import FIELDS, TIMES, Cell, Problem, pointwise_reaction_blocks
 from benchmarks.pc_c1_stage1_plan import (
     ARMS,
     CAPS,
@@ -51,7 +51,8 @@ class ProgramMismatch(Exception):
 class TrajectoryPort(SharedPort):
     """Use the same compiled callback path as the Stage 0 fidelity runs."""
 
-    def __init__(self, name, replicate, horizon, output, expected=None, nominal=0.01):
+    def __init__(self, name, replicate, horizon, output, expected=None, nominal=0.01, *, targets=TIMES):
+        self.targets = tuple(targets)
         self.dt0 = initial_step(name, replicate, nominal)
         super().__init__((self.dt0,))
         self.name = name
