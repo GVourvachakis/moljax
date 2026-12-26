@@ -70,9 +70,14 @@ def driver_for(arm):
 
 
 class StudyPort(TrajectoryPort):
-    def __init__(self, spec, job, output, problem):
+    def __init__(self, spec, job, output, problem, realization=0, expected=None):
+        if type(realization) is not int or realization not in range(5):
+            raise ValueError(f"Unregistered PC-M5 realization: {realization}")
+        nominal = job["dt0"]
+        for _ in range(realization):
+            nominal = math.nextafter(nominal, 0.0)
         self.estimator = spec["arm"] in {"X0", "X1"}
-        super().__init__("E" if self.estimator else "B", 0, job["horizon"], output, nominal=job["dt0"])
+        super().__init__("E" if self.estimator else "B", 0, job["horizon"], output, expected, nominal=nominal)
         self.problem = problem
         self.newton_tol = spec["newton_tol"]
         self.inverse = (problem.preconditioner if spec["arm"] in ("F0", "F1")

@@ -67,7 +67,7 @@ def time_controls(problem, configurations, job):
     return output
 
 
-def run_cell(job, output, study_commit):
+def run_cell(job, output, study_commit, *, realization=0, expected=None):
     problem = (Problem(job["size"], job["seed"]) if job["problem"] == "schnakenberg"
                else control_problem(job["problem"], job["size"]))
     output.mkdir(parents=True, exist_ok=False)
@@ -75,7 +75,8 @@ def run_cell(job, output, study_commit):
     for spec in job["runs"]:
         cell = Cell(job["size"], job["method"], job["rtol"], job["seed"], spec["nk"])
         directory = output / spec["id"]
-        port = StudyPort(spec, job, directory, problem)
+        digest = expected[spec["id"]] if expected is not None else None
+        port = StudyPort(spec, job, directory, problem, realization, digest)
         with patch.object(stage0, "Problem", lambda *_: problem):
             run = port.record(cell, directory)
         labels, fallbacks = Counter(), Counter()
@@ -93,6 +94,8 @@ def run_cell(job, output, study_commit):
             "apply": apply_time(problem, port.inverse, job["dt0"]),
             "program_sha256": port.hashes[0], "cpu_model": run["cpu_model"],
         })
+        if realization:
+            records[-1].update(requested_dt0=run["requested_dt0"], attempted_dt0=run["attempted_dt0"])
         if job["role"] == "control":
             configurations.append((spec, cell, port))
         else:
@@ -101,9 +104,12 @@ def run_cell(job, output, study_commit):
         timings = time_controls(problem, configurations, job)
         for row in records:
             row["timing"] = timings[row["id"]]
-    write_json(output / "cell.json", {
+    report = {
         "job": job, "study_commit": study_commit, "runs": records, "preconditioner_source_commit": SOURCE_COMMIT,
-    })
+    }
+    if realization:
+        report["realization"] = realization
+    write_json(output / "cell.json", report)
     seal_artifact(output)
 
 
@@ -125,6 +131,10 @@ def measured_accuracy(job, directory, levels, finest):
     targets_by_arm = {
         spec["arm"]: snapshots(directory / spec["id"]) for spec in job["runs"] if spec["newton_tol"] == tol
     }
+    return accuracy_from_snapshots(job, targets_by_arm, levels, finest)
+
+
+def accuracy_from_snapshots(job, targets_by_arm, levels, finest):
     queries = defaultdict(set)
     for targets in targets_by_arm.values():
         for target in TARGETS:
