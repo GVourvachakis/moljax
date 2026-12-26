@@ -33,7 +33,8 @@ Schnakenberg, T = 100, both arms at restart 50. The seeds 43 and 44 were not use
 - **Against core's default** (FFT, restart 20), the new option uses 33 to 112 times fewer JVPs in the 64² cells. This comparison is descriptive.
 - **Accuracy.** Its error is at most 1.16 times that of FFT at every registered time.
 - **Controls, at restart 20.** On Gray–Scott and the Brusselator Hopf case the JVPs are the same to 0.5%. On the Turing case they fall to 0.58–0.85. Median run times are 0.55 to 0.99 of FFT's.
-- **Cost per application** is close to that of the FFT preconditioner: the median ratio lies between 0.65 and 1.09 over the cells.
+- **Cost per application** is close to that of the FFT preconditioner. The ratio of the median times is 0.65 to 1.09 in the Schnakenberg cells and 0.72 to 1.22 on the controls.
+- **With a cheaper error estimate.** PC-E1 ran this option on four further seeds, to T = 2, with the present estimate and with one that needs no auxiliary solve. The cheaper estimate needed 0.35 to 0.63 of the JVPs at the same error ([results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_e1/results/PC_E1_RESULTS.md)). PC-M5's rule had rejected this pair, because it compares errors at equal tolerance and at single times. PC-E1 compares the work at equal error.
 
 ## 4. What it needs from core
 1. **The state in the preconditioner's context.** `PrecondContext` already accepts extra fields. `newton_krylov_solve` would take one more optional argument, and the BE, CN and BDF2 steps would pass yₙ.
