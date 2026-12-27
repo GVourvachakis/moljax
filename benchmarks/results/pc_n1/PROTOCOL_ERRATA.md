@@ -37,3 +37,11 @@ Old: “Condition 1 or 2 has too few assessed cases: not assessed.”
 New: “If no condition fails and condition 1 or 2 has too few assessed cases, the outcome is not assessed.”
 
 Reason: This makes the listed negative-result outcome take precedence when both situations occur.
+
+## Short agreement test
+
+Old: “the recorded and the callback-free programs reach the same state on one short run.”
+
+New: “On the short test, require equal status, final time and accepted and rejected counts, and compare the padded state with relative and absolute tolerances of 1e-13.”
+
+Reason: Observer and callback-free lowering can round differently. In the small CN fixture the counters agreed and one field differed by 3.81e-14 in absolute value.
