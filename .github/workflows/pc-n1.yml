@@ -1,0 +1,141 @@
+name: PC-N1
+
+on:
+  push:
+    branches: [run/pc-n1]
+    paths: [.github/pc-n1/launch.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-n1
+  cancel-in-progress: false
+
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  OPENBLAS_NUM_THREADS: '1'
+  MALLOC_ARENA_MAX: '4'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  plan:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      study: ${{ steps.verify.outputs.study }}
+      digest: ${{ steps.verify.outputs.digest }}
+      matrix: ${{ steps.verify.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1 pytest==8.4.2 ruff==0.16.5
+      - name: Verify the launch and run scoped CI
+        id: verify
+        run: |
+          set -euo pipefail
+          launch="$RUNNER_TEMP/launch.json"
+          cp .github/pc-n1/launch.json "$launch"
+          study=$(jq -er '.STUDY_COMMIT' "$launch")
+          digest=$(jq -er '.PLAN_SHA256' "$launch")
+          [[ "$study" =~ ^[0-9a-f]{40}$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+          git fetch --no-tags --depth=1 origin experiment/mean-field-driver
+          test "$(git rev-parse FETCH_HEAD)" = "$study"
+          git switch --detach "$study"
+          plan=benchmarks/results/pc_n1/plan.json
+          printf '%s  %s\n' "$digest" "$plan" | sha256sum --strict -c -
+          python -m benchmarks.pc_n1_plan "$RUNNER_TEMP/recomputed.json"
+          cmp "$plan" "$RUNNER_TEMP/recomputed.json"
+          jq -e '.fits_ceiling and .runner_seconds <= .ceiling_runner_seconds' "$plan"
+          python -m ruff check benchmarks/pc_n1*.py benchmarks/pc_e1.py benchmarks/pc_c1_observer.py benchmarks/pc_c1_stage1_estimator.py tests/test_pc_n1.py
+          python -m pytest -q -p no:cacheprovider tests/test_pc_n1.py tests/test_pc_e1.py tests/test_pc_c1_stage1_estimator.py
+          matrix=$(jq -c '{include: [.jobs[] | {id}]}' "$plan")
+          printf '%s\n' "study=$study" "digest=$digest" "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  trajectories:
+    name: Cell ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Run trajectories, measure errors and seal the cell
+        env:
+          STUDY: ${{ needs.plan.outputs.study }}
+          PLAN_DIGEST: ${{ needs.plan.outputs.digest }}
+          CELL: ${{ matrix.id }}
+        run: |
+          set -euo pipefail
+          plan=benchmarks/results/pc_n1/plan.json
+          test "$(git rev-parse HEAD)" = "$STUDY"
+          printf '%s  %s\n' "$PLAN_DIGEST" "$plan" | sha256sum --strict -c -
+          python -u -m benchmarks.pc_n1 "$plan" "$CELL" "$RUNNER_TEMP/trajectories" "$RUNNER_TEMP/cell" "$STUDY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-n1-cell-${{ matrix.id }}-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cell/
+          if-no-files-found: error
+          retention-days: 90
+
+  summary:
+    needs: [plan, trajectories]
+    if: always() && github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check that the plan and all cell jobs succeeded
+        env:
+          PLAN: ${{ needs.plan.result }}
+          CELLS: ${{ needs.trajectories.result }}
+        run: |
+          printf 'Plan %s; cells %s\n' "$PLAN" "$CELLS"
+          test "$PLAN" = success
+          test "$CELLS" = success
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-n1-cell-*
+          path: ${{ runner.temp }}/cells
+      - name: Verify seals and summarize
+        env:
+          STUDY: ${{ needs.plan.outputs.study }}
+          PLAN_DIGEST: ${{ needs.plan.outputs.digest }}
+        run: |
+          set -euo pipefail
+          plan=benchmarks/results/pc_n1/plan.json
+          test "$(git rev-parse HEAD)" = "$STUDY"
+          printf '%s  %s\n' "$PLAN_DIGEST" "$plan" | sha256sum --strict -c -
+          python -m benchmarks.pc_n1_analysis "$plan" "$RUNNER_TEMP/cells" "$RUNNER_TEMP/results" "$STUDY"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-n1-results-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 90

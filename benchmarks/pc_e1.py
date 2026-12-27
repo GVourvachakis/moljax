@@ -94,7 +94,7 @@ def measure_errors(targets, available, reference, checks, complete):
     }
 
 
-def trajectory(job, spec, directory, problem, targets):
+def configure_trajectory(job, spec, directory, problem, targets):
     main = job["problem"] == "schnakenberg"
     cell = Cell(job["size"], spec["method"], float(spec["rtol"]), job["seed"], "K1" if main else "K0")
     if main:
@@ -103,6 +103,15 @@ def trajectory(job, spec, directory, problem, targets):
     else:
         port = TrajectoryPort(spec["arm"], 0, job["horizon"], directory,
                               nominal=CONTROL_DT0[job["problem"]], targets=targets)
+    return cell, port
+
+
+def trajectory(job, spec, directory, problem, targets):
+    cell, port = configure_trajectory(job, spec, directory, problem, targets)
+    return record_trajectory(cell, port, directory, problem)
+
+
+def record_trajectory(cell, port, directory, problem):
     with patch.object(stage0, "Problem", lambda *_: problem):
         row = port.record(cell, directory)
     counts = row["counts"]

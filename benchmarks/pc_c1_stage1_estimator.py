@@ -93,26 +93,35 @@ class EstimatorObserver(obs.Observer):
         return ()
 
 
-@lru_cache(maxsize=1)
-def primary_steps():
-    solver = obs.newton_with_work(True, return_residual=True)
+@lru_cache(maxsize=12)
+def primary_steps(solver=None, *, cn_start_at_previous=False):
+    if solver is None:
+        solver = obs.newton_with_work(True, return_residual=True)
     steps = []
     for step, predictor in ((st.cn_step, st._newton_start), (st.bdf2_step, st._bdf2_predictor)):
+        binding = obs.raw_predictor(predictor)
+        if step is st.cn_step and cn_start_at_previous:
+            binding = previous_start
         steps.append(obs.clone(step, [
             ("result = newton_krylov_solve(", "result, work, residual = newton_krylov_solve("),
             (f"y_init = {predictor.__name__}(", f"y_init, raw, fallback = {predictor.__name__}("),
             ("return result.solution, result.stats",
              "return result.solution, result.stats, work._replace(predictor=raw, fallback=fallback), residual"),
-        ], newton_krylov_solve=solver, **{predictor.__name__: obs.raw_predictor(predictor)}))
+        ], newton_krylov_solve=solver, **{predictor.__name__: binding}))
     return steps
+
+
+def previous_start(model, y, t, h):
+    _, raw, fallback = obs.raw_predictor(st._newton_start)(model, y, t, h)
+    return y, raw, fallback
 
 
 def build_driver(model, method, max_steps, save_every, pid, preconditioner, params, observer,
                  max_rejections=st._DEFAULT_MAX_REJECTIONS_PER_STEP, *, rho=None, instruments=True,
-                 primary_inverse=None):
+                 primary_inverse=None, steps=None, snapshot_full=False):
     if method not in (st.IntegratorType.CN, st.IntegratorType.BDF2) or (observer is not None and not instruments):
         raise ValueError("Arm E requires CN or BDF2, with instruments when recording attempts")
-    cn, bdf = primary_steps()
+    cn, bdf = primary_steps() if steps is None else steps
     grid = model.grid
     startup_stage = int(method == st.IntegratorType.BDF2)
 
@@ -155,7 +164,7 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
         targets = jnp.asarray(getattr(observer, "targets", TIMES))
 
         def snapshot():
-            fields = jax.tree.map(lambda v: extract_interior(v, grid), candidate)
+            fields = candidate if snapshot_full else jax.tree.map(lambda v: extract_interior(v, grid), candidate)
             io_callback(observer.snapshot, (), state.t, new_state.t, fields, ordered=True)
 
         jax.lax.cond(accept & jnp.any((state.t < targets) & (new_state.t >= targets)), snapshot, lambda: None)

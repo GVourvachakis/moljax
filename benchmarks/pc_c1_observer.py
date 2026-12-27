@@ -116,7 +116,9 @@ def update_detail(detail, i, r, iterations, jvps, cycles, relative):
 
 
 @lru_cache(maxsize=5)
-def newton_with_work(instruments, *, return_residual=False, growth_solver=None):
+def newton_with_work(
+    instruments, *, return_residual=False, growth_solver=None, extra_edits=(), extra_bindings=(),
+):
     """Reuse the executed Newton arithmetic and capture its counters."""
     relative = "relative" if growth_solver is None else "jnp.full_like(r_final, jnp.nan)"
     detail_update = (
@@ -176,11 +178,12 @@ def newton_with_work(instruments, *, return_residual=False, growth_solver=None):
     ]
     if return_residual:
         edits.extend(residual_carry_edits())
+    edits.extend(extra_edits)
     solver = gmres_with_work() if growth_solver is None else partial(growth_solver, counted=True)
     work_type = Work if growth_solver is None else GrowingWork
     return clone(
         nk.newton_krylov_solve, edits, _gmres_solve=solver, Work=work_type,
-        initial_detail=initial_detail, update_detail=update_detail,
+        initial_detail=initial_detail, update_detail=update_detail, **dict(extra_bindings),
     )
 
 
