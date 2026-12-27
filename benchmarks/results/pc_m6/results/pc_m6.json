@@ -1,0 +1,4138 @@
+{
+  "control_times": [
+    {
+      "arms": {
+        "M0": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 0.13909850499999266,
+          "range_seconds": [
+            0.13651791799999557,
+            0.1398861840000052
+          ],
+          "ratio_to_m0": 1.0
+        },
+        "M1": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 0.18571219399998995,
+          "range_seconds": [
+            0.1849683000000084,
+            0.18764324500000384
+          ],
+          "ratio_to_m0": 1.3351127965034546
+        },
+        "MG": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 0.1366097140000022,
+          "range_seconds": [
+            0.13288008600000012,
+            0.14773164599999689
+          ],
+          "ratio_to_m0": 0.9821077084905364
+        }
+      },
+      "cell": "gray-scott-64-42-cn-0.0001",
+      "mg_matches_m0_state": true
+    },
+    {
+      "arms": {
+        "M0": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 0.1438464570000093,
+          "range_seconds": [
+            0.14125059500000248,
+            0.14473817300000746
+          ],
+          "ratio_to_m0": 1.0
+        },
+        "M1": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 0.19835826399999235,
+          "range_seconds": [
+            0.19444020800000317,
+            0.20110011699999575
+          ],
+          "ratio_to_m0": 1.3789582874465898
+        },
+        "MG": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 0.1474385029999894,
+          "range_seconds": [
+            0.14334114199999703,
+            0.15017242199999714
+          ],
+          "ratio_to_m0": 1.0249713901537376
+        }
+      },
+      "cell": "gray-scott-64-42-bdf2-0.0001",
+      "mg_matches_m0_state": true
+    },
+    {
+      "arms": {
+        "M0": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 28.60914673100001,
+          "range_seconds": [
+            28.470661606999954,
+            28.680561155000078
+          ],
+          "ratio_to_m0": 1.0
+        },
+        "M1": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 42.10372270099998,
+          "range_seconds": [
+            41.99759840200005,
+            42.36987327199995
+          ],
+          "ratio_to_m0": 1.4716874675391018
+        },
+        "MG": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 29.11109590400008,
+          "range_seconds": [
+            28.954235221999966,
+            29.15010189399993
+          ],
+          "ratio_to_m0": 1.0175450591980142
+        }
+      },
+      "cell": "hopf-64-42-cn-0.0001",
+      "mg_matches_m0_state": true
+    },
+    {
+      "arms": {
+        "M0": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 36.518414338000184,
+          "range_seconds": [
+            35.956287513999996,
+            36.72510308200003
+          ],
+          "ratio_to_m0": 1.0
+        },
+        "M1": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 55.71864336600015,
+          "range_seconds": [
+            55.512023780999925,
+            56.27614700799995
+          ],
+          "ratio_to_m0": 1.5257684205642157
+        },
+        "MG": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 37.13243895200003,
+          "range_seconds": [
+            36.14180289700016,
+            37.613372232000074
+          ],
+          "ratio_to_m0": 1.016814109405646
+        }
+      },
+      "cell": "hopf-64-42-bdf2-0.0001",
+      "mg_matches_m0_state": true
+    },
+    {
+      "arms": {
+        "M0": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 1.7151758950000158,
+          "range_seconds": [
+            1.697985172000017,
+            1.7340304189999642
+          ],
+          "ratio_to_m0": 1.0
+        },
+        "M1": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 2.588775602999931,
+          "range_seconds": [
+            2.5526897860000872,
+            2.59843940799999
+          ],
+          "ratio_to_m0": 1.509335346040359
+        },
+        "MG": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 1.7415658720000238,
+          "range_seconds": [
+            1.7254363120000562,
+            1.7583651139999574
+          ],
+          "ratio_to_m0": 1.0153861636447543
+        }
+      },
+      "cell": "turing-64-42-cn-0.0001",
+      "mg_matches_m0_state": true
+    },
+    {
+      "arms": {
+        "M0": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 2.0292295809999814,
+          "range_seconds": [
+            2.02706415800003,
+            2.0375230399999964
+          ],
+          "ratio_to_m0": 1.0
+        },
+        "M1": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 3.1453618939999615,
+          "range_seconds": [
+            3.1258748399999945,
+            3.1503786310000237
+          ],
+          "ratio_to_m0": 1.5500276180923613
+        },
+        "MG": {
+          "complete": true,
+          "matches_counted_counts": true,
+          "median_seconds": 2.058605749000037,
+          "range_seconds": [
+            2.0557142410000324,
+            2.085265339999978
+          ],
+          "ratio_to_m0": 1.0144765127983102
+        }
+      },
+      "cell": "turing-64-42-bdf2-0.0001",
+      "mg_matches_m0_state": true
+    }
+  ],
+  "plan_sha256": "76b62d054f72b2ada60daf6155be93f90aa0ed1d4949e3b010145a448aec5b56",
+  "projected_runner_seconds": 6888,
+  "records": [
+    {
+      "arms": {
+        "M0": {
+          "accepted": 639,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "836cb16ebcd11d82a373857cec01df5d6a5c8ec483a6f6e6a70175308067674d",
+          "final_time": 100.0,
+          "gmres_cycles": 4391,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 67913,
+          "program_sha256": "635cdcd64dfc11c51eb8bf8900229dc737294ebaeeab1bb4160272093374f080",
+          "rejected": 28,
+          "rejections_by_cause": {
+            "E": 6,
+            "S": 22
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 9189,
+          "solver_failures": {
+            "Budget": 22,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "d727f195f258eb9ed5d4fba8f45a936d913747edcbbf5236a9f745937fde43f0"
+        },
+        "M1": {
+          "accepted": 622,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 628,
+          "complete": true,
+          "endpoint_sha256": "b74f14ff3cc0a60014ea570e68e00b765c54115dbd879df4f55304d66fa4aed3",
+          "final_time": 100.0,
+          "gmres_cycles": 2468,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 35352,
+          "program_sha256": "b9b0b9c16d27dd2a43195e77c8d3922acf9ebb0609a161a16b3df925e2786092",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 8076,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "d8d06be71ee119ec12ad0042cb2c90adc264d3e12315f8c961be09377a7d64eb"
+        },
+        "MG": {
+          "accepted": 622,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 628,
+          "complete": true,
+          "endpoint_sha256": "b74f14ff3cc0a60014ea570e68e00b765c54115dbd879df4f55304d66fa4aed3",
+          "final_time": 100.0,
+          "gmres_cycles": 2468,
+          "grown_cycles": 424,
+          "grown_iterations": 7659,
+          "growth_share": 0.17179902755267423,
+          "jvps": 35352,
+          "program_sha256": "7c1067f5b2188fdb66fd340226dae3a2528c7091d7cb60d8ac0bad0c3df78a07",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 8076,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "3ff9fe9748f39418f2354d5ffd811dc26d63d34f1ad5e17af4fb840b27c597d6"
+        }
+      },
+      "cell": "schnakenberg-64-45-cn-0.0001",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5323,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "19cef99fc98db264b05a3b412dde7afd96223ed06d850bff5c084777d14e73e1",
+          "final_time": 100.0,
+          "gmres_cycles": 12696,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 111185,
+          "program_sha256": "90fc737521b605d288b98cf29f4ca1e15eeb54328f293215c068527fbbbc8308",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 49083,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "08f076f69fc41a3d2721d25da8e89602d6dc1c1888da9e35df8c93449dbd13de"
+        },
+        "M1": {
+          "accepted": 5323,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "14fb12cdd216e48f9f0130cddcd0aefbc66197e3c85d83de6c232d9ca22d36c2",
+          "final_time": 100.0,
+          "gmres_cycles": 10885,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 78189,
+          "program_sha256": "77544217fe8719c805062994189c3838aa03c8f11b82596644cdf2022e19d4ff",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 48415,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "c4e0cf937d6cc457c1ae55c21d6d7e5af1b259c968f69e038bae0d34d5a438f0"
+        },
+        "MG": {
+          "accepted": 5323,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "14fb12cdd216e48f9f0130cddcd0aefbc66197e3c85d83de6c232d9ca22d36c2",
+          "final_time": 100.0,
+          "gmres_cycles": 10885,
+          "grown_cycles": 414,
+          "grown_iterations": 5187,
+          "growth_share": 0.03803399173174093,
+          "jvps": 78189,
+          "program_sha256": "4b7f4a8cc714646cd528aad980a05bd5e347e6ff933c66802902e69fe3ebbdd8",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 48415,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "a7983d38247139642b68109ee9b39f3e34674bf0835e03b06a122d9f5d94b854"
+        }
+      },
+      "cell": "schnakenberg-64-45-cn-1e-06",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 627,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "17b2ba7e56f913d3d5a55f7801104cb6396a440bf5501ad690488e7f9797c191",
+          "final_time": 100.0,
+          "gmres_cycles": 2851,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 35240,
+          "program_sha256": "e4b0c41fb646c3fc12fec27c49bf687ee21b916b877197c64309d8196019fe39",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 6607,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "0e2496666d193ff342321479178b9143a97cb50bfc8f9e48dc9068879ce3fe21"
+        },
+        "M1": {
+          "accepted": 627,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "642c59b1dd30cb40361b1a5eb9a4fe8151e8de68961b3b46cc949a2d2d2b8202",
+          "final_time": 100.0,
+          "gmres_cycles": 2345,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 28653,
+          "program_sha256": "afbd83ba86f7f76f2f277efcd989d95133020377c80f790404b3b0f36d1bcaed",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 6603,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "e610adb71ef9dae90286073f75f52cd3a6bc2509d88267bbf0fd5e454f26cabd"
+        },
+        "MG": {
+          "accepted": 627,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "642c59b1dd30cb40361b1a5eb9a4fe8151e8de68961b3b46cc949a2d2d2b8202",
+          "final_time": 100.0,
+          "gmres_cycles": 2345,
+          "grown_cycles": 281,
+          "grown_iterations": 3493,
+          "growth_share": 0.11982942430703625,
+          "jvps": 28653,
+          "program_sha256": "6067a0c479380b4e61ab4c88fab6a21dc0419ff3de5647147daf351c50515a4a",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 6603,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "daa06a72ee5c87986337673239e0bc75a52a3a477b71b979104f00a21ae59c50"
+        }
+      },
+      "cell": "schnakenberg-64-45-bdf2-0.0001",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5331,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "f832600e63535d9490d212f6e295671e0563ffcf657c2c58af4df085c7ecefdf",
+          "final_time": 100.0,
+          "gmres_cycles": 11267,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 81320,
+          "program_sha256": "ca2cc708bacfe347bde98c75a972d6be900d5bbe7ae7b7aca7f7bd6a3898e7ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 37549,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "05fb4c5aef4a3498b15db22744c065ccf84b6f72cf005218e26351efcb675a15"
+        },
+        "M1": {
+          "accepted": 5331,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "aac43cdcc1f01dee83c84ebe8c351a2d5991bf61bc2e3607c3088edf1cd22c95",
+          "final_time": 100.0,
+          "gmres_cycles": 10757,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 74354,
+          "program_sha256": "f3fc15474381a85757099e8f6f68b5c88c4a0b8c19d97c65ce705197487432ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 37539,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "aea1154d4b6843cc38dad56dc82d1ad51f2bb84bfbd1ca08d1314940a0b9be65"
+        },
+        "MG": {
+          "accepted": 5331,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "aac43cdcc1f01dee83c84ebe8c351a2d5991bf61bc2e3607c3088edf1cd22c95",
+          "final_time": 100.0,
+          "gmres_cycles": 10757,
+          "grown_cycles": 272,
+          "grown_iterations": 3305,
+          "growth_share": 0.025285860369991635,
+          "jvps": 74354,
+          "program_sha256": "04a9f581dab8baf995f719e6e40414d90ea07a943fda9116cdd0b0d3a9dadc13",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 37539,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "c805b32b7bb6625df9378c66eda1dfb155f6d98128997d488637a380009498b5"
+        }
+      },
+      "cell": "schnakenberg-64-45-bdf2-1e-06",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 639,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "836cb16ebcd11d82a373857cec01df5d6a5c8ec483a6f6e6a70175308067674d",
+          "final_time": 100.0,
+          "gmres_cycles": 4391,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 67913,
+          "program_sha256": "635cdcd64dfc11c51eb8bf8900229dc737294ebaeeab1bb4160272093374f080",
+          "rejected": 28,
+          "rejections_by_cause": {
+            "E": 6,
+            "S": 22
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 9189,
+          "solver_failures": {
+            "Budget": 22,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "58100ff821c9c12d377124f230012a06d74b0bdcb0e4651c28d30fa93ee0ad03"
+        },
+        "M1": {
+          "accepted": 622,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 628,
+          "complete": true,
+          "endpoint_sha256": "b74f14ff3cc0a60014ea570e68e00b765c54115dbd879df4f55304d66fa4aed3",
+          "final_time": 100.0,
+          "gmres_cycles": 2468,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 35352,
+          "program_sha256": "b9b0b9c16d27dd2a43195e77c8d3922acf9ebb0609a161a16b3df925e2786092",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 8076,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "ff6d0e2313bcaeb1b7f305ba800e32fde0a3e98e68ade4186491aef25a6ec2d2"
+        },
+        "MG": {
+          "accepted": 622,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 628,
+          "complete": true,
+          "endpoint_sha256": "b74f14ff3cc0a60014ea570e68e00b765c54115dbd879df4f55304d66fa4aed3",
+          "final_time": 100.0,
+          "gmres_cycles": 2468,
+          "grown_cycles": 424,
+          "grown_iterations": 7659,
+          "growth_share": 0.17179902755267423,
+          "jvps": 35352,
+          "program_sha256": "7c1067f5b2188fdb66fd340226dae3a2528c7091d7cb60d8ac0bad0c3df78a07",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 8076,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "13f24c0a16e505f1ae6d65daf83d88eeda0ece2db80d77366f50b4ddaa2034cf"
+        }
+      },
+      "cell": "schnakenberg-64-45-cn-0.0001",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5323,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "a0bfcd9ad34bbc947a68616107298b868669344b110865728378b1cf03193e74",
+          "final_time": 100.0,
+          "gmres_cycles": 12744,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 112208,
+          "program_sha256": "90fc737521b605d288b98cf29f4ca1e15eeb54328f293215c068527fbbbc8308",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 49115,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "3de2d24b385e621f85b57f9f729406a4576e717a3b0f9133055a4842edd13e7f"
+        },
+        "M1": {
+          "accepted": 5323,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "05914b982f0b9b59e2ab1e01e0103d0e0cdcbb3d6805891763945e66cbcc0902",
+          "final_time": 100.0,
+          "gmres_cycles": 10885,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 78171,
+          "program_sha256": "77544217fe8719c805062994189c3838aa03c8f11b82596644cdf2022e19d4ff",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 48415,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "72cced8082fc14ad67c8f2b9cf10b4de4a937fb2e46db1e18afe966167c6c889"
+        },
+        "MG": {
+          "accepted": 5323,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "05914b982f0b9b59e2ab1e01e0103d0e0cdcbb3d6805891763945e66cbcc0902",
+          "final_time": 100.0,
+          "gmres_cycles": 10885,
+          "grown_cycles": 414,
+          "grown_iterations": 5169,
+          "growth_share": 0.03803399173174093,
+          "jvps": 78171,
+          "program_sha256": "4b7f4a8cc714646cd528aad980a05bd5e347e6ff933c66802902e69fe3ebbdd8",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 48415,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "7f6892e89da48a0e7058f5fa6f208099153f4bf6f30de446b85089a6e9d0e1c3"
+        }
+      },
+      "cell": "schnakenberg-64-45-cn-1e-06",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 627,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "17b2ba7e56f913d3d5a55f7801104cb6396a440bf5501ad690488e7f9797c191",
+          "final_time": 100.0,
+          "gmres_cycles": 2851,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 35240,
+          "program_sha256": "e4b0c41fb646c3fc12fec27c49bf687ee21b916b877197c64309d8196019fe39",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 6607,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "fd96c803a8276600b878890011879a763455daf1ba44d72ee81ed6bfcc60203b"
+        },
+        "M1": {
+          "accepted": 627,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "642c59b1dd30cb40361b1a5eb9a4fe8151e8de68961b3b46cc949a2d2d2b8202",
+          "final_time": 100.0,
+          "gmres_cycles": 2345,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 28653,
+          "program_sha256": "afbd83ba86f7f76f2f277efcd989d95133020377c80f790404b3b0f36d1bcaed",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 6603,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "ef1810c2c50fc4c4868bd69c0e6c803daa0ed5f45f1f2cefb3e9e0341377f6c1"
+        },
+        "MG": {
+          "accepted": 627,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "642c59b1dd30cb40361b1a5eb9a4fe8151e8de68961b3b46cc949a2d2d2b8202",
+          "final_time": 100.0,
+          "gmres_cycles": 2345,
+          "grown_cycles": 281,
+          "grown_iterations": 3493,
+          "growth_share": 0.11982942430703625,
+          "jvps": 28653,
+          "program_sha256": "6067a0c479380b4e61ab4c88fab6a21dc0419ff3de5647147daf351c50515a4a",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 6603,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "9acef90eb1a4e2c0e0c9d9853f4518026fb9fab5b78e404c340059b3adac37b0"
+        }
+      },
+      "cell": "schnakenberg-64-45-bdf2-0.0001",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5331,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "a4cb72ea4e6a2d10384bb925579fb427430a4c311840e98229fbc0ec3e0317c7",
+          "final_time": 100.0,
+          "gmres_cycles": 11258,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 81083,
+          "program_sha256": "ca2cc708bacfe347bde98c75a972d6be900d5bbe7ae7b7aca7f7bd6a3898e7ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 37541,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "6b371e85ab4bd0524b3a55f34961d2115b620f1842a7dab72d5e19579c53cf02"
+        },
+        "M1": {
+          "accepted": 5331,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "f0ecba570f3f005075ef13a1b187090019c02dcfd56a038ca26fdc5aa9520c83",
+          "final_time": 100.0,
+          "gmres_cycles": 10757,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 74521,
+          "program_sha256": "f3fc15474381a85757099e8f6f68b5c88c4a0b8c19d97c65ce705197487432ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 37539,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "ca5bb626e00a5985ec698d9840c61c7c6bd2b17bf0b35c178f266f64e1f3002d"
+        },
+        "MG": {
+          "accepted": 5331,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "f0ecba570f3f005075ef13a1b187090019c02dcfd56a038ca26fdc5aa9520c83",
+          "final_time": 100.0,
+          "gmres_cycles": 10757,
+          "grown_cycles": 272,
+          "grown_iterations": 3472,
+          "growth_share": 0.025285860369991635,
+          "jvps": 74521,
+          "program_sha256": "04a9f581dab8baf995f719e6e40414d90ea07a943fda9116cdd0b0d3a9dadc13",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 37539,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "222b3b7d0d244dabda2f7a674903f8102c714d1318f6ab091593034f208c93c9"
+        }
+      },
+      "cell": "schnakenberg-64-45-bdf2-1e-06",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 639,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "836cb16ebcd11d82a373857cec01df5d6a5c8ec483a6f6e6a70175308067674d",
+          "final_time": 100.0,
+          "gmres_cycles": 4391,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 67913,
+          "program_sha256": "635cdcd64dfc11c51eb8bf8900229dc737294ebaeeab1bb4160272093374f080",
+          "rejected": 28,
+          "rejections_by_cause": {
+            "E": 6,
+            "S": 22
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 9189,
+          "solver_failures": {
+            "Budget": 22,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "db03cedb49bca7ed041b51d0b8355990259963c61ea3c97fb6ced7a98d95fce4"
+        },
+        "M1": {
+          "accepted": 622,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 628,
+          "complete": true,
+          "endpoint_sha256": "b74f14ff3cc0a60014ea570e68e00b765c54115dbd879df4f55304d66fa4aed3",
+          "final_time": 100.0,
+          "gmres_cycles": 2468,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 35352,
+          "program_sha256": "b9b0b9c16d27dd2a43195e77c8d3922acf9ebb0609a161a16b3df925e2786092",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 8076,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "7a3167ea06605ea33da3479b29bb318a6d061683b8b35d5166d018d33d6d8e0b"
+        },
+        "MG": {
+          "accepted": 622,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 628,
+          "complete": true,
+          "endpoint_sha256": "b74f14ff3cc0a60014ea570e68e00b765c54115dbd879df4f55304d66fa4aed3",
+          "final_time": 100.0,
+          "gmres_cycles": 2468,
+          "grown_cycles": 424,
+          "grown_iterations": 7659,
+          "growth_share": 0.17179902755267423,
+          "jvps": 35352,
+          "program_sha256": "7c1067f5b2188fdb66fd340226dae3a2528c7091d7cb60d8ac0bad0c3df78a07",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 8076,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "ed10f01095b4632a7d6b70c063f5935123d40c71b27368bb593efaf0e72725c0"
+        }
+      },
+      "cell": "schnakenberg-64-45-cn-0.0001",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5323,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "a0bfcd9ad34bbc947a68616107298b868669344b110865728378b1cf03193e74",
+          "final_time": 100.0,
+          "gmres_cycles": 12744,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 112208,
+          "program_sha256": "90fc737521b605d288b98cf29f4ca1e15eeb54328f293215c068527fbbbc8308",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 49115,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "e0f0db35194fdabddbc590818879265b8eac9def5b45992f7de4d05ea698e494"
+        },
+        "M1": {
+          "accepted": 5323,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "05914b982f0b9b59e2ab1e01e0103d0e0cdcbb3d6805891763945e66cbcc0902",
+          "final_time": 100.0,
+          "gmres_cycles": 10885,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 78171,
+          "program_sha256": "77544217fe8719c805062994189c3838aa03c8f11b82596644cdf2022e19d4ff",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 48415,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "3ff6d9500b80704c6347e8c2ff15a652ba107a995027ff393020ba10bcd89f22"
+        },
+        "MG": {
+          "accepted": 5323,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5329,
+          "complete": true,
+          "endpoint_sha256": "05914b982f0b9b59e2ab1e01e0103d0e0cdcbb3d6805891763945e66cbcc0902",
+          "final_time": 100.0,
+          "gmres_cycles": 10885,
+          "grown_cycles": 414,
+          "grown_iterations": 5169,
+          "growth_share": 0.03803399173174093,
+          "jvps": 78171,
+          "program_sha256": "4b7f4a8cc714646cd528aad980a05bd5e347e6ff933c66802902e69fe3ebbdd8",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 48415,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "9dcb6eaa473bd44ac367bae1b9640a2b71abb832b9aa0d699cb7e064f4d75476"
+        }
+      },
+      "cell": "schnakenberg-64-45-cn-1e-06",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 627,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "17b2ba7e56f913d3d5a55f7801104cb6396a440bf5501ad690488e7f9797c191",
+          "final_time": 100.0,
+          "gmres_cycles": 2851,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 35240,
+          "program_sha256": "e4b0c41fb646c3fc12fec27c49bf687ee21b916b877197c64309d8196019fe39",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 6607,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "c14a3f05fd901eafeb1d09ea429c72f08bc80ce28f9f2f6e89e64c9ab36effe2"
+        },
+        "M1": {
+          "accepted": 627,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "642c59b1dd30cb40361b1a5eb9a4fe8151e8de68961b3b46cc949a2d2d2b8202",
+          "final_time": 100.0,
+          "gmres_cycles": 2345,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 28653,
+          "program_sha256": "afbd83ba86f7f76f2f277efcd989d95133020377c80f790404b3b0f36d1bcaed",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 6603,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "93888cc95650fc6f4793868e689bf3bd790354768feb79d8f99194e313a13906"
+        },
+        "MG": {
+          "accepted": 627,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 633,
+          "complete": true,
+          "endpoint_sha256": "642c59b1dd30cb40361b1a5eb9a4fe8151e8de68961b3b46cc949a2d2d2b8202",
+          "final_time": 100.0,
+          "gmres_cycles": 2345,
+          "grown_cycles": 281,
+          "grown_iterations": 3493,
+          "growth_share": 0.11982942430703625,
+          "jvps": 28653,
+          "program_sha256": "6067a0c479380b4e61ab4c88fab6a21dc0419ff3de5647147daf351c50515a4a",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 6603,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "c95ffffe43c5f99b9142865c4bd5d6a1ffe060d62ffb89e6e19e0190c63a5cc4"
+        }
+      },
+      "cell": "schnakenberg-64-45-bdf2-0.0001",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5331,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "a4cb72ea4e6a2d10384bb925579fb427430a4c311840e98229fbc0ec3e0317c7",
+          "final_time": 100.0,
+          "gmres_cycles": 11258,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 81083,
+          "program_sha256": "ca2cc708bacfe347bde98c75a972d6be900d5bbe7ae7b7aca7f7bd6a3898e7ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 37541,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "50f32b8810de373a1632b92b95fbf3405ea5ef9202a874288b7c772623622446"
+        },
+        "M1": {
+          "accepted": 5331,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "f0ecba570f3f005075ef13a1b187090019c02dcfd56a038ca26fdc5aa9520c83",
+          "final_time": 100.0,
+          "gmres_cycles": 10757,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 74521,
+          "program_sha256": "f3fc15474381a85757099e8f6f68b5c88c4a0b8c19d97c65ce705197487432ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 37539,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "7669861679ae1e0fa2a50711c84ecce6428aee56a40b0fce03c537387db37519"
+        },
+        "MG": {
+          "accepted": 5331,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5337,
+          "complete": true,
+          "endpoint_sha256": "f0ecba570f3f005075ef13a1b187090019c02dcfd56a038ca26fdc5aa9520c83",
+          "final_time": 100.0,
+          "gmres_cycles": 10757,
+          "grown_cycles": 272,
+          "grown_iterations": 3472,
+          "growth_share": 0.025285860369991635,
+          "jvps": 74521,
+          "program_sha256": "04a9f581dab8baf995f719e6e40414d90ea07a943fda9116cdd0b0d3a9dadc13",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 6
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 37539,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "1daeba43bc8e4d0a9b3f114d93247a57ff5dce390ce8abbc461e63ce77c6c81a"
+        }
+      },
+      "cell": "schnakenberg-64-45-bdf2-1e-06",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 960,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 1357,
+          "complete": true,
+          "endpoint_sha256": "b0a881de927165d4e3d9fabdbb1e44f11847b2c3a582f3dcef60562d05e675dd",
+          "final_time": 100.0,
+          "gmres_cycles": 23499,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 474962,
+          "program_sha256": "635cdcd64dfc11c51eb8bf8900229dc737294ebaeeab1bb4160272093374f080",
+          "rejected": 397,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 393
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 27665,
+          "solver_failures": {
+            "Budget": 390,
+            "Floor": 2,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "16321d6c5464cd60a5aec4ea365d567a8a9a0eaee414ec13a67664a2973c707f"
+        },
+        "M1": {
+          "accepted": 657,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 662,
+          "complete": true,
+          "endpoint_sha256": "af938df3d49d673dad3391cd4aaa03ff9970f988efbc8041518e995f85bf11fa",
+          "final_time": 100.0,
+          "gmres_cycles": 2608,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 40716,
+          "program_sha256": "b9b0b9c16d27dd2a43195e77c8d3922acf9ebb0609a161a16b3df925e2786092",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 8540,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "2369b7981a8bd7025f4162c5b33aef372c8aa270e899277effc1d67a96acfe9c"
+        },
+        "MG": {
+          "accepted": 657,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 662,
+          "complete": true,
+          "endpoint_sha256": "af938df3d49d673dad3391cd4aaa03ff9970f988efbc8041518e995f85bf11fa",
+          "final_time": 100.0,
+          "gmres_cycles": 2608,
+          "grown_cycles": 494,
+          "grown_iterations": 10097,
+          "growth_share": 0.18941717791411042,
+          "jvps": 40716,
+          "program_sha256": "7c1067f5b2188fdb66fd340226dae3a2528c7091d7cb60d8ac0bad0c3df78a07",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 8540,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "7cbc630765f00f43c28c6f25d5be82d7be1171a56cc4e85da57849b46b343cf1"
+        }
+      },
+      "cell": "schnakenberg-64-46-cn-0.0001",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5686,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "c9d430f76506fac3e59053d7fb43cb09fcd4e3936f796222b92394e5bc4df2ee",
+          "final_time": 100.0,
+          "gmres_cycles": 14736,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 141344,
+          "program_sha256": "90fc737521b605d288b98cf29f4ca1e15eeb54328f293215c068527fbbbc8308",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 54006,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "07b936fb297415949cd26a1c226494ca6e32d00310ed6916bfbf7d11f44bcddb"
+        },
+        "M1": {
+          "accepted": 5686,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "579942b13089f4b29f846e255d9d80bcb68d8952daca7bad971736ef21844ab6",
+          "final_time": 100.0,
+          "gmres_cycles": 12252,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 100846,
+          "program_sha256": "77544217fe8719c805062994189c3838aa03c8f11b82596644cdf2022e19d4ff",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 52978,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "859cc523ee885b30d61c13baffaf55475be13fcf3dfd5471814812282175381f"
+        },
+        "MG": {
+          "accepted": 5686,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "579942b13089f4b29f846e255d9d80bcb68d8952daca7bad971736ef21844ab6",
+          "final_time": 100.0,
+          "gmres_cycles": 12252,
+          "grown_cycles": 526,
+          "grown_iterations": 10886,
+          "growth_share": 0.042931766242246164,
+          "jvps": 100846,
+          "program_sha256": "4b7f4a8cc714646cd528aad980a05bd5e347e6ff933c66802902e69fe3ebbdd8",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 52978,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "9038436d35490cbae1cdc3bc945f84b29ccbb29acd770c762e5e9ebfb90f5c8e"
+        }
+      },
+      "cell": "schnakenberg-64-46-cn-1e-06",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 662,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "614a1738d17b435757eac6cc4db6184c0788c004f8daf663afe3cf162eb1dce8",
+          "final_time": 100.0,
+          "gmres_cycles": 3194,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 41850,
+          "program_sha256": "e4b0c41fb646c3fc12fec27c49bf687ee21b916b877197c64309d8196019fe39",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 7079,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "c315aae5591b2f3907033467193a3dc2cf60dc37185edb10a7053c67798db99a"
+        },
+        "M1": {
+          "accepted": 662,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "00a46bbb1901070d66b4437b07959daaf2609101c1b518a845c39de7789170c8",
+          "final_time": 100.0,
+          "gmres_cycles": 2491,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 34281,
+          "program_sha256": "afbd83ba86f7f76f2f277efcd989d95133020377c80f790404b3b0f36d1bcaed",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 7009,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "b58de8384f287f0ed482549714953b5c6a4e7a37f83428770eb0225ee9abdd80"
+        },
+        "MG": {
+          "accepted": 662,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "00a46bbb1901070d66b4437b07959daaf2609101c1b518a845c39de7789170c8",
+          "final_time": 100.0,
+          "gmres_cycles": 2491,
+          "grown_cycles": 340,
+          "grown_iterations": 6136,
+          "growth_share": 0.13649136892814132,
+          "jvps": 34281,
+          "program_sha256": "6067a0c479380b4e61ab4c88fab6a21dc0419ff3de5647147daf351c50515a4a",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 7009,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "ddbd1539b495fbbad1d7a7e7470084da873553691ed0d1fb27a774381f022880"
+        }
+      },
+      "cell": "schnakenberg-64-46-bdf2-0.0001",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5695,
+          "arm": "M0",
+          "attempted_dt0": 0.01,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "fe5ffbd79298cc4b0636549612ddf42e11f0f7cc71be70343cac6e0012f8b7ef",
+          "final_time": 100.0,
+          "gmres_cycles": 13479,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 108136,
+          "program_sha256": "ca2cc708bacfe347bde98c75a972d6be900d5bbe7ae7b7aca7f7bd6a3898e7ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 42783,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "040ad5bd21e0b68d853fe2c9aae21976053185d051a0f933c61524f0e24507ba"
+        },
+        "M1": {
+          "accepted": 5695,
+          "arm": "M1",
+          "attempted_dt0": 0.01,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "2629f236143b63f9a3a625f56e09a79927e9c2392c54879676a54a21975eb367",
+          "final_time": 100.0,
+          "gmres_cycles": 12797,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 101288,
+          "program_sha256": "f3fc15474381a85757099e8f6f68b5c88c4a0b8c19d97c65ce705197487432ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 42725,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "d74e1087e00f01b3915e9085359c7cd9dabc98c3432142ae1e9e7df10f10ae76"
+        },
+        "MG": {
+          "accepted": 5695,
+          "arm": "MG",
+          "attempted_dt0": 0.01,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "2629f236143b63f9a3a625f56e09a79927e9c2392c54879676a54a21975eb367",
+          "final_time": 100.0,
+          "gmres_cycles": 12797,
+          "grown_cycles": 360,
+          "grown_iterations": 6151,
+          "growth_share": 0.028131593342189575,
+          "jvps": 101288,
+          "program_sha256": "04a9f581dab8baf995f719e6e40414d90ea07a943fda9116cdd0b0d3a9dadc13",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.01,
+          "residual_evaluations": 42725,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "aa34acb8888201b4aa01f2139fba0f4ff7ad4721f7202ae80c07b3d9fe1c305a"
+        }
+      },
+      "cell": "schnakenberg-64-46-bdf2-1e-06",
+      "problem": "schnakenberg",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 658,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 665,
+          "complete": true,
+          "endpoint_sha256": "29cf357b3e790ba269552789052a1b330a325e3dc0e98d23cedb4b7820e6142f",
+          "final_time": 100.0,
+          "gmres_cycles": 4396,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 67424,
+          "program_sha256": "635cdcd64dfc11c51eb8bf8900229dc737294ebaeeab1bb4160272093374f080",
+          "rejected": 7,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 3
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 9159,
+          "solver_failures": {
+            "Budget": 2,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "91376f17cb5c74d18ad0943f2ee0135c6c5e2eb3d94626580e66cca93d1c3c1b"
+        },
+        "M1": {
+          "accepted": 657,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 662,
+          "complete": true,
+          "endpoint_sha256": "3a00b1e2c964f7c8b5f835623f9e3b1dfe929becba997ddd475624caa867dcb5",
+          "final_time": 100.0,
+          "gmres_cycles": 2609,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 41067,
+          "program_sha256": "b9b0b9c16d27dd2a43195e77c8d3922acf9ebb0609a161a16b3df925e2786092",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 8542,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "1444bab1624687ed7972c3860a2e7d69e45e4234743ebfe2f6a3ffdfcab2f724"
+        },
+        "MG": {
+          "accepted": 657,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 662,
+          "complete": true,
+          "endpoint_sha256": "3a00b1e2c964f7c8b5f835623f9e3b1dfe929becba997ddd475624caa867dcb5",
+          "final_time": 100.0,
+          "gmres_cycles": 2609,
+          "grown_cycles": 495,
+          "grown_iterations": 10426,
+          "growth_share": 0.18972786508240705,
+          "jvps": 41067,
+          "program_sha256": "7c1067f5b2188fdb66fd340226dae3a2528c7091d7cb60d8ac0bad0c3df78a07",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 8542,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "2406ff3849da0bb4180f971dce83b37aebb5b8ac64db6aad3719534244313fb8"
+        }
+      },
+      "cell": "schnakenberg-64-46-cn-0.0001",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5686,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "b44ba402767f331686091d95ccaa572abedda7248e72bf4e1bac53668853ee4d",
+          "final_time": 100.0,
+          "gmres_cycles": 14592,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 138268,
+          "program_sha256": "90fc737521b605d288b98cf29f4ca1e15eeb54328f293215c068527fbbbc8308",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 53910,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "eb60272add6d3dc755de18a6621815a9b0adac63d0ea887518aba451ab0495b9"
+        },
+        "M1": {
+          "accepted": 5686,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "878c03aa0b9d3cf53829fa6cc768cb29d43fad453c5a8e48823bec7509c3ea66",
+          "final_time": 100.0,
+          "gmres_cycles": 12251,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 100742,
+          "program_sha256": "77544217fe8719c805062994189c3838aa03c8f11b82596644cdf2022e19d4ff",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 52976,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "4cfd7c98f14ddb63d95c9149e41558e51b7b6ffc15eb7e7d00fa4ae1f9010824"
+        },
+        "MG": {
+          "accepted": 5686,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "878c03aa0b9d3cf53829fa6cc768cb29d43fad453c5a8e48823bec7509c3ea66",
+          "final_time": 100.0,
+          "gmres_cycles": 12251,
+          "grown_cycles": 525,
+          "grown_iterations": 10804,
+          "growth_share": 0.042853644600440784,
+          "jvps": 100742,
+          "program_sha256": "4b7f4a8cc714646cd528aad980a05bd5e347e6ff933c66802902e69fe3ebbdd8",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 52976,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "feacd4b182d8dd55846c21e89edf2e7b1588858d467eb78c7fe12d85701e4455"
+        }
+      },
+      "cell": "schnakenberg-64-46-cn-1e-06",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 662,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "4e9b333d10cf6a67f29463a6de53e4ac5059c8946ddd8da17ba981e299c860a1",
+          "final_time": 100.0,
+          "gmres_cycles": 3185,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 41679,
+          "program_sha256": "e4b0c41fb646c3fc12fec27c49bf687ee21b916b877197c64309d8196019fe39",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 7075,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "dc45906ec99fa05045c1411be6ffa648a37d1a714d40801a52147fe7879ea2df"
+        },
+        "M1": {
+          "accepted": 662,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "780ba8306fa52c3adc3921396cc03d9ab2d4fea6613c29ff9e55c32047b74e06",
+          "final_time": 100.0,
+          "gmres_cycles": 2492,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 34298,
+          "program_sha256": "afbd83ba86f7f76f2f277efcd989d95133020377c80f790404b3b0f36d1bcaed",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 7011,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "96e73012333c0a683962097cd034e331b42fd4f66cdf25ccd51df237c0cc3364"
+        },
+        "MG": {
+          "accepted": 662,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "780ba8306fa52c3adc3921396cc03d9ab2d4fea6613c29ff9e55c32047b74e06",
+          "final_time": 100.0,
+          "gmres_cycles": 2492,
+          "grown_cycles": 341,
+          "grown_iterations": 6129,
+          "growth_share": 0.1368378812199037,
+          "jvps": 34298,
+          "program_sha256": "6067a0c479380b4e61ab4c88fab6a21dc0419ff3de5647147daf351c50515a4a",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 7011,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "e8d098ce8b63469130c4c92cf867c32e00d047a6fe0028f4cc79aff48fcbb49a"
+        }
+      },
+      "cell": "schnakenberg-64-46-bdf2-0.0001",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5695,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "762a222189e6bbac71e769ae5871164d32bf1eedd895ddff955c6bd88282ca70",
+          "final_time": 100.0,
+          "gmres_cycles": 13465,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 107854,
+          "program_sha256": "ca2cc708bacfe347bde98c75a972d6be900d5bbe7ae7b7aca7f7bd6a3898e7ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 42773,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "1f167a94360f58d2ade4113f2f679f1c3f3232cc8fc24f814534d92970adb73b"
+        },
+        "M1": {
+          "accepted": 5695,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "12ba9273c61c0e8f86a93a740444b66ec3e3b0ce50db7bbbd3a80b6b6bb03c6f",
+          "final_time": 100.0,
+          "gmres_cycles": 12797,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 101325,
+          "program_sha256": "f3fc15474381a85757099e8f6f68b5c88c4a0b8c19d97c65ce705197487432ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 42725,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "e12d25176ed92f602b2df02062fdbd91ff4c34df886280bd27570f83bc7f8e6c"
+        },
+        "MG": {
+          "accepted": 5695,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999998,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "12ba9273c61c0e8f86a93a740444b66ec3e3b0ce50db7bbbd3a80b6b6bb03c6f",
+          "final_time": 100.0,
+          "gmres_cycles": 12797,
+          "grown_cycles": 360,
+          "grown_iterations": 6189,
+          "growth_share": 0.028131593342189575,
+          "jvps": 101325,
+          "program_sha256": "04a9f581dab8baf995f719e6e40414d90ea07a943fda9116cdd0b0d3a9dadc13",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999998,
+          "residual_evaluations": 42725,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "f5e8be0780a47d1340014bfa064acb86c40387e5e0824f3e1dc127fbe4dfb2b1"
+        }
+      },
+      "cell": "schnakenberg-64-46-bdf2-1e-06",
+      "problem": "schnakenberg",
+      "realization": 1
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 658,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 665,
+          "complete": true,
+          "endpoint_sha256": "29cf357b3e790ba269552789052a1b330a325e3dc0e98d23cedb4b7820e6142f",
+          "final_time": 100.0,
+          "gmres_cycles": 4396,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 67424,
+          "program_sha256": "635cdcd64dfc11c51eb8bf8900229dc737294ebaeeab1bb4160272093374f080",
+          "rejected": 7,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 3
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 9159,
+          "solver_failures": {
+            "Budget": 2,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "0950fd8527e828387971adbe558f9c99459fb2e6786354ad2d1862e5b1f22a25"
+        },
+        "M1": {
+          "accepted": 657,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 662,
+          "complete": true,
+          "endpoint_sha256": "3a00b1e2c964f7c8b5f835623f9e3b1dfe929becba997ddd475624caa867dcb5",
+          "final_time": 100.0,
+          "gmres_cycles": 2609,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 41067,
+          "program_sha256": "b9b0b9c16d27dd2a43195e77c8d3922acf9ebb0609a161a16b3df925e2786092",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 8542,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "58aef4bf57648216c4d6534b60515f5604d05075a6d6e30ee1c194c0b1550a76"
+        },
+        "MG": {
+          "accepted": 657,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 662,
+          "complete": true,
+          "endpoint_sha256": "3a00b1e2c964f7c8b5f835623f9e3b1dfe929becba997ddd475624caa867dcb5",
+          "final_time": 100.0,
+          "gmres_cycles": 2609,
+          "grown_cycles": 495,
+          "grown_iterations": 10426,
+          "growth_share": 0.18972786508240705,
+          "jvps": 41067,
+          "program_sha256": "7c1067f5b2188fdb66fd340226dae3a2528c7091d7cb60d8ac0bad0c3df78a07",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 8542,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "c122d57852c78384dd2eb62e46bcbf9418c2227695a239a27823b0c14a561e19"
+        }
+      },
+      "cell": "schnakenberg-64-46-cn-0.0001",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5686,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "b44ba402767f331686091d95ccaa572abedda7248e72bf4e1bac53668853ee4d",
+          "final_time": 100.0,
+          "gmres_cycles": 14592,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 138268,
+          "program_sha256": "90fc737521b605d288b98cf29f4ca1e15eeb54328f293215c068527fbbbc8308",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 53910,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "2c52d1972d3ccb5ec92f374863668ba18785940c6aee111cd689016deb982308"
+        },
+        "M1": {
+          "accepted": 5686,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "878c03aa0b9d3cf53829fa6cc768cb29d43fad453c5a8e48823bec7509c3ea66",
+          "final_time": 100.0,
+          "gmres_cycles": 12251,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 100742,
+          "program_sha256": "77544217fe8719c805062994189c3838aa03c8f11b82596644cdf2022e19d4ff",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 52976,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "2b041052ea5108660a11f0bfdf20005ea8225807fa44ed040e741709b199b3f3"
+        },
+        "MG": {
+          "accepted": 5686,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5692,
+          "complete": true,
+          "endpoint_sha256": "878c03aa0b9d3cf53829fa6cc768cb29d43fad453c5a8e48823bec7509c3ea66",
+          "final_time": 100.0,
+          "gmres_cycles": 12251,
+          "grown_cycles": 525,
+          "grown_iterations": 10804,
+          "growth_share": 0.042853644600440784,
+          "jvps": 100742,
+          "program_sha256": "4b7f4a8cc714646cd528aad980a05bd5e347e6ff933c66802902e69fe3ebbdd8",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 52976,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "e4c816a8c2bad7d8dad7c765760041d3cab9ba2d9500b795471951629d24d9ff"
+        }
+      },
+      "cell": "schnakenberg-64-46-cn-1e-06",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 662,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "4e9b333d10cf6a67f29463a6de53e4ac5059c8946ddd8da17ba981e299c860a1",
+          "final_time": 100.0,
+          "gmres_cycles": 3185,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 41679,
+          "program_sha256": "e4b0c41fb646c3fc12fec27c49bf687ee21b916b877197c64309d8196019fe39",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 7075,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "6c21d5009b9107932b29b62748b034c8f94eb9d546e99ffe6112c5cd4eefc9ed"
+        },
+        "M1": {
+          "accepted": 662,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "780ba8306fa52c3adc3921396cc03d9ab2d4fea6613c29ff9e55c32047b74e06",
+          "final_time": 100.0,
+          "gmres_cycles": 2492,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 34298,
+          "program_sha256": "afbd83ba86f7f76f2f277efcd989d95133020377c80f790404b3b0f36d1bcaed",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 7011,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "2ab29919e4086ba824dabde06866822b456402a3e2bdd4488cf2374097968a48"
+        },
+        "MG": {
+          "accepted": 662,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 667,
+          "complete": true,
+          "endpoint_sha256": "780ba8306fa52c3adc3921396cc03d9ab2d4fea6613c29ff9e55c32047b74e06",
+          "final_time": 100.0,
+          "gmres_cycles": 2492,
+          "grown_cycles": 341,
+          "grown_iterations": 6129,
+          "growth_share": 0.1368378812199037,
+          "jvps": 34298,
+          "program_sha256": "6067a0c479380b4e61ab4c88fab6a21dc0419ff3de5647147daf351c50515a4a",
+          "rejected": 5,
+          "rejections_by_cause": {
+            "E": 4,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 7011,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "0ba0f9dc6ca3bb6e12df4ccfc6313b50e33954a8f54cd28db0160460f865ed10"
+        }
+      },
+      "cell": "schnakenberg-64-46-bdf2-0.0001",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 5695,
+          "arm": "M0",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "762a222189e6bbac71e769ae5871164d32bf1eedd895ddff955c6bd88282ca70",
+          "final_time": 100.0,
+          "gmres_cycles": 13465,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 107854,
+          "program_sha256": "ca2cc708bacfe347bde98c75a972d6be900d5bbe7ae7b7aca7f7bd6a3898e7ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 42773,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "f00749bf04e17405660923e2d79603baa4b7731bf36d1e3f21a4fcc0d9b48817"
+        },
+        "M1": {
+          "accepted": 5695,
+          "arm": "M1",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "12ba9273c61c0e8f86a93a740444b66ec3e3b0ce50db7bbbd3a80b6b6bb03c6f",
+          "final_time": 100.0,
+          "gmres_cycles": 12797,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 101325,
+          "program_sha256": "f3fc15474381a85757099e8f6f68b5c88c4a0b8c19d97c65ce705197487432ce",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 42725,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "f9e7db00c6ed4bc0e82f67e08091c4b2b54b8e4f37c8f1db5eed05a3504cc48e"
+        },
+        "MG": {
+          "accepted": 5695,
+          "arm": "MG",
+          "attempted_dt0": 0.009999999999999997,
+          "attempts": 5701,
+          "complete": true,
+          "endpoint_sha256": "12ba9273c61c0e8f86a93a740444b66ec3e3b0ce50db7bbbd3a80b6b6bb03c6f",
+          "final_time": 100.0,
+          "gmres_cycles": 12797,
+          "grown_cycles": 360,
+          "grown_iterations": 6189,
+          "growth_share": 0.028131593342189575,
+          "jvps": 101325,
+          "program_sha256": "04a9f581dab8baf995f719e6e40414d90ea07a943fda9116cdd0b0d3a9dadc13",
+          "rejected": 6,
+          "rejections_by_cause": {
+            "E": 5,
+            "S": 1
+          },
+          "requested_dt0": 0.009999999999999997,
+          "residual_evaluations": 42725,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 1
+          },
+          "status": 0,
+          "stream_sha256": "0d7f96cdaaf15c7b1c5c4cd1d6897438bfe51bf7262cc48346103b8714885e5f"
+        }
+      },
+      "cell": "schnakenberg-64-46-bdf2-1e-06",
+      "problem": "schnakenberg",
+      "realization": 2
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 75,
+          "arm": "M0",
+          "attempted_dt0": 0.05,
+          "attempts": 76,
+          "complete": true,
+          "endpoint_sha256": "63a4319478c307ac5231ffb82a05760a46f91d8388f0af2d346106cfaca97020",
+          "final_time": 1.0,
+          "gmres_cycles": 154,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 616,
+          "program_sha256": "b233113fbe4a84c5947cc28bf23864c5b979df2a806f9eee7247f813eb35b811",
+          "rejected": 1,
+          "rejections_by_cause": {
+            "E": 1
+          },
+          "requested_dt0": 0.05,
+          "residual_evaluations": 688,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "86cf3dde5abfbbfff104c792743316b0d54cec97c785b413b1d664e92a0a12eb",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 0.13909850499999266,
+            "trials": [
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.13658326499999873,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.13970967400000234,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.13651791799999557,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.1398861840000052,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.13909850499999266,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 5.6157383010000075,
+            "warmup_status": 0
+          }
+        },
+        "M1": {
+          "accepted": 75,
+          "arm": "M1",
+          "attempted_dt0": 0.05,
+          "attempts": 76,
+          "complete": true,
+          "endpoint_sha256": "63a4319478c307ac5231ffb82a05760a46f91d8388f0af2d346106cfaca97020",
+          "final_time": 1.0,
+          "gmres_cycles": 154,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 616,
+          "program_sha256": "fe079c4a5fd21c571c2b242085d59058aef83b8585d64cfff90b27fb456e2df6",
+          "rejected": 1,
+          "rejections_by_cause": {
+            "E": 1
+          },
+          "requested_dt0": 0.05,
+          "residual_evaluations": 688,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "86cf3dde5abfbbfff104c792743316b0d54cec97c785b413b1d664e92a0a12eb",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 0.18571219399998995,
+            "trials": [
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.1849683000000084,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.18544382900000755,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.18764324500000384,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.18571219399998995,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.18683360400000026,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 5.740098864000004,
+            "warmup_status": 0
+          }
+        },
+        "MG": {
+          "accepted": 75,
+          "arm": "MG",
+          "attempted_dt0": 0.05,
+          "attempts": 76,
+          "complete": true,
+          "endpoint_sha256": "63a4319478c307ac5231ffb82a05760a46f91d8388f0af2d346106cfaca97020",
+          "final_time": 1.0,
+          "gmres_cycles": 154,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 616,
+          "program_sha256": "662c25ca9bd70f823e158b5d33712e037a450ddcb763fa1158552ae109d88a3f",
+          "rejected": 1,
+          "rejections_by_cause": {
+            "E": 1
+          },
+          "requested_dt0": 0.05,
+          "residual_evaluations": 688,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "e21f733589d5621e3caf80ce0156c668c994d6c260954285827d23d76619e3ef",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 0.1366097140000022,
+            "trials": [
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.1366097140000022,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14773164599999689,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14012807000000294,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.13443935000000806,
+                "status": 0
+              },
+              {
+                "accepted": 75,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.13288008600000012,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 6.5579747100000105,
+            "warmup_status": 0
+          }
+        }
+      },
+      "cell": "gray-scott-64-42-cn-0.0001",
+      "problem": "gray-scott",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 76,
+          "arm": "M0",
+          "attempted_dt0": 0.05,
+          "attempts": 77,
+          "complete": true,
+          "endpoint_sha256": "658340f5329175fdc46b7c7a9a0969a3e462f10cb74b9048817f7c7bb10c4078",
+          "final_time": 1.0,
+          "gmres_cycles": 156,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 624,
+          "program_sha256": "19979e85abaea1b0122cd59e431b5c5f7dffb516ed7008a3ce9402a235cbdd2d",
+          "rejected": 1,
+          "rejections_by_cause": {
+            "E": 1
+          },
+          "requested_dt0": 0.05,
+          "residual_evaluations": 547,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "8f29e0217dcabb175d0089094a2aa4ff1997f04afd64036f28a5f23ef1c92777",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 0.1438464570000093,
+            "trials": [
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14473817300000746,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14125059500000248,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14199086400000738,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.1438464570000093,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.1442619210000089,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 7.089640669999994,
+            "warmup_status": 0
+          }
+        },
+        "M1": {
+          "accepted": 76,
+          "arm": "M1",
+          "attempted_dt0": 0.05,
+          "attempts": 77,
+          "complete": true,
+          "endpoint_sha256": "658340f5329175fdc46b7c7a9a0969a3e462f10cb74b9048817f7c7bb10c4078",
+          "final_time": 1.0,
+          "gmres_cycles": 156,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 624,
+          "program_sha256": "a020098b47baf80852e49de68730722ca9b04afed7f4d2750c6e69044fe17c86",
+          "rejected": 1,
+          "rejections_by_cause": {
+            "E": 1
+          },
+          "requested_dt0": 0.05,
+          "residual_evaluations": 547,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "8f29e0217dcabb175d0089094a2aa4ff1997f04afd64036f28a5f23ef1c92777",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 0.19835826399999235,
+            "trials": [
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.20110011699999575,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.19472285399999123,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.19866044199999067,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.19444020800000317,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.19835826399999235,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 7.198446417999989,
+            "warmup_status": 0
+          }
+        },
+        "MG": {
+          "accepted": 76,
+          "arm": "MG",
+          "attempted_dt0": 0.05,
+          "attempts": 77,
+          "complete": true,
+          "endpoint_sha256": "658340f5329175fdc46b7c7a9a0969a3e462f10cb74b9048817f7c7bb10c4078",
+          "final_time": 1.0,
+          "gmres_cycles": 156,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 624,
+          "program_sha256": "c9a83c4fd47d7477a83ece91aac810615d77d6b95fc73c260e593c98cb479a55",
+          "rejected": 1,
+          "rejections_by_cause": {
+            "E": 1
+          },
+          "requested_dt0": 0.05,
+          "residual_evaluations": 547,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "1016970cfede65c7db88b5a3d04385d145fb0bf4d191940caed72893a1096653",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 0.1474385029999894,
+            "trials": [
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.1474385029999894,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14650084599999502,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.15017242199999714,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14334114199999703,
+                "status": 0
+              },
+              {
+                "accepted": 76,
+                "final_time": 1.0,
+                "rejected": 1,
+                "seconds": 0.14899003000000732,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 8.473667841000008,
+            "warmup_status": 0
+          }
+        }
+      },
+      "cell": "gray-scott-64-42-bdf2-0.0001",
+      "problem": "gray-scott",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 6240,
+          "arm": "M0",
+          "attempted_dt0": 0.1,
+          "attempts": 6242,
+          "complete": true,
+          "endpoint_sha256": "7f3c1796164ab20a06b7098bc998a3fde8faa3dfd8f7cf0aae4a687a9cbf8aa2",
+          "final_time": 50.0,
+          "gmres_cycles": 24965,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 153187,
+          "program_sha256": "46629946454f1665a221621eb80944d333aafd00055e60bbc0d85b4a321b0096",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 81140,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "cdbcc8848ab4e2b9eb1e76903844ef0f682677a14f5a6e0535352ebf7ec7f5a7",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 28.60914673100001,
+            "trials": [
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 28.470661606999954,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 28.485475353000027,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 28.613327913000035,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 28.60914673100001,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 28.680561155000078,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 33.72361829100004,
+            "warmup_status": 0
+          }
+        },
+        "M1": {
+          "accepted": 6240,
+          "arm": "M1",
+          "attempted_dt0": 0.1,
+          "attempts": 6242,
+          "complete": true,
+          "endpoint_sha256": "7f3c1796164ab20a06b7098bc998a3fde8faa3dfd8f7cf0aae4a687a9cbf8aa2",
+          "final_time": 50.0,
+          "gmres_cycles": 24965,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 153187,
+          "program_sha256": "5307f24537b3e362ed397f5079cb6759f20eef938e2c6ca68533a5f5ff734978",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 81140,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "cdbcc8848ab4e2b9eb1e76903844ef0f682677a14f5a6e0535352ebf7ec7f5a7",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 42.10372270099998,
+            "trials": [
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 42.10372270099998,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 41.99759840200005,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 42.22234002999994,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 42.07754676100001,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 42.36987327199995,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 46.570591788,
+            "warmup_status": 0
+          }
+        },
+        "MG": {
+          "accepted": 6240,
+          "arm": "MG",
+          "attempted_dt0": 0.1,
+          "attempts": 6242,
+          "complete": true,
+          "endpoint_sha256": "7f3c1796164ab20a06b7098bc998a3fde8faa3dfd8f7cf0aae4a687a9cbf8aa2",
+          "final_time": 50.0,
+          "gmres_cycles": 24965,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 153187,
+          "program_sha256": "d4306540c0ca4458a81909b5bfb155a1c84855901727273a4c0ffa3ff2a4b732",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 81140,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "6ddda3f5706ac586344338623be0b6ee08f17892e38293ec55518eb2446ca977",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 29.11109590400008,
+            "trials": [
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 28.954235221999966,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 29.054325462000065,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 29.113108889000046,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 29.11109590400008,
+                "status": 0
+              },
+              {
+                "accepted": 6240,
+                "final_time": 50.0,
+                "rejected": 2,
+                "seconds": 29.15010189399993,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 34.98458686800001,
+            "warmup_status": 0
+          }
+        }
+      },
+      "cell": "hopf-64-42-cn-0.0001",
+      "problem": "hopf",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 6177,
+          "arm": "M0",
+          "attempted_dt0": 0.1,
+          "attempts": 6181,
+          "complete": true,
+          "endpoint_sha256": "7579f00664e4d98338a9a84f3db218f6607a02a240c2b9114e1766b940984cc3",
+          "final_time": 50.0,
+          "gmres_cycles": 24724,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 152915,
+          "program_sha256": "239051c0296834c4cac8534f17c07f0e1265baa87ce55e2321d7aa807bcc1bd3",
+          "rejected": 4,
+          "rejections_by_cause": {
+            "E": 4
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 67993,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "5221b5a07d9071a9a9a373c6ee2400c39a666f5d49da9c7eb10f2def4f0d7c54",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 36.518414338000184,
+            "trials": [
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 36.56835279200004,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 36.518414338000184,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 36.72510308200003,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 35.956287513999996,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 36.28782443699993,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 44.82922894400008,
+            "warmup_status": 0
+          }
+        },
+        "M1": {
+          "accepted": 6177,
+          "arm": "M1",
+          "attempted_dt0": 0.1,
+          "attempts": 6181,
+          "complete": true,
+          "endpoint_sha256": "7579f00664e4d98338a9a84f3db218f6607a02a240c2b9114e1766b940984cc3",
+          "final_time": 50.0,
+          "gmres_cycles": 24724,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 152915,
+          "program_sha256": "a668573141e2f10c3f25413934002175d96b518fcdee8ec844bb3de3aab56b6a",
+          "rejected": 4,
+          "rejections_by_cause": {
+            "E": 4
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 67993,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "5221b5a07d9071a9a9a373c6ee2400c39a666f5d49da9c7eb10f2def4f0d7c54",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 55.71864336600015,
+            "trials": [
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 55.936467743000094,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 56.27614700799995,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 55.512023780999925,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 55.71864336600015,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 55.63666284999999,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 64.662610954,
+            "warmup_status": 0
+          }
+        },
+        "MG": {
+          "accepted": 6177,
+          "arm": "MG",
+          "attempted_dt0": 0.1,
+          "attempts": 6181,
+          "complete": true,
+          "endpoint_sha256": "7579f00664e4d98338a9a84f3db218f6607a02a240c2b9114e1766b940984cc3",
+          "final_time": 50.0,
+          "gmres_cycles": 24724,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 152915,
+          "program_sha256": "102baa3fec3da1a5f8765665fd9a890d5a1f488eb83fa6c16881bf183686e507",
+          "rejected": 4,
+          "rejections_by_cause": {
+            "E": 4
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 67993,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "ed4f8e99b9e733653a51301d3d6c1b6a65f438b078f80a1a89c51d1aba67c86e",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 37.13243895200003,
+            "trials": [
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 37.613372232000074,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 37.56764625999995,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 36.14180289700016,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 37.13243895200003,
+                "status": 0
+              },
+              {
+                "accepted": 6177,
+                "final_time": 50.0,
+                "rejected": 4,
+                "seconds": 36.981009719999975,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 47.14985996899986,
+            "warmup_status": 0
+          }
+        }
+      },
+      "cell": "hopf-64-42-bdf2-0.0001",
+      "problem": "hopf",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 318,
+          "arm": "M0",
+          "attempted_dt0": 0.1,
+          "attempts": 320,
+          "complete": true,
+          "endpoint_sha256": "6bcc1a1389d46a31a3af57e2eaa6e949aaadfa651ad4b6030e7fe4230a82c5f7",
+          "final_time": 200.0,
+          "gmres_cycles": 1146,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 8495,
+          "program_sha256": "a6683716a5bbaef213c898150f84fd9c4ed09f2b82a61875d8794bd4110a01f2",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 3892,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "17ff16a80a69d54cef25c20c17d03d0afcf13ab55355479ce5f73f127ee062db",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 1.7151758950000158,
+            "trials": [
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.697985172000017,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7104684060000181,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7340304189999642,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.725938403999976,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7151758950000158,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 7.0908119760000545,
+            "warmup_status": 0
+          }
+        },
+        "M1": {
+          "accepted": 318,
+          "arm": "M1",
+          "attempted_dt0": 0.1,
+          "attempts": 320,
+          "complete": true,
+          "endpoint_sha256": "6bcc1a1389d46a31a3af57e2eaa6e949aaadfa651ad4b6030e7fe4230a82c5f7",
+          "final_time": 200.0,
+          "gmres_cycles": 1146,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 8495,
+          "program_sha256": "8b348f942b84abb8af9eab93f3e51d5bce6160809fcfab9b457a715eab835c37",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 3892,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "17ff16a80a69d54cef25c20c17d03d0afcf13ab55355479ce5f73f127ee062db",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 2.588775602999931,
+            "trials": [
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.5526897860000872,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.588775602999931,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.59843940799999,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.5812220359999856,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.5917607039999666,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 8.172656786000061,
+            "warmup_status": 0
+          }
+        },
+        "MG": {
+          "accepted": 318,
+          "arm": "MG",
+          "attempted_dt0": 0.1,
+          "attempts": 320,
+          "complete": true,
+          "endpoint_sha256": "6bcc1a1389d46a31a3af57e2eaa6e949aaadfa651ad4b6030e7fe4230a82c5f7",
+          "final_time": 200.0,
+          "gmres_cycles": 1146,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 8495,
+          "program_sha256": "06d8932e43a28a3aa5d1e7ced1059f719cdb6c786c5a830a804beb94ca3df3b0",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 3892,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "9365ccfd28fe23f7fc1381a1b67eb0405d12af9663a6d6817b4c7d3a803460d7",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 1.7415658720000238,
+            "trials": [
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7254363120000562,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7491346709999789,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7415658720000238,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7283056530000067,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 1.7583651139999574,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 8.435941009999965,
+            "warmup_status": 0
+          }
+        }
+      },
+      "cell": "turing-64-42-cn-0.0001",
+      "problem": "turing",
+      "realization": 0
+    },
+    {
+      "arms": {
+        "M0": {
+          "accepted": 318,
+          "arm": "M0",
+          "attempted_dt0": 0.1,
+          "attempts": 320,
+          "complete": true,
+          "endpoint_sha256": "cdd3f32dd7746f7061f523a19d63ebcf86a9175e3ebbbae10e3082130ce282c7",
+          "final_time": 200.0,
+          "gmres_cycles": 1158,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 8817,
+          "program_sha256": "9b011e1816bec657fbae3071f26289580352b459b381e9fd3a2df8491df83c7b",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 3282,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "6c5ffaed8bdef29f770415022a83bd24b82deb2ba1057afadb7d0793f129abda",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 2.0292295809999814,
+            "trials": [
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.0292295809999814,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.0276233509999884,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.02706415800003,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.0375230399999964,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.0308634519999487,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 10.461058982999987,
+            "warmup_status": 0
+          }
+        },
+        "M1": {
+          "accepted": 318,
+          "arm": "M1",
+          "attempted_dt0": 0.1,
+          "attempts": 320,
+          "complete": true,
+          "endpoint_sha256": "cdd3f32dd7746f7061f523a19d63ebcf86a9175e3ebbbae10e3082130ce282c7",
+          "final_time": 200.0,
+          "gmres_cycles": 1158,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 8817,
+          "program_sha256": "05eeaa9afa2ba67810eefa7b457de0c50e270964fab0856e4397a6be5ee8a8cd",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 3282,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "6c5ffaed8bdef29f770415022a83bd24b82deb2ba1057afadb7d0793f129abda",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 3.1453618939999615,
+            "trials": [
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 3.1332361210000386,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 3.1258748399999945,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 3.1503786310000237,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 3.148037312999918,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 3.1453618939999615,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 11.075164964999999,
+            "warmup_status": 0
+          }
+        },
+        "MG": {
+          "accepted": 318,
+          "arm": "MG",
+          "attempted_dt0": 0.1,
+          "attempts": 320,
+          "complete": true,
+          "endpoint_sha256": "cdd3f32dd7746f7061f523a19d63ebcf86a9175e3ebbbae10e3082130ce282c7",
+          "final_time": 200.0,
+          "gmres_cycles": 1158,
+          "grown_cycles": 0,
+          "grown_iterations": 0,
+          "growth_share": 0.0,
+          "jvps": 8817,
+          "program_sha256": "21a6d15928d0b44327d2e0cbb67af8c259d94e5686c6a6b22b37ad5e4b96b2c0",
+          "rejected": 2,
+          "rejections_by_cause": {
+            "E": 2
+          },
+          "requested_dt0": 0.1,
+          "residual_evaluations": 3282,
+          "solver_failures": {
+            "Budget": 0,
+            "Floor": 0,
+            "Other": 0
+          },
+          "status": 0,
+          "stream_sha256": "107bdef8b49c89471736a087a80a32e6123db6dce6064a4cced4133331bbd4b8",
+          "timing": {
+            "complete": true,
+            "matches_counted_counts": true,
+            "median_seconds": 2.058605749000037,
+            "trials": [
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.0576641060000043,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.058605749000037,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.085265339999978,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.0650341560000243,
+                "status": 0
+              },
+              {
+                "accepted": 318,
+                "final_time": 200.0,
+                "rejected": 2,
+                "seconds": 2.0557142410000324,
+                "status": 0
+              }
+            ],
+            "warmup_seconds": 11.47732578099999,
+            "warmup_status": 0
+          }
+        }
+      },
+      "cell": "turing-64-42-bdf2-0.0001",
+      "problem": "turing",
+      "realization": 0
+    }
+  ],
+  "schema": "pc-m6-results-v1",
+  "seals": {
+    "gray-scott-64-42-bdf2-0.0001": "9db6b585b6f05458f86f02b023ed3c304d482a6af7fd984eacaaa6ef6a6715ce",
+    "gray-scott-64-42-cn-0.0001": "3230fcec91445ec17a8f6b94d0c6c19e2cf6bca92f56f7ea3f57179564647dd3",
+    "hopf-64-42-bdf2-0.0001": "7d3b84ff939cc821521bfff9f7ebaf9b63b5a6070d741c3288e4395ebf1e2c54",
+    "hopf-64-42-cn-0.0001": "67178f8897db16aa3263b7875da6bd03533cd4b8299b10b77525bb9df5ff18c0",
+    "schnakenberg-45-r0": "20486120fc19bc156c3823cd27be0faa33972329f99834101d3c28d41b991639",
+    "schnakenberg-45-r1": "b24dbe93c78935ba50ffa33fc8f2466fe2c7a32092f71e3569a41ec10e8d950f",
+    "schnakenberg-45-r2": "6bc23272dce7be3789e4c67f87cc428a61759d3df4a6b4f882aa2b18c069cffc",
+    "schnakenberg-46-r0": "908e79d4bfc752270fc70f11971578a0cbdadfcfc31604791b7b4681c2eed645",
+    "schnakenberg-46-r1": "ce565f22d81bdfe53c1e333d610c096d29328e54c574e58ae45729f489f59732",
+    "schnakenberg-46-r2": "137a8ce5c2f66931966c3cae0fb6e743f266ea5a0ef65e4298770f21702eb820",
+    "turing-64-42-bdf2-0.0001": "de93dc04854e65636d9f15e70963af64316b701d152211a8b0ae09b55693834d",
+    "turing-64-42-cn-0.0001": "a0641a399bdb1e93f59fb0b3c8ca456814879650e446039117c1857fb6629672"
+  },
+  "study_commit": "23b2f8ac1f07c2430be8847939c3584194696fed",
+  "verdict": {
+    "controls": {
+      "cells": [
+        {
+          "cell": "gray-scott-64-42-cn-0.0001",
+          "mg_jvps": 616,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 616
+        },
+        {
+          "cell": "gray-scott-64-42-bdf2-0.0001",
+          "mg_jvps": 624,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 624
+        },
+        {
+          "cell": "hopf-64-42-cn-0.0001",
+          "mg_jvps": 153187,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 153187
+        },
+        {
+          "cell": "hopf-64-42-bdf2-0.0001",
+          "mg_jvps": 152915,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 152915
+        },
+        {
+          "cell": "turing-64-42-cn-0.0001",
+          "mg_jvps": 8495,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 8495
+        },
+        {
+          "cell": "turing-64-42-bdf2-0.0001",
+          "mg_jvps": 8817,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 8817
+        }
+      ],
+      "result": "holds",
+      "threshold": 1.05
+    },
+    "failures": {
+      "result": "holds",
+      "runs": [
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-cn-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-bdf2-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-cn-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-bdf2-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-cn-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-45-bdf2-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-cn-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-bdf2-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-cn-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-bdf2-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 1
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-cn-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "schnakenberg-64-46-bdf2-1e-06",
+          "completed": true,
+          "passed": true,
+          "realization": 2
+        },
+        {
+          "Budget": 0,
+          "cell": "gray-scott-64-42-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "gray-scott-64-42-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "hopf-64-42-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "hopf-64-42-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "turing-64-42-cn-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        },
+        {
+          "Budget": 0,
+          "cell": "turing-64-42-bdf2-0.0001",
+          "completed": true,
+          "passed": true,
+          "realization": 0
+        }
+      ]
+    },
+    "outcome": "MG replaces the choice of restart",
+    "work": {
+      "cells": [
+        {
+          "cell": "schnakenberg-64-45-bdf2-0.0001",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 28653,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 28653
+        },
+        {
+          "cell": "schnakenberg-64-45-bdf2-1e-06",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 74521,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 74521
+        },
+        {
+          "cell": "schnakenberg-64-45-cn-0.0001",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 35352,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 35352
+        },
+        {
+          "cell": "schnakenberg-64-45-cn-1e-06",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 78189,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 78189
+        },
+        {
+          "cell": "schnakenberg-64-46-bdf2-0.0001",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 34298,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 34298
+        },
+        {
+          "cell": "schnakenberg-64-46-bdf2-1e-06",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 101325,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 101325
+        },
+        {
+          "cell": "schnakenberg-64-46-cn-0.0001",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 41067,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 41067
+        },
+        {
+          "cell": "schnakenberg-64-46-cn-1e-06",
+          "excluded_m1_realizations": [],
+          "mg_jvps": 100846,
+          "passed": true,
+          "ratio": 1.0,
+          "reference_jvps": 100846
+        }
+      ],
+      "result": "holds",
+      "threshold": 1.05,
+      "unassessed": 0
+    }
+  }
+}
