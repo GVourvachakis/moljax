@@ -34,13 +34,13 @@ ARMS = {
 }
 
 
-def time_controls(problem, configurations, job):
+def time_controls(problem, configurations, job, *, repeats=3, make_driver=callback_free_driver):
     binaries, output = {}, {}
     args = problem.y0, 0.0, job["horizon"], job["dt0"]
     for spec, cell, port in configurations:
         name = spec["id"]
         started = perf_counter()
-        driver = callback_free_driver(problem, cell, port, stage0.MAX_STEPS)
+        driver = make_driver(problem, cell, port, stage0.MAX_STEPS)
         lowering = driver.lower(*args)
         if "callback" in lowering.as_text():
             raise ValueError(f"{name} control timing still contains a host callback")
@@ -50,7 +50,7 @@ def time_controls(problem, configurations, job):
             "warmup_seconds": perf_counter() - started,
             "warmup_status": int(warm.status), "trials": [],
         }
-    for _ in range(3):
+    for _ in range(repeats):
         for name, run in binaries.items():
             started = perf_counter()
             result = jax.block_until_ready(run(*args))
@@ -67,18 +67,23 @@ def time_controls(problem, configurations, job):
     return output
 
 
+def record_trajectory(job, spec, directory, problem, realization, digest, *, port_type=StudyPort):
+    cell = Cell(job["size"], job["method"], job["rtol"], job["seed"], spec["nk"])
+    port = port_type(spec, job, directory, problem, realization, digest)
+    with patch.object(stage0, "Problem", lambda *_: problem):
+        run = port.record(cell, directory)
+    return cell, port, run
+
+
 def run_cell(job, output, study_commit, *, realization=0, expected=None):
     problem = (Problem(job["size"], job["seed"]) if job["problem"] == "schnakenberg"
                else control_problem(job["problem"], job["size"]))
     output.mkdir(parents=True, exist_ok=False)
     records, configurations = [], []
     for spec in job["runs"]:
-        cell = Cell(job["size"], job["method"], job["rtol"], job["seed"], spec["nk"])
         directory = output / spec["id"]
         digest = expected[spec["id"]] if expected is not None else None
-        port = StudyPort(spec, job, directory, problem, realization, digest)
-        with patch.object(stage0, "Problem", lambda *_: problem):
-            run = port.record(cell, directory)
+        cell, port, run = record_trajectory(job, spec, directory, problem, realization, digest)
         labels, fallbacks = Counter(), Counter()
         for row in stage0.read_rows(directory / "attempts.jsonl.gz"):
             label = failure_label(row, spec["newton_tol"])

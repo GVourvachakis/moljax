@@ -5,8 +5,9 @@ from __future__ import annotations
 import hashlib
 import inspect
 import random
+from collections import namedtuple
 from collections.abc import Callable
-from functools import lru_cache
+from functools import lru_cache, partial
 from pathlib import Path
 from typing import NamedTuple
 
@@ -49,6 +50,12 @@ class Work(NamedTuple):
     detail: SolveDetail | None = None
     predictor: dict | None = None
     fallback: jax.Array | None = None
+
+
+GrowingWork = namedtuple(
+    "GrowingWork", (*Work._fields, "grown_cycles", "grown_iterations"),
+    defaults=(None, None, None, 0, 0),
+)
 
 
 @lru_cache(maxsize=1)
@@ -108,18 +115,30 @@ def update_detail(detail, i, r, iterations, jvps, cycles, relative):
     )
 
 
-@lru_cache(maxsize=3)
-def newton_with_work(instruments, *, return_residual=False):
+@lru_cache(maxsize=5)
+def newton_with_work(instruments, *, return_residual=False, growth_solver=None):
     """Reuse the executed Newton arithmetic and capture its counters."""
+    relative = "relative" if growth_solver is None else "jnp.full_like(r_final, jnp.nan)"
     detail_update = (
-        "update_detail(state.work.detail, state.iter_count, r_final, lin_iters, jvps, cycles, relative)"
+        f"update_detail(state.work.detail, state.iter_count, r_final, lin_iters, jvps, cycles, {relative})"
         if instruments else "None"
     )
     detail_init = "initial_detail(nk_params.max_newton_iters, r0_norm)" if instruments else "None"
+    solver_results = (
+        "relative" if growth_solver is None else "grown, grown_iters"
+    )
+    growth_update = ""
+    growth_init = ""
+    if growth_solver is not None:
+        growth_update = (
+            ", grown_cycles=state.work.grown_cycles + grown,\n"
+            "                grown_iterations=state.work.grown_iterations + grown_iters"
+        )
+        growth_init = ", grown_cycles=jnp.int32(0), grown_iterations=jnp.int32(0)"
     edits = [
         ("        stagnated: jnp.ndarray", "        stagnated: jnp.ndarray\n        work: Work"),
         ("dx_flat, lin_iters = _gmres_solve",
-         "dx_flat, lin_iters, jvps, applies, cycles, exhausted, relative = _gmres_solve"),
+         f"dx_flat, lin_iters, jvps, applies, cycles, exhausted, {solver_results} = _gmres_solve"),
         ("return lax.cond(accepted, lambda: carry, try_candidate), None",
          "return lax.cond(accepted, lambda: carry, try_candidate), jnp.logical_not(accepted)"),
         ("        if nk_params.max_backtrack == 0:",
@@ -141,7 +160,7 @@ def newton_with_work(instruments, *, return_residual=False):
                 state.work.line_search_trials + trials,
                 state.work.backtrack_calls + (trials > 1).astype(jnp.int32),
                 stagnated,
-                detail={detail_update},
+                detail={detail_update}{growth_update},
             )
 """,
         ),
@@ -149,7 +168,7 @@ def newton_with_work(instruments, *, return_residual=False):
             "        stagnated=jnp.array(False)\n",
             f"""        stagnated=jnp.array(False),
         work=Work(jnp.array(1, jnp.int32), *(jnp.array(0, jnp.int32) for _ in range(7)),
-                  jnp.array(False), detail={detail_init})
+                  jnp.array(False), detail={detail_init}{growth_init})
 """,
         ),
         ("return NKResult(solution=solution, stats=stats)",
@@ -157,8 +176,10 @@ def newton_with_work(instruments, *, return_residual=False):
     ]
     if return_residual:
         edits.extend(residual_carry_edits())
+    solver = gmres_with_work() if growth_solver is None else partial(growth_solver, counted=True)
+    work_type = Work if growth_solver is None else GrowingWork
     return clone(
-        nk.newton_krylov_solve, edits, _gmres_solve=gmres_with_work(), Work=Work,
+        nk.newton_krylov_solve, edits, _gmres_solve=solver, Work=work_type,
         initial_detail=initial_detail, update_detail=update_detail,
     )
 
@@ -208,9 +229,9 @@ def step_with_work(step, solver, instruments):
     return clone(step, edits, **bindings)
 
 
-@lru_cache(maxsize=2)
-def observed_steps(instruments):
-    solver = newton_with_work(instruments)
+@lru_cache(maxsize=4)
+def observed_steps(instruments, *, growth_solver=None):
+    solver = newton_with_work(instruments, growth_solver=growth_solver)
     return tuple(step_with_work(f, solver, instruments) for f in (st.be_step, st.cn_step, st.bdf2_step))
 
 

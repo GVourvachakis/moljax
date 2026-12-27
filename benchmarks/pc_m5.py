@@ -29,30 +29,34 @@ from moljax.core import stepping as st
 from moljax.core.preconditioners import PrecondContext
 
 ModalWork = namedtuple("ModalWork", (*observer.Work._fields, "guard_fallbacks"))
+GrowingModalWork = namedtuple("GrowingModalWork", (*observer.GrowingWork._fields, "guard_fallbacks"))
 
 
-def modal_steps(instruments):
-    observed_be, observed_cn, observed_bdf2 = observer.observed_steps(instruments)
+def modal_steps(instruments, *, growth_solver=None):
+    observed_be, observed_cn, observed_bdf2 = observer.observed_steps(
+        instruments, growth_solver=growth_solver,
+    )
+    work_type = ModalWork if growth_solver is None else GrowingModalWork
 
     def be(model, y, t, h, attempt, params):
         preconditioner = attempt.at(h)
         value, stats, work = observed_be(model, y, t, h, preconditioner, params)
-        return value, stats, ModalWork(*work, preconditioner.fallbacks)
+        return value, stats, work_type(*work, preconditioner.fallbacks)
 
     def cn(model, y, t, h, attempt, params):
         preconditioner = attempt.at(h / 2)
         value, stats, work = observed_cn(model, y, t, h, preconditioner, params)
-        return value, stats, ModalWork(*work, preconditioner.fallbacks)
+        return value, stats, work_type(*work, preconditioner.fallbacks)
 
     def bdf2(model, y, previous, t, h, previous_h, attempt, params):
         preconditioner = attempt.at(h / nk.bdf2_alpha0(h, previous_h))
         value, stats, work = observed_bdf2(model, y, previous, t, h, previous_h, preconditioner, params)
-        return value, stats, ModalWork(*work, preconditioner.fallbacks)
+        return value, stats, work_type(*work, preconditioner.fallbacks)
 
     return be, cn, bdf2
 
 
-def driver_for(arm):
+def driver_for(arm, *, growth_solver=None):
     if arm in ("F0", "F1"):
         return observer.build_driver
     old, observed = observer._DRIVER_EDITS[0]
@@ -62,10 +66,11 @@ def driver_for(arm):
         "                attempt_inverse = preconditioner.attempt(state.y)\n"
         + observed.replace("preconditioner, nk_params", "attempt_inverse, nk_params")
     )
+    steps = modal_steps if growth_solver is None else partial(modal_steps, growth_solver=growth_solver)
     return observer.clone(
         observer.build_driver,
         [("be, cn, bdf2 = observed_steps(instruments)", "be, cn, bdf2 = modal_steps(instruments)")],
-        _DRIVER_EDITS=[(old, amended), *observer._DRIVER_EDITS[1:]], modal_steps=modal_steps,
+        _DRIVER_EDITS=[(old, amended), *observer._DRIVER_EDITS[1:]], modal_steps=steps,
     )
 
 
@@ -112,7 +117,7 @@ def failure_label(row, newton_tol):
     return "Budget" if worst["krylov_budget_exhausted"] else "Other"
 
 
-def callback_free_driver(problem, cell, port, steps):
+def callback_free_driver(problem, cell, port, steps, *, growth_solver=None):
     """Keep the instrumented arm's method and solve settings without its observer."""
     method = cell.method_enum
     pid = cell.pid()
@@ -124,15 +129,23 @@ def callback_free_driver(problem, cell, port, steps):
         )
     builder = st._build_adaptive_driver
     if isinstance(port.inverse, MeanField):
+        be_step, cn_step, bdf2_step = st.be_step, st.cn_step, st.bdf2_step
+        if growth_solver is not None:
+            newton = observer.clone(nk.newton_krylov_solve, _gmres_solve=growth_solver)
+            be_step, cn_step, bdf2_step = tuple(
+                observer.clone(step, newton_krylov_solve=newton)
+                for step in (be_step, cn_step, bdf2_step)
+            )
+
         def be(model, y, t, h, attempt, params):
-            return st.be_step(model, y, t, h, attempt.at(h), params)
+            return be_step(model, y, t, h, attempt.at(h), params)
 
         def cn(model, y, t, h, attempt, params):
-            return st.cn_step(model, y, t, h, attempt.at(h / 2), params)
+            return cn_step(model, y, t, h, attempt.at(h / 2), params)
 
         def bdf2(model, y, previous, t, h, previous_h, attempt, params):
             c = h / st.bdf2_alpha0(h, previous_h)
-            return st.bdf2_step(model, y, previous, t, h, previous_h, attempt.at(c), params)
+            return bdf2_step(model, y, previous, t, h, previous_h, attempt.at(c), params)
 
         unmodified = observer._DRIVER_EDITS[0][0]
         if unmodified.count("preconditioner, nk_params") != 6:

@@ -1,0 +1,1451 @@
+{
+  "ceiling_runner_seconds": 14400,
+  "fits_ceiling": true,
+  "full_runner_seconds": 6888,
+  "jobs": [
+    {
+      "cells": [
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-cn-0.0001",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 41,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-0.0001/M0",
+              "source_jvps": 287727,
+              "source_seconds_per_jvp": 0.0001418807196995763,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-cn-1e-06",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 161,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-1e-06/M0",
+              "source_jvps": 532865,
+              "source_seconds_per_jvp": 0.00030108869517795315,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 16,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-bdf2-0.0001/M0",
+              "source_jvps": 43098,
+              "source_seconds_per_jvp": 0.00036269747313100387,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-bdf2-1e-06",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 59,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M0",
+              "source_jvps": 102694,
+              "source_seconds_per_jvp": 0.0005674645060568288,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        }
+      ],
+      "id": "schnakenberg-45-r0",
+      "realization": 0,
+      "runner_seconds": 733
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-cn-0.0001",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 41,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-0.0001/M0",
+              "source_jvps": 287727,
+              "source_seconds_per_jvp": 0.0001418807196995763,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-cn-1e-06",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 161,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-1e-06/M0",
+              "source_jvps": 532865,
+              "source_seconds_per_jvp": 0.00030108869517795315,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 16,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-bdf2-0.0001/M0",
+              "source_jvps": 43098,
+              "source_seconds_per_jvp": 0.00036269747313100387,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-bdf2-1e-06",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 59,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M0",
+              "source_jvps": 102694,
+              "source_seconds_per_jvp": 0.0005674645060568288,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        }
+      ],
+      "id": "schnakenberg-45-r1",
+      "realization": 1,
+      "runner_seconds": 733
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-cn-0.0001",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 41,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-0.0001/M0",
+              "source_jvps": 287727,
+              "source_seconds_per_jvp": 0.0001418807196995763,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-cn-1e-06",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 161,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-1e-06/M0",
+              "source_jvps": 532865,
+              "source_seconds_per_jvp": 0.00030108869517795315,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 16,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-bdf2-0.0001/M0",
+              "source_jvps": 43098,
+              "source_seconds_per_jvp": 0.00036269747313100387,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-45-bdf2-1e-06",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 59,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M0",
+              "source_jvps": 102694,
+              "source_seconds_per_jvp": 0.0005674645060568288,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 45,
+          "size": 64
+        }
+      ],
+      "id": "schnakenberg-45-r2",
+      "realization": 2,
+      "runner_seconds": 733
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-cn-0.0001",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 41,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-0.0001/M0",
+              "source_jvps": 287727,
+              "source_seconds_per_jvp": 0.0001418807196995763,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-cn-1e-06",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 161,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-1e-06/M0",
+              "source_jvps": 532865,
+              "source_seconds_per_jvp": 0.00030108869517795315,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 16,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-bdf2-0.0001/M0",
+              "source_jvps": 43098,
+              "source_seconds_per_jvp": 0.00036269747313100387,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-bdf2-1e-06",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 59,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M0",
+              "source_jvps": 102694,
+              "source_seconds_per_jvp": 0.0005674645060568288,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        }
+      ],
+      "id": "schnakenberg-46-r0",
+      "realization": 0,
+      "runner_seconds": 733
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-cn-0.0001",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 41,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-0.0001/M0",
+              "source_jvps": 287727,
+              "source_seconds_per_jvp": 0.0001418807196995763,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-cn-1e-06",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 161,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-1e-06/M0",
+              "source_jvps": 532865,
+              "source_seconds_per_jvp": 0.00030108869517795315,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 16,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-bdf2-0.0001/M0",
+              "source_jvps": 43098,
+              "source_seconds_per_jvp": 0.00036269747313100387,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-bdf2-1e-06",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 59,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M0",
+              "source_jvps": 102694,
+              "source_seconds_per_jvp": 0.0005674645060568288,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        }
+      ],
+      "id": "schnakenberg-46-r1",
+      "realization": 1,
+      "runner_seconds": 733
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-cn-0.0001",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 41,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-0.0001/M0",
+              "source_jvps": 287727,
+              "source_seconds_per_jvp": 0.0001418807196995763,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 19,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-0.0001/M1",
+              "source_jvps": 41002,
+              "source_seconds_per_jvp": 0.0004570277353299837,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-cn-1e-06",
+          "method": "cn",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 161,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-cn-1e-06/M0",
+              "source_jvps": 532865,
+              "source_seconds_per_jvp": 0.00030108869517795315,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 85,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-cn-1e-06/M1",
+              "source_jvps": 109767,
+              "source_seconds_per_jvp": 0.0007685453692639872,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 16,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-43-bdf2-0.0001/M0",
+              "source_jvps": 43098,
+              "source_seconds_per_jvp": 0.00036269747313100387,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 27,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-0.0001/M1",
+              "source_jvps": 33248,
+              "source_seconds_per_jvp": 0.0008009350045717014,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        },
+        {
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-64-46-bdf2-1e-06",
+          "method": "bdf2",
+          "problem": "schnakenberg",
+          "rtol": 1e-06,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 59,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M0",
+              "source_jvps": 102694,
+              "source_seconds_per_jvp": 0.0005674645060568288,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 67,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "schnakenberg-64-44-bdf2-1e-06/M1",
+              "source_jvps": 95691,
+              "source_seconds_per_jvp": 0.0006959597334963583,
+              "timing_seconds": 0
+            }
+          ],
+          "seed": 46,
+          "size": 64
+        }
+      ],
+      "id": "schnakenberg-46-r2",
+      "realization": 2,
+      "runner_seconds": 733
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.05,
+          "horizon": 1.0,
+          "id": "gray-scott-64-42-cn-0.0001",
+          "method": "cn",
+          "problem": "gray-scott",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 7,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "gray-scott-64-42-cn-0.0001/M0",
+              "source_jvps": 616,
+              "source_seconds_per_jvp": 0.00992701516396103,
+              "timing_seconds": 7
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 7,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "gray-scott-64-42-cn-0.0001/M0",
+              "source_jvps": 616,
+              "source_seconds_per_jvp": 0.00992701516396103,
+              "timing_seconds": 7
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 7,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "gray-scott-64-42-cn-0.0001/M0",
+              "source_jvps": 616,
+              "source_seconds_per_jvp": 0.00992701516396103,
+              "timing_seconds": 7
+            }
+          ],
+          "seed": 42,
+          "size": 64
+        }
+      ],
+      "id": "gray-scott-64-42-cn-0.0001",
+      "realization": 0,
+      "runner_seconds": 102
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.05,
+          "horizon": 1.0,
+          "id": "gray-scott-64-42-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "gray-scott",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 8,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "gray-scott-64-42-bdf2-0.0001/M0",
+              "source_jvps": 624,
+              "source_seconds_per_jvp": 0.012384527413461618,
+              "timing_seconds": 9
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 8,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "gray-scott-64-42-bdf2-0.0001/M0",
+              "source_jvps": 624,
+              "source_seconds_per_jvp": 0.012384527413461618,
+              "timing_seconds": 9
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 8,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "gray-scott-64-42-bdf2-0.0001/M0",
+              "source_jvps": 624,
+              "source_seconds_per_jvp": 0.012384527413461618,
+              "timing_seconds": 9
+            }
+          ],
+          "seed": 42,
+          "size": 64
+        }
+      ],
+      "id": "gray-scott-64-42-bdf2-0.0001",
+      "realization": 0,
+      "runner_seconds": 111
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.1,
+          "horizon": 50.0,
+          "id": "hopf-64-42-cn-0.0001",
+          "method": "cn",
+          "problem": "hopf",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 54,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "hopf-64-42-cn-0.0001/M0",
+              "source_jvps": 153187,
+              "source_seconds_per_jvp": 0.0003506328473369154,
+              "timing_seconds": 195
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 54,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "hopf-64-42-cn-0.0001/M0",
+              "source_jvps": 153187,
+              "source_seconds_per_jvp": 0.0003506328473369154,
+              "timing_seconds": 195
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 54,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "hopf-64-42-cn-0.0001/M0",
+              "source_jvps": 153187,
+              "source_seconds_per_jvp": 0.0003506328473369154,
+              "timing_seconds": 195
+            }
+          ],
+          "seed": 42,
+          "size": 64
+        }
+      ],
+      "id": "hopf-64-42-cn-0.0001",
+      "realization": 0,
+      "runner_seconds": 807
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.1,
+          "horizon": 50.0,
+          "id": "hopf-64-42-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "hopf",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 60,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "hopf-64-42-bdf2-0.0001/M0",
+              "source_jvps": 152915,
+              "source_seconds_per_jvp": 0.0003884933480430304,
+              "timing_seconds": 180
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 60,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "hopf-64-42-bdf2-0.0001/M0",
+              "source_jvps": 152915,
+              "source_seconds_per_jvp": 0.0003884933480430304,
+              "timing_seconds": 180
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 60,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "hopf-64-42-bdf2-0.0001/M0",
+              "source_jvps": 152915,
+              "source_seconds_per_jvp": 0.0003884933480430304,
+              "timing_seconds": 180
+            }
+          ],
+          "seed": 42,
+          "size": 64
+        }
+      ],
+      "id": "hopf-64-42-bdf2-0.0001",
+      "realization": 0,
+      "runner_seconds": 780
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.1,
+          "horizon": 200.0,
+          "id": "turing-64-42-cn-0.0001",
+          "method": "cn",
+          "problem": "turing",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 9,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "turing-64-42-cn-0.0001/M0",
+              "source_jvps": 8495,
+              "source_seconds_per_jvp": 0.0009856717596233076,
+              "timing_seconds": 17
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 9,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "turing-64-42-cn-0.0001/M0",
+              "source_jvps": 8495,
+              "source_seconds_per_jvp": 0.0009856717596233076,
+              "timing_seconds": 17
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 9,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "turing-64-42-cn-0.0001/M0",
+              "source_jvps": 8495,
+              "source_seconds_per_jvp": 0.0009856717596233076,
+              "timing_seconds": 17
+            }
+          ],
+          "seed": 42,
+          "size": 64
+        }
+      ],
+      "id": "turing-64-42-cn-0.0001",
+      "realization": 0,
+      "runner_seconds": 138
+    },
+    {
+      "cells": [
+        {
+          "dt0": 0.1,
+          "horizon": 200.0,
+          "id": "turing-64-42-bdf2-0.0001",
+          "method": "bdf2",
+          "problem": "turing",
+          "rtol": 0.0001,
+          "runs": [
+            {
+              "arm": "M0",
+              "id": "M0-1e-08",
+              "instrumented_seconds": 8,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "turing-64-42-bdf2-0.0001/M0",
+              "source_jvps": 8817,
+              "source_seconds_per_jvp": 0.0008118314089826523,
+              "timing_seconds": 16
+            },
+            {
+              "arm": "M1",
+              "id": "M1-1e-08",
+              "instrumented_seconds": 8,
+              "newton_tol": 1e-08,
+              "nk": "K1",
+              "price_source": "turing-64-42-bdf2-0.0001/M0",
+              "source_jvps": 8817,
+              "source_seconds_per_jvp": 0.0008118314089826523,
+              "timing_seconds": 16
+            },
+            {
+              "arm": "MG",
+              "id": "MG-1e-08",
+              "instrumented_seconds": 8,
+              "newton_tol": 1e-08,
+              "nk": "K0",
+              "price_source": "turing-64-42-bdf2-0.0001/M0",
+              "source_jvps": 8817,
+              "source_seconds_per_jvp": 0.0008118314089826523,
+              "timing_seconds": 16
+            }
+          ],
+          "seed": 42,
+          "size": 64
+        }
+      ],
+      "id": "turing-64-42-bdf2-0.0001",
+      "realization": 0,
+      "runner_seconds": 132
+    }
+  ],
+  "pricing": {
+    "ci_and_summary_seconds": 420,
+    "controls": "A1 M0 for all arms, with one measured warm-up and five median trial times per arm.",
+    "job_setup_seconds": 60,
+    "main": "Longest matching instrumented A1 run on seeds 43 and 44. MG priced at M1."
+  },
+  "runner_seconds": 6888,
+  "schema": "pc-m6-plan-v1",
+  "source_sha256": "7059c2ea74d1bc27202032596bc2941921fdea2f1f18b98f8648a269a0dbd456",
+  "trim_realization_2": false
+}

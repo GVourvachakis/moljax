@@ -1,0 +1,152 @@
+name: PC-M6
+
+on:
+  push:
+    branches: [run/pc-m6]
+    paths: [.github/pc-m6/launch.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pc-m6
+  cancel-in-progress: false
+
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  OPENBLAS_NUM_THREADS: '1'
+  MALLOC_ARENA_MAX: '4'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  plan:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      study: ${{ steps.verify.outputs.study }}
+      digest: ${{ steps.verify.outputs.digest }}
+      matrix: ${{ steps.verify.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1 pytest==8.4.2 ruff==0.16.5
+      - name: Verify the plan, run scoped CI, and check the archived programs
+        id: verify
+        run: |
+          set -euo pipefail
+          launch="$RUNNER_TEMP/launch.json"
+          cp .github/pc-m6/launch.json "$launch"
+          study=$(jq -er '.STUDY_COMMIT' "$launch")
+          digest=$(jq -er '.PLAN_SHA256' "$launch")
+          [[ "$study" =~ ^[0-9a-f]{40}$ && "$digest" =~ ^[0-9a-f]{64}$ ]]
+          git fetch --no-tags --depth=1 origin experiment/mean-field-driver
+          test "$(git rev-parse FETCH_HEAD)" = "$study"
+          git switch --detach "$study"
+          plan=benchmarks/results/pc_m6/plan.json
+          printf '%s  %s\n' "$digest" "$plan" | sha256sum --strict -c -
+          python -m benchmarks.pc_m6_plan "$RUNNER_TEMP/recomputed.json"
+          cmp "$plan" "$RUNNER_TEMP/recomputed.json"
+          jq -e '.fits_ceiling and .runner_seconds <= .ceiling_runner_seconds' "$plan"
+          python -m ruff check benchmarks/pc_m6*.py benchmarks/pc_c1_observer.py benchmarks/pc_m5.py benchmarks/pc_m5_a1.py tests/test_pc_m6.py
+          python -m pytest -q -p no:cacheprovider tests/test_pc_m6.py tests/test_pc_m5.py tests/test_pc_m5_a1.py tests/test_pc_m5_preconditioner.py
+          python -u -m benchmarks.pc_m6 "$plan" "$RUNNER_TEMP/programs.json"
+          matrix=$(jq -c . "$RUNNER_TEMP/programs.json")
+          printf '%s\n' "study=$study" "digest=$digest" "matrix=$matrix" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m6-programs-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/programs.json
+          if-no-files-found: error
+
+  trajectories:
+    name: Job ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - name: Install pinned CPU packages
+        run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Run and seal the job
+        env:
+          STUDY: ${{ needs.plan.outputs.study }}
+          PLAN_DIGEST: ${{ needs.plan.outputs.digest }}
+          JOB: ${{ matrix.id }}
+          EXPECTED: ${{ toJSON(matrix.expected) }}
+        run: |
+          set -euo pipefail
+          plan=benchmarks/results/pc_m6/plan.json
+          test "$(git rev-parse HEAD)" = "$STUDY"
+          printf '%s  %s\n' "$PLAN_DIGEST" "$plan" | sha256sum --strict -c -
+          printf '%s\n' "$EXPECTED" > "$RUNNER_TEMP/expected.json"
+          python -u -m benchmarks.pc_m6 "$plan" "$RUNNER_TEMP/job" --job "$JOB" \
+            --work "$RUNNER_TEMP/trajectories" --study "$STUDY" --expected "$RUNNER_TEMP/expected.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m6-job-${{ matrix.id }}-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/job/
+          if-no-files-found: error
+          retention-days: 90
+
+  summary:
+    needs: [plan, trajectories]
+    if: always() && github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check that the plan and all trajectory jobs succeeded
+        env:
+          PLAN: ${{ needs.plan.result }}
+          TRAJECTORIES: ${{ needs.trajectories.result }}
+        run: |
+          printf 'Plan %s; trajectories %s\n' "$PLAN" "$TRAJECTORIES"
+          test "$PLAN" = success
+          test "$TRAJECTORIES" = success
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-m6-job-*
+          path: ${{ runner.temp }}/jobs
+      - name: Verify job seals and summarize
+        env:
+          STUDY: ${{ needs.plan.outputs.study }}
+          PLAN_DIGEST: ${{ needs.plan.outputs.digest }}
+          PROGRAMS: ${{ needs.plan.outputs.matrix }}
+        run: |
+          set -euo pipefail
+          plan=benchmarks/results/pc_m6/plan.json
+          test "$(git rev-parse HEAD)" = "$STUDY"
+          printf '%s  %s\n' "$PLAN_DIGEST" "$plan" | sha256sum --strict -c -
+          printf '%s\n' "$PROGRAMS" > "$RUNNER_TEMP/programs.json"
+          python -m benchmarks.pc_m6_analysis "$plan" "$RUNNER_TEMP/jobs" "$RUNNER_TEMP/results" "$STUDY" "$RUNNER_TEMP/programs.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m6-results-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 90
