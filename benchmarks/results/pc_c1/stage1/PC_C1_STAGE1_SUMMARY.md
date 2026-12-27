@@ -68,12 +68,23 @@ The unfiltered estimate e was in control. The filters and the defect form were o
 - **Size.** Before t = 1, the median ratio of the filtered to the unfiltered estimate is 0.93 to 0.98 at rtol 1e-4 and 0.98 to 1.00 at rtol 1e-6 on Schnakenberg. On Hopf and Turing it is 0.52 to 0.57, over 27 to 45 attempts.
 
 **The early disagreements.** Before t = 1, E and B each reject 4 to 7 steps per run for error. The number is the same in 27 of 32 cells.
-- At 128², CN, rtol 1e-4, E rejects two more than B. The filter would have accepted three of E's seven. E's error is 1.01 to 1.14 times B's at t = 0.25, 0.5 and 1.
-- On seed 43 at rtol 1e-4, in three cells, E rejects one or two fewer. Those cells fail at t = 1 (§3).
+
+The table gives the aligned errors in u from the original realization-0 comparison.
+
+| Cell (grid, seed, method, rtol, setting) | B rejections | E rejections | B at 0.25 | E at 0.25 | B at 0.5 | E at 0.5 | B at 1 | E at 1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 128², 42, CN, 1e-4, K0 | 5 | 7 | 0.0008298 | 0.0008863 | 0.0001528 | 0.0001618 | 2.742e-05 | 2.87e-05 |
+| 128², 42, CN, 1e-4, K1 | 5 | 7 | 0.0008298 | 0.0008863 | 0.0001528 | 0.0001618 | 2.598e-05 | 2.63e-05 |
+| 64², 43, BDF2, 1e-4, K0 | 5 | 4 | 0.001061 | 0.001175 | 0.0004762 | 0.0005642 | 0.0002931 | 0.0004366 |
+| 64², 43, BDF2, 1e-4, K1 | 6 | 4 | 0.001061 | 0.001174 | 0.0004762 | 0.0005642 | 0.0002636 | 0.0004378 |
+| 64², 43, CN, 1e-4, K1 | 6 | 4 | 0.0002932 | 0.0003256 | 0.0001069 | 0.0001273 | 4.471e-05 | 9.345e-05 |
+
+More rejections do not come with a smaller error. At 128² E rejects two more steps than B, and its error is 1.01 to 1.14 times B's. On seed 43 it rejects one or two fewer, and its error is 1.09 to 2.07 times B's. Over all 32 cells and three realizations, the ratio is 0.94 to 2.19.
 
 **The defect form,** d = yₙ + h·f(Y) − Y.
 - **It agrees with e as derived.** The difference stays below 0.26 of the bound from the Newton residual.
-- **It removes the exact zeros of e** for BDF2, but whether that changes the next step depends on the tolerance. With d in place of a zero e, the controller would still propose its maximal growth of 5 after all 3,815 such steps at rtol 1e-4. At rtol 1e-6 it would propose less after 1,899 of 3,818.
+- **It removes the exact zeros of e** for BDF2, and the next step stays the same. After all 7,633 such steps the controller proposes its maximal growth of 5 with either form, when each form carries its own previous ratio.
+- **A replay of the logged attempts** with the defect form in control gives the same accept-or-reject decision in all 543,010. The step factor is within 1% of the logged one in all but 881 of 436,597 accepted steps, and between 0.951 and 1.194 times it in every one (`ESTIMATOR_FOLLOWUP.json`). This is a replay on E's steps, not a run of that driver.
 
 **The spread over realizations,** as the largest over the smallest JVP count in a cell.
 
@@ -88,3 +99,11 @@ The smallest saving of E in any realization is a factor of 1.87.
 - A proposal of E as an option, with the present estimate as the unchanged default.
 - The solver failures have a better remedy, in PC-M5: a mean-field preconditioner at restart 50 removes nearly all of them.
 - H1, M and the caps are not taken further.
+
+## Corrections
+
+27 December 2026. The earlier bullet in §5 read:
+
+> - **It removes the exact zeros of e** for BDF2, but whether that changes the next step depends on the tolerance. With d in place of a zero e, the controller would still propose its maximal growth of 5 after all 3,815 such steps at rtol 1e-4. At rtol 1e-6 it would propose less after 1,899 of 3,818.
+
+That comparison supplied the previous predictor ratio to both forms. The replay now carries each form’s own ratio from its previous accepted step.
