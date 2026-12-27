@@ -1,0 +1,876 @@
+{
+  "ceiling_runner_seconds": 14400,
+  "jobs": [
+    {
+      "baseline_arm": "M1",
+      "estimator_arm": "X1",
+      "horizon": 2,
+      "id": "schnakenberg-45",
+      "overhead_seconds": 120,
+      "problem": "schnakenberg",
+      "reference_seconds": 723,
+      "runner_seconds": 1330,
+      "runs": [
+        {
+          "arm": "D",
+          "id": "cn-D-1e-3-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 13
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 14
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 19
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 24
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 31
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 42
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-7-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 60
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-3-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 18
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 21
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 25
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 30
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 37
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 46
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-7-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 59
+        },
+        {
+          "arm": "X1",
+          "id": "cn-X1-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 16
+        }
+      ],
+      "seed": 45,
+      "size": 64
+    },
+    {
+      "baseline_arm": "M1",
+      "estimator_arm": "X1",
+      "horizon": 2,
+      "id": "schnakenberg-46",
+      "overhead_seconds": 120,
+      "problem": "schnakenberg",
+      "reference_seconds": 723,
+      "runner_seconds": 1314,
+      "runs": [
+        {
+          "arm": "D",
+          "id": "cn-D-1e-3-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 13
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 14
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 19
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 24
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 31
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 42
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-7-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 60
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-3-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 18
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 21
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 25
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 30
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 37
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 46
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-7-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 59
+        }
+      ],
+      "seed": 46,
+      "size": 64
+    },
+    {
+      "baseline_arm": "M1",
+      "estimator_arm": "X1",
+      "horizon": 2,
+      "id": "schnakenberg-47",
+      "overhead_seconds": 120,
+      "problem": "schnakenberg",
+      "reference_seconds": 723,
+      "runner_seconds": 1314,
+      "runs": [
+        {
+          "arm": "D",
+          "id": "cn-D-1e-3-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 13
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 14
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 19
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 24
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 31
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 42
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-7-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 60
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-3-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 18
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 21
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 25
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 30
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 37
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 46
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-7-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 59
+        }
+      ],
+      "seed": 47,
+      "size": 64
+    },
+    {
+      "baseline_arm": "M1",
+      "estimator_arm": "X1",
+      "horizon": 2,
+      "id": "schnakenberg-48",
+      "overhead_seconds": 120,
+      "problem": "schnakenberg",
+      "reference_seconds": 723,
+      "runner_seconds": 1314,
+      "runs": [
+        {
+          "arm": "D",
+          "id": "cn-D-1e-3-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 13
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 14
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 19
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 24
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 31
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 42
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-7-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 60
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-3-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-3",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 18
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 21
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-5",
+          "runner_seconds": 25
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 30
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-6",
+          "runner_seconds": 37
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 46
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-7-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 59
+        }
+      ],
+      "seed": 48,
+      "size": 64
+    },
+    {
+      "baseline_arm": "B",
+      "estimator_arm": "E",
+      "horizon": 1,
+      "id": "gray-scott-42",
+      "overhead_seconds": 120,
+      "problem": "gray-scott",
+      "reference_seconds": 9,
+      "runner_seconds": 442,
+      "runs": [
+        {
+          "arm": "D",
+          "id": "cn-D-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 14
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 21
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 43
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 12
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-7-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 69
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 13
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 19
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 37
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 12
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-7-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 59
+        },
+        {
+          "arm": "E",
+          "id": "cn-E-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 14
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "baseline_arm": "B",
+      "estimator_arm": "E",
+      "horizon": 50,
+      "id": "hopf-42",
+      "overhead_seconds": 120,
+      "problem": "hopf",
+      "reference_seconds": 397,
+      "runner_seconds": 1839,
+      "runs": [
+        {
+          "arm": "D",
+          "id": "cn-D-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 56
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 103
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 199
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 43
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-7-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 283
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 53
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 96
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 185
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 41
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-7-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 263
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "baseline_arm": "B",
+      "estimator_arm": "E",
+      "horizon": 200,
+      "id": "turing-42",
+      "overhead_seconds": 120,
+      "problem": "turing",
+      "reference_seconds": 1557,
+      "runner_seconds": 1867,
+      "runs": [
+        {
+          "arm": "D",
+          "id": "cn-D-1e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 15
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-5-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 17
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-1e-6-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 20
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-4-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 14
+        },
+        {
+          "arm": "D",
+          "id": "cn-D-3e-7-r0",
+          "method": "cn",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 21
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-4",
+          "runner_seconds": 17
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-5-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-5",
+          "runner_seconds": 20
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-1e-6-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "1e-6",
+          "runner_seconds": 24
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-4-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-4",
+          "runner_seconds": 16
+        },
+        {
+          "arm": "D",
+          "id": "bdf2-D-3e-7-r0",
+          "method": "bdf2",
+          "realization": 0,
+          "rtol": "3e-7",
+          "runner_seconds": 26
+        }
+      ],
+      "seed": 42,
+      "size": 64
+    }
+  ],
+  "pc_e1_plan_sha256": "96b55aa1ab40dad1562bc190cfa06026ebab6bc22b3aace605d910cacf62bb7a",
+  "pc_e1_results_commit": "7e8eaa4",
+  "pc_e1_sha256": "e3ec2e917c473b82ff68bc38a84c0a8cd8cf55494bbd12ec1b8670cf20dd5db4",
+  "runner_seconds": 9600,
+  "schema": "pc-e2-v2-plan"
+}

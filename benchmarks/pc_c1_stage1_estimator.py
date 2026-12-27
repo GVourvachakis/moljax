@@ -67,7 +67,8 @@ class EstimatorObserver(obs.Observer):
         primary.update(obs.solve_detail(primary, work.detail, self.max_newton_iters))
         if guard_fallbacks is not None:
             primary["guard_fallbacks"] = int(guard_fallbacks)
-        d, fh, fm, nonfinite, fallback, e_norm, d_norm, r_int, prior, has_prior = logged
+        d, fh, fm, nonfinite, fallback, e_norm, d_norm, r_int, prior, has_prior, *predictor = logged
+        ratio_e = predictor[0] if predictor else raw
         proposal = dict(zip(("controller", "implicit_limiter", "clipped", "halved", "pre_hook", "hook"),
                             map(obs.number, trace), strict=True))
         if accept:
@@ -82,8 +83,8 @@ class EstimatorObserver(obs.Observer):
             "estimate_guard_failed": bool(nonfinite) or not primary["finite"] or not primary["converged"],
             "proposal": proposal,
             "estimate": dict(
-                ratio_e=obs.number(raw), ratio_d=obs.number(d), ratio_fh=obs.number(fh), ratio_fm=obs.number(fm),
-                zero_estimate=float(raw) == 0, estimate_nonfinite=bool(nonfinite), start_fallback=bool(fallback),
+                ratio_e=obs.number(ratio_e), ratio_d=obs.number(d), ratio_fh=obs.number(fh), ratio_fm=obs.number(fm),
+                zero_estimate=float(ratio_e) == 0, estimate_nonfinite=bool(nonfinite), start_fallback=bool(fallback),
                 omega=float(h / h_prev) if stage == 2 else None,
                 e_int_norm=obs.number(e_norm), d_int_norm=obs.number(d_norm),
                 r_int=obs.number(r_int), r_int_prev=obs.number(prior) if bool(has_prior) else None,
@@ -109,7 +110,7 @@ def primary_steps():
 
 def build_driver(model, method, max_steps, save_every, pid, preconditioner, params, observer,
                  max_rejections=st._DEFAULT_MAX_REJECTIONS_PER_STEP, *, rho=None, instruments=True,
-                 primary_inverse=None):
+                 primary_inverse=None, use_defect=False):
     if method not in (st.IntegratorType.CN, st.IntegratorType.BDF2) or (observer is not None and not instruments):
         raise ValueError("Arm E requires CN or BDF2, with instruments when recording attempts")
     cn, bdf = primary_steps()
@@ -149,6 +150,8 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
         log = (norm(defect), norm(fh), norm(fm), nonfinite, work.fallback,
                jnp.linalg.norm(interior_vector(error, grid)), jnp.linalg.norm(interior_vector(defect, grid)),
                r_int, state.extra, state.step_count > 0)
+        if use_defect:
+            log += (norm(error),)
         io_callback(observer.scalar, (), state.t, h, state.dt_prev, stage, accept, ratio, raw, new_state.status,
                     stats, work._replace(predictor=None, fallback=None), st.is_finite(candidate),
                     h_rho, trace, log, *(() if fallback_counts is None else (fallback_counts,)), ordered=True)
@@ -164,12 +167,12 @@ def build_driver(model, method, max_steps, save_every, pid, preconditioner, para
     source = inspect.getsource(st._build_adaptive_driver)
     implicit = source[source.index("            def implicit_step():"):source.index("            # Compute error ratio")]
     edits = [
-        (implicit, """            y_new, primary_stats, work, residual, stage, fallback_counts = primary(state, dt_clamped)
+        (implicit, f"""            y_new, primary_stats, work, residual, stage, fallback_counts = primary(state, dt_clamped)
             y_new = _to_state_dtype(y_new, dtype)
             omega = dt_clamped / state.dt_prev
             derived = estimates(y_new, work.predictor, residual, dt_clamped, omega, stage == 2,
                                 preconditioner, model.grid, model.params)
-            err = derived[0]
+            err = derived[{1 if use_defect else 0}]
 
 """),
         ("err_ratio = jnp.maximum(err_ratio, 1e-10)",
