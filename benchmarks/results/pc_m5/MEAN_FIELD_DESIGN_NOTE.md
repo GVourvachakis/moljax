@@ -54,3 +54,51 @@ Defaults do not change. Tests would show that existing preconditioners give bitw
 1. Are the two changes to core, the state and `prepare`, acceptable?
 2. Should the preconditioner start in `moljax/core/` or in `moljax/experimental/`?
 3. Should the documentation recommend restart 50 for CN with it, or should core's default restart be reconsidered?
+
+## 7. Decisions and further evidence
+
+27 December 2026.
+
+The preconditioner starts in `moljax/experimental`. Core supplies the Newton start state as `context.state` and calls an optional `prepare(context)` once per solve.
+
+The x₀/yₙ JVP ratio ranged from 0.978757 to 1.00209 over 20 cells. x₀ completed 20 cells and had 12 solver failures in total, against 12 with yₙ. The registered x₀ rule held. The ratio closest to 1.02 was 1.00209 in Schnakenberg, seed 43, CN at rtol 1e-4.
+
+### Time and work
+
+The timings exclude compilation. Gains divide FFT by mean-field for the same cell.
+
+| Grid | Seed | Method | rtol | FFT JVPs | Mean-field JVPs | JVP gain | FFT seconds | Mean-field seconds | Time gain |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 64² | 43 | CN | 1e-4 | 1,144,377 | 41,188 | 27.78× | 768 (765.1–770.8) | 26.09 (26.05–26.13) | 29.44× |
+| 64² | 43 | CN | 1e-6 | 974,449 | 109,957 | 8.862× | 578.6 (575.9–578.9) | 62.98 (62.01–63.3) | 9.187× |
+| 64² | 43 | BDF2 | 1e-4 | 427,200 | 35,661 | 11.98× | 128.5 (128.4–128.6) | 10.33 (10.02–10.35) | 12.45× |
+| 64² | 43 | BDF2 | 1e-6 | 515,009 | 113,264 | 4.547× | 130.4 (129.1–137.6) | 27.02 (26.3–27.83) | 4.827× |
+| 64² | 44 | CN | 1e-4 | 1,040,145 | 38,656 | 26.91× | 622 (621.8–623.3) | 22.14 (22.13–22.18) | 28.09× |
+| 64² | 44 | CN | 1e-6 | 1,249,429 | 95,241 | 13.12× | 374.9 (374.6–375.2) | 28.33 (28.19–28.62) | 13.23× |
+| 64² | 44 | BDF2 | 1e-4 | 429,567 | 33,281 | 12.91× | 177.4 (177–177.8) | 13.15 (12.91–13.16) | 13.48× |
+| 64² | 44 | BDF2 | 1e-6 | 550,043 | 95,739 | 5.745× | 329.9 (326.3–330.4) | 55.14 (55.13–55.21) | 5.982× |
+| 128² | 43 | CN | 1e-4 | 784,104 | 34,806 | 22.53× | 694.5 (693.4–696.3) | 30.8 (30.75–30.8) | 22.55× |
+| 128² | 43 | BDF2 | 1e-4 | 635,784 | 34,005 | 18.7× | 658.3 (655.6–666.4) | 35.58 (35.43–36.03) | 18.5× |
+
+### End states at T = 100
+
+The largest relative ∞-norm distance between preconditioners over the two fields was 2.363e-05 before alignment and 2.423e-10 after it. For scale, the largest aligned distance between FFT at rtol 1e-4 and 1e-6 on the 64² grid was 4.659e-10.
+
+The relative distances and the interior right-hand-side ∞-norms are given in u / v order.
+
+| Grid | Seed | Method | rtol | Raw distance | Aligned distance | FFT interior RHS ∞ | Mean-field interior RHS ∞ |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 64² | 43 | CN | 1e-4 | 5.764e-09 / 2.706e-09 | 2.218e-10 / 2.423e-10 | 5.881e-07 / 5.094e-06 | 5.003e-06 / 7.048e-06 |
+| 64² | 43 | CN | 1e-6 | 3.439e-09 / 1.581e-09 | 1.269e-12 / 4.471e-12 | 3.14e-08 / 1.11e-07 | 2.712e-08 / 2.447e-07 |
+| 64² | 43 | BDF2 | 1e-4 | 1.139e-09 / 5.221e-10 | 9.812e-14 / 4.549e-14 | 7.265e-11 / 2.019e-10 | 5.844e-11 / 4.882e-10 |
+| 64² | 43 | BDF2 | 1e-6 | 1.127e-08 / 5.179e-09 | 6.929e-13 / 4.332e-13 | 1.6e-09 / 5.752e-09 | 8.822e-11 / 5.425e-10 |
+| 64² | 44 | CN | 1e-4 | 8.969e-09 / 4.34e-09 | 4.339e-13 / 7.237e-13 | 8.304e-09 / 9.795e-08 | 8.165e-10 / 3.079e-09 |
+| 64² | 44 | CN | 1e-6 | 3.584e-09 / 1.646e-09 | 8.404e-13 / 1.601e-11 | 9.722e-09 / 2.142e-08 | 2.55e-07 / 1.438e-06 |
+| 64² | 44 | BDF2 | 1e-4 | 3.142e-09 / 1.44e-09 | 4.042e-12 / 1.985e-12 | 1.115e-09 / 1.612e-09 | 5.321e-11 / 4.583e-10 |
+| 64² | 44 | BDF2 | 1e-6 | 2.377e-08 / 1.089e-08 | 9.565e-13 / 4.993e-13 | 3.206e-10 / 1.253e-09 | 3.683e-11 / 2.823e-10 |
+| 128² | 43 | CN | 1e-4 | 6.804e-07 / 3.127e-07 | 2.491e-12 / 1.513e-11 | 9.686e-08 / 3.074e-05 | 8.775e-08 / 2.819e-05 |
+| 128² | 43 | BDF2 | 1e-4 | 2.363e-05 / 1.085e-05 | 3.331e-12 / 1.776e-12 | 8.681e-10 / 8.877e-10 | 2.315e-10 / 1.528e-09 |
+
+[PC-M7 results and FFT tolerance scale](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m7/PC_M7_RESULTS.md)
+
+With this preconditioner, use restart 50 for CN. Core's default remains restart 20. Before moving the preconditioner into core, test it on a second problem in which the solver limits the step.
