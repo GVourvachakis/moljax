@@ -4,6 +4,13 @@ All notable changes to moljax are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **An optional defect estimate in adaptive CN and BDF2.** Pass
+  `error_estimate="defect"` to evaluate the backward-Euler residual at
+  the step's solution with one right-hand side evaluation. The default
+  uses the auxiliary backward-Euler solve.
+
 ### Fixed
 
 - **A float64 step no longer breaks a float32 model.** With x64 on, a

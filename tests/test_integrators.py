@@ -1929,3 +1929,204 @@ def test_rhs_like_keeps_complex_rhs_of_real_state():
     cplx = {"u": jnp.ones(3, dtype=jnp.complex64) * (1.0 + 2.0j)}
     assert _rhs_like(wide, y)["u"].dtype == jnp.float32
     assert _rhs_like(cplx, y)["u"].dtype == jnp.complex64
+
+
+class TestAdaptiveDefectEstimate:
+    """The selected estimate controls the step while retaining core's safeguards."""
+
+    @staticmethod
+    def linear_model():
+        matrix = np.array([[-2.0, 0.75], [0.5, -1.5]])
+        initial = np.array([1.0, 0.8])
+        grid = Grid1D.uniform(1, 0.0, 1.0)
+
+        def rhs(state, grid, t, params):
+            uv = jnp.asarray(matrix) @ jnp.stack((state["u"], state["v"]))
+            return {"u": uv[0], "v": uv[1]}
+
+        model = MOLModel(
+            grid, {name: FieldBCSpec.periodic() for name in ("u", "v")},
+            {"dtype": jnp.float64}, linear_ops=(LinearOp(name="linear", apply=rhs),),
+        )
+        y0 = {name: jnp.full((grid.nx_total,), value)
+              for name, value in zip(("u", "v"), initial, strict=True)}
+        return model, y0, matrix, initial
+
+    def test_estimate_is_part_of_the_compiled_loop_key(self):
+        model, y0, traces = counting_cubic_model()
+        clear_compiled_drivers()
+
+        def run(**kwargs):
+            return adaptive_integrate(
+                model, y0, 0.0, 0.5, 0.05, method=IntegratorType.CN, max_steps=64, **kwargs
+            )
+
+        default = run()
+        assert traces
+        traces.clear()
+        explicit_auxiliary = run(error_estimate="auxiliary")
+        assert not traces
+        assert_leaves_identical(default, explicit_auxiliary)
+
+        defect = run(error_estimate="defect")
+        assert traces
+        traces.clear()
+        assert_leaves_identical(defect, run(error_estimate="defect"))
+        assert not traces
+
+    def test_backward_euler_uses_the_same_steps_with_both_estimates(self):
+        model, y0, _, _ = self.linear_model()
+        args = (model, y0, 0.0, 0.15, 0.01)
+        auxiliary = adaptive_integrate(*args, method=IntegratorType.BE)
+        defect = adaptive_integrate(*args, method=IntegratorType.BE, error_estimate="defect")
+        assert int(auxiliary.status) == StatusCode.SUCCESS
+        assert_leaves_identical(auxiliary, defect)
+
+    @pytest.mark.parametrize("estimate", ["unknown", None, ["defect"]])
+    def test_invalid_estimate(self, estimate):
+        model, y0, _, _ = self.linear_model()
+        with pytest.raises(ValueError, match="error_estimate must be"):
+            adaptive_integrate(model, y0, 0.0, 1.0, 0.1, error_estimate=estimate)
+
+    @pytest.mark.parametrize("method", [IntegratorType.CN, IntegratorType.BDF2])
+    def test_dense_defect_sets_next_step(self, method):
+        model, y0, matrix, initial = self.linear_model()
+        identity = np.eye(2)
+        pid = PIDParams(rtol=0.04, atol=0.0004, safety=0.75)
+        h = 0.1
+        cn = np.linalg.solve(identity - h / 2 * matrix, (identity + h / 2 * matrix) @ initial)
+
+        def error_ratio(error, state):
+            return np.sqrt(np.mean((error / (pid.atol + pid.rtol * np.abs(state))) ** 2))
+
+        def next_step(step, ratio, previous):
+            factor = pid.safety * ratio**(-0.7 / 2) * (previous / ratio)**(0.4 / 2)
+            assert 0.2 < factor < 5
+            return step * factor
+
+        expected_steps = [h]
+        if method == IntegratorType.CN:
+            ratio = error_ratio(initial + h * matrix @ cn - cn, cn)
+            expected_steps.append(next_step(h, ratio, 1.0))
+        else:
+            be = np.linalg.solve(identity - h * matrix, initial)
+            previous = error_ratio(cn - be, cn)
+            step = next_step(h, previous, 1.0)
+            omega = step / h
+            bdf2 = np.linalg.solve(
+                (1 + 2 * omega) / (1 + omega) * identity - step * matrix,
+                (1 + omega) * cn - omega**2 / (1 + omega) * initial,
+            )
+            ratio = error_ratio(cn + step * matrix @ bdf2 - bdf2, bdf2)
+            expected_steps.extend((step, next_step(step, ratio, previous)))
+        assert ratio < 1
+
+        result = adaptive_integrate(
+            model, y0, 0.0, 2.0, h, method=method, error_estimate="defect",
+            pid_params=pid, nk_params=NKParams(newton_tol=1e-13, krylov_tol=1e-13),
+            max_steps=len(expected_steps),
+        )
+        assert int(result.n_accepted) == len(expected_steps)
+        assert int(result.n_rejected) == 0
+        np.testing.assert_allclose(
+            result.dt_history[:len(expected_steps)], expected_steps, rtol=2e-13, atol=0,
+        )
+
+    @pytest.mark.parametrize("method", [IntegratorType.CN, IntegratorType.BDF2])
+    @pytest.mark.parametrize("estimate", ["auxiliary", "defect"])
+    def test_error_falls_with_tolerance(self, method, estimate):
+        model, y0, matrix, initial = self.linear_model()
+        values, vectors = np.linalg.eig(matrix)
+        exact = vectors @ (np.exp(values) * np.linalg.solve(vectors, initial))
+
+        errors = []
+        for rtol in (1e-3, 1e-4, 1e-5):
+            result = adaptive_integrate(
+                model, y0, 0.0, 1.0, 0.01, method=method, error_estimate=estimate,
+                max_steps=600, pid_params=PIDParams(rtol=rtol, atol=0.01 * rtol),
+                nk_params=NKParams(newton_tol=1e-12, krylov_tol=1e-12),
+            )
+            assert int(result.status) == StatusCode.SUCCESS
+            endpoint = np.array([float(result.y_final[name][1]) for name in ("u", "v")])
+            errors.append(np.max(np.abs(endpoint - exact)))
+        assert errors[1] < errors[0] / 3
+        assert errors[2] < errors[1] / 3
+
+    def test_defect_rejects_the_wrong_cn_root(self):
+        model, y0 = two_root_model()
+        nk = NKParams(max_newton_iters=1)
+        cn, cn_stats = cn_step(model, y0, 0.0, 1.0, nk_params=nk)
+        _, be_stats = be_step(model, y0, 0.0, 1.0, nk_params=nk)
+        assert bool(cn_stats.converged)
+        assert float(cn["u"][1]) == 0.5
+        assert not bool(be_stats.converged)
+        result = adaptive_integrate(
+            model, y0, 0.0, 1.0, 1.0, method=IntegratorType.CN,
+            nk_params=nk, error_estimate="defect", max_steps=500,
+        )
+        assert int(result.n_rejected) >= 1
+        assert int(result.status) == StatusCode.SUCCESS
+        assert abs(float(result.y_final["u"][1]) - TWO_ROOT_EXACT) < 1e-3
+
+    def test_defect_cannot_accept_a_failed_primary(self):
+        model, y0, _ = counting_cubic_model()
+        nk = NKParams(max_newton_iters=1)
+        _, stats = cn_step(model, y0, 0.0, 1.0, nk_params=nk)
+        assert not bool(stats.converged)
+        result = adaptive_integrate(
+            model, y0, 0.0, 1.0, 1.0, method=IntegratorType.CN,
+            # The error alone is small on the tolerance scale.
+            nk_params=nk, pid_params=PIDParams(atol=1.0), error_estimate="defect",
+            max_rejections_per_step=1,
+        )
+        assert int(result.n_accepted) == 0
+        assert int(result.n_rejected) == 1
+        assert int(result.status) == StatusCode.MAX_ATTEMPTS_REACHED
+
+    def test_one_rhs_defect_reduces_gray_scott_products(self):
+        grid = Grid2D.uniform(8, 8, 0.0, 2.5, 0.0, 2.5)
+        model, _, _ = create_gray_scott_periodic_fft(grid)
+        x, y = grid.meshgrid(include_ghost=True)
+        q = jnp.exp(-8 * ((x - 1.25)**2 + (y - 1.25)**2))
+        y0 = model.apply_bcs({"u": 1.0 - 0.5 * q, "v": 0.25 * q}, 0.0)
+        products = []
+
+        @jax.custom_jvp
+        def rhs(state, time):
+            return model.rhs(state, time)
+
+        @rhs.defjvp
+        def rhs_jvp(primals, tangents):
+            jax.debug.callback(products.append, 1)
+            return jax.jvp(model.rhs, primals, tangents)
+
+        class CountedModel(MOLModel):
+            def rhs(self, state, time):
+                return rhs(state, time)
+
+        counted = CountedModel(**vars(model))
+
+        def measure(estimate):
+            products.clear()
+            result = adaptive_integrate(
+                counted, y0, 0.0, 0.15, 0.02, method=IntegratorType.CN,
+                error_estimate=estimate, max_steps=100,
+            )
+            jax.block_until_ready(result)
+            jax.effects_barrier()
+            assert int(result.status) == StatusCode.SUCCESS
+            return len(products)
+
+        assert 0 < measure("defect") < measure("auxiliary")
+
+    @pytest.mark.parametrize("method", [IntegratorType.CN, IntegratorType.BDF2])
+    def test_defect_keeps_float32_with_x64_enabled(self, method):
+        model = create_gray_scott_model(Grid2D.uniform(4, 4, 0, 1, 0, 1), dtype=jnp.float32)
+        y0 = model.create_initial_state(fill_values={"u": 1.0, "v": 0.1})
+        result = adaptive_integrate(
+            model, y0, 0.0, 0.01, 0.001, method=method,
+            error_estimate="defect", max_steps=50,
+        )
+        assert int(result.status) == StatusCode.SUCCESS
+        assert result.y_final["u"].dtype == result.dt_history.dtype == jnp.float32
+        assert result.t_final.dtype == jnp.float64

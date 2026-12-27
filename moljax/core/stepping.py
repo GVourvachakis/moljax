@@ -1255,7 +1255,7 @@ _ADAPTIVE_IMEX_DRIVERS = CompiledDriverCache("stepping.adaptive_integrate_imex")
 
 
 def _build_adaptive_driver(model, method, max_steps, save_every, cfl_params, pid_params,
-                           preconditioner, nk_params, max_rejections_per_step):
+                           preconditioner, nk_params, max_rejections_per_step, error_estimate):
     """
     Compile adaptive_integrate's while loop for one set of static parameters.
 
@@ -1381,8 +1381,21 @@ def _build_adaptive_driver(model, method, max_steps, save_every, cfl_params, pid
                     )
                     return y_result, err, stats_result
 
+                def with_defect(y_step, stats):
+                    # Core's residual has the opposite sign to the defect
+                    # y_n + h * f(Y) - Y. Its computation costs one RHS call.
+                    residual = create_implicit_residual(
+                        model, state.y, state.t + dt_clamped, dt_clamped, method="be"
+                    )
+                    defect = tree_scale(residual(y_step), -1.0)
+                    return y_step, defect, stats._replace(
+                        converged=_error_estimate_converged((stats, y_step))
+                    )
+
                 def cn_with_err():
                     y_cn, stats = cn_step(model, state.y, state.t, dt_clamped, preconditioner, nk_params)
+                    if error_estimate == "defect":
+                        return with_defect(y_cn, stats)
                     # The backward Euler solve is an auxiliary, but the error
                     # estimate is its difference from y_cn: its stats decide
                     # the step just as much as Crank-Nicolson's own.
@@ -1398,6 +1411,8 @@ def _build_adaptive_driver(model, method, max_steps, save_every, cfl_params, pid
                         model, state.y, state.y_prev, state.t, dt_clamped, state.dt_prev,
                         preconditioner, nk_params
                     )
+                    if error_estimate == "defect":
+                        return with_defect(y_bdf2, stats)
                     # Compare with BE for error. As in cn_with_err, the
                     # auxiliary solve's convergence is part of the estimate's
                     # validity, not a detail of how it was computed.
@@ -1430,6 +1445,12 @@ def _build_adaptive_driver(model, method, max_steps, save_every, cfl_params, pid
             # Compute error ratio
             err_ratio = scaled_error_norm(err, y_new, model.grid, pid_params.atol, pid_params.rtol)
             err_ratio = jnp.maximum(err_ratio, 1e-10)  # Avoid division issues
+
+            if error_estimate == "defect" and method in (IntegratorType.CN, IntegratorType.BDF2):
+                # Route an undefined defect through the finite shrink factor
+                # of the ordinary rejection controller.
+                uses_defect = (method == IntegratorType.CN) | (state.step_count > 0)
+                err_ratio = jnp.where(uses_defect & jnp.isnan(err_ratio), jnp.inf, err_ratio)
 
             # Accept/reject decision
             accept = err_ratio <= 1.0
@@ -1603,7 +1624,7 @@ def _build_adaptive_driver(model, method, max_steps, save_every, cfl_params, pid
 
 
 def _adaptive_driver(model, y0, method, max_steps, save_every, cfl_params, pid_params,
-                     preconditioner, nk_params, max_rejections_per_step):
+                     preconditioner, nk_params, max_rejections_per_step, error_estimate):
     """Look up, or build, the compiled adaptive loop for these parameters."""
     key = _driver_key("adaptive_integrate", model, y0, (
         static_cache_key(method),
@@ -1614,10 +1635,11 @@ def _adaptive_driver(model, y0, method, max_steps, save_every, cfl_params, pid_p
         static_cache_key(preconditioner),
         static_cache_key(nk_params),
         static_cache_key(max_rejections_per_step),
+        static_cache_key(error_estimate),
     ))
     return _ADAPTIVE_DRIVERS.get_or_build(key, lambda: _build_adaptive_driver(
         model, method, max_steps, save_every, cfl_params, pid_params, preconditioner,
-        nk_params, max_rejections_per_step
+        nk_params, max_rejections_per_step, error_estimate
     ))
 
 
@@ -1634,7 +1656,9 @@ def adaptive_integrate(
     preconditioner: Preconditioner | None = None,
     nk_params: NKParams | None = None,
     save_every: int = 1,
-    max_rejections_per_step: int = _DEFAULT_MAX_REJECTIONS_PER_STEP
+    max_rejections_per_step: int = _DEFAULT_MAX_REJECTIONS_PER_STEP,
+    *,
+    error_estimate: str = "auxiliary",
 ) -> AdaptiveResult:
     """
     Adaptive time integration using lax.while_loop.
@@ -1670,7 +1694,15 @@ def adaptive_integrate(
             step before the run stops with StatusCode.MAX_ATTEMPTS_REACHED.
             This budget is independent of max_steps, which counts accepted
             steps only and so never bounds a step that is rejected forever.
-
+        error_estimate: How CN and BDF2 steps estimate their error.
+            "auxiliary" (default) compares each step with a second, backward
+            Euler solve. "defect" evaluates the backward Euler residual at
+            the step's solution, which costs one right-hand side instead of
+            a solve. At the same rtol, the error can be larger or smaller
+            with either estimate. Recheck the tolerance when switching.
+            A converged BE solve has zero defect to the solver tolerance.
+            BE and BDF2's CN start-up step therefore keep the auxiliary
+            estimate. The explicit estimates are unaffected.
     Returns:
         AdaptiveResult with final state and histories. status is
         StatusCode.MAX_ATTEMPTS_REACHED if one step used up its rejection
@@ -1692,12 +1724,15 @@ def adaptive_integrate(
     if nk_params is None:
         nk_params = NKParams()
 
+    if not isinstance(error_estimate, str) or error_estimate not in ("auxiliary", "defect"):
+        raise ValueError(f"error_estimate must be 'auxiliary' or 'defect', got {error_estimate!r}")
     _check_mol_method(method, "adaptive_integrate")
     _check_dt0(dt0, "adaptive_integrate")
     _validate_time_resolution(t0, t_end, dt0, "adaptive_integrate")
 
     driver = _adaptive_driver(model, y0, method, max_steps, save_every, cfl_params,
-                             pid_params, preconditioner, nk_params, max_rejections_per_step)
+                             pid_params, preconditioner, nk_params, max_rejections_per_step,
+                             error_estimate)
     return driver(y0, t0, t_end, dt0)
 
 
