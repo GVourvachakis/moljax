@@ -119,3 +119,9 @@ PC-M5 and PC-M7 gave the same FFT JVP count in 6 of 10 matched cells. The other 
 | 64² | 44 | BDF2 | 1e-6 | 448491 | 550043 |
 | 128² | 43 | CN | 1e-4 | 784104 | 784104 |
 | 128² | 43 | BDF2 | 1e-4 | 292557 | 635784 |
+
+### A second solver-limited problem
+
+PC-M8's rescaled periodic Brusselator met all three registered conditions. At rtol 1e-4, FFT's solver failures accounted for 45.6 to 49.4% of attempts. With mean-field and restart 50, all eight runs reached T = 100 and at most 0.21% of their attempts failed at a solve. At rtol 1e-4, FFT used 49.3 to 84.3 times as many JVPs. The largest aligned relative end-state distance was 1.92e-11. A problem with three fields in which the solver limits the step remains open.
+
+[PC-M8 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m8/PC_M8_RESULTS.md)
