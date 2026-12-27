@@ -23,3 +23,11 @@ Old: “The other solves start from y + h·f(y). Their distances are at most 1.5
 New: “The other solves use y + h·f(y) when the start guard accepts it, and y otherwise. The largest recorded distances for those solves were approximately 1.53e-7 on the BDF2 trajectories and 2.94e-11 on the CN trajectories.”
 
 Reason: This states the guard and quotes the two observed maxima in loading_v2.json.
+
+## Amendment G2 §§2–4, paired endpoints
+
+Old: “the same initial state, first step and five realizations” and “the aligned distance between the end states of N0 and N3.”
+
+New: “Use the initial-state realization of `ghost_growth` at 5f6cb5e, including its seed sequence and first step 0.01 for every realization. Compare N3 to N0 within each setting and realization, using the N0 interior endpoint as the reference. If a trajectory does not reach T, its endpoint distance and the decision for the short run are unassessed.”
+
+Reason: Pin the realization generator and the reference direction, and define the missing endpoint case.
