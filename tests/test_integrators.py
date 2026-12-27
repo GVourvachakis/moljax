@@ -2121,11 +2121,11 @@ class TestAdaptiveDefectEstimate:
 
     @pytest.mark.parametrize("method", [IntegratorType.CN, IntegratorType.BDF2])
     def test_defect_keeps_float32_with_x64_enabled(self, method):
-        model = create_gray_scott_model(Grid2D.uniform(4, 4, 0, 1, 0, 1), dtype=jnp.float32)
-        y0 = model.create_initial_state(fill_values={"u": 1.0, "v": 0.1})
+        model, y0 = clock_source_model()
         result = adaptive_integrate(
-            model, y0, 0.0, 0.01, 0.001, method=method,
-            error_estimate="defect", max_steps=50,
+            model, y0, 0.0, 1.0, 0.1, method=method,
+            error_estimate="defect", max_steps=500,
+            nk_params=TestFloat64TimeInFloat32Model.NK_FLOAT32,
         )
         assert int(result.status) == StatusCode.SUCCESS
         assert result.y_final["u"].dtype == result.dt_history.dtype == jnp.float32
