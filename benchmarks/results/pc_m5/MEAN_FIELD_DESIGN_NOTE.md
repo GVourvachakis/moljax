@@ -102,3 +102,20 @@ The relative distances and the interior right-hand-side ∞-norms are given in u
 [PC-M7 results and FFT tolerance scale](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m7/PC_M7_RESULTS.md)
 
 With this preconditioner, use restart 50 for CN. Core's default remains restart 20. Before moving the preconditioner into core, test it on a second problem in which the solver limits the step.
+
+### Cross-host FFT counts
+
+PC-M5 and PC-M7 gave the same FFT JVP count in 6 of 10 matched cells. The other cells give the observed variation across runs on different hosts.
+
+| Grid | Seed | Method | rtol | PC-M5 FFT JVPs | PC-M7 FFT JVPs |
+| --- | --- | --- | --- | --- | --- |
+| 64² | 43 | CN | 1e-4 | 1144377 | 1144377 |
+| 64² | 43 | CN | 1e-6 | 974449 | 974449 |
+| 64² | 43 | BDF2 | 1e-4 | 427200 | 427200 |
+| 64² | 43 | BDF2 | 1e-6 | 515009 | 515009 |
+| 64² | 44 | CN | 1e-4 | 1040145 | 1040145 |
+| 64² | 44 | CN | 1e-6 | 1250808 | 1249429 |
+| 64² | 44 | BDF2 | 1e-4 | 374453 | 429567 |
+| 64² | 44 | BDF2 | 1e-6 | 448491 | 550043 |
+| 128² | 43 | CN | 1e-4 | 784104 | 784104 |
+| 128² | 43 | BDF2 | 1e-4 | 292557 | 635784 |
