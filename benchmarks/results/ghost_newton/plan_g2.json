@@ -1,0 +1,30 @@
+{
+  "ceiling_runner_seconds": 3600,
+  "dt0": 0.01,
+  "horizon": 2,
+  "newton_tol": 1e-08,
+  "price": {
+    "basis": "Maximum PC-E1 1e-4 X1 price, tripled, with 20 seconds per run and 120 for setup",
+    "per_run": 83,
+    "previous_seconds": 21
+  },
+  "realizations": 5,
+  "rtol": "1e-4",
+  "runner_seconds": 2610,
+  "seed": 42,
+  "settings": [
+    {
+      "method": "cn",
+      "restart": 20
+    },
+    {
+      "method": "bdf2",
+      "restart": 20
+    },
+    {
+      "method": "cn",
+      "restart": 50
+    }
+  ],
+  "size": 64
+}
