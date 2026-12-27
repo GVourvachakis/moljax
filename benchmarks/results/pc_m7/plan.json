@@ -1,0 +1,399 @@
+{
+  "ceiling_runner_seconds": 25200,
+  "default_programs": {
+    "base": "c5f180e5118ffa1dc331cfbda30c01bea18cd549",
+    "defect": "e5d74c7dc67438004ebe7273369e99b87c49bf1c",
+    "mean_field": "a825cb87d3fccf3061d19f8d4826f73f2a049845"
+  },
+  "fan_in_and_checks_seconds": 240,
+  "jobs": [
+    {
+      "cases": [
+        {
+          "method": "cn",
+          "price_reference_seconds": 18.739051203999992,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "cn",
+          "price_reference_seconds": 84.36091954800008,
+          "rtol": "1e-6"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 18.12825207200001,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 55.38348732299997,
+          "rtol": "1e-6"
+        }
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "s-schnakenberg-43",
+      "newton_tol": 1e-08,
+      "part": "S",
+      "problem": "schnakenberg",
+      "restart": 50,
+      "runner_seconds": 590,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "cases": [
+        {
+          "method": "cn",
+          "price_reference_seconds": 13.273933557999953,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "cn",
+          "price_reference_seconds": 69.60511066499998,
+          "rtol": "1e-6"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 26.62948703199993,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 66.59708285800002,
+          "rtol": "1e-6"
+        }
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "s-schnakenberg-44",
+      "newton_tol": 1e-08,
+      "part": "S",
+      "problem": "schnakenberg",
+      "restart": 50,
+      "runner_seconds": 589,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "cases": [
+        {
+          "method": "cn",
+          "price_reference_seconds": 18.739051203999992,
+          "rtol": "1e-3"
+        },
+        {
+          "method": "cn",
+          "price_reference_seconds": 18.739051203999992,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 26.62948703199993,
+          "rtol": "1e-3"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 26.62948703199993,
+          "rtol": "1e-4"
+        }
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "s-schnakenberg-53",
+      "newton_tol": 1e-08,
+      "part": "S",
+      "problem": "schnakenberg",
+      "restart": 50,
+      "runner_seconds": 333,
+      "seed": 53,
+      "size": 64
+    },
+    {
+      "cases": [
+        {
+          "method": "cn",
+          "price_reference_seconds": 18.739051203999992,
+          "rtol": "1e-3"
+        },
+        {
+          "method": "cn",
+          "price_reference_seconds": 18.739051203999992,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 26.62948703199993,
+          "rtol": "1e-3"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 26.62948703199993,
+          "rtol": "1e-4"
+        }
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "s-schnakenberg-54",
+      "newton_tol": 1e-08,
+      "part": "S",
+      "problem": "schnakenberg",
+      "restart": 50,
+      "runner_seconds": 333,
+      "seed": 54,
+      "size": 64
+    },
+    {
+      "cases": [
+        {
+          "method": "cn",
+          "price_reference_seconds": 8.373281597999998,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "cn",
+          "price_reference_seconds": 12.115574727999999,
+          "rtol": "1e-6"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 7.157917533000045,
+          "rtol": "1e-4"
+        },
+        {
+          "method": "bdf2",
+          "price_reference_seconds": 20.913343198999996,
+          "rtol": "1e-6"
+        }
+      ],
+      "dt0": 0.1,
+      "horizon": 200,
+      "id": "s-turing-42",
+      "newton_tol": 1e-08,
+      "part": "S",
+      "problem": "turing",
+      "restart": 20,
+      "runner_seconds": 206,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 359.85215769399997,
+        "mean-field": 18.739051203999992
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 2143,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-43-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 609.195069101,
+        "mean-field": 84.36091954800008
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-6",
+      "runner_seconds": 3875,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 140.44303156600003,
+        "mean-field": 18.12825207200001
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 933,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-43-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 184.24657223500003,
+        "mean-field": 55.38348732299997
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-6",
+      "runner_seconds": 1378,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 265.311288375,
+        "mean-field": 13.273933557999953
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 1593,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-44-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 569.176739521,
+        "mean-field": 69.60511066499998
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-6",
+      "runner_seconds": 3574,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 236.117844128,
+        "mean-field": 26.62948703199993
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 1506,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-64-44-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 215.896565743,
+        "mean-field": 66.59708285800002
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-6",
+      "runner_seconds": 1614,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-128-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-07,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 558.060614253,
+        "mean-field": 36.154747729000064
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 3329,
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "t-128-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-07,
+      "part": "T",
+      "price_reference_seconds": {
+        "FFT": 288.210794355,
+        "mean-field": 39.563036728
+      },
+      "repeats": {
+        "FFT": 3,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 1863,
+      "seed": 43,
+      "size": 128
+    }
+  ],
+  "runner_seconds": 24099,
+  "schema": "pc-m7-plan-v1",
+  "source": {
+    "commit": "7e8eaa4e8912d872efec04c3463126ab23bffd60",
+    "method": "PC-M5 A1 instrumented seconds plus the timed runs, warm-up, counted runs and setup allowances",
+    "sha256": "7059c2ea74d1bc27202032596bc2941921fdea2f1f18b98f8648a269a0dbd456"
+  },
+  "trim": false
+}
