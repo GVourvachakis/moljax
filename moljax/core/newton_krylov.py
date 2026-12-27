@@ -71,6 +71,13 @@ class NKParams(NamedTuple):
     the field of values of the preconditioned operator encloses the origin
     (see create_schnakenberg_periodic_fft).
 
+    grow_basis starts GMRES at restart and extends the same Krylov space
+    to max_krylov_iters when the smaller space does not converge. The
+    iteration budget is then exact. There is no change when the budget is
+    at most restart. Growth holds a second, larger basis in memory. Under
+    vmap, JAX evaluates both branches of the growth condition. BiCGSTAB
+    does not use this option.
+
     max_backtrack = 0 means "no line search": the damped step
     x + damping * dx is applied unconditionally every Newton iteration,
     with no candidate ever checked against the Armijo-style decrease test.
@@ -115,6 +122,7 @@ class NKParams(NamedTuple):
     backtrack_factor: float = 0.5
     max_backtrack: int = 8
     min_residual_decrease: float = 1e-4
+    grow_basis: bool = False
 
 
 class NKStats(NamedTuple):
@@ -183,6 +191,12 @@ def _gmres_cycle(matvec, r0, x0, m: int, tol_abs):
     Givens rotations are unitary. For a real dtype, the arithmetic is the
     same as the real algorithm.
     """
+    first = _gmres_initial(r0, m)
+    state = _gmres_segment(matvec, m, tol_abs, m, first)
+    return _gmres_finish(x0, m, state)
+
+
+def _gmres_initial(r0, m):
     beta = jnp.linalg.norm(r0)
     n = r0.shape[0]
     dtype = r0.dtype
@@ -193,11 +207,17 @@ def _gmres_cycle(matvec, r0, x0, m: int, tol_abs):
     # work costs more than the matrix-vector product on a GPU.
     Q0 = jnp.eye(m + 1, dtype=dtype)
     g0 = jnp.zeros((m + 1,), dtype=dtype).at[0].set(beta)
+    return V0, H0, Q0, g0, jnp.array(0, dtype=jnp.int32)
+
+
+def _gmres_segment(matvec, m, tol_abs, limit, initial):
+    """Extend the existing Arnoldi factorisation up to the iteration limit."""
+    dtype = initial[0].dtype
     index = jnp.arange(m + 1)
 
     def cond(state):
         _, _, _, g, k = state
-        return jnp.logical_and(k < m, jnp.abs(g[k]) > tol_abs)
+        return jnp.logical_and(k < limit, jnp.abs(g[k]) > tol_abs)
 
     def body(state):
         V, H, Q, g, k = state
@@ -237,9 +257,12 @@ def _gmres_cycle(matvec, r0, x0, m: int, tol_abs):
         Q = Q.at[k].set(c_bar * row_k + s_ * row_next).at[k + 1].set(-s_ * row_k + c * row_next)
         return V, H.at[:, k].set(h), Q, g, k + 1
 
-    V, H, _, g, k = lax.while_loop(
-        cond, body, (V0, H0, Q0, g0, jnp.array(0, dtype=jnp.int32)))
+    return lax.while_loop(cond, body, initial)
 
+
+def _gmres_finish(x0, m, state):
+    V, H, _, g, k = state
+    dtype = V.dtype
     # Solve the k-by-k triangular system; the unused part is the identity.
     # A breakdown (h_next = 0) on an inconsistent singular system can give a
     # zero diagonal entry, and the back substitution then divided by zero
@@ -256,6 +279,47 @@ def _gmres_cycle(matvec, r0, x0, m: int, tol_abs):
     return x0 + y @ V[:m], k
 
 
+def _gmres_growing_solve(op, rhs, x0, tol_abs, restart, budget):
+    """Continue the short cycle in a larger space only when it needs to grow."""
+    extra = budget - restart
+
+    def cond(state):
+        _, _, res, used = state
+        return (used < budget) & (res > tol_abs)
+
+    def body(state):
+        x, residual, _, used = state
+        remaining = budget - used
+        short = _gmres_segment(
+            op, restart, tol_abs, jnp.minimum(restart, remaining), _gmres_initial(residual, restart)
+        )
+        V, H, Q, g, k = short
+
+        def grow():
+            expanded = (
+                jnp.pad(V, ((0, extra), (0, 0))),
+                jnp.pad(H, ((0, extra), (0, extra))),
+                jnp.eye(budget + 1, dtype=Q.dtype).at[:restart + 1, :restart + 1].set(Q),
+                jnp.pad(g, (0, extra)),
+                k,
+            )
+            full = _gmres_segment(op, budget, tol_abs, remaining, expanded)
+            return _gmres_finish(x, budget, full)
+
+        def finish_short():
+            return _gmres_finish(x, restart, short)
+
+        should_grow = (k == restart) & (jnp.abs(g[k]) > tol_abs) & (k < remaining)
+        x, k = lax.cond(should_grow, grow, finish_short)
+        residual = rhs - op(x)
+        return x, residual, jnp.linalg.norm(residual), used + k
+
+    residual = rhs - op(x0)
+    initial = (x0, residual, jnp.linalg.norm(residual), jnp.array(0, dtype=jnp.int32))
+    x, _, _, used = lax.while_loop(cond, body, initial)
+    return x, used
+
+
 def _gmres_solve(
     matvec: Callable[[jnp.ndarray], jnp.ndarray],
     b: jnp.ndarray,
@@ -263,7 +327,9 @@ def _gmres_solve(
     tol: float,
     max_iters: int,
     restart: int = 20,
-    M: Callable[[jnp.ndarray], jnp.ndarray] | None = None
+    M: Callable[[jnp.ndarray], jnp.ndarray] | None = None,
+    *,
+    grow_basis: bool = False,
 ) -> tuple[jnp.ndarray, jnp.ndarray]:
     """
     Restarted GMRES that stops at the tolerance and counts its iterations.
@@ -292,6 +358,8 @@ def _gmres_solve(
         restart: Requested Krylov subspace size per restart cycle, capped
             by max_iters (NKParams.restart).
         M: Optional left preconditioner
+        grow_basis: Extend the first Krylov space up to max_iters when
+            necessary, with an exact cumulative iteration limit.
 
     Returns:
         Tuple of (solution, iterations). iterations is the number of Krylov
@@ -312,6 +380,8 @@ def _gmres_solve(
         rhs = b
 
     tol_abs = tol * jnp.linalg.norm(rhs)
+    if grow_basis and max_iters > restart_used:
+        return _gmres_growing_solve(op, rhs, x0, tol_abs, restart_used, max_iters)
 
     # The outer loop stops on the true residual norm(rhs - op(x)), not on
     # the estimate |g[k]| of the cycle. In float32 the estimate can be far
@@ -496,7 +566,8 @@ def newton_krylov_solve(
             tol=nk_params.krylov_tol,
             max_iters=nk_params.max_krylov_iters,
             restart=nk_params.restart,
-            M=precond_apply_flat if not isinstance(preconditioner, IdentityPreconditioner) else None
+            M=precond_apply_flat if not isinstance(preconditioner, IdentityPreconditioner) else None,
+            grow_basis=nk_params.grow_basis,
         )
 
         # Line search / damping

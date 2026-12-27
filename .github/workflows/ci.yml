@@ -46,6 +46,22 @@ jobs:
           python -c "import jax, jaxlib, numpy, scipy; print(f'jax {jax.__version__}  jaxlib {jaxlib.__version__}  numpy {numpy.__version__}  scipy {scipy.__version__}')"
           python -c "import jax; print('devices:', jax.devices())"
 
+      - name: Compare growing-basis defaults with the upstream base
+        if: github.ref == 'refs/heads/feature/growing-basis' && matrix.python-version == '3.12'
+        env:
+          JAX_PLATFORMS: cpu
+        run: |
+          set -euo pipefail
+          base=c5f180e5118ffa1dc331cfbda30c01bea18cd549
+          git fetch --no-tags --depth=1 origin "$base"
+          mkdir "$RUNNER_TEMP/growing-base"
+          git archive "$base" moljax | tar -xf - -C "$RUNNER_TEMP/growing-base"
+          cp .github/scripts/growing_basis_defaults.py "$RUNNER_TEMP/growing_basis_defaults.py"
+          PYTHONPATH="$RUNNER_TEMP/growing-base" python "$RUNNER_TEMP/growing_basis_defaults.py" > "$RUNNER_TEMP/base.json"
+          PYTHONPATH="$PWD" python "$RUNNER_TEMP/growing_basis_defaults.py" > "$RUNNER_TEMP/growing.json"
+          cat "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/growing.json"
+          diff -u "$RUNNER_TEMP/base.json" "$RUNNER_TEMP/growing.json"
+
       - name: Run test suite
         env:
           # GitHub runners have no GPU. Pin the backend so a missing CUDA

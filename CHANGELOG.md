@@ -209,6 +209,9 @@ All notable changes to moljax are documented here.
 ## [1.3.0] - 2026-11-17
 
 ### Added
+- **Optional GMRES basis growth.** `NKParams(grow_basis=True)` starts at
+  the restart size and extends that basis as needed up to the exact Krylov
+  iteration budget. Restarted GMRES remains the default.
 
 - **`benchmarks/controller_work_precision.py`** with its results: a
   comparison of the old exponent, the new exponent and the new exponent
@@ -316,6 +319,9 @@ All notable changes to moljax are documented here.
 ## [1.2.1] - 2026-09-20
 
 ### Added
+- **Optional GMRES basis growth.** `NKParams(grow_basis=True)` starts at
+  the restart size and extends that basis as needed up to the exact Krylov
+  iteration budget. Restarted GMRES remains the default.
 
 - **`full_operator_epsilon_zero` returns the full operator's exact
   smallest singular value at the origin from a matvec alone.**
@@ -1513,6 +1519,9 @@ All notable changes to moljax are documented here.
 ## [1.2.0] - 2026-09-06
 
 ### Added
+- **Optional GMRES basis growth.** `NKParams(grow_basis=True)` starts at
+  the restart size and extends that basis as needed up to the exact Krylov
+  iteration budget. Restarted GMRES remains the default.
 
 - **`moljax.conditioning`**: matrix-free conditioning diagnostics, contributed
   by **Georgios Vourvachakis (alias Vakis)** (IACM and IESL, Foundation for
@@ -2058,6 +2067,9 @@ the paper and is unchanged.
   matched neither the paper nor the environment the benchmarks ran in.
 
 ### Added
+- **Optional GMRES basis growth.** `NKParams(grow_basis=True)` starts at
+  the restart size and extends that basis as needed up to the exact Krylov
+  iteration budget. Restarted GMRES remains the default.
 
 - **Node-centred DCT-I transforms**: `dct_I`, `idct_I`, `dct_I_2d`,
   `idct_I_2d`. JAX exposes only the type-2 cosine transform, so these are

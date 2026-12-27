@@ -1055,3 +1055,71 @@ def test_fixed_dt_returns_the_newton_krylov_totals():
                              return_stats=True)
     assert len(out) == 4
     assert int(out[3].newton_iters) == 0 and int(out[3].lin_iters) == 0
+
+
+def test_growing_gmres_short_solve_is_bitwise_equal():
+    rhs = jnp.array([2.0, -4.0, 8.0])
+    args = (lambda x: 2 * x, rhs, jnp.zeros_like(rhs))
+    settings = dict(tol=1e-12, max_iters=6, restart=2)
+    x, used = _gmres_solve(*args, **settings)
+    grown, grown_used = _gmres_solve(*args, **settings, grow_basis=True)
+    np.testing.assert_array_equal(x, grown)
+    assert int(used) == int(grown_used) == 1
+
+
+@pytest.mark.parametrize("complex_system", [False, True])
+def test_growing_gmres_matches_full_cycle(complex_system):
+    rng = np.random.default_rng(42)
+    matrix = 2 * np.eye(8) + rng.standard_normal((8, 8)) / 3
+    rhs = rng.standard_normal(8)
+    if complex_system:
+        matrix = matrix + 0.1j * rng.standard_normal(matrix.shape)
+        rhs = rhs + 0.1j * rng.standard_normal(rhs.shape)
+    matrix, rhs = jnp.asarray(matrix), jnp.asarray(rhs)
+    args = (lambda x: matrix @ x, rhs, jnp.zeros_like(rhs))
+    full, full_used = _gmres_solve(*args, tol=1e-12, max_iters=8, restart=8)
+    grown, used = _gmres_solve(*args, tol=1e-12, max_iters=8, restart=3, grow_basis=True)
+    assert 3 < int(used) == int(full_used) <= 8
+    np.testing.assert_allclose(grown, full, rtol=1e-13, atol=1e-13)
+
+
+@pytest.mark.parametrize("index", [1, 3])
+def test_growing_gmres_happy_breakdown_in_both_segments(index):
+    matrix = jnp.eye(index) + jnp.diag(jnp.ones(index - 1), -1)
+    rhs = jnp.eye(index)[0]
+    x, used = _gmres_solve(lambda v: matrix @ v, rhs, jnp.zeros_like(rhs),
+                           tol=1e-12, max_iters=5, restart=2, grow_basis=True)
+    assert int(used) == index
+    assert np.isfinite(np.asarray(x)).all()
+    np.testing.assert_allclose(matrix @ x, rhs, rtol=0, atol=1e-12)
+
+
+def test_growing_gmres_float32_stops_at_exact_budget():
+    rng = np.random.default_rng(74)
+    matrix = jnp.asarray(np.eye(8) + rng.standard_normal((8, 8)) / 3, dtype=jnp.float32)
+    rhs = jnp.asarray(rng.standard_normal(8), dtype=jnp.float32)
+    x, used = _gmres_solve(lambda v: matrix @ v, rhs, jnp.zeros_like(rhs),
+                           tol=1e-12, max_iters=5, restart=2, grow_basis=True)
+    assert int(used) == 5
+    assert x.dtype == jnp.float32
+    assert np.isfinite(np.asarray(x)).all()
+
+
+def test_growing_gmres_is_inactive_when_restart_covers_budget():
+    rhs = jnp.ones(3)
+    args = (lambda x: x, rhs, jnp.zeros_like(rhs))
+    settings = dict(tol=1e-12, max_iters=2, restart=3)
+    x, used = _gmres_solve(*args, **settings)
+    grown, grown_used = _gmres_solve(*args, **settings, grow_basis=True)
+    np.testing.assert_array_equal(x, grown)
+    assert int(used) == int(grown_used)
+
+
+@pytest.mark.parametrize("index", [1, 3])
+def test_growing_gmres_singular_breakdown_in_both_segments(index):
+    matrix = jnp.diag(jnp.ones(index - 1), -1)
+    rhs = jnp.eye(index)[0]
+    x, used = _gmres_solve(lambda v: matrix @ v, rhs, jnp.zeros_like(rhs),
+                           tol=1e-12, max_iters=3, restart=2, grow_basis=True)
+    assert int(used) == 3
+    assert np.isfinite(np.asarray(x)).all()
