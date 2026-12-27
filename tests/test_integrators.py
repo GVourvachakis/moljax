@@ -2009,8 +2009,7 @@ class TestAdaptiveDefectEstimate:
             ratio = error_ratio(initial + h * matrix @ cn - cn, cn)
             expected_steps.append(next_step(h, ratio, 1.0))
         else:
-            be = np.linalg.solve(identity - h * matrix, initial)
-            previous = error_ratio(cn - be, cn)
+            previous = error_ratio(initial + h * matrix @ cn - cn, cn)
             step = next_step(h, previous, 1.0)
             omega = step / h
             bdf2 = np.linalg.solve(

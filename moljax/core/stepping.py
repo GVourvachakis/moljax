@@ -1431,6 +1431,11 @@ def _build_adaptive_driver(model, method, max_steps, save_every, cfl_params, pid
 
                 # Use BE for: BE method OR BDF2 startup
                 use_be = jnp.logical_or(is_be, bdf2_startup)
+                if error_estimate == "defect":
+                    # BDF2 starts with a Crank-Nicolson step, whose defect is
+                    # not zero. Only BE itself needs the auxiliary solve.
+                    use_be = is_be
+                    is_cn = jnp.logical_or(is_cn, bdf2_startup)
 
                 y_new, err, stats = lax.cond(
                     use_be,
@@ -1449,8 +1454,7 @@ def _build_adaptive_driver(model, method, max_steps, save_every, cfl_params, pid
             if error_estimate == "defect" and method in (IntegratorType.CN, IntegratorType.BDF2):
                 # Route an undefined defect through the finite shrink factor
                 # of the ordinary rejection controller.
-                uses_defect = (method == IntegratorType.CN) | (state.step_count > 0)
-                err_ratio = jnp.where(uses_defect & jnp.isnan(err_ratio), jnp.inf, err_ratio)
+                err_ratio = jnp.where(jnp.isnan(err_ratio), jnp.inf, err_ratio)
 
             # Accept/reject decision
             accept = err_ratio <= 1.0
@@ -1700,9 +1704,10 @@ def adaptive_integrate(
             the step's solution, which costs one right-hand side instead of
             a solve. At the same rtol, the error can be larger or smaller
             with either estimate. Recheck the tolerance when switching.
-            A converged BE solve has zero defect to the solver tolerance.
-            BE and BDF2's CN start-up step therefore keep the auxiliary
-            estimate. The explicit estimates are unaffected.
+            A converged BE step has zero defect to the solver tolerance, so
+            the BE method keeps the auxiliary estimate. The explicit
+            estimates are unaffected.
+
     Returns:
         AdaptiveResult with final state and histories. status is
         StatusCode.MAX_ATTEMPTS_REACHED if one step used up its rejection
