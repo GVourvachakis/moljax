@@ -147,7 +147,7 @@ the 71 failing systems needed 43 to 76 unrestarted iterations, with 61 requiring
 more than 50. PC-M3's budget of 150 split the work into three cycles of 50.
 [PC-P0 attribution](https://github.com/GVourvachakis/moljax/blob/experiment/pc-p0-krylov-flags/benchmarks/results/pc_p0/attribution/attribution.json)
 
-PC-M12 used one FFT cycle of up to 150 iterations. FFT finished all 22 stiff cells at a budget of 150, with at most 0.201% of attempts lost to solver failures.
+PC-M12 used one FFT cycle of up to 150 iterations. FFT finished all 22 stiff cells at a budget of 150. The largest solver-failure rate was 1 in 497 attempts (0.201%).
 The FFT-to-mean-field JVP ratios with mean-field at budget 50 were Schnakenberg 1.41 to 1.80, the two-field Brusselator 1.43 to 2.22, the three-field Brusselator 2.21 to 2.73.
 Using the better of budgets 50 and 150 for mean-field, 22 of 22
 stiff cells met the work condition.
