@@ -139,3 +139,20 @@ PC-M10 met all three registered conditions on the extended periodic Brusselator.
 At seed 43, the callback-free CN run took 1,578 seconds with FFT and a median of 19.37 seconds with mean-field. For BDF2 the corresponding times were 730.8 and 16.98 seconds. These results establish the gain for this three-field, solver-limited problem.
 
 [PC-M10 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m10/PC_M10_RESULTS.md)
+
+## The Krylov budget
+
+The earlier stiff-problem comparisons gave FFT too small a Krylov budget. In PC-P0,
+the 71 failing systems needed 43 to 76 unrestarted iterations, with 61 requiring
+more than 50. PC-M3's budget of 150 split the work into three cycles of 50.
+[PC-P0 attribution](https://github.com/GVourvachakis/moljax/blob/experiment/pc-p0-krylov-flags/benchmarks/results/pc_p0/attribution/attribution.json)
+
+PC-M12 used one FFT cycle of up to 150 iterations. FFT finished all 22 stiff cells at a budget of 150, with at most 0.201% of attempts lost to solver failures.
+The FFT-to-mean-field JVP ratios with mean-field at budget 50 were Schnakenberg 1.41 to 1.80, the two-field Brusselator 1.43 to 2.22, the three-field Brusselator 2.21 to 2.73.
+Using the better of budgets 50 and 150 for mean-field, 22 of 22
+stiff cells met the work condition.
+
+The first timed repeat compiled a new signature because the end-time argument type
+differed from the warm-up. Excluding that repeat leaves too few timed runs for the
+registered timing verdicts. The warm times in the report are descriptive.
+[PC-M12 results](../pc_m12/PC_M12_RESULTS.md)

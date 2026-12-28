@@ -17,3 +17,5 @@
 - Old: "in each cell, the relative maximum-norm distance between the end states of F and M, after one common translation of the three fields, is at most 1e-4 for every field."
 - New: "In each cell, the relative maximum-norm distance between the end states of F and M, after one common translation of the three fields, is at most 1e-4 for every field. Use the first complete callback-free endpoint for a timed arm and the counted endpoint for an untimed arm, with F as the reference."
 - Reason: Specifies the saved states and normalisation used in the comparison.
+
+The later [PC-M12 comparison](../pc_m12/PC_M12_RESULTS.md) gives FFT one cycle of up to 150 iterations. The registered outcome above applies at the original settings.
