@@ -1,0 +1,9 @@
+{
+  "STUDY_COMMIT": "6904cdebe33e2d93539bc0335085278fcbf49211",
+  "PLAN_SHA256": "43333e2c0490dd93864ebecff9192d680c6b6c96c26ac21b6bf86f9ac88aaed4",
+  "default_programs": {
+    "base": "c5f180e5118ffa1dc331cfbda30c01bea18cd549",
+    "growing": "4c901c23a9deacf133580a45734fa2d81856043b",
+    "merged": "6904cdebe33e2d93539bc0335085278fcbf49211"
+  }
+}
