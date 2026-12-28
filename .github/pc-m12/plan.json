@@ -1,0 +1,1435 @@
+{
+  "arms": {
+    "D0": {
+      "budget": 50,
+      "grow_basis": false,
+      "preconditioner": "FFT",
+      "restart": 20
+    },
+    "F150": {
+      "budget": 150,
+      "grow_basis": false,
+      "preconditioner": "FFT",
+      "restart": 150
+    },
+    "F150s": {
+      "budget": 150,
+      "grow_basis": true,
+      "preconditioner": "FFT",
+      "restart": 5
+    },
+    "M150": {
+      "budget": 150,
+      "grow_basis": false,
+      "preconditioner": "mean-field",
+      "restart": 150
+    },
+    "M150s": {
+      "budget": 150,
+      "grow_basis": true,
+      "preconditioner": "mean-field",
+      "restart": 5
+    },
+    "M50": {
+      "budget": 50,
+      "grow_basis": false,
+      "preconditioner": "mean-field",
+      "restart": 50
+    }
+  },
+  "ceiling_runner_seconds": 43200,
+  "jobs": [
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 142.32605327999954,
+        "F150s": 71.16302663999977,
+        "M150": 106.74453995999966,
+        "M150s": 53.37226997999983,
+        "M50": 35.581513319999885
+      },
+      "horizon": 100,
+      "id": "a-128-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-07,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 35.581513319999885,
+        "row": "t-128-43-bdf2-1e-4",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 1484,
+          "attempts": 2482,
+          "complete": true,
+          "error_rejections": 7,
+          "final_time": 100.0,
+          "jvps": 635784,
+          "krylov": 608470,
+          "newton": 13657,
+          "rejected": 998,
+          "rhs": 40123,
+          "solver_failures": 991,
+          "status": 0
+        },
+        "median_seconds": 658.284157997,
+        "range_seconds": [
+          655.647091933,
+          666.4008630009998
+        ],
+        "row": "t-128-43-bdf2-1e-4",
+        "study": "PC-M7"
+      },
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 2065,
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 123.19995282799938,
+        "F150s": 61.59997641399969,
+        "M150": 92.39996462099954,
+        "M150s": 46.19998231049977,
+        "M50": 30.799988206999846
+      },
+      "horizon": 100,
+      "id": "a-128-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-07,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 30.799988206999846,
+        "row": "t-128-43-cn-1e-4",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 1118,
+          "attempts": 1719,
+          "complete": true,
+          "error_rejections": 5,
+          "final_time": 100.0,
+          "jvps": 784104,
+          "krylov": 751258,
+          "newton": 16423,
+          "rejected": 601,
+          "rhs": 48437,
+          "solver_failures": 596,
+          "status": 0
+        },
+        "median_seconds": 694.5357320530002,
+        "range_seconds": [
+          693.3909659440001,
+          696.2845469649997
+        ],
+        "row": "t-128-43-cn-1e-4",
+        "study": "PC-M7"
+      },
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 1831,
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 81.3690228843513,
+        "F150s": 40.68451144217565,
+        "M150": 61.02676716326347,
+        "M150s": 30.513383581631736,
+        "M50": 20.342255721087824
+      },
+      "horizon": 100,
+      "id": "c-64-44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "price_reference": {
+        "mean_field_seconds": 20.342255721087824,
+        "row": "43-cn-1e-4",
+        "study": "PC-M10"
+      },
+      "problem": "three-field-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 5785,
+          "attempts": 11460,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 5799014,
+          "krylov": 5573430,
+          "newton": 112792,
+          "rejected": 5675,
+          "rhs": 327906,
+          "solver_failures": 5671,
+          "status": 0
+        },
+        "median_seconds": null,
+        "range_seconds": null,
+        "row": "44-cn-1e-4",
+        "study": "PC-M10"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 961,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 77.47872348400051,
+        "F150s": 38.739361742000256,
+        "M150": 58.10904261300038,
+        "M150s": 29.05452130650019,
+        "M50": 19.369680871000128
+      },
+      "horizon": 100,
+      "id": "c-64-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "price_reference": {
+        "mean_field_seconds": 19.369680871000128,
+        "row": "43-cn-1e-4",
+        "study": "PC-M10"
+      },
+      "problem": "three-field-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 3413,
+          "attempts": 6581,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 4169369,
+          "krylov": 4006797,
+          "newton": 81286,
+          "rejected": 3168,
+          "rhs": 216060,
+          "solver_failures": 3164,
+          "status": 0
+        },
+        "median_seconds": 1577.9132797939997,
+        "range_seconds": [
+          1577.9132797939997,
+          1577.9132797939997
+        ],
+        "row": "43-cn-1e-4",
+        "study": "PC-M10"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 924,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 67.93159333600124,
+        "F150s": 33.96579666800062,
+        "M150": 50.94869500200093,
+        "M150s": 25.474347501000466,
+        "M50": 16.98289833400031
+      },
+      "horizon": 100,
+      "id": "c-64-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "price_reference": {
+        "mean_field_seconds": 16.98289833400031,
+        "row": "43-bdf2-1e-4",
+        "study": "PC-M10"
+      },
+      "problem": "three-field-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 2626,
+          "attempts": 4940,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 2073914,
+          "krylov": 1988224,
+          "newton": 42845,
+          "rejected": 2314,
+          "rhs": 116924,
+          "solver_failures": 2310,
+          "status": 0
+        },
+        "median_seconds": 730.8352939089998,
+        "range_seconds": [
+          730.8352939089998,
+          730.8352939089998
+        ],
+        "row": "43-bdf2-1e-4",
+        "study": "PC-M10"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 835,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 56.17947286616853,
+        "F150s": 28.089736433084266,
+        "M150": 42.1346046496264,
+        "M150s": 21.0673023248132,
+        "M50": 14.044868216542133
+      },
+      "horizon": 100,
+      "id": "c-64-44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "price_reference": {
+        "mean_field_seconds": 14.044868216542133,
+        "row": "43-bdf2-1e-4",
+        "study": "PC-M10"
+      },
+      "problem": "three-field-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 7172,
+          "attempts": 14338,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 4227542,
+          "krylov": 4062448,
+          "newton": 82547,
+          "rejected": 7166,
+          "rhs": 253505,
+          "solver_failures": 7162,
+          "status": 0
+        },
+        "median_seconds": null,
+        "range_seconds": null,
+        "row": "44-bdf2-1e-4",
+        "study": "PC-M10"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 725,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 251.90305634400102,
+        "F150s": 125.95152817200051,
+        "M150": 188.92729225800076,
+        "M150s": 94.46364612900038,
+        "M50": 62.975764086000254
+      },
+      "horizon": 100,
+      "id": "a-64-43-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 62.975764086000254,
+        "row": "t-64-43-cn-1e-6",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 6080,
+          "attempts": 6786,
+          "complete": true,
+          "error_rejections": 5,
+          "final_time": 100.0,
+          "jvps": 974449,
+          "krylov": 916011,
+          "newton": 29219,
+          "rejected": 706,
+          "rhs": 98686,
+          "solver_failures": 701,
+          "status": 0
+        },
+        "median_seconds": 578.5841576749999,
+        "range_seconds": [
+          575.855934578,
+          578.9123714130001
+        ],
+        "row": "t-64-43-cn-1e-6",
+        "study": "PC-M7"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 2554,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 220.57142877600015,
+        "F150s": 110.28571438800007,
+        "M150": 165.4285715820001,
+        "M150s": 82.71428579100005,
+        "M50": 55.14285719400004
+      },
+      "horizon": 100,
+      "id": "a-64-44-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 55.14285719400004,
+        "row": "t-64-44-bdf2-1e-6",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 5869,
+          "attempts": 6578,
+          "complete": true,
+          "error_rejections": 5,
+          "final_time": 100.0,
+          "jvps": 550043,
+          "krylov": 508703,
+          "newton": 20670,
+          "rejected": 709,
+          "rhs": 65058,
+          "solver_failures": 704,
+          "status": 0
+        },
+        "median_seconds": 329.85313479699994,
+        "range_seconds": [
+          326.2940262940001,
+          330.44834330899994
+        ],
+        "row": "t-64-44-bdf2-1e-6",
+        "study": "PC-M7"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 2261,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 169.26443606632168,
+        "F150s": 84.63221803316084,
+        "M150": 126.94832704974127,
+        "M150s": 63.47416352487063,
+        "M50": 42.31610901658042
+      },
+      "horizon": 100,
+      "id": "b-64-44-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 42.31610901658042,
+        "row": "43-bdf2-1e-6",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 8537,
+          "attempts": 11518,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 1948871,
+          "krylov": 1853069,
+          "newton": 47901,
+          "rejected": 2981,
+          "rhs": 148943,
+          "solver_failures": 2977,
+          "status": 0
+        },
+        "median_seconds": null,
+        "range_seconds": null,
+        "row": "44-bdf2-1e-6",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 1782,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 104.358566152001,
+        "F150s": 52.1792830760005,
+        "M150": 78.26892461400075,
+        "M150s": 39.134462307000376,
+        "M50": 26.08964153800025
+      },
+      "horizon": 100,
+      "id": "a-64-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 26.08964153800025,
+        "row": "t-64-43-cn-1e-4",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 1314,
+          "attempts": 2145,
+          "complete": true,
+          "error_rejections": 6,
+          "final_time": 100.0,
+          "jvps": 1144377,
+          "krylov": 1097601,
+          "newton": 23388,
+          "rejected": 831,
+          "rhs": 61932,
+          "solver_failures": 825,
+          "status": 0
+        },
+        "median_seconds": 767.9687875649997,
+        "range_seconds": [
+          765.1332819419997,
+          770.8070702189998
+        ],
+        "row": "t-64-43-cn-1e-4",
+        "study": "PC-M7"
+      },
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 1476,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 132.9706975213035,
+        "F150s": 66.48534876065175,
+        "M150": 99.72802314097763,
+        "M150s": 49.86401157048881,
+        "M50": 33.24267438032587
+      },
+      "horizon": 100,
+      "id": "b-64-44-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 33.24267438032587,
+        "row": "43-cn-1e-6",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 7598,
+          "attempts": 9539,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 2186611,
+          "krylov": 2081623,
+          "newton": 52494,
+          "rejected": 1941,
+          "rhs": 171325,
+          "solver_failures": 1937,
+          "status": 0
+        },
+        "median_seconds": null,
+        "range_seconds": null,
+        "row": "44-cn-1e-6",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 1443,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 132.7873288439987,
+        "F150s": 66.39366442199935,
+        "M150": 99.59049663299902,
+        "M150s": 49.79524831649951,
+        "M50": 33.19683221099967
+      },
+      "horizon": 100,
+      "id": "b-64-43-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 33.19683221099967,
+        "row": "43-bdf2-1e-6",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 7516,
+          "attempts": 11394,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 2282019,
+          "krylov": 2179125,
+          "newton": 51447,
+          "rejected": 3878,
+          "rhs": 161875,
+          "solver_failures": 3874,
+          "status": 0
+        },
+        "median_seconds": 879.3257535850003,
+        "range_seconds": [
+          879.3257535850003,
+          879.3257535850003
+        ],
+        "row": "43-bdf2-1e-6",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 1441,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 88.56692164800006,
+        "F150s": 44.28346082400003,
+        "M150": 66.42519123600005,
+        "M150s": 33.21259561800002,
+        "M50": 22.141730412000015
+      },
+      "horizon": 100,
+      "id": "a-64-44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 22.141730412000015,
+        "row": "t-64-44-cn-1e-4",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 1337,
+          "attempts": 2212,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 1040145,
+          "krylov": 997323,
+          "newton": 21411,
+          "rejected": 875,
+          "rhs": 60719,
+          "solver_failures": 871,
+          "status": 0
+        },
+        "median_seconds": 622.012556051,
+        "range_seconds": [
+          621.8438595500002,
+          623.2960635059999
+        ],
+        "row": "t-64-44-cn-1e-4",
+        "study": "PC-M7"
+      },
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 1283,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 113.33327476000069,
+        "F150s": 56.666637380000346,
+        "M150": 84.99995607000052,
+        "M150s": 42.49997803500026,
+        "M50": 28.333318690000173
+      },
+      "horizon": 100,
+      "id": "a-64-44-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 28.333318690000173,
+        "row": "t-64-44-cn-1e-6",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 6115,
+          "attempts": 7115,
+          "complete": true,
+          "error_rejections": 5,
+          "final_time": 100.0,
+          "jvps": 1249429,
+          "krylov": 1182199,
+          "newton": 33615,
+          "rejected": 1000,
+          "rhs": 110587,
+          "solver_failures": 995,
+          "status": 0
+        },
+        "median_seconds": 374.89710232799996,
+        "range_seconds": [
+          374.61333007300004,
+          375.18291252099993
+        ],
+        "row": "t-64-44-cn-1e-6",
+        "study": "PC-M7"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 1259,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 108.72150239200164,
+        "F150s": 54.36075119600082,
+        "M150": 81.54112679400123,
+        "M150s": 40.770563397000615,
+        "M50": 27.18037559800041
+      },
+      "horizon": 100,
+      "id": "b-64-43-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 27.18037559800041,
+        "row": "43-cn-1e-6",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 6787,
+          "attempts": 9887,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 3134583,
+          "krylov": 2999219,
+          "newton": 67682,
+          "rejected": 3100,
+          "rhs": 210640,
+          "solver_failures": 3096,
+          "status": 0
+        },
+        "median_seconds": 925.1692466549998,
+        "range_seconds": [
+          925.1692466549998,
+          925.1692466549998
+        ],
+        "row": "43-cn-1e-6",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 1216,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 108.0672827440003,
+        "F150s": 54.03364137200015,
+        "M150": 81.05046205800022,
+        "M150s": 40.52523102900011,
+        "M50": 27.016820686000074
+      },
+      "horizon": 100,
+      "id": "a-64-43-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 27.016820686000074,
+        "row": "t-64-43-bdf2-1e-6",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 6008,
+          "attempts": 6615,
+          "complete": true,
+          "error_rejections": 5,
+          "final_time": 100.0,
+          "jvps": 515009,
+          "krylov": 474161,
+          "newton": 20424,
+          "rejected": 607,
+          "rhs": 64140,
+          "solver_failures": 602,
+          "status": 0
+        },
+        "median_seconds": 130.397004938,
+        "range_seconds": [
+          129.11798277100002,
+          137.640518611
+        ],
+        "row": "t-64-43-bdf2-1e-6",
+        "study": "PC-M7"
+      },
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 1210,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 87.71408962697586,
+        "F150s": 43.85704481348793,
+        "M150": 65.7855672202319,
+        "M150s": 32.89278361011595,
+        "M50": 21.928522406743966
+      },
+      "horizon": 100,
+      "id": "b-64-44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 21.928522406743966,
+        "row": "43-bdf2-1e-4",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 3246,
+          "attempts": 6130,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 1856548,
+          "krylov": 1782106,
+          "newton": 37221,
+          "rejected": 2884,
+          "rhs": 110745,
+          "solver_failures": 2880,
+          "status": 0
+        },
+        "median_seconds": null,
+        "range_seconds": null,
+        "row": "44-bdf2-1e-4",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 1020,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 52.609800484000516,
+        "F150s": 26.304900242000258,
+        "M150": 39.45735036300039,
+        "M150s": 19.728675181500194,
+        "M50": 13.152450121000129
+      },
+      "horizon": 100,
+      "id": "a-64-44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 13.152450121000129,
+        "row": "t-64-44-bdf2-1e-4",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 1128,
+          "attempts": 1755,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 429567,
+          "krylov": 410217,
+          "newton": 9675,
+          "rejected": 627,
+          "rhs": 28249,
+          "solver_failures": 623,
+          "status": 0
+        },
+        "median_seconds": 177.35698111399995,
+        "range_seconds": [
+          177.00864098199986,
+          177.79134363699995
+        ],
+        "row": "t-64-44-bdf2-1e-4",
+        "study": "PC-M7"
+      },
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 843,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 68.10943948400018,
+        "F150s": 34.05471974200009,
+        "M150": 51.08207961300013,
+        "M150s": 25.541039806500066,
+        "M50": 17.027359871000044
+      },
+      "horizon": 100,
+      "id": "b-64-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 17.027359871000044,
+        "row": "43-bdf2-1e-4",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 4059,
+          "attempts": 8014,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 2278444,
+          "krylov": 2188814,
+          "newton": 44815,
+          "rejected": 3955,
+          "rhs": 138931,
+          "solver_failures": 3951,
+          "status": 0
+        },
+        "median_seconds": 1381.4625061769998,
+        "range_seconds": [
+          1381.4625061769998,
+          1381.4625061769998
+        ],
+        "row": "43-bdf2-1e-4",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 837,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 62.69963465438562,
+        "F150s": 31.34981732719281,
+        "M150": 47.024725990789214,
+        "M150s": 23.512362995394607,
+        "M50": 15.674908663596405
+      },
+      "horizon": 100,
+      "id": "b-64-44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 15.674908663596405,
+        "row": "43-cn-1e-4",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 2584,
+          "attempts": 4758,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 2300800,
+          "krylov": 2209240,
+          "newton": 45780,
+          "rejected": 2174,
+          "rhs": 134915,
+          "solver_failures": 2170,
+          "status": 0
+        },
+        "median_seconds": null,
+        "range_seconds": null,
+        "row": "44-cn-1e-4",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 786,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 41.303164415999845,
+        "F150s": 20.651582207999923,
+        "M150": 30.977373311999884,
+        "M150s": 15.488686655999942,
+        "M50": 10.325791103999961
+      },
+      "horizon": 100,
+      "id": "a-64-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "price_reference": {
+        "mean_field_seconds": 10.325791103999961,
+        "row": "t-64-43-bdf2-1e-4",
+        "study": "PC-M7"
+      },
+      "problem": "schnakenberg",
+      "published_F50": {
+        "counted": {
+          "accepted": 1152,
+          "attempts": 1779,
+          "complete": true,
+          "error_rejections": 6,
+          "final_time": 100.0,
+          "jvps": 427200,
+          "krylov": 407998,
+          "newton": 9601,
+          "rejected": 627,
+          "rhs": 27923,
+          "solver_failures": 621,
+          "status": 0
+        },
+        "median_seconds": 128.5408420509999,
+        "range_seconds": [
+          128.44642954800003,
+          128.632097261
+        ],
+        "row": "t-64-43-bdf2-1e-4",
+        "study": "PC-M7"
+      },
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 705,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "estimated_arm_seconds": {
+        "F150": 52.345400719998,
+        "F150s": 26.172700359999,
+        "M150": 39.2590505399985,
+        "M150s": 19.62952526999925,
+        "M50": 13.0863501799995
+      },
+      "horizon": 100,
+      "id": "b-64-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "price_reference": {
+        "mean_field_seconds": 13.0863501799995,
+        "row": "43-cn-1e-4",
+        "study": "PC-M8"
+      },
+      "problem": "rescaled-brusselator",
+      "published_F50": {
+        "counted": {
+          "accepted": 3178,
+          "attempts": 6187,
+          "complete": true,
+          "error_rejections": 4,
+          "final_time": 100.0,
+          "jvps": 3171776,
+          "krylov": 3047760,
+          "newton": 62008,
+          "rejected": 3009,
+          "rhs": 178842,
+          "solver_failures": 3005,
+          "status": 0
+        },
+        "median_seconds": 1163.5955425030002,
+        "range_seconds": [
+          1163.5955425030002,
+          1163.5955425030002
+        ],
+        "row": "43-cn-1e-4",
+        "study": "PC-M8"
+      },
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 690,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "estimated_arm_seconds": {
+        "D0": 38.585840810000036,
+        "F150s": 44.37371693150004,
+        "M150s": 57.878761215000054
+      },
+      "horizon": 50,
+      "id": "d-hopf-42-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "price_reference": {
+        "d0_seconds": 38.585840810000036,
+        "row": "hopf-42-bdf2",
+        "study": "PC-M9"
+      },
+      "problem": "hopf",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 578,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "estimated_arm_seconds": {
+        "D0": 23.669330102000004,
+        "F150s": 27.2197296173,
+        "M150s": 35.503995153000005
+      },
+      "horizon": 50,
+      "id": "d-hopf-42-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "price_reference": {
+        "d0_seconds": 23.669330102000004,
+        "row": "hopf-42-cn",
+        "study": "PC-M9"
+      },
+      "problem": "hopf",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 401,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "estimated_arm_seconds": {
+        "D0": 5.535671474999987,
+        "F150s": 6.366022196249984,
+        "M150s": 8.30350721249998
+      },
+      "horizon": 200,
+      "id": "d-turing-42-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "price_reference": {
+        "d0_seconds": 5.535671474999987,
+        "row": "turing-42-cn",
+        "study": "PC-M9"
+      },
+      "problem": "turing",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 186,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "estimated_arm_seconds": {
+        "D0": 4.074169405000021,
+        "F150s": 4.685294815750023,
+        "M150s": 6.111254107500031
+      },
+      "horizon": 200,
+      "id": "d-turing-42-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "price_reference": {
+        "d0_seconds": 4.074169405000021,
+        "row": "turing-42-bdf2",
+        "study": "PC-M9"
+      },
+      "problem": "turing",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 169,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.05,
+      "estimated_arm_seconds": {
+        "D0": 0.1987664670000413,
+        "F150s": 0.2285814370500475,
+        "M150s": 0.29814970050006195
+      },
+      "horizon": 1,
+      "id": "d-gray-scott-42-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "price_reference": {
+        "d0_seconds": 0.1987664670000413,
+        "row": "gray-scott-42-bdf2",
+        "study": "PC-M9"
+      },
+      "problem": "gray-scott",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 123,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.05,
+      "estimated_arm_seconds": {
+        "D0": 0.18012502600004154,
+        "F150s": 0.20714377990004776,
+        "M150s": 0.2701875390000623
+      },
+      "horizon": 1,
+      "id": "d-gray-scott-42-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "price_reference": {
+        "d0_seconds": 0.18012502600004154,
+        "row": "gray-scott-42-cn",
+        "study": "PC-M9"
+      },
+      "problem": "gray-scott",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 123,
+      "seed": 42,
+      "size": 64
+    }
+  ],
+  "overhead_runner_seconds": 600,
+  "runner_seconds": 30327,
+  "schema": "pc-m12-plan/v1",
+  "trim": []
+}
