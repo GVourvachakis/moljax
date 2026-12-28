@@ -1,0 +1,72 @@
+{
+  "ceiling_runner_seconds": 21600,
+  "jobs": [
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "pc_m8_actual_seconds": 3931.0,
+      "repeats": {
+        "FFT": 1,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 5897,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "pc_m8_actual_seconds": 4462.0,
+      "repeats": {
+        "FFT": 1,
+        "mean-field": 3
+      },
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 6693,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "pc_m8_actual_seconds": 2077.0,
+      "repeats": null,
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 3116,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "pc_m8_actual_seconds": 748.0,
+      "repeats": null,
+      "restart": 50,
+      "rtol": "1e-4",
+      "runner_seconds": 1122,
+      "seed": 44,
+      "size": 64
+    }
+  ],
+  "pricing": "1.5 times the corresponding PC-M8 coarse runner time, plus 240 seconds for workflow overhead",
+  "runner_seconds": 17068,
+  "source_run": 52178292737,
+  "source_sha256": "e14862907af86b5e91b982098514d8f7c6e36bdb59a80b40931d7d544a607853",
+  "trims": []
+}

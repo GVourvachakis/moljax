@@ -1,0 +1,496 @@
+{
+  "cells": [
+    {
+      "arms": {
+        "FFT": {
+          "counted": {
+            "accepted": 3413,
+            "attempts": 6581,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 4169369,
+            "krylov": 4006797,
+            "newton": 81286,
+            "rejected": 3168,
+            "rhs": 216060,
+            "solver_failures": 3164,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 7.694752071074618e-06,
+            "v": 1.5722935131634586e-06,
+            "w": 3.774571723624831e-06
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 1577.9132797939997,
+          "range_seconds": [
+            1577.9132797939997,
+            1577.9132797939997
+          ],
+          "trials": [
+            {
+              "accepted": 3413,
+              "attempts": 6581,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 3168,
+              "seconds": 1577.9132797939997,
+              "status": 0
+            }
+          ]
+        },
+        "mean-field": {
+          "counted": {
+            "accepted": 572,
+            "attempts": 577,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 50427,
+            "krylov": 45469,
+            "newton": 2479,
+            "rejected": 5,
+            "rhs": 7857,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 7.690602728871454e-06,
+            "v": 1.3665694496012293e-06,
+            "w": 3.777482220357342e-06
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 19.369680871000128,
+          "range_seconds": [
+            19.340478266999526,
+            19.385879204999583
+          ],
+          "trials": [
+            {
+              "accepted": 572,
+              "attempts": 577,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 19.369680871000128,
+              "status": 0
+            },
+            {
+              "accepted": 572,
+              "attempts": 577,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 19.340478266999526,
+              "status": 0
+            },
+            {
+              "accepted": 572,
+              "attempts": 577,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 19.385879204999583,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "conditions": [
+        true,
+        true,
+        true
+      ],
+      "end_distance": {
+        "aligned": {
+          "u": 8.359551222360224e-11,
+          "v": 1.5755476052770412e-11,
+          "w": 9.887599756026411e-12
+        },
+        "raw": {
+          "u": 7.903211442921631e-07,
+          "v": 3.4000208971222504e-07,
+          "w": 5.574255419740243e-07
+        },
+        "shift": [
+          3.0623079112501728e-06,
+          2.8704395091949664e-06
+        ]
+      },
+      "fft_failure_fraction": 0.4807779972648534,
+      "job": {
+        "dt0": 0.01,
+        "horizon": 100,
+        "id": "43-cn-1e-4",
+        "method": "cn",
+        "newton_tol": 1e-08,
+        "pc_m8_actual_seconds": 3931.0,
+        "repeats": {
+          "FFT": 1,
+          "mean-field": 3
+        },
+        "restart": 50,
+        "rtol": "1e-4",
+        "runner_seconds": 5897,
+        "seed": 43,
+        "size": 64
+      },
+      "jvp_gain": 82.68128185297559,
+      "mean_field_failure_fraction": 0.0017331022530329288,
+      "plan_sha256": "e7f1657abb902ee502914688dcc44d929bcd614958448c3a3bca294079fb68cc",
+      "study_commit": "4835340d65d515845424fa391f75cd9685b57b7b",
+      "versions": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      }
+    },
+    {
+      "arms": {
+        "FFT": {
+          "counted": {
+            "accepted": 2626,
+            "attempts": 4940,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 2073914,
+            "krylov": 1988224,
+            "newton": 42845,
+            "rejected": 2314,
+            "rhs": 116924,
+            "solver_failures": 2310,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 8.091848030744586e-06,
+            "v": 1.4447932699113153e-06,
+            "w": 4.014068736069021e-06
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 730.8352939089998,
+          "range_seconds": [
+            730.8352939089998,
+            730.8352939089998
+          ],
+          "trials": [
+            {
+              "accepted": 2626,
+              "attempts": 4940,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 2314,
+              "seconds": 730.8352939089998,
+              "status": 0
+            }
+          ]
+        },
+        "mean-field": {
+          "counted": {
+            "accepted": 577,
+            "attempts": 582,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 45110,
+            "krylov": 40242,
+            "newton": 2434,
+            "rejected": 5,
+            "rhs": 6640,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 8.091406471066875e-06,
+            "v": 1.4444676708080806e-06,
+            "w": 4.01374643388408e-06
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 16.98289833400031,
+          "range_seconds": [
+            16.66328590100011,
+            17.19387031699989
+          ],
+          "trials": [
+            {
+              "accepted": 577,
+              "attempts": 582,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 16.66328590100011,
+              "status": 0
+            },
+            {
+              "accepted": 577,
+              "attempts": 582,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 17.19387031699989,
+              "status": 0
+            },
+            {
+              "accepted": 577,
+              "attempts": 582,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 16.98289833400031,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "conditions": [
+        true,
+        true,
+        true
+      ],
+      "end_distance": {
+        "aligned": {
+          "u": 5.32995898178616e-10,
+          "v": 8.946256849503577e-11,
+          "w": 4.175043543449648e-11
+        },
+        "raw": {
+          "u": 4.6556591790793505e-06,
+          "v": 2.002587964826383e-06,
+          "w": 3.2831394108526835e-06
+        },
+        "shift": [
+          1.8268138653354526e-05,
+          1.6672057043365385e-05
+        ]
+      },
+      "fft_failure_fraction": 0.4676113360323887,
+      "job": {
+        "dt0": 0.01,
+        "horizon": 100,
+        "id": "43-bdf2-1e-4",
+        "method": "bdf2",
+        "newton_tol": 1e-08,
+        "pc_m8_actual_seconds": 4462.0,
+        "repeats": {
+          "FFT": 1,
+          "mean-field": 3
+        },
+        "restart": 50,
+        "rtol": "1e-4",
+        "runner_seconds": 6693,
+        "seed": 43,
+        "size": 64
+      },
+      "jvp_gain": 45.97459543338506,
+      "mean_field_failure_fraction": 0.001718213058419244,
+      "plan_sha256": "e7f1657abb902ee502914688dcc44d929bcd614958448c3a3bca294079fb68cc",
+      "study_commit": "4835340d65d515845424fa391f75cd9685b57b7b",
+      "versions": {
+        "jax": "0.11.2",
+        "jaxlib": "0.11.2",
+        "numpy": "2.5.4",
+        "scipy": "1.18.1"
+      }
+    },
+    {
+      "arms": {
+        "FFT": {
+          "counted": {
+            "accepted": 5785,
+            "attempts": 11460,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 5799014,
+            "krylov": 5573430,
+            "newton": 112792,
+            "rejected": 5675,
+            "rhs": 327906,
+            "solver_failures": 5671,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 4.059224920638371e-07,
+            "v": 7.362210908468114e-06,
+            "w": 4.7685944082331844e-08
+          }
+        },
+        "mean-field": {
+          "counted": {
+            "accepted": 628,
+            "attempts": 634,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 52959,
+            "krylov": 47605,
+            "newton": 2677,
+            "rejected": 6,
+            "rhs": 8544,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 0.00022809954509739327,
+            "v": 0.00013393293522767635,
+            "w": 3.898897975318505e-05
+          }
+        }
+      },
+      "conditions": [
+        true,
+        true,
+        true
+      ],
+      "end_distance": {
+        "aligned": {
+          "u": 7.294110175123948e-09,
+          "v": 4.287706774448599e-09,
+          "w": 1.9523787954744575e-09
+        },
+        "raw": {
+          "u": 7.628255390313694e-09,
+          "v": 4.569382649802712e-09,
+          "w": 2.100680634887057e-09
+        },
+        "shift": [
+          5.973681993509672e-09,
+          4.186226476576849e-09
+        ]
+      },
+      "fft_failure_fraction": 0.49485165794066316,
+      "job": {
+        "dt0": 0.01,
+        "horizon": 100,
+        "id": "44-cn-1e-4",
+        "method": "cn",
+        "newton_tol": 1e-08,
+        "pc_m8_actual_seconds": 2077.0,
+        "repeats": null,
+        "restart": 50,
+        "rtol": "1e-4",
+        "runner_seconds": 3116,
+        "seed": 44,
+        "size": 64
+      },
+      "jvp_gain": 109.50006608886119,
+      "mean_field_failure_fraction": 0.0015772870662460567,
+      "plan_sha256": "e7f1657abb902ee502914688dcc44d929bcd614958448c3a3bca294079fb68cc",
+      "study_commit": "4835340d65d515845424fa391f75cd9685b57b7b"
+    },
+    {
+      "arms": {
+        "FFT": {
+          "counted": {
+            "accepted": 7172,
+            "attempts": 14338,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 4227542,
+            "krylov": 4062448,
+            "newton": 82547,
+            "rejected": 7166,
+            "rhs": 253505,
+            "solver_failures": 7162,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 1.664966475800611e-08,
+            "v": 3.696732164826244e-08,
+            "w": 1.139937921834644e-08
+          }
+        },
+        "mean-field": {
+          "counted": {
+            "accepted": 633,
+            "attempts": 640,
+            "complete": true,
+            "error_rejections": 6,
+            "final_time": 100.0,
+            "jvps": 37306,
+            "krylov": 32426,
+            "newton": 2440,
+            "rejected": 7,
+            "rhs": 6832,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "endpoint_rhs_inf": {
+            "u": 4.888534022029489e-11,
+            "v": 1.0095391189679503e-10,
+            "w": 2.8705926524708048e-11
+          }
+        }
+      },
+      "conditions": [
+        true,
+        true,
+        true
+      ],
+      "end_distance": {
+        "aligned": {
+          "u": 6.036247080786071e-12,
+          "v": 3.4005391658738596e-12,
+          "w": 6.175842889568562e-12
+        },
+        "raw": {
+          "u": 1.095545281522495e-09,
+          "v": 4.900141318145775e-10,
+          "w": 8.125015005457401e-10
+        },
+        "shift": [
+          6.315950429325312e-09,
+          -7.135056989682198e-10
+        ]
+      },
+      "fft_failure_fraction": 0.49951178686009207,
+      "job": {
+        "dt0": 0.01,
+        "horizon": 100,
+        "id": "44-bdf2-1e-4",
+        "method": "bdf2",
+        "newton_tol": 1e-08,
+        "pc_m8_actual_seconds": 748.0,
+        "repeats": null,
+        "restart": 50,
+        "rtol": "1e-4",
+        "runner_seconds": 1122,
+        "seed": 44,
+        "size": 64
+      },
+      "jvp_gain": 113.32069908325738,
+      "mean_field_failure_fraction": 0.0015625,
+      "plan_sha256": "e7f1657abb902ee502914688dcc44d929bcd614958448c3a3bca294079fb68cc",
+      "study_commit": "4835340d65d515845424fa391f75cd9685b57b7b"
+    }
+  ],
+  "conditions": [
+    true,
+    true,
+    true
+  ],
+  "linear_modes": {
+    "fastest_eigenvalue": [
+      209.64774850712547,
+      0.0
+    ],
+    "fastest_squared_index": 5,
+    "growing_squared_indices": [
+      2,
+      4,
+      5,
+      8,
+      9,
+      10,
+      13
+    ],
+    "wavenumber": 14.049629462081453,
+    "zero_mode_max_real": -399.99999999999994
+  },
+  "plan_sha256": "e7f1657abb902ee502914688dcc44d929bcd614958448c3a3bca294079fb68cc",
+  "study_commit": "4835340d65d515845424fa391f75cd9685b57b7b",
+  "verdict": "The gain carries over to three fields"
+}

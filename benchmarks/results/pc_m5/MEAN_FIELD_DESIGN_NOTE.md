@@ -131,3 +131,11 @@ PC-M8's rescaled periodic Brusselator met all three registered conditions. At rt
 In an unregistered count on Schnakenberg at 64², seed 43 and rtol 1e-4, the FFT-to-mean-field JVP gain was 1.7 for both methods at T = 2. At T = 10 it was 4.8 for CN and 2.3 for BDF2, and at T = 30 it was 10.6 and 4.3. The corresponding PC-M7 gains at T = 100 were 27.8 and 12.0. The number of FFT solver failures also increased with the horizon. These counts describe the progression into a steady pattern for one seed.
 
 [Horizon counts](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m7/HORIZON_RESULTS.md)
+
+### A solver-limited problem with three fields
+
+PC-M10 met all three registered conditions on the extended periodic Brusselator. At T = 100 and rtol 1e-4, FFT lost 46.7 to 50.0% of attempts to solver failures and used 45.9 to 113.4 times the JVPs of mean-field. All four mean-field runs finished, with one solver failure per run. After a common translation of all three fields, the largest relative maximum-norm end-state difference was 7.294e-9.
+
+At seed 43, the callback-free CN run took 1,578 seconds with FFT and a median of 19.37 seconds with mean-field. For BDF2 the corresponding times were 730.8 and 16.98 seconds. These results establish the gain for this three-field, solver-limited problem.
+
+[PC-M10 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m10/PC_M10_RESULTS.md)
