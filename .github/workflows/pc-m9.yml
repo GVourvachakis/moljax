@@ -1,0 +1,139 @@
+name: PC-M9
+on:
+  push:
+    branches: [run/pc-m9]
+    paths: [.github/pc-m9/launch.json]
+permissions:
+  contents: read
+concurrency:
+  group: pc-m9
+  cancel-in-progress: false
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  OPENBLAS_NUM_THREADS: '1'
+  MALLOC_ARENA_MAX: '4'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PLAN: .github/pc-m9/plan.json
+jobs:
+  plan:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    outputs:
+      matrix: ${{ steps.verify.outputs.matrix }}
+      digest: ${{ steps.verify.outputs.digest }}
+      study: ${{ steps.verify.outputs.study }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 5
+          persist-credentials: false
+      - id: verify
+        run: |
+          set -euo pipefail
+          launch=.github/pc-m9/launch.json
+          study=$(jq -er .STUDY_COMMIT "$launch")
+          digest=$(jq -er .PLAN_SHA256 "$launch")
+          test "$study" = "$(git rev-parse HEAD^)"
+          printf '%s  %s\n' "$digest" "$PLAN" | sha256sum -c -
+          jq -e '.runner_seconds <= .ceiling_runner_seconds and .ceiling_runner_seconds==18000' "$PLAN"
+          printf '%s\n' "study=$study" "digest=$digest" "matrix=$(jq -c '{include:[.jobs[]|{id}]}' "$PLAN")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Compare defaults with upstream main
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/checks"
+          cp benchmarks/pc_m9_defaults.py "$RUNNER_TEMP/probe.py"
+          for label in base growing merged; do
+            commit=$(jq -er --arg label "$label" '.default_programs[$label]' .github/pc-m9/launch.json)
+            if ! git cat-file -e "$commit^{commit}"; then git fetch --no-tags --depth=1 origin "$commit"; fi
+            tree="$RUNNER_TEMP/$label"
+            mkdir "$tree"
+            git archive "$commit" moljax | tar -xf - -C "$tree"
+            PYTHONPATH="$tree" python "$RUNNER_TEMP/probe.py" > "$RUNNER_TEMP/$label.json"
+          done
+          jq -n --slurpfile base "$RUNNER_TEMP/base.json" --slurpfile growing "$RUNNER_TEMP/growing.json" --slurpfile merged "$RUNNER_TEMP/merged.json" \
+            '{base:$base[0],growing:$growing[0],merged:$merged[0],equal:($base[0]==$growing[0] and $base[0]==$merged[0])}' > "$RUNNER_TEMP/checks/lowering.json"
+          cat "$RUNNER_TEMP/checks/lowering.json"
+          jq -e .equal "$RUNNER_TEMP/checks/lowering.json"
+          (cd "$RUNNER_TEMP/checks" && sha256sum lowering.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m9-defaults
+          path: ${{ runner.temp }}/checks/
+          if-no-files-found: error
+          retention-days: 90
+  measurements:
+    name: Cell ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 95
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - env:
+          CELL: ${{ matrix.id }}
+          DIGEST: ${{ needs.plan.outputs.digest }}
+          STUDY: ${{ needs.plan.outputs.study }}
+        run: |
+          printf '%s  %s\n' "$DIGEST" "$PLAN" | sha256sum -c -
+          python -u -m benchmarks.pc_m9 "$PLAN" "$STUDY" "$RUNNER_TEMP/cell" --cell "$CELL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m9-cell-${{ matrix.id }}-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cell/
+          if-no-files-found: error
+          retention-days: 90
+  summary:
+    needs: [plan, measurements]
+    if: always() && github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - env:
+          PLAN_STATUS: ${{ needs.plan.result }}
+          CELL_STATUS: ${{ needs.measurements.result }}
+        run: |
+          echo "Plan $PLAN_STATUS, cells $CELL_STATUS"
+          test "$PLAN_STATUS" = success
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-m9-*
+          path: ${{ runner.temp }}/cells
+      - env:
+          DIGEST: ${{ needs.plan.outputs.digest }}
+          STUDY: ${{ needs.plan.outputs.study }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$DIGEST" "$PLAN" | sha256sum -c -
+          python -m benchmarks.pc_m9 "$PLAN" "$STUDY" "$RUNNER_TEMP/results" --artifacts "$RUNNER_TEMP/cells"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m9-summary-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 90
