@@ -1,0 +1,5248 @@
+{
+  "conditions": {
+    "control_work": true,
+    "main_work": true,
+    "time": false
+  },
+  "default_hashes": {
+    "base": {
+      "BDF2": "3db72f3afe19aa4a423a02645359d272497e07b408f55b4892844ea86e03abf6",
+      "BE": "37e2459030ddca8e1d6c7cb18a293ae9b989df2a3a975a72649d231008a0ab2f",
+      "CN": "f0c1f0df0158df85d6046e6df20a78aaf61be4c23e94f9306ffa6fc8d77360b2"
+    },
+    "equal": true,
+    "growing": {
+      "BDF2": "3db72f3afe19aa4a423a02645359d272497e07b408f55b4892844ea86e03abf6",
+      "BE": "37e2459030ddca8e1d6c7cb18a293ae9b989df2a3a975a72649d231008a0ab2f",
+      "CN": "f0c1f0df0158df85d6046e6df20a78aaf61be4c23e94f9306ffa6fc8d77360b2"
+    },
+    "merged": {
+      "BDF2": "3db72f3afe19aa4a423a02645359d272497e07b408f55b4892844ea86e03abf6",
+      "BE": "37e2459030ddca8e1d6c7cb18a293ae9b989df2a3a975a72649d231008a0ab2f",
+      "CN": "f0c1f0df0158df85d6046e6df20a78aaf61be4c23e94f9306ffa6fc8d77360b2"
+    }
+  },
+  "plan_sha256": "43333e2c0490dd93864ebecff9192d680c6b6c96c26ac21b6bf86f9ac88aaed4",
+  "rows": [
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 1091,
+            "attempts": 1495,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 283573,
+            "krylov": 262255,
+            "newton": 6645,
+            "rejected": 404,
+            "rhs": 26349,
+            "solver_failures": 400,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 36.36225933200001,
+          "range_seconds": [
+            36.05550048499998,
+            36.711858285999995
+          ],
+          "trials": [
+            {
+              "accepted": 1091,
+              "attempts": 1495,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 404,
+              "seconds": 36.36225933200001,
+              "status": 0
+            },
+            {
+              "accepted": 1091,
+              "attempts": 1495,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 404,
+              "seconds": 36.05550048499998,
+              "status": 0
+            },
+            {
+              "accepted": 1091,
+              "attempts": 1495,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 404,
+              "seconds": 36.711858285999995,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 780,
+            "attempts": 785,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 49423,
+            "krylov": 43213,
+            "newton": 3105,
+            "rejected": 5,
+            "rhs": 10154,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 11.595261594000021,
+          "range_seconds": [
+            11.569767615999979,
+            11.673865489999997
+          ],
+          "trials": [
+            {
+              "accepted": 780,
+              "attempts": 785,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.673865489999997,
+              "status": 0
+            },
+            {
+              "accepted": 780,
+              "attempts": 785,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.569767615999979,
+              "status": 0
+            },
+            {
+              "accepted": 780,
+              "attempts": 785,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.595261594000021,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 780,
+            "attempts": 785,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 49423,
+            "krylov": 43213,
+            "newton": 3105,
+            "rejected": 5,
+            "rhs": 10154,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 8.002308530999983,
+          "range_seconds": [
+            7.874249667999976,
+            8.050437983999984
+          ],
+          "trials": [
+            {
+              "accepted": 780,
+              "attempts": 785,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 7.874249667999976,
+              "status": 0
+            },
+            {
+              "accepted": 780,
+              "attempts": 785,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.050437983999984,
+              "status": 0
+            },
+            {
+              "accepted": 780,
+              "attempts": 785,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.002308530999983,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": -311,
+        "attempts": -710,
+        "jvps": -234150
+      },
+      "control_limits": {
+        "accepted": 10.91,
+        "attempts": 14.950000000000001,
+        "jvps": 2835.73
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "schnakenberg-47-cn",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "schnakenberg",
+      "rtol": "1e-4",
+      "seed": 47,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6901360927588546,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 7005,
+            "attempts": 7015,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 163136,
+            "krylov": 129372,
+            "newton": 15971,
+            "rejected": 10,
+            "rhs": 67106,
+            "solver_failures": 5,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 22.63088661400002,
+          "range_seconds": [
+            22.623268834999976,
+            23.112700722
+          ],
+          "trials": [
+            {
+              "accepted": 7005,
+              "attempts": 7015,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 10,
+              "seconds": 22.63088661400002,
+              "status": 0
+            },
+            {
+              "accepted": 7005,
+              "attempts": 7015,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 10,
+              "seconds": 22.623268834999976,
+              "status": 0
+            },
+            {
+              "accepted": 7005,
+              "attempts": 7015,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 10,
+              "seconds": 23.112700722,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 7002,
+            "attempts": 7008,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 126079,
+            "krylov": 95039,
+            "newton": 15520,
+            "rejected": 6,
+            "rhs": 66099,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 28.650325409999937,
+          "range_seconds": [
+            28.217375535999963,
+            30.212909099999933
+          ],
+          "trials": [
+            {
+              "accepted": 7002,
+              "attempts": 7008,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 28.217375535999963,
+              "status": 0
+            },
+            {
+              "accepted": 7002,
+              "attempts": 7008,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 30.212909099999933,
+              "status": 0
+            },
+            {
+              "accepted": 7002,
+              "attempts": 7008,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 28.650325409999937,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 7002,
+            "attempts": 7008,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 126079,
+            "krylov": 95039,
+            "newton": 15520,
+            "rejected": 6,
+            "rhs": 66099,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 19.462610760000075,
+          "range_seconds": [
+            18.844301141000074,
+            19.59455734800008
+          ],
+          "trials": [
+            {
+              "accepted": 7002,
+              "attempts": 7008,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 19.59455734800008,
+              "status": 0
+            },
+            {
+              "accepted": 7002,
+              "attempts": 7008,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 19.462610760000075,
+              "status": 0
+            },
+            {
+              "accepted": 7002,
+              "attempts": 7008,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 18.844301141000074,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": -3,
+        "attempts": -7,
+        "jvps": -37057
+      },
+      "control_limits": {
+        "accepted": 70.05,
+        "attempts": 70.15,
+        "jvps": 1631.3600000000001
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "schnakenberg-47-cn",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "schnakenberg",
+      "rtol": "1e-6",
+      "seed": 47,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6793155219523951,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 798,
+            "attempts": 803,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 52570,
+            "krylov": 45647,
+            "newton": 3082,
+            "rejected": 5,
+            "rhs": 8604,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 12.391632244999983,
+          "range_seconds": [
+            12.350138785000127,
+            12.460881104000237
+          ],
+          "trials": [
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 12.460881104000237,
+              "status": 0
+            },
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 12.350138785000127,
+              "status": 0
+            },
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 12.391632244999983,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 798,
+            "attempts": 803,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 44446,
+            "krylov": 38364,
+            "newton": 3041,
+            "rejected": 5,
+            "rhs": 8522,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 16.240972333000173,
+          "range_seconds": [
+            16.184678129000076,
+            16.265353093000158
+          ],
+          "trials": [
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 16.265353093000158,
+              "status": 0
+            },
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 16.240972333000173,
+              "status": 0
+            },
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 16.184678129000076,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 798,
+            "attempts": 803,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 44541,
+            "krylov": 38453,
+            "newton": 3044,
+            "rejected": 5,
+            "rhs": 8528,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 11.682330707999881,
+          "range_seconds": [
+            11.637854653999966,
+            11.717857654999989
+          ],
+          "trials": [
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.682330707999881,
+              "status": 0
+            },
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.717857654999989,
+              "status": 0
+            },
+            {
+              "accepted": 798,
+              "attempts": 803,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.637854653999966,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -8029
+      },
+      "control_limits": {
+        "accepted": 7.98,
+        "attempts": 8.03,
+        "jvps": 525.7
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 2.4100328530936948e-14,
+          "v": 1.0939333221755666e-14
+        },
+        "raw": {
+          "u": 3.539735752981364e-13,
+          "v": 1.702266974507345e-13
+        },
+        "shift": [
+          -2.3945290195115376e-12,
+          -2.0961010704922955e-13
+        ]
+      },
+      "job_id": "schnakenberg-47-bdf2",
+      "main": true,
+      "main_jvp_ratio": 1.0021374251901183,
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "rtol": "1e-4",
+      "seed": 47,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.7193122719790891,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 7011,
+            "attempts": 7017,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 140096,
+            "krylov": 106101,
+            "newton": 16679,
+            "rejected": 6,
+            "rhs": 54442,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 35.76517417000014,
+          "range_seconds": [
+            35.50478653299979,
+            35.89315624400024
+          ],
+          "trials": [
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 35.50478653299979,
+              "status": 0
+            },
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 35.76517417000014,
+              "status": 0
+            },
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 35.89315624400024,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 7011,
+            "attempts": 7017,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 132571,
+            "krylov": 99301,
+            "newton": 16635,
+            "rejected": 6,
+            "rhs": 54354,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 50.50170020999985,
+          "range_seconds": [
+            49.58292768799993,
+            52.020249593000244
+          ],
+          "trials": [
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 49.58292768799993,
+              "status": 0
+            },
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 50.50170020999985,
+              "status": 0
+            },
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 52.020249593000244,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 7011,
+            "attempts": 7017,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 132571,
+            "krylov": 99301,
+            "newton": 16635,
+            "rejected": 6,
+            "rhs": 54354,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 34.30173618200024,
+          "range_seconds": [
+            34.073620007000045,
+            34.32437098999981
+          ],
+          "trials": [
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 34.32437098999981,
+              "status": 0
+            },
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 34.073620007000045,
+              "status": 0
+            },
+            {
+              "accepted": 7011,
+              "attempts": 7017,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 34.30173618200024,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -7525
+      },
+      "control_limits": {
+        "accepted": 70.11,
+        "attempts": 70.17,
+        "jvps": 1400.96
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "schnakenberg-47-bdf2",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "rtol": "1e-6",
+      "seed": 47,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6792194329965974,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 930,
+            "attempts": 1326,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 301890,
+            "krylov": 280156,
+            "newton": 6447,
+            "rejected": 396,
+            "rhs": 23237,
+            "solver_failures": 392,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 39.04276411000001,
+          "range_seconds": [
+            38.921426932999964,
+            39.120157269
+          ],
+          "trials": [
+            {
+              "accepted": 930,
+              "attempts": 1326,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 396,
+              "seconds": 39.120157269,
+              "status": 0
+            },
+            {
+              "accepted": 930,
+              "attempts": 1326,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 396,
+              "seconds": 38.921426932999964,
+              "status": 0
+            },
+            {
+              "accepted": 930,
+              "attempts": 1326,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 396,
+              "seconds": 39.04276411000001,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 627,
+            "attempts": 632,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 41384,
+            "krylov": 36374,
+            "newton": 2505,
+            "rejected": 5,
+            "rhs": 8187,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 9.657480958999997,
+          "range_seconds": [
+            9.50917607599996,
+            9.88074814700002
+          ],
+          "trials": [
+            {
+              "accepted": 627,
+              "attempts": 632,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 9.657480958999997,
+              "status": 0
+            },
+            {
+              "accepted": 627,
+              "attempts": 632,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 9.50917607599996,
+              "status": 0
+            },
+            {
+              "accepted": 627,
+              "attempts": 632,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 9.88074814700002,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 627,
+            "attempts": 632,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 41384,
+            "krylov": 36374,
+            "newton": 2505,
+            "rejected": 5,
+            "rhs": 8187,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 6.981484412000043,
+          "range_seconds": [
+            6.880191660999969,
+            7.222326541999962
+          ],
+          "trials": [
+            {
+              "accepted": 627,
+              "attempts": 632,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 6.981484412000043,
+              "status": 0
+            },
+            {
+              "accepted": 627,
+              "attempts": 632,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 7.222326541999962,
+              "status": 0
+            },
+            {
+              "accepted": 627,
+              "attempts": 632,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 6.880191660999969,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": -303,
+        "attempts": -694,
+        "jvps": -260506
+      },
+      "control_limits": {
+        "accepted": 9.3,
+        "attempts": 13.26,
+        "jvps": 3018.9
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "schnakenberg-48-cn",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "schnakenberg",
+      "rtol": "1e-4",
+      "seed": 48,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.7229094669344245,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 5759,
+            "attempts": 6187,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 586024,
+            "krylov": 531202,
+            "newton": 19535,
+            "rejected": 428,
+            "rhs": 82853,
+            "solver_failures": 423,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 74.09181528399995,
+          "range_seconds": [
+            74.00230073299997,
+            75.16208388900009
+          ],
+          "trials": [
+            {
+              "accepted": 5759,
+              "attempts": 6187,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 428,
+              "seconds": 75.16208388900009,
+              "status": 0
+            },
+            {
+              "accepted": 5759,
+              "attempts": 6187,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 428,
+              "seconds": 74.09181528399995,
+              "status": 0
+            },
+            {
+              "accepted": 5759,
+              "attempts": 6187,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 428,
+              "seconds": 74.00230073299997,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 5432,
+            "attempts": 5438,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 102702,
+            "krylov": 78476,
+            "newton": 12113,
+            "rejected": 6,
+            "rhs": 51433,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 23.655992888000128,
+          "range_seconds": [
+            23.573187123000025,
+            23.897904068999992
+          ],
+          "trials": [
+            {
+              "accepted": 5432,
+              "attempts": 5438,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 23.897904068999992,
+              "status": 0
+            },
+            {
+              "accepted": 5432,
+              "attempts": 5438,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 23.573187123000025,
+              "status": 0
+            },
+            {
+              "accepted": 5432,
+              "attempts": 5438,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 23.655992888000128,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 5432,
+            "attempts": 5438,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 102702,
+            "krylov": 78476,
+            "newton": 12113,
+            "rejected": 6,
+            "rhs": 51433,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 16.10785588500005,
+          "range_seconds": [
+            15.944942418000096,
+            16.258556682000062
+          ],
+          "trials": [
+            {
+              "accepted": 5432,
+              "attempts": 5438,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 16.10785588500005,
+              "status": 0
+            },
+            {
+              "accepted": 5432,
+              "attempts": 5438,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 15.944942418000096,
+              "status": 0
+            },
+            {
+              "accepted": 5432,
+              "attempts": 5438,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 16.258556682000062,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": -327,
+        "attempts": -749,
+        "jvps": -483322
+      },
+      "control_limits": {
+        "accepted": 57.59,
+        "attempts": 61.870000000000005,
+        "jvps": 5860.24
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "schnakenberg-48-cn",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "schnakenberg",
+      "rtol": "1e-6",
+      "seed": 48,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6809207274141096,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 633,
+            "attempts": 638,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 43575,
+            "krylov": 38007,
+            "newton": 2427,
+            "rejected": 5,
+            "rhs": 6797,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 8.278818144000013,
+          "range_seconds": [
+            8.257013747999991,
+            8.312408031000018
+          ],
+          "trials": [
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.312408031000018,
+              "status": 0
+            },
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.278818144000013,
+              "status": 0
+            },
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.257013747999991,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 633,
+            "attempts": 638,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 35139,
+            "krylov": 30381,
+            "newton": 2379,
+            "rejected": 5,
+            "rhs": 6701,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 10.201053240999983,
+          "range_seconds": [
+            10.18849196299999,
+            10.254452788000009
+          ],
+          "trials": [
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.18849196299999,
+              "status": 0
+            },
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.201053240999983,
+              "status": 0
+            },
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.254452788000009,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 633,
+            "attempts": 638,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 35139,
+            "krylov": 30381,
+            "newton": 2379,
+            "rejected": 5,
+            "rhs": 6701,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 7.252098223000019,
+          "range_seconds": [
+            7.210444042000006,
+            7.260213716999999
+          ],
+          "trials": [
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 7.210444042000006,
+              "status": 0
+            },
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 7.252098223000019,
+              "status": 0
+            },
+            {
+              "accepted": 633,
+              "attempts": 638,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 7.260213716999999,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -8436
+      },
+      "control_limits": {
+        "accepted": 6.33,
+        "attempts": 6.38,
+        "jvps": 435.75
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "schnakenberg-48-bdf2",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "rtol": "1e-4",
+      "seed": 48,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.7109166133799253,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 5440,
+            "attempts": 5446,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 114176,
+            "krylov": 87676,
+            "newton": 12931,
+            "rejected": 6,
+            "rhs": 42231,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 23.08039627300002,
+          "range_seconds": [
+            22.78174021999996,
+            23.095488208000006
+          ],
+          "trials": [
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 22.78174021999996,
+              "status": 0
+            },
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 23.08039627300002,
+              "status": 0
+            },
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 23.095488208000006,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 5440,
+            "attempts": 5446,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 105911,
+            "krylov": 80167,
+            "newton": 12872,
+            "rejected": 6,
+            "rhs": 42113,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 31.059184313000003,
+          "range_seconds": [
+            31.051597550999986,
+            31.09304952100001
+          ],
+          "trials": [
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 31.059184313000003,
+              "status": 0
+            },
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 31.051597550999986,
+              "status": 0
+            },
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 31.09304952100001,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 5440,
+            "attempts": 5446,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 105911,
+            "krylov": 80167,
+            "newton": 12872,
+            "rejected": 6,
+            "rhs": 42113,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 21.195248341000024,
+          "range_seconds": [
+            20.93136314500009,
+            21.228002483999944
+          ],
+          "trials": [
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 21.228002483999944,
+              "status": 0
+            },
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 21.195248341000024,
+              "status": 0
+            },
+            {
+              "accepted": 5440,
+              "attempts": 5446,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 20.93136314500009,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -8265
+      },
+      "control_limits": {
+        "accepted": 54.4,
+        "attempts": 54.46,
+        "jvps": 1141.76
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "schnakenberg-48-bdf2",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "schnakenberg",
+      "rtol": "1e-6",
+      "seed": 48,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6824148415297767,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 972,
+            "attempts": 1375,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 493292,
+            "krylov": 459384,
+            "newton": 9562,
+            "rejected": 403,
+            "rhs": 29645,
+            "solver_failures": 399,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 72.773525716,
+          "range_seconds": [
+            71.359450143,
+            73.20331657500003
+          ],
+          "trials": [
+            {
+              "accepted": 972,
+              "attempts": 1375,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 403,
+              "seconds": 72.773525716,
+              "status": 0
+            },
+            {
+              "accepted": 972,
+              "attempts": 1375,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 403,
+              "seconds": 71.359450143,
+              "status": 0
+            },
+            {
+              "accepted": 972,
+              "attempts": 1375,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 403,
+              "seconds": 73.20331657500003,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 663,
+            "attempts": 668,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 43188,
+            "krylov": 37876,
+            "newton": 2656,
+            "rejected": 5,
+            "rhs": 8685,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 11.56745270700003,
+          "range_seconds": [
+            11.466780796000023,
+            11.777580206999971
+          ],
+          "trials": [
+            {
+              "accepted": 663,
+              "attempts": 668,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.777580206999971,
+              "status": 0
+            },
+            {
+              "accepted": 663,
+              "attempts": 668,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.466780796000023,
+              "status": 0
+            },
+            {
+              "accepted": 663,
+              "attempts": 668,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 11.56745270700003,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 663,
+            "attempts": 668,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 43188,
+            "krylov": 37876,
+            "newton": 2656,
+            "rejected": 5,
+            "rhs": 8685,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 8.211655280000059,
+          "range_seconds": [
+            8.184666005999986,
+            8.35911695499999
+          ],
+          "trials": [
+            {
+              "accepted": 663,
+              "attempts": 668,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.184666005999986,
+              "status": 0
+            },
+            {
+              "accepted": 663,
+              "attempts": 668,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.35911695499999,
+              "status": 0
+            },
+            {
+              "accepted": 663,
+              "attempts": 668,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 8.211655280000059,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": -309,
+        "attempts": -707,
+        "jvps": -450104
+      },
+      "control_limits": {
+        "accepted": 9.72,
+        "attempts": 13.75,
+        "jvps": 4932.92
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "rescaled-brusselator-45-cn",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-4",
+      "seed": 45,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.7098931361984983,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 5805,
+            "attempts": 5829,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 172168,
+            "krylov": 141691,
+            "newton": 14061,
+            "rejected": 24,
+            "rhs": 57356,
+            "solver_failures": 20,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 27.175353392000034,
+          "range_seconds": [
+            27.04623659599997,
+            27.340164723000044
+          ],
+          "trials": [
+            {
+              "accepted": 5805,
+              "attempts": 5829,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 24,
+              "seconds": 27.340164723000044,
+              "status": 0
+            },
+            {
+              "accepted": 5805,
+              "attempts": 5829,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 24,
+              "seconds": 27.175353392000034,
+              "status": 0
+            },
+            {
+              "accepted": 5805,
+              "attempts": 5829,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 24,
+              "seconds": 27.04623659599997,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 5791,
+            "attempts": 5796,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 116540,
+            "krylov": 89854,
+            "newton": 13343,
+            "rejected": 5,
+            "rhs": 55699,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 31.335761044000037,
+          "range_seconds": [
+            31.23144005300003,
+            31.703163898999946
+          ],
+          "trials": [
+            {
+              "accepted": 5791,
+              "attempts": 5796,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 31.703163898999946,
+              "status": 0
+            },
+            {
+              "accepted": 5791,
+              "attempts": 5796,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 31.335761044000037,
+              "status": 0
+            },
+            {
+              "accepted": 5791,
+              "attempts": 5796,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 31.23144005300003,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 5791,
+            "attempts": 5796,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 116540,
+            "krylov": 89854,
+            "newton": 13343,
+            "rejected": 5,
+            "rhs": 55699,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 20.840650210000035,
+          "range_seconds": [
+            19.60921028000007,
+            21.186457045999987
+          ],
+          "trials": [
+            {
+              "accepted": 5791,
+              "attempts": 5796,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 20.840650210000035,
+              "status": 0
+            },
+            {
+              "accepted": 5791,
+              "attempts": 5796,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 21.186457045999987,
+              "status": 0
+            },
+            {
+              "accepted": 5791,
+              "attempts": 5796,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 19.60921028000007,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": -14,
+        "attempts": -33,
+        "jvps": -55628
+      },
+      "control_limits": {
+        "accepted": 58.050000000000004,
+        "attempts": 58.29,
+        "jvps": 1721.68
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "rescaled-brusselator-45-cn",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-6",
+      "seed": 45,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6650756042189843,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 664,
+            "attempts": 669,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 43465,
+            "krylov": 37682,
+            "newton": 2544,
+            "rejected": 5,
+            "rhs": 7126,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 10.52929757000004,
+          "range_seconds": [
+            10.498925659000008,
+            10.637997294000002
+          ],
+          "trials": [
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.637997294000002,
+              "status": 0
+            },
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.498925659000008,
+              "status": 0
+            },
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.52929757000004,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 664,
+            "attempts": 669,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 38047,
+            "krylov": 32907,
+            "newton": 2570,
+            "rejected": 5,
+            "rhs": 7192,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 15.11705141699997,
+          "range_seconds": [
+            15.104990165999993,
+            15.12262901500003
+          ],
+          "trials": [
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 15.104990165999993,
+              "status": 0
+            },
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 15.11705141699997,
+              "status": 0
+            },
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 15.12262901500003,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 664,
+            "attempts": 669,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 37755,
+            "krylov": 32623,
+            "newton": 2566,
+            "rejected": 5,
+            "rhs": 7184,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 10.565556641,
+          "range_seconds": [
+            10.322897991000048,
+            10.635020060999977
+          ],
+          "trials": [
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.635020060999977,
+              "status": 0
+            },
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.322897991000048,
+              "status": 0
+            },
+            {
+              "accepted": 664,
+              "attempts": 669,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 10.565556641,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -5710
+      },
+      "control_limits": {
+        "accepted": 6.640000000000001,
+        "attempts": 6.69,
+        "jvps": 434.65000000000003
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 1.034588493805649e-14,
+          "v": 4.9564582412134436e-15
+        },
+        "raw": {
+          "u": 5.078721016913802e-13,
+          "v": 2.3358898070128995e-13
+        },
+        "shift": [
+          2.4158453015843406e-13,
+          -2.8563817977556027e-12
+        ]
+      },
+      "job_id": "rescaled-brusselator-45-bdf2",
+      "main": true,
+      "main_jvp_ratio": 0.9923252818881909,
+      "method": "bdf2",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-4",
+      "seed": 45,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6989164983006171,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 5797,
+            "attempts": 5802,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 120893,
+            "krylov": 93343,
+            "newton": 13485,
+            "rejected": 5,
+            "rhs": 44407,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 31.038381945000083,
+          "range_seconds": [
+            31.016975812000055,
+            31.083160186999976
+          ],
+          "trials": [
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 31.016975812000055,
+              "status": 0
+            },
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 31.083160186999976,
+              "status": 0
+            },
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 31.038381945000083,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 5797,
+            "attempts": 5802,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 116579,
+            "krylov": 89535,
+            "newton": 13522,
+            "rejected": 5,
+            "rhs": 44495,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 46.65786120100006,
+          "range_seconds": [
+            45.91277857800003,
+            46.66220331300008
+          ],
+          "trials": [
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 45.91277857800003,
+              "status": 0
+            },
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 46.65786120100006,
+              "status": 0
+            },
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 46.66220331300008,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 5797,
+            "attempts": 5802,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 116579,
+            "krylov": 89535,
+            "newton": 13522,
+            "rejected": 5,
+            "rhs": 44495,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 30.525860891000093,
+          "range_seconds": [
+            30.487803891999988,
+            30.70211696199999
+          ],
+          "trials": [
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 30.525860891000093,
+              "status": 0
+            },
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 30.487803891999988,
+              "status": 0
+            },
+            {
+              "accepted": 5797,
+              "attempts": 5802,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 30.70211696199999,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -4314
+      },
+      "control_limits": {
+        "accepted": 57.97,
+        "attempts": 58.02,
+        "jvps": 1208.93
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "rescaled-brusselator-45-bdf2",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-6",
+      "seed": 45,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.654249039824093,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 660,
+            "attempts": 666,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 65113,
+            "krylov": 58008,
+            "newton": 2854,
+            "rejected": 6,
+            "rhs": 9077,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 15.224232545999996,
+          "range_seconds": [
+            15.221505173999958,
+            15.261463652999964
+          ],
+          "trials": [
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 15.261463652999964,
+              "status": 0
+            },
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 15.224232545999996,
+              "status": 0
+            },
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 15.221505173999958,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 660,
+            "attempts": 666,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 46894,
+            "krylov": 41376,
+            "newton": 2759,
+            "rejected": 6,
+            "rhs": 8886,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 17.995222377999994,
+          "range_seconds": [
+            17.975117376000014,
+            18.012601453000002
+          ],
+          "trials": [
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 17.975117376000014,
+              "status": 0
+            },
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 18.012601453000002,
+              "status": 0
+            },
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 17.995222377999994,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 660,
+            "attempts": 666,
+            "complete": true,
+            "error_rejections": 5,
+            "final_time": 100.0,
+            "jvps": 46717,
+            "krylov": 41203,
+            "newton": 2757,
+            "rejected": 6,
+            "rhs": 8882,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 13.090896816999987,
+          "range_seconds": [
+            12.919148815000028,
+            13.461131601999966
+          ],
+          "trials": [
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 12.919148815000028,
+              "status": 0
+            },
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 13.090896816999987,
+              "status": 0
+            },
+            {
+              "accepted": 660,
+              "attempts": 666,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 6,
+              "seconds": 13.461131601999966,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -18396
+      },
+      "control_limits": {
+        "accepted": 6.6000000000000005,
+        "attempts": 6.66,
+        "jvps": 651.13
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 1.615016246189021e-12,
+          "v": 7.917070789619714e-13
+        },
+        "raw": {
+          "u": 3.8283423378444185e-11,
+          "v": 1.708801139881384e-11
+        },
+        "shift": [
+          9.038814141604234e-11,
+          1.9405632656344096e-10
+        ]
+      },
+      "job_id": "rescaled-brusselator-46-cn",
+      "main": true,
+      "main_jvp_ratio": 0.9962255299185396,
+      "method": "cn",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-4",
+      "seed": 46,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.7274651316898547,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 5754,
+            "attempts": 5759,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 153754,
+            "krylov": 124010,
+            "newton": 14119,
+            "rejected": 5,
+            "rhs": 57072,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 37.94956437899998,
+          "range_seconds": [
+            37.895735435999995,
+            38.01983602599989
+          ],
+          "trials": [
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 38.01983602599989,
+              "status": 0
+            },
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 37.94956437899998,
+              "status": 0
+            },
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 37.895735435999995,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 5754,
+            "attempts": 5759,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 121957,
+            "krylov": 94519,
+            "newton": 13719,
+            "rejected": 5,
+            "rhs": 56271,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 47.83276786900001,
+          "range_seconds": [
+            47.79200881899999,
+            48.096060556
+          ],
+          "trials": [
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 48.096060556,
+              "status": 0
+            },
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 47.79200881899999,
+              "status": 0
+            },
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 47.83276786900001,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 5754,
+            "attempts": 5759,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 121957,
+            "krylov": 94519,
+            "newton": 13719,
+            "rejected": 5,
+            "rhs": 56271,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 32.56871129900014,
+          "range_seconds": [
+            31.700059399999986,
+            32.69002605500009
+          ],
+          "trials": [
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 32.69002605500009,
+              "status": 0
+            },
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 31.700059399999986,
+              "status": 0
+            },
+            {
+              "accepted": 5754,
+              "attempts": 5759,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 32.56871129900014,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -31797
+      },
+      "control_limits": {
+        "accepted": 57.54,
+        "attempts": 57.59,
+        "jvps": 1537.54
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "rescaled-brusselator-46-cn",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-6",
+      "seed": 46,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.6808870310034397,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 665,
+            "attempts": 672,
+            "complete": true,
+            "error_rejections": 6,
+            "final_time": 100.0,
+            "jvps": 43514,
+            "krylov": 37717,
+            "newton": 2560,
+            "rejected": 7,
+            "rhs": 7187,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 8.120711065000023,
+          "range_seconds": [
+            8.11970962800001,
+            8.127214699999968
+          ],
+          "trials": [
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 8.127214699999968,
+              "status": 0
+            },
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 8.11970962800001,
+              "status": 0
+            },
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 8.120711065000023,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 665,
+            "attempts": 672,
+            "complete": true,
+            "error_rejections": 6,
+            "final_time": 100.0,
+            "jvps": 39068,
+            "krylov": 33888,
+            "newton": 2590,
+            "rejected": 7,
+            "rhs": 7246,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 22.606869842000037,
+          "range_seconds": [
+            22.560753509999927,
+            22.65963284299994
+          ],
+          "trials": [
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 22.606869842000037,
+              "status": 0
+            },
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 22.65963284299994,
+              "status": 0
+            },
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 22.560753509999927,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 665,
+            "attempts": 672,
+            "complete": true,
+            "error_rejections": 6,
+            "final_time": 100.0,
+            "jvps": 39068,
+            "krylov": 33888,
+            "newton": 2590,
+            "rejected": 7,
+            "rhs": 7246,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 10.362758943000017,
+          "range_seconds": [
+            10.354038733000039,
+            10.374632224000038
+          ],
+          "trials": [
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 10.362758943000017,
+              "status": 0
+            },
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 10.374632224000038,
+              "status": 0
+            },
+            {
+              "accepted": 665,
+              "attempts": 672,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 7,
+              "seconds": 10.354038733000039,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -4446
+      },
+      "control_limits": {
+        "accepted": 6.65,
+        "attempts": 6.72,
+        "jvps": 435.14
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "rescaled-brusselator-46-bdf2",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-4",
+      "seed": 46,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.4583898175831325,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 5761,
+            "attempts": 5766,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 127577,
+            "krylov": 99331,
+            "newton": 13839,
+            "rejected": 5,
+            "rhs": 45027,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 26.850684914999874,
+          "range_seconds": [
+            26.29239880099999,
+            27.002640582999902
+          ],
+          "trials": [
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 26.850684914999874,
+              "status": 0
+            },
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 26.29239880099999,
+              "status": 0
+            },
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 27.002640582999902,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 5761,
+            "attempts": 5766,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 123565,
+            "krylov": 95833,
+            "newton": 13866,
+            "rejected": 5,
+            "rhs": 45080,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 71.90255458299998,
+          "range_seconds": [
+            71.53271777600003,
+            72.7797323069999
+          ],
+          "trials": [
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 71.53271777600003,
+              "status": 0
+            },
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 71.90255458299998,
+              "status": 0
+            },
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 72.7797323069999,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 5761,
+            "attempts": 5766,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 100.0,
+            "jvps": 123565,
+            "krylov": 95833,
+            "newton": 13866,
+            "rejected": 5,
+            "rhs": 45080,
+            "solver_failures": 1,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 28.588015128000052,
+          "range_seconds": [
+            28.500883090999878,
+            28.81168192899986
+          ],
+          "trials": [
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 28.588015128000052,
+              "status": 0
+            },
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 28.500883090999878,
+              "status": 0
+            },
+            {
+              "accepted": 5761,
+              "attempts": 5766,
+              "complete": true,
+              "final_time": 100.0,
+              "rejected": 5,
+              "seconds": 28.81168192899986,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -4012
+      },
+      "control_limits": {
+        "accepted": 57.61,
+        "attempts": 57.660000000000004,
+        "jvps": 1275.77
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "rescaled-brusselator-46-bdf2",
+      "main": true,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "rescaled-brusselator",
+      "rtol": "1e-6",
+      "seed": 46,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.3975938726210314,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 75,
+            "attempts": 76,
+            "complete": true,
+            "error_rejections": 1,
+            "final_time": 1.0,
+            "jvps": 618,
+            "krylov": 310,
+            "newton": 154,
+            "rejected": 1,
+            "rhs": 688,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 0.18012502600004154,
+          "range_seconds": [
+            0.17702040199992553,
+            0.18350719000000026
+          ],
+          "trials": [
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.18012338700009423,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1831973769999422,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1776908330000424,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.18232847100011895,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.17702040199992553,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.18074029900003552,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.18004971899995326,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.18012502600004154,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.18350719000000026,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 75,
+            "attempts": 76,
+            "complete": true,
+            "error_rejections": 1,
+            "final_time": 1.0,
+            "jvps": 618,
+            "krylov": 310,
+            "newton": 154,
+            "rejected": 1,
+            "rhs": 688,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 0.23439744899997095,
+          "range_seconds": [
+            0.2311392409999371,
+            0.23569340399990324
+          ],
+          "trials": [
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.23416090999990047,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.23339748599983068,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2355481750000763,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.23553089300003194,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2311392409999371,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2352153350000208,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.23439744899997095,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.23569340399990324,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.23170286799995665,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 75,
+            "attempts": 76,
+            "complete": true,
+            "error_rejections": 1,
+            "final_time": 1.0,
+            "jvps": 618,
+            "krylov": 310,
+            "newton": 154,
+            "rejected": 1,
+            "rhs": 688,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 0.1785411410000961,
+          "range_seconds": [
+            0.17538413400006903,
+            0.1811150500000167
+          ],
+          "trials": [
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.17667277500004275,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.17547429700016437,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.17538413400006903,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.18070882500001062,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.17925335900008577,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1811150500000167,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.17958718099998805,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.17604653200010034,
+              "status": 0
+            },
+            {
+              "accepted": 75,
+              "attempts": 76,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1785411410000961,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": 0
+      },
+      "control_limits": {
+        "accepted": 1.0,
+        "attempts": 1.0,
+        "jvps": 6.18
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "gray-scott-42-cn",
+      "main": false,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "gray-scott",
+      "rtol": "1e-4",
+      "seed": 42,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.991206746585313,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 76,
+            "attempts": 77,
+            "complete": true,
+            "error_rejections": 1,
+            "final_time": 1.0,
+            "jvps": 626,
+            "krylov": 314,
+            "newton": 156,
+            "rejected": 1,
+            "rhs": 547,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 0.1987664670000413,
+          "range_seconds": [
+            0.19805111200003012,
+            0.20116256000005706
+          ],
+          "trials": [
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.19946988200013038,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1984505259999878,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.19908560499993655,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.20116256000005706,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1987664670000413,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.19873484000004282,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1990100440000333,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.19805111200003012,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.19818131300007735,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 76,
+            "attempts": 77,
+            "complete": true,
+            "error_rejections": 1,
+            "final_time": 1.0,
+            "jvps": 626,
+            "krylov": 314,
+            "newton": 156,
+            "rejected": 1,
+            "rhs": 547,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 0.27389385800006494,
+          "range_seconds": [
+            0.27199110199990173,
+            0.27863992099992174
+          ],
+          "trials": [
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2729420780001419,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.27456630400001814,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.27863992099992174,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2744582549998995,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2724729209999168,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.27389385800006494,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.27199110199990173,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.273733995999919,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.276015432000122,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 76,
+            "attempts": 77,
+            "complete": true,
+            "error_rejections": 1,
+            "final_time": 1.0,
+            "jvps": 626,
+            "krylov": 314,
+            "newton": 156,
+            "rejected": 1,
+            "rhs": 547,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 0.20087132599996949,
+          "range_seconds": [
+            0.1984769979999328,
+            0.20517527400011204
+          ],
+          "trials": [
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.20517527400011204,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.20071744699998817,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2004401389999657,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.1984769979999328,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.19910690599999725,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.20087132599996949,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.2032290639999701,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.20180134399993221,
+              "status": 0
+            },
+            {
+              "accepted": 76,
+              "attempts": 77,
+              "complete": true,
+              "final_time": 1.0,
+              "rejected": 1,
+              "seconds": 0.20125797800005785,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": 0
+      },
+      "control_limits": {
+        "accepted": 1.0,
+        "attempts": 1.0,
+        "jvps": 6.26
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "gray-scott-42-bdf2",
+      "main": false,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "gray-scott",
+      "rtol": "1e-4",
+      "seed": 42,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 1.0105896081552215,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 6240,
+            "attempts": 6242,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 50.0,
+            "jvps": 153891,
+            "krylov": 103961,
+            "newton": 24965,
+            "rejected": 2,
+            "rhs": 81140,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 23.669330102000004,
+          "range_seconds": [
+            23.27337336300002,
+            24.175461465000012
+          ],
+          "trials": [
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 24.143168620999973,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 24.175461465000012,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.995780019999984,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.669330102000004,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.928730967999968,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.665528298000027,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.38643419999994,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.27337336300002,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.333679673000006,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 6240,
+            "attempts": 6242,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 50.0,
+            "jvps": 153891,
+            "krylov": 103961,
+            "newton": 24965,
+            "rejected": 2,
+            "rhs": 81140,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 35.811121232000005,
+          "range_seconds": [
+            35.10485224399986,
+            36.724545037999974
+          ],
+          "trials": [
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 36.724545037999974,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 35.811121232000005,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 36.55625971400002,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 35.877398424000035,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 36.107063744000016,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 35.34500578400002,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 35.4284282000001,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 35.272327499000085,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 35.10485224399986,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 6240,
+            "attempts": 6242,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 50.0,
+            "jvps": 153891,
+            "krylov": 103961,
+            "newton": 24965,
+            "rejected": 2,
+            "rhs": 81140,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 23.596243090000144,
+          "range_seconds": [
+            23.10378713099999,
+            23.97298339400004
+          ],
+          "trials": [
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.780482602000006,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.834644014000105,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.97298339400004,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.29290029699996,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.81932271200003,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.47711195499994,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.408914241000048,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.596243090000144,
+              "status": 0
+            },
+            {
+              "accepted": 6240,
+              "attempts": 6242,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 2,
+              "seconds": 23.10378713099999,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": 0
+      },
+      "control_limits": {
+        "accepted": 62.4,
+        "attempts": 62.42,
+        "jvps": 1538.91
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "hopf-42-cn",
+      "main": false,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "hopf",
+      "rtol": "1e-4",
+      "seed": 42,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 0.9969121638979683,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 6177,
+            "attempts": 6181,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 50.0,
+            "jvps": 153562,
+            "krylov": 104114,
+            "newton": 24724,
+            "rejected": 4,
+            "rhs": 67993,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 38.585840810000036,
+          "range_seconds": [
+            38.13284978299998,
+            38.637907408000046
+          ],
+          "trials": [
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.637907408000046,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.60710591999998,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.60951305800006,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.55078744699995,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.55992514100012,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.5072116570002,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.585840810000036,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.62855990699995,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 38.13284978299998,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 6177,
+            "attempts": 6181,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 50.0,
+            "jvps": 153562,
+            "krylov": 104114,
+            "newton": 24724,
+            "rejected": 4,
+            "rhs": 67993,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 56.02493664199994,
+          "range_seconds": [
+            55.892624206999926,
+            56.11884106799994
+          ],
+          "trials": [
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 55.93041155599997,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 55.892624206999926,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 55.91343300899996,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 56.02493664199994,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 55.99816802100008,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 56.04328477700005,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 56.02608947099998,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 56.11884106799994,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 56.1043340560002,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 6177,
+            "attempts": 6181,
+            "complete": true,
+            "error_rejections": 4,
+            "final_time": 50.0,
+            "jvps": 153562,
+            "krylov": 104114,
+            "newton": 24724,
+            "rejected": 4,
+            "rhs": 67993,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 41.04983313199989,
+          "range_seconds": [
+            40.93159313700005,
+            41.10099195199996
+          ],
+          "trials": [
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 41.04983313199989,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 40.93159313700005,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 41.05008093299989,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 41.05444274000001,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 41.06378477899989,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 40.984382091999805,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 41.04485739100005,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 40.975969865000025,
+              "status": 0
+            },
+            {
+              "accepted": 6177,
+              "attempts": 6181,
+              "complete": true,
+              "final_time": 50.0,
+              "rejected": 4,
+              "seconds": 41.10099195199996,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": 0
+      },
+      "control_limits": {
+        "accepted": 61.77,
+        "attempts": 61.81,
+        "jvps": 1535.6200000000001
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "hopf-42-bdf2",
+      "main": false,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "hopf",
+      "rtol": "1e-4",
+      "seed": 42,
+      "solver_failure_delta_g_d1": 0,
+      "time": false,
+      "time_ratio": 1.0638574220562604,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 318,
+            "attempts": 320,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 200.0,
+            "jvps": 14074,
+            "krylov": 11739,
+            "newton": 1144,
+            "rejected": 2,
+            "rhs": 3888,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 5.535671474999987,
+          "range_seconds": [
+            5.440252834000006,
+            5.60037349800001
+          ],
+          "trials": [
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.545168112999988,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.440252834000006,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.499657119000005,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.486303499000002,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.535671474999987,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.542545731000018,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.60037349800001,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.495425477000026,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.544025322000039,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 318,
+            "attempts": 320,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 200.0,
+            "jvps": 14005,
+            "krylov": 11717,
+            "newton": 1144,
+            "rejected": 2,
+            "rhs": 3888,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 9.791773273000018,
+          "range_seconds": [
+            9.723234031999993,
+            9.98867314399996
+          ],
+          "trials": [
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.737159455000011,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.791773273000018,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.818681083000001,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.778292447000013,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.723234031999993,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.960258881000016,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.784529308999993,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.809652397000036,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 9.98867314399996,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 318,
+            "attempts": 320,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 200.0,
+            "jvps": 14005,
+            "krylov": 11717,
+            "newton": 1144,
+            "rejected": 2,
+            "rhs": 3888,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 5.620138182999995,
+          "range_seconds": [
+            5.580265183000051,
+            5.701494163000007
+          ],
+          "trials": [
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.673846036000015,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.620138182999995,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.701494163000007,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.616441431999988,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.680609658000009,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.5804156920000025,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.602553914999987,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.580265183000051,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 5.6679256529999975,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -69
+      },
+      "control_limits": {
+        "accepted": 3.18,
+        "attempts": 3.2,
+        "jvps": 140.74
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "turing-42-cn",
+      "main": false,
+      "main_jvp_ratio": 1.0,
+      "method": "cn",
+      "problem": "turing",
+      "rtol": "1e-4",
+      "seed": 42,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 1.015258620093601,
+      "work": true
+    },
+    {
+      "arms": {
+        "D0": {
+          "counted": {
+            "accepted": 318,
+            "attempts": 320,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 200.0,
+            "jvps": 15045,
+            "krylov": 12671,
+            "newton": 1164,
+            "rejected": 2,
+            "rhs": 3294,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 4.074169405000021,
+          "range_seconds": [
+            3.94844120099998,
+            4.128136031999986
+          ],
+          "trials": [
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.0646122349999985,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.116082160000019,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.128136031999986,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.0743603430000235,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.074169405000021,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.019171478999965,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.074954853000008,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 3.94844120099998,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.047123325999962,
+              "status": 0
+            }
+          ]
+        },
+        "D1": {
+          "counted": {
+            "accepted": 318,
+            "attempts": 320,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 200.0,
+            "jvps": 14976,
+            "krylov": 12648,
+            "newton": 1164,
+            "rejected": 2,
+            "rhs": 3294,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 10.102263300999994,
+          "range_seconds": [
+            10.038145634999978,
+            10.154731692000041
+          ],
+          "trials": [
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.110572034000029,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.154731692000041,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.103157689999989,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.098668894000014,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.040526466000017,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.137173467999958,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.102263300999994,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.038145634999978,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 10.057143687999996,
+              "status": 0
+            }
+          ]
+        },
+        "G": {
+          "counted": {
+            "accepted": 318,
+            "attempts": 320,
+            "complete": true,
+            "error_rejections": 2,
+            "final_time": 200.0,
+            "jvps": 14976,
+            "krylov": 12648,
+            "newton": 1164,
+            "rejected": 2,
+            "rhs": 3294,
+            "solver_failures": 0,
+            "status": 0
+          },
+          "matches_counted_counts": true,
+          "median_seconds": 4.133888651999996,
+          "range_seconds": [
+            3.9868599370000197,
+            4.184990142999993
+          ],
+          "trials": [
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.184990142999993,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.14743237600004,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.131604781000021,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.149644232999947,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 3.9868599370000197,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.133888651999996,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.145094375000042,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.116728746999968,
+              "status": 0
+            },
+            {
+              "accepted": 318,
+              "attempts": 320,
+              "complete": true,
+              "final_time": 200.0,
+              "rejected": 2,
+              "seconds": 4.099001935999979,
+              "status": 0
+            }
+          ]
+        }
+      },
+      "complete": true,
+      "control_deltas": {
+        "accepted": 0,
+        "attempts": 0,
+        "jvps": -69
+      },
+      "control_limits": {
+        "accepted": 3.18,
+        "attempts": 3.2,
+        "jvps": 150.45000000000002
+      },
+      "end_distance": {
+        "aligned": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "raw": {
+          "u": 0.0,
+          "v": 0.0
+        },
+        "shift": [
+          0.0,
+          0.0
+        ]
+      },
+      "job_id": "turing-42-bdf2",
+      "main": false,
+      "main_jvp_ratio": 1.0,
+      "method": "bdf2",
+      "problem": "turing",
+      "rtol": "1e-4",
+      "seed": 42,
+      "solver_failure_delta_g_d1": 0,
+      "time": true,
+      "time_ratio": 1.0146580176383155,
+      "work": true
+    }
+  ],
+  "study_commit": "6904cdebe33e2d93539bc0335085278fcbf49211",
+  "verdict": "The work conditions hold and the time condition fails"
+}

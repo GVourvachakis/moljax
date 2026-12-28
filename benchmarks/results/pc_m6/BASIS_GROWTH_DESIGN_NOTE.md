@@ -75,3 +75,13 @@ RTX 5060, five seeds, wall-time ratios, medians with the range over seeds.
 1. Is an option in `NKParams` acceptable, with the present behaviour as the default?
 2. If so, would you want more repeats of the short 64² controls on your GPU first? They decide whether the 1.05 limit holds with a margin.
 3. If the mean-field option goes in, should it switch the growth on by itself, or leave it to the user?
+
+## 9. The option in core and PC-M9
+
+The option is available on the fork branch `feature/growing-basis` as `NKParams(grow_basis=True)`. The first segment starts at `restart`, and the same Arnoldi factorisation is extended as needed up to the exact iteration budget. The PC-M9 lowering check matched default BE, CN and BDF2 to upstream main.
+
+PC-M9 met both registered work conditions. G completed all 16 main cells, used 0.9923 to 1.0022 times D1's JVPs and had no additional solver failures. In the six FFT controls, attempts and acceptances agreed with D0. The largest JVP difference was 69, within the 1% allowance.
+
+The time condition failed in one cell. The main G/D1 time ratios were 0.3975 to 0.7275. The control G/D0 ratios were 0.9912 to 1.0639. Hopf BDF2 had the largest control ratio, 1.06386 against the registered limit of 1.05. These measurements support the work claim and quantify the measured overhead on that control.
+
+[PC-M9 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m9/PC_M9_RESULTS.md)
