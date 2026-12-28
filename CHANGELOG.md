@@ -7,7 +7,7 @@ All notable changes to moljax are documented here.
 ### Added
 
 - **Optional GMRES basis growth.** `NKParams(grow_basis=True)` starts at
-  the restart size and extends that basis as needed up to the exact Krylov
+  the restart size and doubles that basis as needed, up to the exact Krylov
   iteration budget. Restarted GMRES remains the default.
 
 ### Fixed

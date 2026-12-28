@@ -1067,8 +1067,9 @@ def test_growing_gmres_short_solve_is_bitwise_equal():
     assert int(used) == int(grown_used) == 1
 
 
+@pytest.mark.parametrize("restart", [1, 2, 3])
 @pytest.mark.parametrize("complex_system", [False, True])
-def test_growing_gmres_matches_full_cycle(complex_system):
+def test_growing_gmres_matches_full_cycle(complex_system, restart):
     rng = np.random.default_rng(42)
     matrix = 2 * np.eye(8) + rng.standard_normal((8, 8)) / 3
     rhs = rng.standard_normal(8)
@@ -1078,8 +1079,8 @@ def test_growing_gmres_matches_full_cycle(complex_system):
     matrix, rhs = jnp.asarray(matrix), jnp.asarray(rhs)
     args = (lambda x: matrix @ x, rhs, jnp.zeros_like(rhs))
     full, full_used = _gmres_solve(*args, tol=1e-12, max_iters=8, restart=8)
-    grown, used = _gmres_solve(*args, tol=1e-12, max_iters=8, restart=3, grow_basis=True)
-    assert 3 < int(used) == int(full_used) <= 8
+    grown, used = _gmres_solve(*args, tol=1e-12, max_iters=8, restart=restart, grow_basis=True)
+    assert restart < int(used) == int(full_used) <= 8
     np.testing.assert_allclose(grown, full, rtol=1e-13, atol=1e-13)
 
 
