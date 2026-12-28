@@ -84,4 +84,11 @@ PC-M9 met both registered work conditions. G completed all 16 main cells, used 0
 
 The time condition failed in one cell. The main G/D1 time ratios were 0.3975 to 0.7275. The control G/D0 ratios were 0.9912 to 1.0639. Hopf BDF2 had the largest control ratio, 1.06386 against the registered limit of 1.05. These measurements support the work claim and quantify the measured overhead on that control.
 
+Across the 16 main cells, the G/D0 median time ratio was 0.112 to 1.277, rounded outward. G was more than 5% slower in two cells, both rescaled Brusselator seed 46 with BDF2. The seed-45 BDF2 cell at rtol 1e-4 was also 0.34% slower.
+
+| rtol | Restart 20 seconds | G seconds | G / restart 20 time | Restart 20 JVPs | G JVPs |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 1e-4 | 8.12071 | 10.36276 | 1.276090 | 43,514 | 39,068 |
+| 1e-6 | 26.85068 | 28.58802 | 1.064703 | 127,577 | 123,565 |
+
 [PC-M9 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m9/PC_M9_RESULTS.md)
