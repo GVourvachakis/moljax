@@ -1,0 +1,35 @@
+name: Schnakenberg horizon
+on:
+  push:
+    branches: [run/horizon]
+    paths: [.github/horizon/launch.json]
+permissions:
+  contents: read
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  OPENBLAS_NUM_THREADS: '1'
+  MALLOC_ARENA_MAX: '4'
+jobs:
+  horizon:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 59
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 3
+          persist-credentials: false
+      - run: test "$(jq -er .study_commit .github/horizon/launch.json)" = "$(git rev-parse HEAD^)"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - run: python -u -m benchmarks.run_horizon "$RUNNER_TEMP/horizon" --study "$(git rev-parse HEAD^)"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: horizon-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/horizon
+          if-no-files-found: error
+          retention-days: 90
