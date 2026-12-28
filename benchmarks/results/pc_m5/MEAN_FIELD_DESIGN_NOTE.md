@@ -125,3 +125,9 @@ PC-M5 and PC-M7 gave the same FFT JVP count in 6 of 10 matched cells. The other 
 PC-M8's rescaled periodic Brusselator met all three registered conditions. At rtol 1e-4, FFT's solver failures accounted for 45.6 to 49.4% of attempts. With mean-field and restart 50, all eight runs reached T = 100 and at most 0.21% of their attempts failed at a solve. At rtol 1e-4, FFT used 49.3 to 84.3 times as many JVPs. The largest aligned relative end-state distance was 1.92e-11. A problem with three fields in which the solver limits the step remains open.
 
 [PC-M8 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m8/PC_M8_RESULTS.md)
+
+### Dependence on the integration horizon
+
+In an unregistered count on Schnakenberg at 64², seed 43 and rtol 1e-4, the FFT-to-mean-field JVP gain was 1.7 for both methods at T = 2. At T = 10 it was 4.8 for CN and 2.3 for BDF2, and at T = 30 it was 10.6 and 4.3. The corresponding PC-M7 gains at T = 100 were 27.8 and 12.0. The number of FFT solver failures also increased with the horizon. These counts describe the progression into a steady pattern for one seed.
+
+[Horizon counts](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m7/HORIZON_RESULTS.md)

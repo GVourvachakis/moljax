@@ -1,0 +1,372 @@
+{
+  "registered": false,
+  "study_commit": "ac79752b5c4fdfa4f0e0a48fbc3eb1bf1396a382",
+  "runs": [
+    {
+      "spec": {
+        "size": 64,
+        "seed": 43,
+        "method": "cn",
+        "horizon": 2,
+        "dt0": 0.01,
+        "rtol": "1e-4",
+        "restart": 50,
+        "newton_tol": 1e-08
+      },
+      "FFT": {
+        "complete": true,
+        "status": 0,
+        "final_time": 2.0,
+        "accepted": 530,
+        "rejected": 7,
+        "attempts": 537,
+        "rhs": 6952,
+        "jvps": 39197,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2132,
+        "krylov": 34933
+      },
+      "mean-field": {
+        "complete": true,
+        "status": 0,
+        "final_time": 2.0,
+        "accepted": 530,
+        "rejected": 7,
+        "attempts": 537,
+        "rhs": 6947,
+        "jvps": 23310,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2116,
+        "krylov": 19078
+      },
+      "jvp_gain": 1.6815529815529815,
+      "source": "horizon"
+    },
+    {
+      "spec": {
+        "size": 64,
+        "seed": 43,
+        "method": "bdf2",
+        "horizon": 2,
+        "dt0": 0.01,
+        "rtol": "1e-4",
+        "restart": 50,
+        "newton_tol": 1e-08
+      },
+      "FFT": {
+        "complete": true,
+        "status": 0,
+        "final_time": 2.0,
+        "accepted": 534,
+        "rejected": 7,
+        "attempts": 541,
+        "rhs": 5938,
+        "jvps": 40528,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2150,
+        "krylov": 36228
+      },
+      "mean-field": {
+        "complete": true,
+        "status": 0,
+        "final_time": 2.0,
+        "accepted": 534,
+        "rejected": 7,
+        "attempts": 541,
+        "rhs": 5939,
+        "jvps": 24018,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2137,
+        "krylov": 19744
+      },
+      "jvp_gain": 1.6874011158297944,
+      "source": "horizon"
+    },
+    {
+      "spec": {
+        "size": 64,
+        "seed": 43,
+        "method": "cn",
+        "horizon": 10,
+        "dt0": 0.01,
+        "rtol": "1e-4",
+        "restart": 50,
+        "newton_tol": 1e-08
+      },
+      "FFT": {
+        "complete": true,
+        "status": 0,
+        "final_time": 10.0,
+        "accepted": 597,
+        "rejected": 67,
+        "attempts": 664,
+        "rhs": 11565,
+        "jvps": 121852,
+        "solver_failures": 61,
+        "error_rejections": 6,
+        "newton": 3724,
+        "krylov": 114404
+      },
+      "mean-field": {
+        "complete": true,
+        "status": 0,
+        "final_time": 10.0,
+        "accepted": 548,
+        "rejected": 7,
+        "attempts": 555,
+        "rhs": 7179,
+        "jvps": 25648,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2187,
+        "krylov": 21274
+      },
+      "jvp_gain": 4.75093574547723,
+      "source": "horizon"
+    },
+    {
+      "spec": {
+        "size": 64,
+        "seed": 43,
+        "method": "bdf2",
+        "horizon": 10,
+        "dt0": 0.01,
+        "rtol": "1e-4",
+        "restart": 50,
+        "newton_tol": 1e-08
+      },
+      "FFT": {
+        "complete": true,
+        "status": 0,
+        "final_time": 10.0,
+        "accepted": 570,
+        "rejected": 30,
+        "attempts": 600,
+        "rhs": 6963,
+        "jvps": 58086,
+        "solver_failures": 24,
+        "error_rejections": 6,
+        "newton": 2504,
+        "krylov": 53078
+      },
+      "mean-field": {
+        "complete": true,
+        "status": 0,
+        "final_time": 10.0,
+        "accepted": 552,
+        "rejected": 7,
+        "attempts": 559,
+        "rhs": 6137,
+        "jvps": 25752,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2209,
+        "krylov": 21334
+      },
+      "jvp_gain": 2.255591798695247,
+      "source": "horizon"
+    },
+    {
+      "spec": {
+        "size": 64,
+        "seed": 43,
+        "method": "cn",
+        "horizon": 30,
+        "dt0": 0.01,
+        "rtol": "1e-4",
+        "restart": 50,
+        "newton_tol": 1e-08
+      },
+      "FFT": {
+        "complete": true,
+        "status": 0,
+        "final_time": 30.0,
+        "accepted": 737,
+        "rejected": 214,
+        "attempts": 951,
+        "rhs": 21695,
+        "jvps": 308220,
+        "solver_failures": 208,
+        "error_rejections": 6,
+        "newton": 7308,
+        "krylov": 293604
+      },
+      "mean-field": {
+        "complete": true,
+        "status": 0,
+        "final_time": 30.0,
+        "accepted": 568,
+        "rejected": 7,
+        "attempts": 575,
+        "rhs": 7439,
+        "jvps": 29096,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2267,
+        "krylov": 24562
+      },
+      "jvp_gain": 10.593208688479516,
+      "source": "horizon"
+    },
+    {
+      "spec": {
+        "size": 64,
+        "seed": 43,
+        "method": "bdf2",
+        "horizon": 30,
+        "dt0": 0.01,
+        "rtol": "1e-4",
+        "restart": 50,
+        "newton_tol": 1e-08
+      },
+      "FFT": {
+        "complete": true,
+        "status": 0,
+        "final_time": 30.0,
+        "accepted": 667,
+        "rejected": 127,
+        "attempts": 794,
+        "rhs": 10550,
+        "jvps": 120798,
+        "solver_failures": 121,
+        "error_rejections": 6,
+        "newton": 3710,
+        "krylov": 113378
+      },
+      "mean-field": {
+        "complete": true,
+        "status": 0,
+        "final_time": 30.0,
+        "accepted": 572,
+        "rejected": 7,
+        "attempts": 579,
+        "rhs": 6307,
+        "jvps": 28006,
+        "solver_failures": 1,
+        "error_rejections": 6,
+        "newton": 2264,
+        "krylov": 23478
+      },
+      "jvp_gain": 4.313290009283725,
+      "source": "horizon"
+    },
+    {
+      "spec": {
+        "dt0": 0.01,
+        "horizon": 100,
+        "id": "t-64-43-cn-1e-4",
+        "method": "cn",
+        "newton_tol": 1e-08,
+        "part": "T",
+        "price_reference_seconds": {
+          "FFT": 359.85215769399997,
+          "mean-field": 18.739051203999992
+        },
+        "repeats": {
+          "FFT": 3,
+          "mean-field": 3
+        },
+        "restart": 50,
+        "rtol": "1e-4",
+        "runner_seconds": 2143,
+        "seed": 43,
+        "size": 64
+      },
+      "FFT": {
+        "accepted": 1314,
+        "attempts": 2145,
+        "complete": true,
+        "error_rejections": 6,
+        "final_time": 100.0,
+        "jvps": 1144377,
+        "krylov": 1097601,
+        "newton": 23388,
+        "rejected": 831,
+        "rhs": 61932,
+        "solver_failures": 825,
+        "status": 0
+      },
+      "mean-field": {
+        "accepted": 638,
+        "attempts": 645,
+        "complete": true,
+        "error_rejections": 6,
+        "final_time": 100.0,
+        "jvps": 41188,
+        "krylov": 36094,
+        "newton": 2547,
+        "rejected": 7,
+        "rhs": 8349,
+        "solver_failures": 1,
+        "status": 0
+      },
+      "jvp_gain": 27.784233271826746,
+      "source": "PC-M7"
+    },
+    {
+      "spec": {
+        "dt0": 0.01,
+        "horizon": 100,
+        "id": "t-64-43-bdf2-1e-4",
+        "method": "bdf2",
+        "newton_tol": 1e-08,
+        "part": "T",
+        "price_reference_seconds": {
+          "FFT": 140.44303156600003,
+          "mean-field": 18.12825207200001
+        },
+        "repeats": {
+          "FFT": 3,
+          "mean-field": 3
+        },
+        "restart": 50,
+        "rtol": "1e-4",
+        "runner_seconds": 933,
+        "seed": 43,
+        "size": 64
+      },
+      "FFT": {
+        "accepted": 1152,
+        "attempts": 1779,
+        "complete": true,
+        "error_rejections": 6,
+        "final_time": 100.0,
+        "jvps": 427200,
+        "krylov": 407998,
+        "newton": 9601,
+        "rejected": 627,
+        "rhs": 27923,
+        "solver_failures": 621,
+        "status": 0
+      },
+      "mean-field": {
+        "accepted": 642,
+        "attempts": 649,
+        "complete": true,
+        "error_rejections": 6,
+        "final_time": 100.0,
+        "jvps": 35661,
+        "krylov": 30797,
+        "newton": 2432,
+        "rejected": 7,
+        "rhs": 6853,
+        "solver_failures": 1,
+        "status": 0
+      },
+      "jvp_gain": 11.979473374274418,
+      "source": "PC-M7"
+    }
+  ],
+  "versions": {
+    "jax": "0.11.2",
+    "jaxlib": "0.11.2",
+    "numpy": "2.5.4",
+    "scipy": "1.18.1"
+  },
+  "github_run": 52273787245,
+  "pc_m7_study_commit": "5c615696c908320db4186c86201a8973e7b8a6e1"
+}
