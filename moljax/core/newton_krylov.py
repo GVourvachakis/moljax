@@ -79,8 +79,8 @@ class NKParams(NamedTuple):
     separately, which makes the first call slower, and a larger basis is
     held beside the smaller one. Under vmap, JAX evaluates every size.
     BiCGSTAB does not use this option.
-    For a budget of 50, start at 5, which gave 0.1196 to 0.8822 times
-    the steady runtime of the default restart of 20 in PC-M11.
+    With a budget of 50, a start of 5 took 0.11 to 0.89 times the run time
+    of the default restart of 20 on the problems measured.
 
     max_backtrack = 0 means "no line search": the damped step
     x + damping * dx is applied unconditionally every Newton iteration,
