@@ -92,3 +92,15 @@ Across the 16 main cells, the G/D0 median time ratio was 0.112 to 1.277, rounded
 | 1e-6 | 26.85068 | 28.58802 | 1.064703 | 127,577 | 123,565 |
 
 [PC-M9 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m9/PC_M9_RESULTS.md)
+
+## 10. Doubling in stages and PC-M11
+
+The option on the fork branch `feature/growing-basis` now doubles the same Arnoldi basis as needed up to the exact iteration budget. With a budget of 50, S10 uses sizes 10, 20, 40 and 50, and S5 uses 5, 10, 20, 40 and 50. Default BE, CN, BDF2 and RK4 lowerings matched upstream main.
+
+Both staged arms held all four registered conditions, and each met the control gain threshold in all eight cells. Their geometric mean time ratios to default restart 20 were 0.65546 for S10 and 0.62563 for S5. PC-M11 therefore recommends a start size of 5 at a budget of 50.
+
+S5's ratios to restart 20 were 0.1196 to 0.8822 in the main part and 0.7446 to 0.8762 in the controls, rounded outward. In the main part, the ratios to restart 50 were 0.4324 to 0.7068, and the ratios to single-jump G were 0.7835 to 0.9004. The cells used Schnakenberg and the rescaled Brusselator with mean-field preconditioning, and the FFT controls used Gray–Scott, Hopf and Turing.
+
+The first-call cost depends on how much integration work is saved on that call. In the eight main jobs, S5 repaid the first-call cost within one to five equal-horizon calls. In the control jobs, it took one to 146, with the largest count on a Gray–Scott BDF2 runner at T = 1. The tables give each processor, its paired time ratios, and the first-call and repayment measurements. Under the registered trim, the two 128² Turing cells shared one job.
+
+[PC-M11 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m11/PC_M11_RESULTS.md)
