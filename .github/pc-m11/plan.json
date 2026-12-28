@@ -1,0 +1,932 @@
+{
+  "ceiling_runner_seconds": 18000,
+  "full_runner_seconds": 21533,
+  "jobs": [
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-49-cn",
+          "main": true,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "schnakenberg",
+          "rtol": "1e-4",
+          "seed": 49,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 39.04276411000001,
+            "D1": 11.595261594000021,
+            "G": 8.002308530999983,
+            "S10": 8.002308530999983,
+            "S5": 8.002308530999983
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "schnakenberg-49-cn",
+      "replica": 0,
+      "runner_seconds": 554
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-49-bdf2",
+          "main": true,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "schnakenberg",
+          "rtol": "1e-4",
+          "seed": 49,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 12.391632244999983,
+            "D1": 16.240972333000173,
+            "G": 11.682330707999881,
+            "S10": 11.682330707999881,
+            "S5": 11.682330707999881
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "schnakenberg-49-bdf2",
+      "replica": 0,
+      "runner_seconds": 503
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-50-cn",
+          "main": true,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "schnakenberg",
+          "rtol": "1e-4",
+          "seed": 50,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 39.04276411000001,
+            "D1": 11.595261594000021,
+            "G": 8.002308530999983,
+            "S10": 8.002308530999983,
+            "S5": 8.002308530999983
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "schnakenberg-50-cn",
+      "replica": 0,
+      "runner_seconds": 554
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "schnakenberg-50-bdf2",
+          "main": true,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "schnakenberg",
+          "rtol": "1e-4",
+          "seed": 50,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 12.391632244999983,
+            "D1": 16.240972333000173,
+            "G": 11.682330707999881,
+            "S10": 11.682330707999881,
+            "S5": 11.682330707999881
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "schnakenberg-50-bdf2",
+      "replica": 0,
+      "runner_seconds": 503
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "rescaled-brusselator-47-cn",
+          "main": true,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "rescaled-brusselator",
+          "rtol": "1e-4",
+          "seed": 47,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 72.773525716,
+            "D1": 17.995222377999994,
+            "G": 13.090896816999987,
+            "S10": 13.090896816999987,
+            "S5": 13.090896816999987
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "rescaled-brusselator-47-cn",
+      "replica": 0,
+      "runner_seconds": 815
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "rescaled-brusselator-47-bdf2",
+          "main": true,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "rescaled-brusselator",
+          "rtol": "1e-4",
+          "seed": 47,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 10.52929757000004,
+            "D1": 22.606869842000037,
+            "G": 10.565556641,
+            "S10": 10.565556641,
+            "S5": 10.565556641
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "rescaled-brusselator-47-bdf2",
+      "replica": 0,
+      "runner_seconds": 508
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "rescaled-brusselator-48-cn",
+          "main": true,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "rescaled-brusselator",
+          "rtol": "1e-4",
+          "seed": 48,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 72.773525716,
+            "D1": 17.995222377999994,
+            "G": 13.090896816999987,
+            "S10": 13.090896816999987,
+            "S5": 13.090896816999987
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "rescaled-brusselator-48-cn",
+      "replica": 0,
+      "runner_seconds": 815
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "D1",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.01,
+          "horizon": 100,
+          "id": "rescaled-brusselator-48-bdf2",
+          "main": true,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "rescaled-brusselator",
+          "rtol": "1e-4",
+          "seed": 48,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 10.52929757000004,
+            "D1": 22.606869842000037,
+            "G": 10.565556641,
+            "S10": 10.565556641,
+            "S5": 10.565556641
+          },
+          "timing_repeats": 2
+        }
+      ],
+      "id": "rescaled-brusselator-48-bdf2",
+      "replica": 0,
+      "runner_seconds": 508
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.05,
+          "horizon": 1,
+          "id": "gray-scott-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "gray-scott",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 0.18012502600004154,
+            "G": 0.1785411410000961,
+            "S10": 0.1785411410000961,
+            "S5": 0.1785411410000961
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "gray-scott-64-cn-r0",
+      "replica": 0,
+      "runner_seconds": 189
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.05,
+          "horizon": 1,
+          "id": "gray-scott-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "gray-scott",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 0.18012502600004154,
+            "G": 0.1785411410000961,
+            "S10": 0.1785411410000961,
+            "S5": 0.1785411410000961
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "gray-scott-64-cn-r1",
+      "replica": 1,
+      "runner_seconds": 189
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.05,
+          "horizon": 1,
+          "id": "gray-scott-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "gray-scott",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 0.18012502600004154,
+            "G": 0.1785411410000961,
+            "S10": 0.1785411410000961,
+            "S5": 0.1785411410000961
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "gray-scott-64-cn-r2",
+      "replica": 2,
+      "runner_seconds": 189
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.05,
+          "horizon": 1,
+          "id": "gray-scott-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "gray-scott",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 0.1987664670000413,
+            "G": 0.20087132599996949,
+            "S10": 0.20087132599996949,
+            "S5": 0.20087132599996949
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "gray-scott-64-bdf2-r0",
+      "replica": 0,
+      "runner_seconds": 190
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.05,
+          "horizon": 1,
+          "id": "gray-scott-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "gray-scott",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 0.1987664670000413,
+            "G": 0.20087132599996949,
+            "S10": 0.20087132599996949,
+            "S5": 0.20087132599996949
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "gray-scott-64-bdf2-r1",
+      "replica": 1,
+      "runner_seconds": 190
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.05,
+          "horizon": 1,
+          "id": "gray-scott-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "gray-scott",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 0.1987664670000413,
+            "G": 0.20087132599996949,
+            "S10": 0.20087132599996949,
+            "S5": 0.20087132599996949
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "gray-scott-64-bdf2-r2",
+      "replica": 2,
+      "runner_seconds": 190
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 50,
+          "id": "hopf-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "hopf",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 23.669330102000004,
+            "G": 23.596243090000144,
+            "S10": 23.596243090000144,
+            "S5": 23.596243090000144
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "hopf-64-cn-r0",
+      "replica": 0,
+      "runner_seconds": 911
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 50,
+          "id": "hopf-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "hopf",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 23.669330102000004,
+            "G": 23.596243090000144,
+            "S10": 23.596243090000144,
+            "S5": 23.596243090000144
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "hopf-64-cn-r1",
+      "replica": 1,
+      "runner_seconds": 911
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 50,
+          "id": "hopf-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "hopf",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 23.669330102000004,
+            "G": 23.596243090000144,
+            "S10": 23.596243090000144,
+            "S5": 23.596243090000144
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "hopf-64-cn-r2",
+      "replica": 2,
+      "runner_seconds": 911
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 50,
+          "id": "hopf-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "hopf",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 38.585840810000036,
+            "G": 41.04983313199989,
+            "S10": 41.04983313199989,
+            "S5": 41.04983313199989
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "hopf-64-bdf2-r0",
+      "replica": 0,
+      "runner_seconds": 1429
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 50,
+          "id": "hopf-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "hopf",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 38.585840810000036,
+            "G": 41.04983313199989,
+            "S10": 41.04983313199989,
+            "S5": 41.04983313199989
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "hopf-64-bdf2-r1",
+      "replica": 1,
+      "runner_seconds": 1429
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 50,
+          "id": "hopf-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "hopf",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 38.585840810000036,
+            "G": 41.04983313199989,
+            "S10": 41.04983313199989,
+            "S5": 41.04983313199989
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "hopf-64-bdf2-r2",
+      "replica": 2,
+      "runner_seconds": 1429
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 5.535671474999987,
+            "G": 5.620138182999995,
+            "S10": 5.620138182999995,
+            "S5": 5.620138182999995
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "turing-64-cn-r0",
+      "replica": 0,
+      "runner_seconds": 356
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 5.535671474999987,
+            "G": 5.620138182999995,
+            "S10": 5.620138182999995,
+            "S5": 5.620138182999995
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "turing-64-cn-r1",
+      "replica": 1,
+      "runner_seconds": 356
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-64-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 5.535671474999987,
+            "G": 5.620138182999995,
+            "S10": 5.620138182999995,
+            "S5": 5.620138182999995
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "turing-64-cn-r2",
+      "replica": 2,
+      "runner_seconds": 356
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 4.074169405000021,
+            "G": 4.133888651999996,
+            "S10": 4.133888651999996,
+            "S5": 4.133888651999996
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "turing-64-bdf2-r0",
+      "replica": 0,
+      "runner_seconds": 310
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 4.074169405000021,
+            "G": 4.133888651999996,
+            "S10": 4.133888651999996,
+            "S5": 4.133888651999996
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "turing-64-bdf2-r1",
+      "replica": 1,
+      "runner_seconds": 310
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-64-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 64,
+          "timed_price_seconds": {
+            "D0": 4.074169405000021,
+            "G": 4.133888651999996,
+            "S10": 4.133888651999996,
+            "S5": 4.133888651999996
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "turing-64-bdf2-r2",
+      "replica": 2,
+      "runner_seconds": 310
+    },
+    {
+      "cells": [
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-128-cn",
+          "main": false,
+          "method": "cn",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 128,
+          "timed_price_seconds": {
+            "D0": 27.678357374999933,
+            "G": 28.100690914999973,
+            "S10": 28.100690914999973,
+            "S5": 28.100690914999973
+          },
+          "timing_repeats": 5
+        },
+        {
+          "arms": [
+            "D0",
+            "G",
+            "S10",
+            "S5"
+          ],
+          "dt0": 0.1,
+          "horizon": 200,
+          "id": "turing-128-bdf2",
+          "main": false,
+          "method": "bdf2",
+          "newton_tol": 1e-08,
+          "problem": "turing",
+          "rtol": "1e-4",
+          "seed": 42,
+          "size": 128,
+          "timed_price_seconds": {
+            "D0": 20.370847025000103,
+            "G": 20.66944325999998,
+            "S10": 20.66944325999998,
+            "S5": 20.66944325999998
+          },
+          "timing_repeats": 5
+        }
+      ],
+      "id": "turing-128-r0",
+      "replica": 0,
+      "runner_seconds": 1788
+    }
+  ],
+  "pricing": {
+    "counted_runtime_multiplier": 1.7,
+    "per_arm_compile_seconds": {
+      "D0": 8,
+      "D1": 10,
+      "G": 12,
+      "S10": 16,
+      "S5": 18
+    },
+    "per_job_overhead_seconds": 75,
+    "source": "PC-M9",
+    "source_sha256": "fa2ca794ae58856508477ab216c6a70b0cccc7b3a5b1c29a34902feb9dc4da3f",
+    "staged_arms_priced_as": "G",
+    "turing_128_multiplier": 5,
+    "workflow_overhead_seconds": 360
+  },
+  "runner_seconds": 17063,
+  "trims": [
+    "Time the main part with two repeats",
+    "Put the two Turing 128\u00b2 cells in one job with one repetition each"
+  ]
+}
