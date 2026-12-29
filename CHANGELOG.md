@@ -10,6 +10,11 @@ All notable changes to moljax are documented here.
   the restart size and doubles that basis as needed, up to the exact Krylov
   iteration budget. Restarted GMRES remains the default.
 
+- **An optional defect estimate in adaptive CN and BDF2.** Pass
+  `error_estimate="defect"` to evaluate the backward-Euler residual at
+  the step's solution with one right-hand side evaluation. The default
+  uses the auxiliary backward-Euler solve.
+
 - **A Newton start state and optional setup for preconditioners.**
   `newton_krylov_solve` passes `x0` as `context.state`. A preconditioner
   can return its per-solve inverse from `prepare(context)`, before any
