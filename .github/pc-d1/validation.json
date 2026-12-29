@@ -1,0 +1,302 @@
+{
+  "dense": [
+    {
+      "problem": "schnakenberg",
+      "arm": "FFT",
+      "A_relative": 2.032396936032539e-15,
+      "transpose_relative": 9.411936740740768e-16,
+      "nu": -9.596542901076953,
+      "dense_nu": -9.596542901076953,
+      "nu_absolute_error": 0.0,
+      "pairs": 25
+    },
+    {
+      "problem": "schnakenberg",
+      "arm": "mean-field",
+      "A_relative": 2.3329011092861606e-13,
+      "transpose_relative": 1.882415767638274e-13,
+      "nu": -2.22353332547473,
+      "dense_nu": -2.2235333254746936,
+      "nu_absolute_error": 3.6415315207705135e-14,
+      "pairs": 25
+    },
+    {
+      "problem": "three-field-brusselator",
+      "arm": "FFT",
+      "A_relative": 1.0868381134075358e-15,
+      "transpose_relative": 8.281011640119452e-16,
+      "nu": -9.901844361382631,
+      "dense_nu": -9.90184436138262,
+      "nu_absolute_error": 1.0658141036401503e-14,
+      "pairs": 25
+    },
+    {
+      "problem": "three-field-brusselator",
+      "arm": "mean-field",
+      "A_relative": 3.268851768544439e-14,
+      "transpose_relative": 3.0709493426140293e-14,
+      "nu": -2.9803298243858247,
+      "dense_nu": -2.980329824385779,
+      "nu_absolute_error": 4.574118861455645e-14,
+      "pairs": 25
+    }
+  ],
+  "jvp": [
+    {
+      "method": "cn",
+      "problem": "schnakenberg",
+      "arm": "FFT",
+      "relative": 5.3641878022631375e-15
+    },
+    {
+      "method": "cn",
+      "problem": "schnakenberg",
+      "arm": "mean-field",
+      "relative": 1.3185972983030353e-14
+    },
+    {
+      "method": "bdf2",
+      "problem": "three-field-brusselator",
+      "arm": "FFT",
+      "relative": 8.638512843584998e-16
+    },
+    {
+      "method": "bdf2",
+      "problem": "three-field-brusselator",
+      "arm": "mean-field",
+      "relative": 1.1829373785348426e-14
+    }
+  ],
+  "gmres": [
+    {
+      "solve": 0,
+      "kind": "be",
+      "arm": "FFT",
+      "trial": 51,
+      "trial_work": 50,
+      "core": 50,
+      "reason": null
+    },
+    {
+      "solve": 0,
+      "kind": "be",
+      "arm": "mean-field",
+      "trial": 17,
+      "trial_work": 17,
+      "core": 17,
+      "reason": null
+    },
+    {
+      "solve": 1,
+      "kind": "cn",
+      "arm": "FFT",
+      "trial": 51,
+      "trial_work": 50,
+      "core": 50,
+      "reason": null
+    },
+    {
+      "solve": 1,
+      "kind": "cn",
+      "arm": "mean-field",
+      "trial": 15,
+      "trial_work": 15,
+      "core": 15,
+      "reason": null
+    },
+    {
+      "solve": 2,
+      "kind": "be",
+      "arm": "FFT",
+      "trial": 13,
+      "trial_work": 13,
+      "core": 13,
+      "reason": null
+    },
+    {
+      "solve": 2,
+      "kind": "be",
+      "arm": "mean-field",
+      "trial": 9,
+      "trial_work": 9,
+      "core": 9,
+      "reason": null
+    },
+    {
+      "solve": 3,
+      "kind": "cn",
+      "arm": "FFT",
+      "trial": 9,
+      "trial_work": 9,
+      "core": 9,
+      "reason": null
+    },
+    {
+      "solve": 3,
+      "kind": "cn",
+      "arm": "mean-field",
+      "trial": 6,
+      "trial_work": 6,
+      "core": 6,
+      "reason": null
+    },
+    {
+      "solve": 4,
+      "kind": "be",
+      "arm": "FFT",
+      "trial": 4,
+      "trial_work": 4,
+      "core": 4,
+      "reason": null
+    },
+    {
+      "solve": 4,
+      "kind": "be",
+      "arm": "mean-field",
+      "trial": 3,
+      "trial_work": 3,
+      "core": 3,
+      "reason": null
+    },
+    {
+      "solve": 5,
+      "kind": "cn",
+      "arm": "FFT",
+      "trial": 4,
+      "trial_work": 4,
+      "core": 4,
+      "reason": null
+    },
+    {
+      "solve": 5,
+      "kind": "cn",
+      "arm": "mean-field",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 6,
+      "kind": "be",
+      "arm": "FFT",
+      "trial": 3,
+      "trial_work": 3,
+      "core": 3,
+      "reason": null
+    },
+    {
+      "solve": 6,
+      "kind": "be",
+      "arm": "mean-field",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 7,
+      "kind": "cn",
+      "arm": "FFT",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 7,
+      "kind": "cn",
+      "arm": "mean-field",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 8,
+      "kind": "be",
+      "arm": "FFT",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 8,
+      "kind": "be",
+      "arm": "mean-field",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 9,
+      "kind": "cn",
+      "arm": "FFT",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 9,
+      "kind": "cn",
+      "arm": "mean-field",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 10,
+      "kind": "bdf2",
+      "arm": "FFT",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 10,
+      "kind": "bdf2",
+      "arm": "mean-field",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 11,
+      "kind": "be",
+      "arm": "FFT",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    },
+    {
+      "solve": 11,
+      "kind": "be",
+      "arm": "mean-field",
+      "trial": 2,
+      "trial_work": 2,
+      "core": 2,
+      "reason": null
+    }
+  ],
+  "attempt_cap": {
+    "complete": false,
+    "status": 2,
+    "final_time": 0.0,
+    "accepted": 0,
+    "rejected": 3,
+    "attempts": 3,
+    "rhs": 99,
+    "jvps": 1740,
+    "solver_failures": 2,
+    "error_rejections": 1,
+    "newton": 40,
+    "krylov": 1660
+  }
+}
