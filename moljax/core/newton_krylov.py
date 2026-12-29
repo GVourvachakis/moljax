@@ -79,7 +79,7 @@ class NKParams(NamedTuple):
     separately, which makes the first call slower, and a larger basis is
     held beside the smaller one. Under vmap, JAX evaluates every size.
     BiCGSTAB does not use this option.
-    With a budget of 50, a start of 5 took 0.11 to 0.89 times the run time
+    With a budget of 50, a start of 5 took 0.11 to 0.90 times the run time
     of the default restart of 20 on the problems measured.
     Where the solves were short, a staged budget of 150 took 0.78 to 0.88
     times the run time of the default.

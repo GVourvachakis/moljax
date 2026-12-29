@@ -974,8 +974,9 @@ def create_schnakenberg_periodic_fft(
     runs use 0.12-0.29 of the default JVPs, and the interior endpoints
     agree with the default to 4.3e-11 relative. At 64 x 64 and rtol 1e-4,
     the wall time is 0.40-0.67 (CN) and 0.22-0.38 (BDF2) of the default
-    on two CPUs. A budget of 150 in one cycle used 0.06 to 0.32 times the
-    JVPs of a budget of 50 and left at most one failed attempt per run.
+    on two CPUs. NKParams(restart=150, max_krylov_iters=150) used 0.06 to
+    0.32 times the JVPs of a budget of 50 and left at most one failed attempt
+    per run.
     The cost: each iteration works on the complete allocated
     basis (see NKParams), so systems whose solves converge within one
     short cycle become slower. Gray-Scott and the Brusselator in its Hopf
