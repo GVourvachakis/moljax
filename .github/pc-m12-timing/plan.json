@@ -1,0 +1,644 @@
+{
+  "arms": {
+    "D0": {
+      "budget": 50,
+      "grow_basis": false,
+      "preconditioner": "FFT",
+      "restart": 20
+    },
+    "F150": {
+      "budget": 150,
+      "grow_basis": false,
+      "preconditioner": "FFT",
+      "restart": 150
+    },
+    "F150s": {
+      "budget": 150,
+      "grow_basis": true,
+      "preconditioner": "FFT",
+      "restart": 5
+    },
+    "M150": {
+      "budget": 150,
+      "grow_basis": false,
+      "preconditioner": "mean-field",
+      "restart": 150
+    },
+    "M150s": {
+      "budget": 150,
+      "grow_basis": true,
+      "preconditioner": "mean-field",
+      "restart": 5
+    },
+    "M50": {
+      "budget": 50,
+      "grow_basis": false,
+      "preconditioner": "mean-field",
+      "restart": 50
+    }
+  },
+  "ceiling_runner_seconds": 25200,
+  "jobs": [
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-128-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-07,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 1091,
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-128-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-07,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 1188,
+      "seed": 43,
+      "size": 128
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "c-64-44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "problem": "three-field-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 1230,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "c-64-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "problem": "three-field-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 430,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "c-64-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "problem": "three-field-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 603,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "c-64-44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "C",
+      "problem": "three-field-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 871,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "e-64-47-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "E",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 1020,
+      "seed": 47,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-43-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 735,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-44-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 967,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-44-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 613,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 359,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-44-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 658,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-43-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 1093,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 345,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-44-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 963,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-43-cn-1e-6",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 696,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-43-bdf2-1e-6",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 2,
+      "rtol": "1e-6",
+      "runner_seconds": 608,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 532,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-44-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 421,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 323,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-44-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 686,
+      "seed": 44,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "a-64-43-bdf2-1e-4",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "A",
+      "problem": "schnakenberg",
+      "repeats": 3,
+      "rtol": "1e-4",
+      "runner_seconds": 384,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "F150",
+        "M50",
+        "M150",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.01,
+      "horizon": 100,
+      "id": "b-64-43-cn-1e-4",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "B",
+      "problem": "rescaled-brusselator",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 340,
+      "seed": 43,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "horizon": 50,
+      "id": "d-hopf-42-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "problem": "hopf",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 279,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "horizon": 50,
+      "id": "d-hopf-42-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "problem": "hopf",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 277,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "horizon": 200,
+      "id": "d-turing-42-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "problem": "turing",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 106,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.1,
+      "horizon": 200,
+      "id": "d-turing-42-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "problem": "turing",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 108,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.05,
+      "horizon": 1,
+      "id": "d-gray-scott-42-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "problem": "gray-scott",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 92,
+      "seed": 42,
+      "size": 64
+    },
+    {
+      "arms": [
+        "D0",
+        "F150s",
+        "M150s"
+      ],
+      "dt0": 0.05,
+      "horizon": 1,
+      "id": "d-gray-scott-42-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "part": "D",
+      "problem": "gray-scott",
+      "repeats": 2,
+      "rtol": "1e-4",
+      "runner_seconds": 92,
+      "seed": 42,
+      "size": 64
+    }
+  ],
+  "original_sha256": "dd7c6418977579fc809d7411bfdcd59a34b8ad75d2bb223dff0150187ff75df9",
+  "pricing": "115% of the previous warm medians times the registered repeats, 90 seconds per job for setup and warm-up, 480 seconds for gates and summary, and three times the seed-43 CN job for the additional counted and timed cell.",
+  "runner_seconds": 17590,
+  "schema": "pc-m12-timing-plan/v1"
+}

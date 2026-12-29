@@ -1,0 +1,147 @@
+name: PC-M12 timing A1
+on:
+  push:
+    branches: [run/pc-m12-timing]
+    paths: [.github/pc-m12-timing/launch.json]
+permissions:
+  contents: read
+concurrency:
+  group: pc-m12-timing
+  cancel-in-progress: false
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  OPENBLAS_NUM_THREADS: '1'
+  MALLOC_ARENA_MAX: '4'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PLAN: .github/pc-m12-timing/plan.json
+jobs:
+  plan:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    outputs:
+      matrix: ${{ steps.verify.outputs.matrix }}
+      digest: ${{ steps.verify.outputs.digest }}
+      study: ${{ steps.verify.outputs.study }}
+      original: ${{ steps.verify.outputs.original }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 12
+          persist-credentials: false
+      - id: verify
+        run: |
+          set -euo pipefail
+          launch=.github/pc-m12-timing/launch.json
+          study=$(jq -er .STUDY_COMMIT "$launch")
+          digest=$(jq -er .PLAN_SHA256 "$launch")
+          original=$(jq -er .ORIGINAL_COMMIT "$launch")
+          test "$study" = "$(git rev-parse HEAD^)"
+          printf '%s  %s\n' "$digest" "$PLAN" | sha256sum -c -
+          jq -e '.runner_seconds <= .ceiling_runner_seconds and .ceiling_runner_seconds==25200' "$PLAN"
+          printf '%s\n' "original=$original" "study=$study" "digest=$digest" "matrix=$(jq -c '{include:[.jobs[]|{id}]}' "$PLAN")" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - name: Check the real timing path
+        run: |
+          mkdir -p "$RUNNER_TEMP/checks"
+          python -m benchmarks.pc_m12_timing_check | tee "$RUNNER_TEMP/checks/checks.json"
+      - name: Compare defaults with upstream main
+        run: |
+          set -euo pipefail
+          cp benchmarks/pc_m12_defaults.py "$RUNNER_TEMP/probe.py"
+          base=$(jq -er .upstream_main .github/pc-m12-timing/launch.json)
+          defect=$(jq -er .defect_head .github/pc-m12-timing/launch.json)
+          for commit in "$base" "$defect"; do
+            if ! git cat-file -e "$commit^{commit}"; then git fetch --no-tags --depth=1 origin "$commit"; fi
+          done
+          mkdir "$RUNNER_TEMP/base" "$RUNNER_TEMP/merged"
+          git archive "$base" moljax | tar -xf - -C "$RUNNER_TEMP/base"
+          git archive HEAD moljax | tar -xf - -C "$RUNNER_TEMP/merged"
+          PYTHONPATH="$RUNNER_TEMP/base" python "$RUNNER_TEMP/probe.py" > "$RUNNER_TEMP/base.json"
+          PYTHONPATH="$RUNNER_TEMP/merged" python "$RUNNER_TEMP/probe.py" > "$RUNNER_TEMP/merged.json"
+          git show "$defect:moljax/core/stepping.py" > "$RUNNER_TEMP/merged/moljax/core/stepping.py"
+          PYTHONPATH="$RUNNER_TEMP/merged" python "$RUNNER_TEMP/probe.py" > "$RUNNER_TEMP/stacked.json"
+          jq -n --slurpfile base "$RUNNER_TEMP/base.json" --slurpfile merged "$RUNNER_TEMP/merged.json" --slurpfile stacked "$RUNNER_TEMP/stacked.json" \
+            '{base:$base[0],merged:$merged[0],stacked:$stacked[0],equal:($base[0]==$merged[0] and $base[0]==$stacked[0])}' > "$RUNNER_TEMP/checks/lowering.json"
+          cat "$RUNNER_TEMP/checks/lowering.json"
+          jq -e .equal "$RUNNER_TEMP/checks/lowering.json"
+          (cd "$RUNNER_TEMP/checks" && sha256sum checks.json lowering.json > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m12-timing-gate
+          path: ${{ runner.temp }}/checks/
+          if-no-files-found: error
+          retention-days: 90
+  measurements:
+    name: Cell ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - env:
+          CELL: ${{ matrix.id }}
+          DIGEST: ${{ needs.plan.outputs.digest }}
+          STUDY: ${{ needs.plan.outputs.study }}
+        run: |
+          printf '%s  %s\n' "$DIGEST" "$PLAN" | sha256sum -c -
+          python -u -m benchmarks.pc_m12_timing "$PLAN" "$STUDY" "$RUNNER_TEMP/cell" --cell "$CELL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m12-timing-cell-${{ matrix.id }}-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cell/
+          if-no-files-found: error
+          retention-days: 90
+  summary:
+    needs: [plan, measurements]
+    if: always() && github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - env:
+          PLAN_STATUS: ${{ needs.plan.result }}
+          CELL_STATUS: ${{ needs.measurements.result }}
+        run: |
+          echo "Plan $PLAN_STATUS, cells $CELL_STATUS"
+          test "$PLAN_STATUS" = success
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-m12-timing-*
+          merge-multiple: false
+          path: ${{ runner.temp }}/cells
+      - env:
+          DIGEST: ${{ needs.plan.outputs.digest }}
+          STUDY: ${{ needs.plan.outputs.study }}
+          ORIGINAL: ${{ needs.plan.outputs.original }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$DIGEST" "$PLAN" | sha256sum -c -
+          git fetch --no-tags --depth=1 origin "$ORIGINAL"
+          git show "$ORIGINAL:benchmarks/results/pc_m12/pc_m12.json" > "$RUNNER_TEMP/original.json"
+          python -m benchmarks.pc_m12_timing_summary "$PLAN" "$STUDY" "$RUNNER_TEMP/original.json" "$RUNNER_TEMP/cells" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-m12-timing-summary-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 90
