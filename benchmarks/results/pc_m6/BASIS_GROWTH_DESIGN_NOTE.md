@@ -104,3 +104,10 @@ S5's ratios to restart 20 were 0.1196 to 0.8822 in the main part and 0.7446 to 0
 The first-call cost depends on how much integration work is saved on that call. In the eight main jobs, S5 repaid the first-call cost within one to five equal-horizon calls. In the control jobs, it took one to 146, with the largest count on a Gray–Scott BDF2 runner at T = 1. The tables give each processor, its paired time ratios, and the first-call and repayment measurements. Under the registered trim, the two 128² Turing cells shared one job.
 
 [PC-M11 results](https://github.com/GVourvachakis/moljax/blob/experiment/mean-field-driver/benchmarks/results/pc_m11/PC_M11_RESULTS.md)
+
+## Budget 150 with a staged FFT basis
+
+PC-M12 A1's V4 held in 6 of 6 controls, with 6 required.
+Among the controls meeting the timing gate, the staged-to-default ratios were 0.995 to 1.000 in JVPs
+and 0.78 to 0.88 in time. The comparison used an initial basis of five and a budget of 150.
+[A1 timing results](../pc_m12/PC_M12_A1_RESULTS.md)

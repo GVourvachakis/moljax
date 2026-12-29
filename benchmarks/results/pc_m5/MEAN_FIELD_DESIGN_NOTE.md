@@ -156,3 +156,5 @@ The first timed repeat compiled a new signature because the end-time argument ty
 differed from the warm-up. Excluding that repeat leaves too few timed runs for the
 registered timing verdicts. The warm times in the report are descriptive.
 [PC-M12 results](../pc_m12/PC_M12_RESULTS.md)
+
+The A1 timing repeat had 22 of 22 stiff cells meet V3, with 20 required. The F150-to-M50 time ratios were 2.48 to 5.22 on Schnakenberg, 2.52 to 4.38 on the two-field Brusselator, 3.75 to 5.82 on the three-field Brusselator. On the additional two-field Brusselator cell, seed 47 with CN, M150 used 0.753 times M50's JVPs and 1.38 times its time. [A1 timing results](../pc_m12/PC_M12_A1_RESULTS.md)
