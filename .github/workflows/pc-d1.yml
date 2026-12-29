@@ -108,7 +108,7 @@ jobs:
         run: |
           set -euo pipefail
           printf '%s  %s\n' "$DIGEST" "$PLAN" | sha256sum -c -
-          python -m benchmarks.pc_m12_summary "$PLAN" "$STUDY" "$RUNNER_TEMP/cells" "$RUNNER_TEMP/results"
+          python -m benchmarks.pc_d1_summary "$PLAN" "$STUDY" "$RUNNER_TEMP/cells" "$RUNNER_TEMP/results"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: pc-d1-summary-a${{ github.run_attempt }}
