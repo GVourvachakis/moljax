@@ -1,0 +1,590 @@
+{
+  "arms": [
+    "F",
+    "M",
+    "L4",
+    "L5",
+    "L6",
+    "L8"
+  ],
+  "ceiling_runner_seconds": 50400,
+  "jobs": [
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 1655.327394408793,
+        "L4": 505.7134332290576,
+        "L5": 505.7134332290576,
+        "L6": 574.6743559421109,
+        "L8": 827.5310725566397,
+        "M": 459.7394847536887
+      },
+      "horizon": 100,
+      "id": "lengyel-epstein-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "lengyel-epstein",
+      "repeats": {
+        "F": 1,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 12708,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 1579.5353052756668,
+        "L4": 491.60805428867735,
+        "L5": 491.60805428867735,
+        "L6": 558.6455162371333,
+        "L8": 804.449543381472,
+        "M": 446.91641298970666
+      },
+      "horizon": 100,
+      "id": "lengyel-epstein-64-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "problem": "lengyel-epstein",
+      "repeats": {
+        "F": 1,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 12327,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 372.38588619258286,
+        "L4": 112.96585049218858,
+        "L5": 118.34517670610234,
+        "L6": 134.48315534784354,
+        "L8": 172.13843884523976,
+        "M": 107.58652427827484
+      },
+      "horizon": 100,
+      "id": "rescaled-brusselator-128-cn",
+      "method": "cn",
+      "newton_tol": 1e-07,
+      "problem": "rescaled-brusselator",
+      "repeats": {
+        "F": 1,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 3171,
+      "same_seed": [],
+      "size": 128,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 419.05253080515,
+        "L4": 101.68229461918635,
+        "L5": 101.68229461918635,
+        "L6": 110.92613958456691,
+        "L8": 184.87689930761152,
+        "M": 92.43844965380576
+      },
+      "horizon": 100,
+      "id": "three-field-brusselator-128-cn",
+      "method": "cn",
+      "newton_tol": 1e-07,
+      "problem": "three-field-brusselator",
+      "repeats": {
+        "F": 1,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 3018,
+      "same_seed": [],
+      "size": 128,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 245.7395482379374,
+        "L4": 101.42026474781781,
+        "L5": 101.42026474781781,
+        "L6": 116.63330445999047,
+        "L8": 172.41445007129028,
+        "M": 101.42026474781781
+      },
+      "horizon": 100,
+      "id": "gierer-meinhardt-128-cn",
+      "method": "cn",
+      "newton_tol": 1e-07,
+      "problem": "gierer-meinhardt",
+      "repeats": {
+        "F": 1,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 2837,
+      "same_seed": [],
+      "size": 128,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 150.69950253900004,
+        "L4": 34.313498670550004,
+        "L5": 34.313498670550004,
+        "L6": 37.4329076406,
+        "L8": 62.388179401,
+        "M": 31.1940897005
+      },
+      "horizon": 100,
+      "id": "three-field-brusselator-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "three-field-brusselator",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 1521,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 79.26089431368571,
+        "L4": 26.798761586794452,
+        "L5": 26.798761586794452,
+        "L6": 30.453138166811872,
+        "L8": 43.852518960209096,
+        "M": 24.3625105334495
+      },
+      "horizon": 100,
+      "id": "fitzhugh-nagumo-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "fitzhugh-nagumo",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 1102,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 87.30269935799993,
+        "L4": 22.09160670749998,
+        "L5": 22.09160670749998,
+        "L6": 24.099934589999975,
+        "L8": 40.16655764999996,
+        "M": 20.08327882499998
+      },
+      "horizon": 100,
+      "id": "three-field-brusselator-64-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "problem": "three-field-brusselator",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 1042,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 61.43488705948435,
+        "L4": 25.355066186954453,
+        "L5": 25.355066186954453,
+        "L6": 29.158326114997617,
+        "L8": 43.10361251782257,
+        "M": 25.355066186954453
+      },
+      "horizon": 100,
+      "id": "gierer-meinhardt-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "gierer-meinhardt",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 1028,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 66.60483619999997,
+        "L4": 26.02568347110005,
+        "L5": 24.579812167150042,
+        "L6": 24.579812167150042,
+        "L8": 49.159624334300084,
+        "M": 28.91742607900005
+      },
+      "horizon": 100,
+      "id": "schnakenberg-128-cn",
+      "method": "cn",
+      "newton_tol": 1e-07,
+      "problem": "schnakenberg",
+      "repeats": {
+        "F": 1,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 1015,
+      "same_seed": [],
+      "size": 128,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 70.44230478247695,
+        "L4": 20.36986954037055,
+        "L5": 20.36986954037055,
+        "L6": 23.14757902314835,
+        "L8": 33.332513793333625,
+        "M": 18.51806321851868
+      },
+      "horizon": 100,
+      "id": "fitzhugh-nagumo-64-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "problem": "fitzhugh-nagumo",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 938,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.1,
+      "est_seconds": {
+        "F": 25.099424768500015,
+        "L4": 29.543431329375007,
+        "L5": 29.543431329375007,
+        "L6": 29.543431329375007,
+        "L8": 29.543431329375007,
+        "M": 23.634745063500006
+      },
+      "horizon": 50,
+      "id": "hopf-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "hopf",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 878,
+      "same_seed": [],
+      "size": 64,
+      "stiff": false
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 50.48911143409192,
+        "L4": 19.83182844295147,
+        "L5": 19.83182844295147,
+        "L6": 22.806602709394188,
+        "L8": 33.714108353017494,
+        "M": 19.83182844295147
+      },
+      "horizon": 100,
+      "id": "gierer-meinhardt-64-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "problem": "gierer-meinhardt",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 872,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 48.02555877850003,
+        "L4": 14.425725059024987,
+        "L5": 15.112664347549988,
+        "L6": 17.173482213124984,
+        "L8": 21.98205723279998,
+        "M": 13.738785770499987
+      },
+      "horizon": 100,
+      "id": "rescaled-brusselator-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "rescaled-brusselator",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 739,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 28.529557806000014,
+        "L4": 9.79374098610001,
+        "L5": 9.24964426465001,
+        "L6": 9.24964426465001,
+        "L8": 18.49928852930002,
+        "M": 10.881934429000012
+      },
+      "horizon": 100,
+      "id": "schnakenberg-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "schnakenberg",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 583,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 32.257573004500045,
+        "L4": 9.173361210825005,
+        "L5": 9.610187935150007,
+        "L6": 10.920668108125007,
+        "L8": 13.97845517840001,
+        "M": 8.736534486500005
+      },
+      "horizon": 100,
+      "id": "rescaled-brusselator-64-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "problem": "rescaled-brusselator",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 574,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.01,
+      "est_seconds": {
+        "F": 18.17486274000001,
+        "L4": 7.436706099300014,
+        "L5": 7.023555760450013,
+        "L6": 7.023555760450013,
+        "L8": 14.047111520900026,
+        "M": 8.263006777000015
+      },
+      "horizon": 100,
+      "id": "schnakenberg-64-bdf2",
+      "method": "bdf2",
+      "newton_tol": 1e-08,
+      "problem": "schnakenberg",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 495,
+      "same_seed": [],
+      "size": 64,
+      "stiff": true
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.1,
+      "est_seconds": {
+        "F": 2.8524124159999964,
+        "L4": 1.7348351643749993,
+        "L5": 1.7348351643749993,
+        "L6": 1.7348351643749993,
+        "L8": 1.7348351643749993,
+        "M": 1.3878681314999994
+      },
+      "horizon": 200,
+      "id": "turing-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "turing",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 311,
+      "same_seed": [],
+      "size": 64,
+      "stiff": false
+    },
+    {
+      "atol": 1e-06,
+      "dt0": 0.05,
+      "est_seconds": {
+        "F": 0.17900142549999742,
+        "L4": 0.19806178374999206,
+        "L5": 0.19806178374999206,
+        "L6": 0.19806178374999206,
+        "L8": 0.19806178374999206,
+        "M": 0.15844942699999365
+      },
+      "horizon": 1,
+      "id": "gray-scott-64-cn",
+      "method": "cn",
+      "newton_tol": 1e-08,
+      "problem": "gray-scott",
+      "repeats": {
+        "F": 3,
+        "L4": 3,
+        "L5": 3,
+        "L6": 3,
+        "L8": 3,
+        "M": 3
+      },
+      "rtol": 0.0001,
+      "runner_seconds": 275,
+      "same_seed": [],
+      "size": 64,
+      "stiff": false
+    }
+  ],
+  "pricing": "A1 staged times at matching cells and A1 seconds per JVP with PC-D1 counts elsewhere. Scale work cost fourfold for other 128-square cells. Use the exploratory low-mode gain estimates with reserves for setup, recording, replay and full timings.",
+  "runner_seconds": 45914,
+  "schema": "pc-d2-plan/v1",
+  "trim": [
+    "omit step 6 for every cell"
+  ],
+  "untrimmed_runner_seconds": 56900
+}

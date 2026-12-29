@@ -1,0 +1,70 @@
+{
+  "dense": [
+    {
+      "problem": "schnakenberg",
+      "fields": 2,
+      "block_dimension": 98,
+      "projected_inverse_relative_error": 1.375249229425453e-14,
+      "high_modes_relative_error": 1.2910111128220704e-16,
+      "below_threshold_exact": true
+    },
+    {
+      "problem": "three-field-brusselator",
+      "fields": 3,
+      "block_dimension": 147,
+      "projected_inverse_relative_error": 2.7010394267569895e-14,
+      "high_modes_relative_error": 2.57862909301198e-16,
+      "below_threshold_exact": true
+    }
+  ],
+  "replay": [
+    {
+      "method": "cn",
+      "attempts": 249,
+      "accepted": 245,
+      "recording_matches": true,
+      "replay_matches": 16,
+      "replay_mismatches": 0,
+      "common_solves": 16,
+      "timed_full": {
+        "M": {
+          "warm_compiles": 0,
+          "timed_compiles": 0
+        },
+        "L3": {
+          "warm_compiles": 1,
+          "timed_compiles": 0
+        }
+      },
+      "timed_scan_max_compiles": 0,
+      "timed_scan_median_seconds": {
+        "M": 0.005242989499976147,
+        "L3": 0.00586622400004444
+      }
+    },
+    {
+      "method": "bdf2",
+      "attempts": 251,
+      "accepted": 247,
+      "recording_matches": true,
+      "replay_matches": 16,
+      "replay_mismatches": 0,
+      "common_solves": 16,
+      "timed_full": {
+        "M": {
+          "warm_compiles": 0,
+          "timed_compiles": 0
+        },
+        "L3": {
+          "warm_compiles": 1,
+          "timed_compiles": 0
+        }
+      },
+      "timed_scan_max_compiles": 0,
+      "timed_scan_median_seconds": {
+        "M": 0.006402613500000598,
+        "L3": 0.007043878999979825
+      }
+    }
+  ]
+}

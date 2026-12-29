@@ -1,0 +1,116 @@
+name: PC-D2
+on:
+  push:
+    branches: [run/pc-d2]
+    paths: [.github/pc-d2/launch.json]
+permissions:
+  contents: read
+concurrency:
+  group: pc-d2
+  cancel-in-progress: false
+env:
+  JAX_PLATFORMS: cpu
+  JAX_ENABLE_X64: 'true'
+  OPENBLAS_NUM_THREADS: '1'
+  MALLOC_ARENA_MAX: '4'
+  PYTHONDONTWRITEBYTECODE: '1'
+  PLAN: .github/pc-d2/plan.json
+jobs:
+  plan:
+    if: github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    outputs:
+      matrix: ${{ steps.verify.outputs.matrix }}
+      digest: ${{ steps.verify.outputs.digest }}
+      study: ${{ steps.verify.outputs.study }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 12
+          persist-credentials: false
+      - id: verify
+        run: |
+          set -euo pipefail
+          launch=.github/pc-d2/launch.json
+          study=$(jq -er .STUDY_COMMIT "$launch")
+          digest=$(jq -er .PLAN_SHA256 "$launch")
+          test "$study" = "$(git rev-parse HEAD^)"
+          printf '%s  %s\n' "$digest" "$PLAN" | sha256sum -c -
+          jq -e '.runner_seconds <= .ceiling_runner_seconds and .ceiling_runner_seconds==50400' "$PLAN"
+          printf '%s\n' "study=$study" "digest=$digest" "matrix=$(jq -c '{include:[.jobs[]|{id,timeout:([35,((.runner_seconds*1.35/60)|ceil)]|max)}]}' "$PLAN")" >> "$GITHUB_OUTPUT"
+      - name: Check pre-registration evidence
+        run: |
+          set -euo pipefail
+          digest=$(jq -er .VALIDATION_SHA256 .github/pc-d2/launch.json)
+          printf '%s  %s\n' "$digest" .github/pc-d2/validation.json | sha256sum -c -
+          jq -e '(.dense|length)==2 and (.replay|length)==2 and all(.dense[]; .below_threshold_exact) and all(.replay[]; .recording_matches and .replay_mismatches==0 and .timed_scan_max_compiles==0)' .github/pc-d2/validation.json
+  measurements:
+    name: Cell ${{ matrix.id }}
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - run: python -m pip --disable-pip-version-check install jax==0.11.2 jaxlib==0.11.2 numpy==2.5.4 scipy==1.18.1
+      - env:
+          CELL: ${{ matrix.id }}
+          DIGEST: ${{ needs.plan.outputs.digest }}
+          STUDY: ${{ needs.plan.outputs.study }}
+        run: |
+          printf '%s  %s\n' "$DIGEST" "$PLAN" | sha256sum -c -
+          python -u -m benchmarks.pc_d2_run "$PLAN" "$STUDY" "$RUNNER_TEMP/cell" --cell "$CELL"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-d2-cell-${{ matrix.id }}-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/cell/
+          if-no-files-found: error
+          retention-days: 90
+  summary:
+    needs: [plan, measurements]
+    if: always() && github.repository == 'GVourvachakis/moljax'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - env:
+          PLAN_STATUS: ${{ needs.plan.result }}
+          CELL_STATUS: ${{ needs.measurements.result }}
+        run: |
+          echo "Plan $PLAN_STATUS, cells $CELL_STATUS"
+          test "$PLAN_STATUS" = success
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ needs.plan.outputs.study }}
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.3'
+          token: ''
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: pc-d2-cell-*
+          merge-multiple: false
+          path: ${{ runner.temp }}/cells
+      - env:
+          DIGEST: ${{ needs.plan.outputs.digest }}
+          STUDY: ${{ needs.plan.outputs.study }}
+        run: |
+          set -euo pipefail
+          printf '%s  %s\n' "$DIGEST" "$PLAN" | sha256sum -c -
+          python -m benchmarks.pc_d2_summary "$PLAN" "$STUDY" "$RUNNER_TEMP/cells" "$RUNNER_TEMP/results"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: pc-d2-summary-a${{ github.run_attempt }}
+          path: ${{ runner.temp }}/results/
+          if-no-files-found: error
+          retention-days: 90
